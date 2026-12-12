@@ -1,9 +1,9 @@
 # Functional and Non-Functional Requirements
 ## Asset Inventory Application for Insurance Justification
 
-> **Version:** 1.1
-> **Date:** 2026-03-23
-> **Status:** AI-reviewed -- Stakeholder validated -- Implementation in progress
+> **Version:** 2.0
+> **Date:** 2026-12-12 (v1.1: 2026-03-23)
+> **Status:** v1.1 AI-reviewed and stakeholder validated -- v2.0 (section 4 and amendments marked *[v2.0]*) AI-authored under stakeholder-delegated autonomy -- Implementation in progress
 
 ---
 
@@ -27,6 +27,17 @@ The system shall represent each item as a collection of properties containing at
 - Additional photos (optional)
 - Documents (optional), including the purchase invoice
 
+*[v2.0 amendment]* In addition, the system shall support the following optional properties:
+- Brand
+- Model
+- Purchase price (monetary amount, RQ-OBJ-019)
+- Replacement value (monetary amount, RQ-OBJ-019)
+- Place of purchase
+- Room / location
+- Condition (one of: new, very good, good, fair, poor)
+- Warranty end date
+- Notes (free multi-line text)
+
 ### RQ-OBJ-002
 The system shall allow the user to associate any number of tags (reusable across items) with an item.
 
@@ -45,6 +56,8 @@ The system shall display all items on the main screen as a list showing a photo 
 
 ### RQ-SCR-002
 The system shall allow the user to sort the item list by any item property, in ascending or descending order.
+
+*[v2.0 amendment]* The sort control shall be reachable from the main screen action bar. Sortable properties are: name, category, acquisition date, purchase price, replacement value, room and creation date. Custom properties are not sortable (keys are per-item, RQ-OBJ-003). Items lacking the sort property shall be placed last whatever the direction.
 
 ### RQ-SCR-003
 The system shall sort the item list by item name in ascending alphabetical order by default.
@@ -74,6 +87,8 @@ When creating or editing an item, the system shall allow the user to associate a
 
 ### RQ-OBJ-009
 When the user taps an item in the list, the system shall display an edit screen allowing the user to modify all item properties.
+
+*[v2.0 amendment -- supersedes the sentence above]* When the user taps an item in the list, the system shall display its read-only detail view (RQ-DET-001). When the user selects the Edit action of the detail view, the system shall display the edit screen allowing the user to modify all item properties.
 
 ### RQ-MED-001
 When the user adds a photo to an item, the system shall offer the choice of:
@@ -170,10 +185,186 @@ The system shall encrypt the SQLite3 database by default.
 ### RQ-SEC-001
 The system shall use a device-specific automatically generated encryption key, transparent to the user and managed by the OS keystore. No authentication screen shall be required at launch.
 
+*[v2.0 amendment]* No authentication screen shall be required at launch **unless the user has enabled the optional app lock** (RQ-SEC-005).
+
 ## 3.4 User Interface
 
 ### RQ-NFR-002
 The system shall provide a professional-grade user interface using Material Design 3 with a cohesive color scheme, consistent typography, and thoughtful component styling across all screens. The UI shall support both light and dark modes, adapting automatically to the operating system preference.
+
+---
+
+# 4 VERSION 2.0 REQUIREMENTS
+
+> Source: `features-v2.md` (feature layer) and `functional-analysis-v1.fr.md` (audit).
+> Requirements below are new in v2.0. Amendments to v1.1 requirements are marked *[v2.0 amendment]* in sections 2 and 3.
+
+## 4.1 Data Foundation
+
+### RQ-NFR-005
+When the application starts on a database created by a previous schema version, the system shall migrate it to the current schema automatically, without loss of any item, tag, custom property, media attachment or tag association.
+
+### RQ-SEC-002
+The system shall store the database file and all media files in the application-private support directory of the operating system (not in the user's Documents folder). When files from a previous version exist in the former location, the system shall move them to the new location at first launch after the upgrade.
+
+### RQ-SET-003
+The system shall persist every user setting in the encrypted database.
+
+## 4.2 Settings and Language
+
+### RQ-SET-001
+The system shall provide a settings screen reachable from the main screen.
+
+### RQ-SET-002
+The settings screen shall allow the user to define:
+- the application language (system default, French, English) -- RQ-LNG-001;
+- the default currency (EUR, USD, GBP, CHF, CAD; default EUR);
+- the owner information printed in reports: full name, postal address, insurer name, insurance policy number (all optional, free text).
+
+### RQ-LNG-001
+The system shall provide its entire user interface in French and in English. While the language setting is "system default", the system shall use the operating system language when it is French or English, and English otherwise.
+
+### RQ-LNG-002
+The system shall format dates and monetary amounts according to the active language.
+
+## 4.3 Main Screen and Selection
+
+### RQ-SCR-005
+The system shall keep the selected sort option when the item list is refreshed and across application restarts.
+
+### RQ-SCR-006
+The system shall display above the item list the number of displayed items and the total of their values, where the value of an item is its replacement value if defined, otherwise its purchase price, otherwise zero.
+
+### RQ-SCR-007
+The system shall allow the user to filter the displayed items by category, by room and by tag. Active filters shall combine with each other and with the text search (an item is displayed only if it satisfies all of them).
+
+### RQ-SCR-008
+The system shall allow the user to switch the item list between a list layout and a grid layout, and shall keep the chosen layout across application restarts.
+
+### RQ-SCR-009
+While the inventory contains no item, the system shall display an empty state explaining the purpose of the application and offering a button to create the first item.
+
+### RQ-SEL-004
+When the user applies "select all" or a criteria-based selection (RQ-SEL-003), the system shall apply it only to the currently displayed items and shall add the matching items to the current selection.
+
+### RQ-SEL-005
+On Windows, when the user right-clicks an item, the system shall enter multi-selection mode and mark that item as selected (equivalent to RQ-SEL-001).
+
+## 4.4 Item Form
+
+### RQ-OBJ-012
+The system shall display the validation error of a mandatory field only after the user has modified that field or has attempted to save. The save action shall remain enabled; when activated while mandatory data is missing, the system shall display all validation errors and shall not save.
+
+### RQ-OBJ-013
+When the user attempts to leave the item form with unsaved changes, the system shall ask for confirmation before discarding them.
+
+### RQ-OBJ-014
+The system shall reject a custom property whose key is empty or equal (case-insensitive, trimmed) to another key of the same item, and shall allow the user to rename the key of an existing custom property.
+
+### RQ-OBJ-015
+When the user saves an item while a pending custom property row has a valid non-empty key, the system shall include that property in the saved item.
+
+### RQ-OBJ-018
+When the user enters the category or the room of an item, the system shall suggest values already used in the inventory; for the category, it shall also suggest a predefined list of common categories in the active language.
+
+### RQ-OBJ-019
+The system shall accept monetary amounts as non-negative decimal numbers with at most two decimal places, expressed in the default currency (RQ-SET-002), and shall reject any other input with an error message.
+
+### RQ-OBJ-020
+While an item has a warranty end date that is past or falls within the next 30 days, the system shall display a warranty indicator on that item in the list and in the detail view.
+
+## 4.5 Item Detail and Actions
+
+### RQ-DET-001
+The system shall provide a read-only detail view of an item showing all its properties, tags, photos and documents, with the actions Edit, Duplicate, Export and Delete.
+
+### RQ-DET-002
+When the user taps a photo in the detail view or in the item form, the system shall display it full screen with pinch / wheel zoom and the ability to move to the previous and next photo of the item.
+
+### RQ-DET-003
+When the user taps a document in the detail view, the system shall open it with the operating system default application for its file type.
+
+### RQ-OBJ-016
+When the user selects Delete in the detail view and confirms, the system shall delete the item.
+
+### RQ-OBJ-017
+When the user selects Duplicate in the detail view, the system shall create a new item copying all properties, tags, custom properties and media of the original, except the serial number, with the name suffixed by a localized "(copy)" marker, and shall open it in the edit screen.
+
+## 4.6 Media
+
+### RQ-MED-005
+When an item is deleted, the system shall delete all media files stored for that item.
+
+### RQ-MED-006
+When the user saves an item from which media attachments were removed or replaced, the system shall delete the corresponding stored files. When the user discards the item form, the system shall delete the files imported during that editing session.
+
+### RQ-MED-007
+When the user imports a photo, the system shall store it as a JPEG whose longest edge does not exceed 2560 pixels (JPEG quality 85), with the orientation corrected.
+
+### RQ-MED-008
+The system shall allow the user to select several photos, or several documents, in a single file-system picker operation.
+
+### RQ-MED-009
+The system shall allow the user to set any additional photo of an item as its main photo; the previous main photo shall become an additional photo.
+
+### RQ-MED-010
+The system shall allow the user to assign to each document a type among: invoice, warranty, user manual, certificate / appraisal, other (default: other), and shall display the type next to the document.
+
+## 4.7 Tags
+
+### RQ-TAG-005
+The system shall reject the creation or renaming of a tag whose trimmed name equals (case-insensitive) the name of another tag, and shall display an error message.
+
+### RQ-TAG-006
+The tag management screen shall display, for each tag, the number of items using it.
+
+## 4.8 Export
+
+### RQ-EXP-004
+When the user requests an export, the system shall ask the user to choose between a PDF report and a ZIP archive before generating the file.
+
+### RQ-EXP-005
+The ZIP archive shall use "/" as path separator in all entry names and shall never contain two entries with the same name.
+
+### RQ-EXP-006
+When an export file has been generated, the system shall offer the actions Share, Save as (native save dialog on Windows and Android) and Open, and shall exit multi-selection mode.
+
+### RQ-EXP-007
+The PDF report shall contain: a cover page with the generation date and the owner information (RQ-SET-002); a summary table listing for each item its name, category, room, acquisition date, purchase price and replacement value, with the totals of both amounts; then one section per item with all its properties, its photos and the list of its documents with their types.
+
+### RQ-EXP-008
+The system shall produce the PDF report in the active language, with an embedded Unicode font, and with photos downscaled so that their longest edge does not exceed 1600 pixels.
+
+## 4.9 Security and Durability
+
+### RQ-SEC-003
+The system shall encrypt every stored media file with AES-256-GCM using a device-specific key held in the OS keystore. When plaintext media files from a previous version exist, the system shall encrypt them at first launch after the upgrade.
+
+### RQ-SEC-004
+The system shall write decrypted copies of media, needed for export, sharing or opening, only in a dedicated temporary directory, and shall empty that directory at each application start.
+
+### RQ-SEC-005
+Where the device supports biometric or device-credential authentication, the system shall offer an optional app lock, disabled by default. While the app lock is enabled, the system shall require a successful authentication at launch and when the application returns to the foreground after more than 60 seconds in the background.
+
+### RQ-BCK-001
+The system shall allow the user to create a backup file containing all items, tags, custom properties, settings and media, encrypted with a password chosen by the user (at least 8 characters, entered twice), and to save it through the native save dialog or share it.
+
+### RQ-BCK-002
+The system shall allow the user to restore a backup file after entering its password and confirming that all current data will be replaced.
+
+### RQ-BCK-003
+If the backup password is wrong or the backup file is invalid or corrupted, the system shall display an error message and shall leave the current data unchanged.
+
+### RQ-BCK-004
+While the inventory contains at least one item and no backup has been created, or the last backup is older than 30 days, the system shall display on the main screen a reminder with an action leading to backup creation.
+
+## 4.10 Desktop and Layout
+
+### RQ-NFR-003
+While the application window is at least 840 logical pixels wide, the system shall display the item list and the detail view of the selected item side by side.
+
+### RQ-NFR-004
+On Windows, the system shall support the keyboard shortcuts: Ctrl+N (new item), Ctrl+F (focus search), Escape (exit multi-selection mode), Delete (delete selected items, with confirmation).
 
 ---
 
@@ -195,3 +386,9 @@ The system shall provide a professional-grade user interface using Material Desi
 | 12 | Resolved | RQ-SEC-001: transparent OS-keystore encryption selected (Option B). No authentication screen at launch. |
 
 
+| 13 | v2.0 Amended | RQ-OBJ-001: nine optional insurance-oriented properties added (brand, model, purchase price, replacement value, place of purchase, room, condition, warranty end date, notes). |
+| 14 | v2.0 Amended | RQ-SCR-002: sort control location and list of sortable properties made explicit (v1.1 implementation exposed no sort control). |
+| 15 | v2.0 Amended | RQ-OBJ-009: tap opens the read-only detail view; editing is reached from it. |
+| 16 | v2.0 Amended | RQ-SEC-001: launch authentication allowed only through the optional app lock (RQ-SEC-005). |
+| 17 | v2.0 Added | Section 4: 48 new requirements (foundation, settings, language, main screen, form, detail, media, tags, export, security, backup, desktop). See `features-v2.md`. |
+| 18 | v2.0 Note | Draft item "les propriétés énumérées sont des entrées prédéfinies de la collection des propriétés" is kept implemented as typed fields (ADR-004); custom properties remain a separate per-item collection. |
