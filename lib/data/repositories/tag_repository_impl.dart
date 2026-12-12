@@ -14,9 +14,9 @@ class TagRepositoryImpl implements TagRepository {
 
   @override
   Stream<List<Tag>> watchTags() {
-    return _db.tagsDao
-        .watchTagRows()
-        .map((rows) => rows.map(TagMapper.fromRow).toList());
+    return _db.tagsDao.watchTagRows().map(
+      (rows) => rows.map(TagMapper.fromRow).toList(),
+    );
   }
 
   /// Returns the count of items referencing [tagId] -- RQ-TAG-003.

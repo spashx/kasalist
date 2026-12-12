@@ -1,4 +1,4 @@
-﻿// RQ-NFR-001 / RQ-NFR-002 / D-07 / D-08 / D-09 / D-11 / D-15 / D-58 / D-59 / D-60 / D-61
+// RQ-NFR-001 / RQ-NFR-002 / RQ-LNG-001 / RQ-SEC-002 / RQ-SEC-003 / RQ-SEC-004 / D-07 / D-08 / D-09 / D-11 / D-15 / D-58 / D-59 / D-60 / D-61
 // Application entry point.
 //
 // Initialisation order (D-15):
@@ -9,6 +9,9 @@
 //      (RQ-DAT-001 / RQ-DAT-002).
 //   4. ProviderScope override -- injects the ready database into Riverpod (D-07).
 //   5. runApp -- first frame rendered only after DB is available.
+// v2.0 (ADR-017 / ADR-018 / ADR-019): media store creation, startup storage
+// maintenance (legacy relocation, temp purge, garbage collection) and
+// localization (RQ-LNG-001). Generated with Claude Code (v2.0 changes).
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -17,22 +20,40 @@ import 'core/constants/app_constants.dart';
 import 'core/router/router.dart';
 import 'data/database/database_factory.dart';
 import 'data/keystore/keystore_service.dart';
+import 'data/media/encrypted_media_store.dart';
+import 'data/media/media_cipher.dart';
+import 'data/media/media_paths.dart';
+import 'data/migration/startup_maintenance.dart';
 import 'data/providers/database_providers.dart';
+import 'data/providers/media_providers.dart';
+import 'l10n/generated/app_localizations.dart';
+import 'presentation/common/locale_provider.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   // RQ-SEC-001 / D-14: obtain the device-specific encryption key.
-  final encryptionKey = await KeystoreService().getOrCreateEncryptionKey();
+  final keystore = KeystoreService();
+  final encryptionKey = await keystore.getOrCreateEncryptionKey();
 
   // RQ-DAT-001 / RQ-DAT-002 / D-13: open the SQLCipher-encrypted database.
   final database = await createEncryptedDatabase(encryptionKey);
+
+  // RQ-SEC-003 / D-85 / D-86: encrypted media store.
+  final mediaStore = EncryptedMediaStore(
+    paths: await MediaPaths.resolve(),
+    cipher: MediaCipher(await keystore.getOrCreateMediaKey()),
+  );
+
+  // RQ-SEC-002 / RQ-SEC-004 / D-78 / D-88: storage maintenance before UI.
+  await StartupMaintenance(database, mediaStore).run();
 
   runApp(
     ProviderScope(
       overrides: [
         // D-07 / D-15: inject the pre-opened database before any widget renders.
         appDatabaseProvider.overrideWithValue(database),
+        mediaStoreProvider.overrideWithValue(mediaStore),
       ],
       child: const FlutinsApp(),
     ),
@@ -40,14 +61,18 @@ Future<void> main() async {
 }
 
 /// Root application widget -- RQ-NFR-001 / RQ-NFR-002 / D-08 / D-58 / D-61.
-class FlutinsApp extends StatelessWidget {
+class FlutinsApp extends ConsumerWidget {
   const FlutinsApp({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     return MaterialApp.router(
       title: AppConstants.appName,
       debugShowCheckedModeBanner: false,
+      // RQ-LNG-001 / D-84: French / English, user override or system locale.
+      locale: ref.watch(localeProvider),
+      supportedLocales: AppLocalizations.supportedLocales,
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
       // D-58: Professional blue-grey seed color for light mode (RQ-NFR-002).
       theme: _buildLightTheme(),
       // D-61: Dark mode with adapted seed color; follows OS preference.
@@ -72,13 +97,9 @@ const _darkSeedColor = Color(0xFF5DADE2);
 const _componentRadius = 12.0;
 
 ThemeData _buildLightTheme() {
-  final colorScheme = ColorScheme.fromSeed(
-    seedColor: _lightSeedColor,
-  );
+  final colorScheme = ColorScheme.fromSeed(seedColor: _lightSeedColor);
   return _applyComponentStyling(
-    ThemeData(
-      colorScheme: colorScheme,
-    ),
+    ThemeData(colorScheme: colorScheme),
     colorScheme,
   );
 }
@@ -89,9 +110,7 @@ ThemeData _buildDarkTheme() {
     brightness: Brightness.dark,
   );
   return _applyComponentStyling(
-    ThemeData(
-      colorScheme: colorScheme,
-    ),
+    ThemeData(colorScheme: colorScheme),
     colorScheme,
   );
 }

@@ -46,28 +46,21 @@ class TagManagementScreen extends ConsumerWidget {
     final tagsAsync = ref.watch(tagListProvider);
 
     // -- Phase 3 / D-46: listen for mutation errors and show SnackBar.
-    ref.listen<AsyncValue<void>>(
-      tagManagementNotifierProvider,
-      (_, next) {
-        if (next is AsyncError) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text(
-                '${_Strings.snackbarErrorPrefix}${next.error}',
-              ),
-            ),
-          );
-        }
-      },
-    );
+    ref.listen<AsyncValue<void>>(tagManagementNotifierProvider, (_, next) {
+      if (next is AsyncError) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('${_Strings.snackbarErrorPrefix}${next.error}'),
+          ),
+        );
+      }
+    });
 
     return Scaffold(
       appBar: AppBar(title: const Text(_Strings.screenTitle)),
       body: tagsAsync.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (err, _) => Center(
-          child: Text('${_Strings.errorPrefix}$err'),
-        ),
+        error: (err, _) => Center(child: Text('${_Strings.errorPrefix}$err')),
         data: (tags) {
           if (tags.isEmpty) {
             return const Center(child: Text(_Strings.empty));
@@ -133,8 +126,9 @@ class _TagTile extends ConsumerWidget {
 
   /// Fetches item count, opens rename dialog, and saves -- D-45 / RQ-TAG-003.
   Future<void> _onRenameTag(BuildContext context, WidgetRef ref) async {
-    final itemCount =
-        await ref.read(tagRepositoryProvider).getItemCountForTag(tag.id);
+    final itemCount = await ref
+        .read(tagRepositoryProvider)
+        .getItemCountForTag(tag.id);
     if (!context.mounted) return;
 
     final newName = await showTagEditDialog(

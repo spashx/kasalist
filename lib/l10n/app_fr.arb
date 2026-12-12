@@ -1,0 +1,10 @@
+{
+  "@@locale": "fr",
+
+  "validationNameRequired": "Le nom est obligatoire.",
+  "validationCategoryRequired": "La catégorie est obligatoire.",
+  "validationMainPhotoRequired": "Une photo principale est obligatoire.",
+  "validationInvalidAmount": "Saisissez un montant positif avec au plus 2 décimales.",
+  "validationPropertyKeyRequired": "Le nom de la propriété est obligatoire.",
+  "validationDuplicatePropertyKey": "Ce nom de propriété existe déjà."
+}

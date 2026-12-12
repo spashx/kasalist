@@ -1,4 +1,4 @@
-// RQ-MED-001 / RQ-MED-003 / D-17 / D-18
+// RQ-MED-001 / RQ-MED-003 / RQ-MED-010 / D-17 / D-18 / D-77
 // Mapper between the Drift MediaAttachmentRow persistence type and the
 // MediaAttachment domain entity.
 
@@ -23,12 +23,14 @@ abstract final class MediaAttachmentMapper {
       itemId: row.itemId,
       type: MediaType.values.byName(row.type),
       fileName: row.fileName,
-      filePath: row.filePath,
+      storageKey: row.filePath,
       isMainPhoto: row.isMainPhoto,
       createdAt: DateTime.fromMillisecondsSinceEpoch(
         row.createdAt,
         isUtc: true,
       ),
+      documentType: DocumentType.fromName(row.documentType),
+      sortOrder: row.sortOrder,
     );
   }
 
@@ -39,9 +41,11 @@ abstract final class MediaAttachmentMapper {
       itemId: Value(attachment.itemId),
       type: Value(attachment.type.name),
       fileName: Value(attachment.fileName),
-      filePath: Value(attachment.filePath),
+      filePath: Value(attachment.storageKey),
       isMainPhoto: Value(attachment.isMainPhoto),
       createdAt: Value(attachment.createdAt.toUtc().millisecondsSinceEpoch),
+      documentType: Value(attachment.documentType?.name),
+      sortOrder: Value(attachment.sortOrder),
     );
   }
 }

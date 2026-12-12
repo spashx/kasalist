@@ -1,0 +1,104 @@
+// RQ-SEC-002 / RQ-SEC-003 / RQ-NFR-005 / D-78
+// Moves v1.0 files out of the user-visible Documents folder into the
+// private support directory, encrypting legacy media on the way.
+// Generated with Claude Code
+
+import 'dart:io';
+
+import 'package:path/path.dart' as p;
+
+import '../../domain/entities/media_attachment.dart';
+import '../../domain/services/media_store.dart';
+import '../database/app_database.dart';
+import '../media/media_paths.dart';
+
+/// Outcome of [LegacyStorageMigrator.migrateMedia].
+class LegacyMediaReport {
+  const LegacyMediaReport({required this.migrated, required this.missing});
+
+  /// Files moved into the encrypted store.
+  final int migrated;
+
+  /// Rows whose legacy file no longer existed (key rewritten anyway).
+  final int missing;
+}
+
+/// One-shot, idempotent relocation of v1.0 storage -- ADR-017 D-78.
+class LegacyStorageMigrator {
+  const LegacyStorageMigrator();
+
+  /// SQLite companion files that must move with the database file.
+  static const List<String> _companionSuffixes = ['-wal', '-shm', '-journal'];
+
+  static const String _missingFilePrefix = 'missing_';
+
+  /// Moves `<legacyDir>/flutins.db` (and its companions) to [targetDir]
+  /// when the target does not exist yet. Returns true when a move happened.
+  Future<bool> relocateDatabaseFile({
+    required String legacyDir,
+    required String targetDir,
+    String fileName = AppDatabaseConstants.databaseFileName,
+  }) async {
+    if (p.equals(legacyDir, targetDir)) return false;
+    final legacy = File(p.join(legacyDir, fileName));
+    final target = File(p.join(targetDir, fileName));
+    if (!await legacy.exists() || await target.exists()) return false;
+
+    await Directory(targetDir).create(recursive: true);
+    await _move(legacy, target.path);
+    for (final suffix in _companionSuffixes) {
+      final companion = File('${legacy.path}$suffix');
+      if (await companion.exists()) {
+        await _move(companion, '${target.path}$suffix');
+      }
+    }
+    return true;
+  }
+
+  /// Imports every media file still referenced by an absolute v1.0 path
+  /// into [store] and rewrites its row with the new storage key.
+  ///
+  /// Only files referenced by the database are touched (never a folder).
+  Future<LegacyMediaReport> migrateMedia(
+    AppDatabase db,
+    MediaStore store,
+  ) async {
+    var migrated = 0;
+    var missing = 0;
+    for (final row in await db.mediaDao.getAllAttachments()) {
+      if (!MediaPaths.isLegacyAbsolutePath(row.filePath)) continue;
+
+      final source = File(row.filePath);
+      final String key;
+      if (await source.exists()) {
+        key = await store.importLegacyFile(
+          row.filePath,
+          itemId: row.itemId,
+          type: MediaType.values.byName(row.type),
+        );
+        migrated++;
+      } else {
+        // Keep the row (RQ-NFR-005) with a key that resolves to no file, so
+        // the UI shows the broken-image placeholder as v1.0 did.
+        key = MediaPaths.buildKey(
+          row.itemId,
+          '$_missingFilePrefix${row.id}${p.extension(row.filePath)}',
+        );
+        missing++;
+      }
+      await db.mediaDao.updateFilePath(row.id, key);
+    }
+    return LegacyMediaReport(migrated: migrated, missing: missing);
+  }
+
+  /// Renames [source] to [targetPath], copying then deleting when the two
+  /// paths are on different volumes.
+  static Future<void> _move(File source, String targetPath) async {
+    try {
+      await source.rename(targetPath);
+    } on FileSystemException {
+      await source.copy(targetPath);
+      await source.delete();
+    }
+  }
+}

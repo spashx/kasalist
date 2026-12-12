@@ -7,8 +7,6 @@
 // dialog accessible via the AppBar (D-64).
 // Model: Claude Opus 4.6
 
-import 'dart:io';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -18,7 +16,8 @@ import '../../core/router/app_routes.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
 import '../../data/providers/package_info_provider.dart';
-import '../../data/providers/repository_providers.dart';
+import '../../data/providers/media_providers.dart';
+import '../common/encrypted_media_image.dart';
 import '../../domain/entities/item.dart';
 import 'item_list_provider.dart';
 import 'item_search_filter.dart';
@@ -103,29 +102,24 @@ class HomeScreen extends ConsumerWidget {
           : _buildDefaultAppBar(context, packageInfo),
       body: listAsync.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (err, _) => Center(
-          child: Text('${_Strings.errorPrefix}$err'),
-        ),
+        error: (err, _) => Center(child: Text('${_Strings.errorPrefix}$err')),
         data: (state) {
           // -- D-34: build tag name lookup for search filtering
           final tags = tagsAsync.valueOrNull ?? const [];
-          final tagMap = {
-            for (final t in tags) t.id: t.name.toLowerCase(),
-          };
+          final tagMap = {for (final t in tags) t.id: t.name.toLowerCase()};
 
           // -- D-34: apply search filter
           final lowerQuery = query.toLowerCase();
           final displayItems = lowerQuery.isEmpty
               ? state.items
               : state.items
-                  .where((i) => itemMatchesQuery(i, lowerQuery, tagMap))
-                  .toList();
+                    .where((i) => itemMatchesQuery(i, lowerQuery, tagMap))
+                    .toList();
 
           return Column(
             children: [
               // -- D-33: search bar (hidden during selection mode)
-              if (!selectionState.isActive)
-                _SearchBar(query: query),
+              if (!selectionState.isActive) _SearchBar(query: query),
               Expanded(
                 child: displayItems.isEmpty
                     ? Center(
@@ -140,8 +134,9 @@ class HomeScreen extends ConsumerWidget {
                         itemBuilder: (context, index) => _ItemTile(
                           item: displayItems[index],
                           isSelectionActive: selectionState.isActive,
-                          isSelected: selectionState.selectedIds
-                              .contains(displayItems[index].id),
+                          isSelected: selectionState.selectedIds.contains(
+                            displayItems[index].id,
+                          ),
                         ),
                       ),
               ),
@@ -217,8 +212,7 @@ class HomeScreen extends ConsumerWidget {
       leading: IconButton(
         icon: const Icon(Icons.close),
         tooltip: _Strings.tooltipCancelSelection,
-        onPressed: () =>
-            ref.read(selectionNotifierProvider.notifier).cancel(),
+        onPressed: () => ref.read(selectionNotifierProvider.notifier).cancel(),
       ),
       title: Text('${selectionState.count}${_Strings.selectedSuffix}'),
       actions: <Widget>[
@@ -227,8 +221,8 @@ class HomeScreen extends ConsumerWidget {
           tooltip: _Strings.tooltipExport,
           onPressed: selectionState.count > 0
               ? () => ref
-                  .read(exportNotifierProvider.notifier)
-                  .exportPdf(selectionState.selectedIds.toList())
+                    .read(exportNotifierProvider.notifier)
+                    .exportPdf(selectionState.selectedIds.toList())
               : null,
         ),
         IconButton(
@@ -241,11 +235,7 @@ class HomeScreen extends ConsumerWidget {
           tooltip: _Strings.tooltipFilter,
           onPressed: () {
             final items = listAsync.valueOrNull?.items ?? const [];
-            showFilterSelectSheet(
-              context: context,
-              ref: ref,
-              items: items,
-            );
+            showFilterSelectSheet(context: context, ref: ref, items: items);
           },
         ),
       ],
@@ -268,7 +258,8 @@ class HomeScreen extends ConsumerWidget {
     if (confirmed != true) return;
 
     final ids = selectionState.selectedIds.toList();
-    await ref.read(itemRepositoryProvider).deleteItems(ids);
+    // RQ-MED-005 / D-88: rows then media files.
+    await ref.read(deleteItemsUseCaseProvider).call(ids);
     ref.read(selectionNotifierProvider.notifier).cancel();
   }
 }
@@ -308,17 +299,14 @@ class _ItemTile extends ConsumerWidget {
       subtitle: Text(item.category),
       selected: isSelected,
       onTap: isSelectionActive
-          ? () => ref
-              .read(selectionNotifierProvider.notifier)
-              .toggleItem(item.id)
-          : () => context.push(
-                AppRoutes.itemEdit.replaceAll(':id', item.id),
-              ),
+          ? () =>
+                ref.read(selectionNotifierProvider.notifier).toggleItem(item.id)
+          : () => context.push(AppRoutes.itemEdit.replaceAll(':id', item.id)),
       onLongPress: isSelectionActive
           ? null
           : () => ref
-              .read(selectionNotifierProvider.notifier)
-              .enterSelectionMode(item.id),
+                .read(selectionNotifierProvider.notifier)
+                .enterSelectionMode(item.id),
     );
   }
 }
@@ -383,9 +371,7 @@ class _ItemThumbnail extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final mainPhoto = item.mediaAttachments
-        .where((a) => a.isMainPhoto)
-        .firstOrNull;
+    final mainPhoto = item.mainPhoto;
 
     if (mainPhoto == null) {
       return const SizedBox(
@@ -397,19 +383,12 @@ class _ItemThumbnail extends StatelessWidget {
 
     return ClipRRect(
       borderRadius: BorderRadius.circular(_borderRadius),
-      child: Image.file(
-        File(mainPhoto.filePath),
+      child: MediaImage(
+        storageKey: mainPhoto.storageKey,
+        thumbnail: true,
         width: _size,
         height: _size,
-        fit: BoxFit.cover,
-        errorBuilder: (_, error, stackTrace) => const SizedBox(
-          width: _size,
-          height: _size,
-          child: Icon(Icons.broken_image_outlined),
-        ),
       ),
     );
   }
 }
-
-

@@ -4,23 +4,19 @@
 // and an edit mode toggle with checkboxes for batch deletion (D-40).
 // Model: Claude Opus 4.6
 
-import 'dart:io';
-
 import 'package:flutter/material.dart';
-import 'package:uuid/uuid.dart';
 
 import '../../../core/constants/app_constants.dart';
 import '../../../domain/entities/media_attachment.dart';
 import '../../home/widgets/delete_confirmation_dialog.dart';
 import '../services/media_picker_service.dart';
-import '../services/media_storage_service.dart';
+import '../../common/encrypted_media_image.dart';
+import '../item_form_controller.dart';
 import 'photo_source_sheet.dart';
 
 // ---------------------------------------------------------------------------
 // Constants
 // ---------------------------------------------------------------------------
-
-const _uuid = Uuid();
 
 abstract final class _Strings {
   _Strings._();
@@ -59,7 +55,7 @@ class MediaGallerySection extends StatefulWidget {
     required this.onAdd,
     required this.onRemove,
     required this.pickerService,
-    required this.storageService,
+    required this.importer,
   });
 
   /// All media attachments for the current item (including main photo).
@@ -78,7 +74,7 @@ class MediaGallerySection extends StatefulWidget {
   final MediaPickerService pickerService;
 
   /// The media storage service for copying files to app storage.
-  final MediaStorageService storageService;
+  final MediaImporter importer;
 
   @override
   State<MediaGallerySection> createState() => _MediaGallerySectionState();
@@ -176,18 +172,14 @@ class _MediaGallerySectionState extends State<MediaGallerySection> {
       padding: const EdgeInsets.symmetric(vertical: 4),
       child: Text(
         text,
-        style: Theme.of(context)
-            .textTheme
-            .bodySmall
-            ?.copyWith(color: Colors.grey),
+        style: Theme.of(
+          context,
+        ).textTheme.bodySmall?.copyWith(color: Colors.grey),
       ),
     );
   }
 
-  Widget _buildPhotoGrid(
-    BuildContext context,
-    List<MediaAttachment> photos,
-  ) {
+  Widget _buildPhotoGrid(BuildContext context, List<MediaAttachment> photos) {
     return GridView.builder(
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
@@ -203,7 +195,8 @@ class _MediaGallerySectionState extends State<MediaGallerySection> {
           attachment: photo,
           isEditMode: _isEditMode,
           isSelected: _selectedIds.contains(photo.id),
-          onSelectionChanged: (selected) => _onSelectionChanged(photo.id, selected),
+          onSelectionChanged: (selected) =>
+              _onSelectionChanged(photo.id, selected),
         );
       },
     );
@@ -265,19 +258,8 @@ class _MediaGallerySectionState extends State<MediaGallerySection> {
     final picked = await showPhotoSourceSheet(context, widget.pickerService);
     if (picked == null) return;
 
-    final storedPath = await widget.storageService
-        .copyMediaToAppStorage(picked.filePath, widget.itemId);
-
     widget.onAdd(
-      MediaAttachment(
-        id: _uuid.v4(),
-        itemId: widget.itemId,
-        type: MediaType.photo,
-        fileName: picked.fileName,
-        filePath: storedPath,
-        isMainPhoto: false,
-        createdAt: DateTime.now().toUtc(),
-      ),
+      await widget.importer(picked, MediaType.photo, isMainPhoto: false),
     );
   }
 
@@ -285,19 +267,8 @@ class _MediaGallerySectionState extends State<MediaGallerySection> {
     final picked = await widget.pickerService.pickDocument();
     if (picked == null) return;
 
-    final storedPath = await widget.storageService
-        .copyMediaToAppStorage(picked.filePath, widget.itemId);
-
     widget.onAdd(
-      MediaAttachment(
-        id: _uuid.v4(),
-        itemId: widget.itemId,
-        type: MediaType.document,
-        fileName: picked.fileName,
-        filePath: storedPath,
-        isMainPhoto: false,
-        createdAt: DateTime.now().toUtc(),
-      ),
+      await widget.importer(picked, MediaType.document, isMainPhoto: false),
     );
   }
 
@@ -325,6 +296,8 @@ class _MediaGallerySectionState extends State<MediaGallerySection> {
 
 /// Individual photo thumbnail in the gallery grid -- D-39 / D-40.
 class _PhotoGridTile extends StatelessWidget {
+  static const double _brokenImageIconSize = 32;
+
   const _PhotoGridTile({
     required this.attachment,
     required this.isEditMode,
@@ -339,23 +312,16 @@ class _PhotoGridTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final file = File(attachment.filePath);
-    final fileExists = file.existsSync();
-
     return ClipRRect(
       borderRadius: BorderRadius.circular(AppConstants.cardBorderRadius),
       child: Stack(
         fit: StackFit.expand,
         children: [
-          if (fileExists)
-            Image.file(file, fit: BoxFit.cover)
-          else
-            Container(
-              color: Colors.grey.shade200,
-              child: const Center(
-                child: Icon(Icons.broken_image_outlined, size: 32),
-              ),
-            ),
+          MediaImage(
+            storageKey: attachment.storageKey,
+            thumbnail: true,
+            fallbackIconSize: _brokenImageIconSize,
+          ),
           if (isEditMode)
             Positioned(
               top: 4,
@@ -403,10 +369,7 @@ class _DocumentListTile extends StatelessWidget {
           const Icon(Icons.insert_drive_file_outlined),
           const SizedBox(width: 8),
           Expanded(
-            child: Text(
-              attachment.fileName,
-              overflow: TextOverflow.ellipsis,
-            ),
+            child: Text(attachment.fileName, overflow: TextOverflow.ellipsis),
           ),
         ],
       ),

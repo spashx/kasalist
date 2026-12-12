@@ -42,10 +42,7 @@ Future<String?> showTagEditDialog(
   return showDialog<String>(
     context: context,
     builder: (BuildContext dialogContext) {
-      return _TagEditDialogContent(
-        existing: existing,
-        itemCount: itemCount,
-      );
+      return _TagEditDialogContent(existing: existing, itemCount: itemCount);
     },
   );
 }
@@ -55,10 +52,7 @@ Future<String?> showTagEditDialog(
 // ---------------------------------------------------------------------------
 
 class _TagEditDialogContent extends StatefulWidget {
-  const _TagEditDialogContent({
-    this.existing,
-    this.itemCount = 0,
-  });
+  const _TagEditDialogContent({this.existing, this.itemCount = 0});
 
   final Tag? existing;
   final int itemCount;
@@ -98,9 +92,7 @@ class _TagEditDialogContentState extends State<_TagEditDialogContent> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      title: Text(
-        _isRenameMode ? _Strings.titleRename : _Strings.titleCreate,
-      ),
+      title: Text(_isRenameMode ? _Strings.titleRename : _Strings.titleCreate),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -116,9 +108,7 @@ class _TagEditDialogContentState extends State<_TagEditDialogContent> {
           TextField(
             controller: _controller,
             autofocus: true,
-            decoration: const InputDecoration(
-              labelText: _Strings.fieldLabel,
-            ),
+            decoration: const InputDecoration(labelText: _Strings.fieldLabel),
             onSubmitted: _isValid ? (_) => _onSave() : null,
           ),
         ],

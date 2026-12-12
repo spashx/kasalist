@@ -1,0 +1,17 @@
+{
+  "@@locale": "en",
+  "@@x-requirements": "RQ-LNG-001 / RQ-LNG-002 / D-81 -- English template catalogue",
+
+  "validationNameRequired": "Name is required.",
+  "@validationNameRequired": {"description": "RQ-OBJ-006 -- name field empty"},
+  "validationCategoryRequired": "Category is required.",
+  "@validationCategoryRequired": {"description": "RQ-OBJ-006 -- category field empty"},
+  "validationMainPhotoRequired": "A main photo is required.",
+  "@validationMainPhotoRequired": {"description": "RQ-OBJ-006 -- no main photo"},
+  "validationInvalidAmount": "Enter a positive amount with at most 2 decimals.",
+  "@validationInvalidAmount": {"description": "RQ-OBJ-019 -- invalid money input"},
+  "validationPropertyKeyRequired": "Property name is required.",
+  "@validationPropertyKeyRequired": {"description": "RQ-OBJ-014 -- empty custom property key"},
+  "validationDuplicatePropertyKey": "This property name already exists.",
+  "@validationDuplicatePropertyKey": {"description": "RQ-OBJ-014 -- duplicate custom property key"}
+}

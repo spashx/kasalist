@@ -15,7 +15,8 @@ abstract final class _Strings {
   static const String titleSingular = 'Delete item?';
   static const String titlePlural = 'Delete items?';
   static const String contentSingular = '1 item will be permanently deleted.';
-  static const String contentPluralSuffix = ' items will be permanently deleted.';
+  static const String contentPluralSuffix =
+      ' items will be permanently deleted.';
   static const String cancel = 'Cancel';
   static const String delete = 'Delete';
 }
@@ -27,10 +28,7 @@ abstract final class _Strings {
 /// Shows a confirmation dialog for deleting [count] items -- RQ-OBJ-011 / D-30.
 ///
 /// Returns `true` when the user confirms deletion, `false` or `null` otherwise.
-Future<bool?> showDeleteConfirmationDialog(
-  BuildContext context,
-  int count,
-) {
+Future<bool?> showDeleteConfirmationDialog(BuildContext context, int count) {
   assert(count > 0, 'count must be positive');
 
   final isSingular = count == 1;

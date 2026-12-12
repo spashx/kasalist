@@ -109,7 +109,10 @@ class ExportNotifier extends _$ExportNotifier {
   Future<void> shareFile() async {
     final currentPath = state.valueOrNull;
     if (currentPath == null) {
-      state = AsyncError(StateError(ExportErrors.noFilePath), StackTrace.current);
+      state = AsyncError(
+        StateError(ExportErrors.noFilePath),
+        StackTrace.current,
+      );
       return;
     }
 

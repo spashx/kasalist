@@ -14,18 +14,17 @@
 //   - In edit mode (RQ-OBJ-009), pre-populate from the existing item.
 // Model: Claude Opus 4.6
 
-import 'dart:io';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:uuid/uuid.dart';
 
 import '../../core/constants/app_constants.dart';
 import '../../domain/entities/media_attachment.dart';
 import '../../domain/validation/item_validation.dart';
 import 'item_form_controller.dart';
 import 'services/media_picker_service.dart';
-import 'services/media_storage_service.dart';
+import '../../l10n/generated/app_localizations.dart';
+import '../common/encrypted_media_image.dart';
+import '../common/validation_messages.dart';
 import 'widgets/media_gallery.dart';
 import 'widgets/photo_source_sheet.dart';
 import 'widgets/tag_picker.dart';
@@ -55,8 +54,6 @@ abstract final class _Strings {
   static const String saveErrorTitle = 'Could not save';
   static const String loadingError = 'Could not load item';
 }
-
-const _uuid = Uuid();
 
 // ---------------------------------------------------------------------------
 // Screen
@@ -107,17 +104,16 @@ class _ItemFormScreenState extends ConsumerState<ItemFormScreen> {
   Widget build(BuildContext context) {
     final asyncState = ref.watch(_provider);
     final isEdit = widget.itemId != null;
-    final title = isEdit ? _Strings.screenTitleEdit : _Strings.screenTitleCreate;
+    final title = isEdit
+        ? _Strings.screenTitleEdit
+        : _Strings.screenTitleCreate;
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(title),
-      ),
+      appBar: AppBar(title: Text(title)),
       body: asyncState.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (err, _) => Center(
-          child: Text('${_Strings.loadingError}: $err'),
-        ),
+        error: (err, _) =>
+            Center(child: Text('${_Strings.loadingError}: $err')),
         data: (formState) {
           _syncControllersOnce(formState);
           final notifier = ref.read(_provider.notifier);
@@ -143,7 +139,7 @@ class _ItemFormScreenState extends ConsumerState<ItemFormScreen> {
     BuildContext context,
     ItemFormState formState,
     ItemFormController notifier,
-    Map<String, String> errors,
+    Map<String, ItemValidationError> errors,
     bool valid,
   ) {
     return SingleChildScrollView(
@@ -151,132 +147,137 @@ class _ItemFormScreenState extends ConsumerState<ItemFormScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-            // ---------------------------------------------------------------
-            // Name
-            // ---------------------------------------------------------------
-            TextField(
-              controller: _nameController,
-              decoration: InputDecoration(
-                labelText: _Strings.labelName,
-                errorText: errors[ItemMandatoryFields.name],
+          // ---------------------------------------------------------------
+          // Name
+          // ---------------------------------------------------------------
+          TextField(
+            controller: _nameController,
+            decoration: InputDecoration(
+              labelText: _Strings.labelName,
+              errorText: errors[ItemMandatoryFields.name]?.message(
+                AppLocalizations.of(context),
               ),
-              onChanged: notifier.setName,
-              textInputAction: TextInputAction.next,
-              autofocus: true,
             ),
-            const SizedBox(height: AppConstants.formFieldSpacing),
+            onChanged: notifier.setName,
+            textInputAction: TextInputAction.next,
+            autofocus: true,
+          ),
+          const SizedBox(height: AppConstants.formFieldSpacing),
 
-            // ---------------------------------------------------------------
-            // Category
-            // ---------------------------------------------------------------
-            TextField(
-              controller: _categoryController,
-              decoration: InputDecoration(
-                labelText: _Strings.labelCategory,
-                errorText: errors[ItemMandatoryFields.category],
+          // ---------------------------------------------------------------
+          // Category
+          // ---------------------------------------------------------------
+          TextField(
+            controller: _categoryController,
+            decoration: InputDecoration(
+              labelText: _Strings.labelCategory,
+              errorText: errors[ItemMandatoryFields.category]?.message(
+                AppLocalizations.of(context),
               ),
-              onChanged: notifier.setCategory,
-              textInputAction: TextInputAction.next,
             ),
-            const SizedBox(height: AppConstants.formFieldSpacing),
+            onChanged: notifier.setCategory,
+            textInputAction: TextInputAction.next,
+          ),
+          const SizedBox(height: AppConstants.formFieldSpacing),
 
-            // ---------------------------------------------------------------
-            // Acquisition date
-            // ---------------------------------------------------------------
-            _DateField(
-              value: formState.acquisitionDate,
-              label: _Strings.labelAcquisitionDate,
-              onChanged: notifier.setAcquisitionDate,
-            ),
-            const SizedBox(height: AppConstants.formFieldSpacing),
+          // ---------------------------------------------------------------
+          // Acquisition date
+          // ---------------------------------------------------------------
+          _DateField(
+            value: formState.acquisitionDate,
+            label: _Strings.labelAcquisitionDate,
+            onChanged: notifier.setAcquisitionDate,
+          ),
+          const SizedBox(height: AppConstants.formFieldSpacing),
 
-            // ---------------------------------------------------------------
-            // Serial number (optional)
-            // ---------------------------------------------------------------
-            TextField(
-              controller: _serialController,
-              decoration: const InputDecoration(
-                labelText: _Strings.labelSerialNumber,
-              ),
-              onChanged: (v) =>
-                  notifier.setSerialNumber(v.trim().isEmpty ? null : v.trim()),
-              textInputAction: TextInputAction.done,
+          // ---------------------------------------------------------------
+          // Serial number (optional)
+          // ---------------------------------------------------------------
+          TextField(
+            controller: _serialController,
+            decoration: const InputDecoration(
+              labelText: _Strings.labelSerialNumber,
             ),
-            const SizedBox(height: AppConstants.formSectionSpacing),
+            onChanged: (v) =>
+                notifier.setSerialNumber(v.trim().isEmpty ? null : v.trim()),
+            textInputAction: TextInputAction.done,
+          ),
+          const SizedBox(height: AppConstants.formSectionSpacing),
 
-            // ---------------------------------------------------------------
-            // Main photo -- RQ-OBJ-001 / RQ-MED-001 / D-38
-            // ---------------------------------------------------------------
-            _SectionHeader(
-              label: _Strings.labelMainPhoto,
-              errorText: errors[ItemMandatoryFields.mainPhoto],
+          // ---------------------------------------------------------------
+          // Main photo -- RQ-OBJ-001 / RQ-MED-001 / D-38
+          // ---------------------------------------------------------------
+          _SectionHeader(
+            label: _Strings.labelMainPhoto,
+            errorText: errors[ItemMandatoryFields.mainPhoto]?.message(
+              AppLocalizations.of(context),
             ),
-            const SizedBox(height: AppConstants.formFieldSpacing),
-            _MainPhotoSection(
-              mainPhoto: formState.mediaAttachments
-                  .where((a) => a.isMainPhoto && a.type == MediaType.photo)
-                  .firstOrNull,
-              itemId: formState.id,
-              onPhotoPicked: notifier.addMediaAttachment,
-              onPhotoReplaced: (oldId, newAttachment) {
-                notifier.removeMediaAttachment(oldId);
-                notifier.addMediaAttachment(newAttachment);
-              },
-              pickerService: ref.read(mediaPickerServiceProvider),
-              storageService: ref.read(mediaStorageServiceProvider),
-            ),
-            const SizedBox(height: AppConstants.formSectionSpacing),
+          ),
+          const SizedBox(height: AppConstants.formFieldSpacing),
+          _MainPhotoSection(
+            mainPhoto: formState.mediaAttachments
+                .where((a) => a.isMainPhoto && a.type == MediaType.photo)
+                .firstOrNull,
+            itemId: formState.id,
+            onPhotoPicked: notifier.addMediaAttachment,
+            onPhotoReplaced: (oldId, newAttachment) {
+              notifier.removeMediaAttachment(oldId);
+              notifier.addMediaAttachment(newAttachment);
+            },
+            pickerService: ref.read(mediaPickerServiceProvider),
+            importer: notifier.importPickedMedia,
+          ),
+          const SizedBox(height: AppConstants.formSectionSpacing),
 
-            // ---------------------------------------------------------------
-            // Media gallery -- RQ-MED-001 / RQ-MED-003 / RQ-MED-004 / D-39 / D-40
-            // ---------------------------------------------------------------
-            const _SectionHeader(label: _Strings.labelMediaGallery),
-            const SizedBox(height: AppConstants.formFieldSpacing),
-            MediaGallerySection(
-              attachments: formState.mediaAttachments,
-              itemId: formState.id,
-              onAdd: notifier.addMediaAttachment,
-              onRemove: notifier.removeMediaAttachment,
-              pickerService: ref.read(mediaPickerServiceProvider),
-              storageService: ref.read(mediaStorageServiceProvider),
-            ),
-            const SizedBox(height: AppConstants.formSectionSpacing),
+          // ---------------------------------------------------------------
+          // Media gallery -- RQ-MED-001 / RQ-MED-003 / RQ-MED-004 / D-39 / D-40
+          // ---------------------------------------------------------------
+          const _SectionHeader(label: _Strings.labelMediaGallery),
+          const SizedBox(height: AppConstants.formFieldSpacing),
+          MediaGallerySection(
+            attachments: formState.mediaAttachments,
+            itemId: formState.id,
+            onAdd: notifier.addMediaAttachment,
+            onRemove: notifier.removeMediaAttachment,
+            pickerService: ref.read(mediaPickerServiceProvider),
+            importer: notifier.importPickedMedia,
+          ),
+          const SizedBox(height: AppConstants.formSectionSpacing),
 
-            // ---------------------------------------------------------------
-            // Tags -- RQ-OBJ-008
-            // ---------------------------------------------------------------
-            const _SectionHeader(label: _Strings.labelTags),
-            const SizedBox(height: AppConstants.formFieldSpacing),
-            TagPicker(
-              selectedTagIds: formState.tagIds,
-              onToggle: (tagId, selected) => selected
-                  ? notifier.addTag(tagId)
-                  : notifier.removeTag(tagId),
-              onTagCreated: (tag) => notifier.addTag(tag.id),
-            ),
-            const SizedBox(height: AppConstants.formSectionSpacing),
+          // ---------------------------------------------------------------
+          // Tags -- RQ-OBJ-008
+          // ---------------------------------------------------------------
+          const _SectionHeader(label: _Strings.labelTags),
+          const SizedBox(height: AppConstants.formFieldSpacing),
+          TagPicker(
+            selectedTagIds: formState.tagIds,
+            onToggle: (tagId, selected) =>
+                selected ? notifier.addTag(tagId) : notifier.removeTag(tagId),
+            onTagCreated: (tag) => notifier.addTag(tag.id),
+          ),
+          const SizedBox(height: AppConstants.formSectionSpacing),
 
-            // ---------------------------------------------------------------
-            // Custom properties -- RQ-OBJ-003
-            // ---------------------------------------------------------------
-            const _SectionHeader(label: _Strings.labelCustomProperties),
-            const SizedBox(height: AppConstants.formFieldSpacing),
-            _CustomPropertiesSection(
-              properties: formState.customProperties,
-              onSet: notifier.setCustomProperty,
-              onRemove: notifier.removeCustomProperty,
-            ),
-            const SizedBox(height: AppConstants.formSectionSpacing),
+          // ---------------------------------------------------------------
+          // Custom properties -- RQ-OBJ-003
+          // ---------------------------------------------------------------
+          const _SectionHeader(label: _Strings.labelCustomProperties),
+          const SizedBox(height: AppConstants.formFieldSpacing),
+          _CustomPropertiesSection(
+            properties: formState.customProperties,
+            onSet: notifier.setCustomProperty,
+            onRemove: notifier.removeCustomProperty,
+          ),
+          const SizedBox(height: AppConstants.formSectionSpacing),
 
-            // ---------------------------------------------------------------
-            // Save
-            // ---------------------------------------------------------------
-            FilledButton(
-              onPressed: valid ? () => _onSave(context) : null,
-              child: const Text(_Strings.buttonSave),
-            ),
-          ],
-        ),
+          // ---------------------------------------------------------------
+          // Save
+          // ---------------------------------------------------------------
+          FilledButton(
+            onPressed: valid ? () => _onSave(context) : null,
+            child: const Text(_Strings.buttonSave),
+          ),
+        ],
+      ),
     );
   }
 
@@ -297,7 +298,8 @@ class _ItemFormScreenState extends ConsumerState<ItemFormScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
-              '${_Strings.saveErrorTitle}: ${errors.values.join(', ')}',
+              '${_Strings.saveErrorTitle}: '
+              '${errors.values.map((e) => e.message(AppLocalizations.of(context))).join(', ')}',
             ),
           ),
         );
@@ -328,8 +330,9 @@ class _SectionHeader extends StatelessWidget {
             padding: const EdgeInsets.only(top: 2),
             child: Text(
               errorText!,
-              style: theme.textTheme.bodySmall
-                  ?.copyWith(color: theme.colorScheme.error),
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: theme.colorScheme.error,
+              ),
             ),
           ),
       ],
@@ -391,21 +394,24 @@ class _DateField extends StatelessWidget {
 /// Shows a placeholder card when no main photo is set, or a thumbnail
 /// of the actual image file with a change icon overlay when one exists.
 class _MainPhotoSection extends StatelessWidget {
+  static const double _brokenImageIconSize = 48;
+
   const _MainPhotoSection({
     required this.mainPhoto,
     required this.itemId,
     required this.onPhotoPicked,
     required this.onPhotoReplaced,
     required this.pickerService,
-    required this.storageService,
+    required this.importer,
   });
 
   final MediaAttachment? mainPhoto;
   final String itemId;
   final void Function(MediaAttachment) onPhotoPicked;
-  final void Function(String oldId, MediaAttachment newAttachment) onPhotoReplaced;
+  final void Function(String oldId, MediaAttachment newAttachment)
+  onPhotoReplaced;
   final MediaPickerService pickerService;
-  final MediaStorageService storageService;
+  final MediaImporter importer;
 
   @override
   Widget build(BuildContext context) {
@@ -440,9 +446,6 @@ class _MainPhotoSection extends StatelessWidget {
   }
 
   Widget _buildThumbnail(BuildContext context) {
-    final file = File(mainPhoto!.filePath);
-    final fileExists = file.existsSync();
-
     return InkWell(
       onTap: () => _replaceMainPhoto(context),
       borderRadius: BorderRadius.circular(AppConstants.cardBorderRadius),
@@ -454,17 +457,18 @@ class _MainPhotoSection extends StatelessWidget {
           child: Stack(
             fit: StackFit.expand,
             children: [
-              if (fileExists)
-                Image.file(file, fit: BoxFit.cover)
-              else
-                const Center(child: Icon(Icons.broken_image_outlined, size: 48)),
+              MediaImage(
+                storageKey: mainPhoto!.storageKey,
+                fallbackIconSize: _brokenImageIconSize,
+              ),
               Positioned(
                 right: 8,
                 bottom: 8,
                 child: CircleAvatar(
                   radius: 18,
-                  backgroundColor:
-                      Theme.of(context).colorScheme.surface.withAlpha(200),
+                  backgroundColor: Theme.of(
+                    context,
+                  ).colorScheme.surface.withAlpha(200),
                   child: Icon(
                     Icons.edit,
                     size: 20,
@@ -483,40 +487,16 @@ class _MainPhotoSection extends StatelessWidget {
     final picked = await showPhotoSourceSheet(context, pickerService);
     if (picked == null) return;
 
-    final storedPath =
-        await storageService.copyMediaToAppStorage(picked.filePath, itemId);
-
-    onPhotoPicked(
-      MediaAttachment(
-        id: _uuid.v4(),
-        itemId: itemId,
-        type: MediaType.photo,
-        fileName: picked.fileName,
-        filePath: storedPath,
-        isMainPhoto: true,
-        createdAt: DateTime.now().toUtc(),
-      ),
-    );
+    onPhotoPicked(await importer(picked, MediaType.photo, isMainPhoto: true));
   }
 
   Future<void> _replaceMainPhoto(BuildContext context) async {
     final picked = await showPhotoSourceSheet(context, pickerService);
     if (picked == null) return;
 
-    final storedPath =
-        await storageService.copyMediaToAppStorage(picked.filePath, itemId);
-
     onPhotoReplaced(
       mainPhoto!.id,
-      MediaAttachment(
-        id: _uuid.v4(),
-        itemId: itemId,
-        type: MediaType.photo,
-        fileName: picked.fileName,
-        filePath: storedPath,
-        isMainPhoto: true,
-        createdAt: DateTime.now().toUtc(),
-      ),
+      await importer(picked, MediaType.photo, isMainPhoto: true),
     );
   }
 }
@@ -559,20 +539,19 @@ class _CustomPropertiesSectionState extends State<_CustomPropertiesSection> {
           ),
         ),
         ..._drafts.asMap().entries.map(
-              (e) => _DraftPropertyRow(
-                draft: e.value,
-                onCommit: (k, v) {
-                  widget.onSet(k, v);
-                  setState(() => _drafts.removeAt(e.key));
-                },
-                onCancel: () => setState(() => _drafts.removeAt(e.key)),
-              ),
-            ),
+          (e) => _DraftPropertyRow(
+            draft: e.value,
+            onCommit: (k, v) {
+              widget.onSet(k, v);
+              setState(() => _drafts.removeAt(e.key));
+            },
+            onCancel: () => setState(() => _drafts.removeAt(e.key)),
+          ),
+        ),
         TextButton.icon(
           icon: const Icon(Icons.add),
           label: const Text(_Strings.buttonAddProperty),
-          onPressed: () =>
-              setState(() => _drafts.add(_PropertyDraft())),
+          onPressed: () => setState(() => _drafts.add(_PropertyDraft())),
         ),
       ],
     );
@@ -669,8 +648,9 @@ class _DraftPropertyRowState extends State<_DraftPropertyRow> {
         Expanded(
           child: TextField(
             controller: _valueController,
-            decoration:
-                const InputDecoration(hintText: _Strings.hintCustomValue),
+            decoration: const InputDecoration(
+              hintText: _Strings.hintCustomValue,
+            ),
             onChanged: (v) => widget.draft.value = v,
           ),
         ),
@@ -685,10 +665,7 @@ class _DraftPropertyRowState extends State<_DraftPropertyRow> {
             }
           },
         ),
-        IconButton(
-          icon: const Icon(Icons.close),
-          onPressed: widget.onCancel,
-        ),
+        IconButton(icon: const Icon(Icons.close), onPressed: widget.onCancel),
       ],
     );
   }

@@ -52,10 +52,7 @@ void showFilterSelectSheet({
 // ---------------------------------------------------------------------------
 
 class _FilterSelectContent extends StatelessWidget {
-  const _FilterSelectContent({
-    required this.items,
-    required this.ref,
-  });
+  const _FilterSelectContent({required this.items, required this.ref});
 
   final List<Item> items;
   final WidgetRef ref;
@@ -158,10 +155,7 @@ class _FilterSelectContent extends StatelessWidget {
   }
 
   void _showCategorySubList(BuildContext outerContext) {
-    final categories = items
-        .map((item) => item.category)
-        .toSet()
-        .toList()
+    final categories = items.map((item) => item.category).toSet().toList()
       ..sort();
 
     if (categories.isEmpty) {

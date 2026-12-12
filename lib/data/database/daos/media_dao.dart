@@ -25,6 +25,16 @@ class MediaDao extends DatabaseAccessor<AppDatabase> with _$MediaDaoMixin {
   Future<void> deleteAttachmentsByIds(List<String> ids) =>
       (delete(mediaAttachments)..where((t) => t.id.isIn(ids))).go();
 
+  /// Returns every attachment row of the database -- D-78 / D-88.
+  Future<List<MediaAttachmentRow>> getAllAttachments() =>
+      select(mediaAttachments).get();
+
+  /// Rewrites the stored path / key of one attachment -- D-78.
+  Future<void> updateFilePath(String id, String filePath) =>
+      (update(mediaAttachments)..where((t) => t.id.equals(id))).write(
+        MediaAttachmentsCompanion(filePath: Value(filePath)),
+      );
+
   /// Replaces all attachment rows for [itemId] with [companions] -- RQ-MED-001.
   ///
   /// Follows the same wholesale-replace pattern used by
@@ -33,9 +43,9 @@ class MediaDao extends DatabaseAccessor<AppDatabase> with _$MediaDaoMixin {
     String itemId,
     List<MediaAttachmentsCompanion> companions,
   ) async {
-    await (delete(mediaAttachments)
-          ..where((t) => t.itemId.equals(itemId)))
-        .go();
+    await (delete(
+      mediaAttachments,
+    )..where((t) => t.itemId.equals(itemId))).go();
     for (final c in companions) {
       await into(mediaAttachments).insert(c);
     }

@@ -59,14 +59,12 @@ Future<PickedFile?> showPhotoSourceSheet(
             ListTile(
               leading: const Icon(Icons.camera_alt_outlined),
               title: const Text(_Strings.optionCamera),
-              onTap: () =>
-                  Navigator.of(sheetContext).pop(_PhotoSource.camera),
+              onTap: () => Navigator.of(sheetContext).pop(_PhotoSource.camera),
             ),
             ListTile(
               leading: const Icon(Icons.photo_library_outlined),
               title: const Text(_Strings.optionGallery),
-              onTap: () =>
-                  Navigator.of(sheetContext).pop(_PhotoSource.gallery),
+              onTap: () => Navigator.of(sheetContext).pop(_PhotoSource.gallery),
             ),
           ],
         ),

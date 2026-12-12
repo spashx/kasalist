@@ -25,7 +25,8 @@ abstract final class _Strings {
   static const String contentNoRefsSuffix = '"? This cannot be undone.';
   static const String contentWithRefsPrefix = 'Deleting "';
   static const String contentWithRefsMid = '" will remove it from ';
-  static const String contentWithRefsSuffix = ' item(s). This cannot be undone.';
+  static const String contentWithRefsSuffix =
+      ' item(s). This cannot be undone.';
 }
 
 // ---------------------------------------------------------------------------
@@ -43,15 +44,16 @@ Future<bool?> showTagDeleteDialog(
   WidgetRef ref,
   Tag tag,
 ) async {
-  final itemCount =
-      await ref.read(tagRepositoryProvider).getItemCountForTag(tag.id);
+  final itemCount = await ref
+      .read(tagRepositoryProvider)
+      .getItemCountForTag(tag.id);
 
   if (!context.mounted) return null;
 
   final content = itemCount > 0
       ? '${_Strings.contentWithRefsPrefix}${tag.name}'
-          '${_Strings.contentWithRefsMid}$itemCount'
-          '${_Strings.contentWithRefsSuffix}'
+            '${_Strings.contentWithRefsMid}$itemCount'
+            '${_Strings.contentWithRefsSuffix}'
       : '${_Strings.contentNoRefs}${tag.name}${_Strings.contentNoRefsSuffix}';
 
   final confirmed = await showDialog<bool>(
@@ -78,9 +80,7 @@ Future<bool?> showTagDeleteDialog(
   );
 
   if (confirmed == true) {
-    await ref
-        .read(tagManagementNotifierProvider.notifier)
-        .deleteTag(tag.id);
+    await ref.read(tagManagementNotifierProvider.notifier).deleteTag(tag.id);
     return true;
   }
 

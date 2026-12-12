@@ -28,22 +28,18 @@ void main() {
       // Then a new 64-character lowercase hex key is stored and returned
       'generates and stores a 256-bit hex key when none exists',
       () async {
-        when(mockStorage.read(key: anyNamed('key')))
-            .thenAnswer((_) async => null);
         when(
-          mockStorage.write(
-            key: anyNamed('key'),
-            value: anyNamed('value'),
-          ),
+          mockStorage.read(key: anyNamed('key')),
+        ).thenAnswer((_) async => null);
+        when(
+          mockStorage.write(key: anyNamed('key'), value: anyNamed('value')),
         ).thenAnswer((_) async {});
 
         final key = await service.getOrCreateEncryptionKey();
 
         expect(key.length, 64);
         expect(RegExp(r'^[0-9a-f]{64}$').hasMatch(key), isTrue);
-        verify(
-          mockStorage.write(key: anyNamed('key'), value: key),
-        ).called(1);
+        verify(mockStorage.write(key: anyNamed('key'), value: key)).called(1);
       },
     );
 
@@ -55,17 +51,15 @@ void main() {
       () async {
         // 64-char hex string that simulates a stored key
         final storedKey = 'a1b2c3d4' * 8;
-        when(mockStorage.read(key: anyNamed('key')))
-            .thenAnswer((_) async => storedKey);
+        when(
+          mockStorage.read(key: anyNamed('key')),
+        ).thenAnswer((_) async => storedKey);
 
         final key = await service.getOrCreateEncryptionKey();
 
         expect(key, storedKey);
         verifyNever(
-          mockStorage.write(
-            key: anyNamed('key'),
-            value: anyNamed('value'),
-          ),
+          mockStorage.write(key: anyNamed('key'), value: anyNamed('value')),
         );
       },
     );
@@ -76,13 +70,11 @@ void main() {
       // Then each call produces a valid 64-char hex key
       'each generated key is a valid 64-character hex string',
       () async {
-        when(mockStorage.read(key: anyNamed('key')))
-            .thenAnswer((_) async => null);
         when(
-          mockStorage.write(
-            key: anyNamed('key'),
-            value: anyNamed('value'),
-          ),
+          mockStorage.read(key: anyNamed('key')),
+        ).thenAnswer((_) async => null);
+        when(
+          mockStorage.write(key: anyNamed('key'), value: anyNamed('value')),
         ).thenAnswer((_) async {});
 
         final key1 = await service.getOrCreateEncryptionKey();

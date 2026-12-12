@@ -6,6 +6,7 @@
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:flutins/data/providers/media_providers.dart';
 import 'package:flutins/data/database/app_database.dart';
 import 'package:flutins/data/providers/database_providers.dart';
 import 'package:flutins/data/providers/export_providers.dart';
@@ -18,6 +19,7 @@ import 'package:flutins/domain/services/share_service.dart';
 import 'package:flutins/domain/services/zip_export_service.dart';
 import 'package:flutins/presentation/export/export_notifier.dart';
 
+import '../../helpers/fake_media_store.dart';
 import '../../helpers/test_database.dart';
 
 // ---------------------------------------------------------------------------
@@ -167,6 +169,8 @@ ProviderContainer _makeContainer(
   return ProviderContainer(
     overrides: [
       appDatabaseProvider.overrideWithValue(db),
+      // v2.0 (D-85): media go through the MediaStore.
+      mediaStoreProvider.overrideWithValue(FakeMediaStore()),
       pdfExportServiceProvider.overrideWithValue(fakeService),
       if (zipService != null)
         zipExportServiceProvider.overrideWithValue(zipService),
@@ -182,7 +186,11 @@ ExportNotifier _readNotifier(ProviderContainer container) =>
     container.read(exportNotifierProvider.notifier);
 
 /// Saves a test item via the repository so it can be found by the notifier.
+///
+/// ISS-007: foreign keys are enforced since v2.0, so the referenced tag is
+/// saved first (idempotent upsert).
 Future<void> _seedItem(ProviderContainer container) async {
+  await _seedTag(container);
   final repo = container.read(itemRepositoryProvider);
   await repo.saveItem(_testItem);
 }
@@ -222,26 +230,23 @@ void main() {
     // -----------------------------------------------------------------------
 
     group('RQ-EXP-001 -- exportPdf (success)', () {
-      test(
-        'Given an item and tag exist in the database, '
-        'When exportPdf is called with the item id, '
-        'Then the notifier state contains the PDF file path',
-        () async {
-          // Given
-          await _seedItem(container);
-          await _seedTag(container);
+      test('Given an item and tag exist in the database, '
+          'When exportPdf is called with the item id, '
+          'Then the notifier state contains the PDF file path', () async {
+        // Given
+        await _seedItem(container);
+        await _seedTag(container);
 
-          // When
-          await notifier.exportPdf([_itemId]);
+        // When
+        await notifier.exportPdf([_itemId]);
 
-          // Then
-          final state = container.read(exportNotifierProvider);
-          expect(state.valueOrNull, _fakePdfPath);
-          expect(fakeService.callCount, 1);
-          expect(fakeService.lastItems, hasLength(1));
-          expect(fakeService.lastItems!.first.id, _itemId);
-        },
-      );
+        // Then
+        final state = container.read(exportNotifierProvider);
+        expect(state.valueOrNull, _fakePdfPath);
+        expect(fakeService.callCount, 1);
+        expect(fakeService.lastItems, hasLength(1));
+        expect(fakeService.lastItems!.first.id, _itemId);
+      });
     });
 
     // -----------------------------------------------------------------------
@@ -260,10 +265,7 @@ void main() {
           // Then
           final state = container.read(exportNotifierProvider);
           expect(state.hasError, isTrue);
-          expect(
-            state.error.toString(),
-            contains(ExportErrors.noItemsFound),
-          );
+          expect(state.error.toString(), contains(ExportErrors.noItemsFound));
           expect(fakeService.callCount, 0);
         },
       );
@@ -303,17 +305,14 @@ void main() {
     // -----------------------------------------------------------------------
 
     group('RQ-EXP-001 -- initial state', () {
-      test(
-        'Given the notifier is freshly built, '
-        'When its state is read, '
-        'Then it is AsyncData(null) (idle)',
-        () {
-          // Then
-          final state = container.read(exportNotifierProvider);
-          expect(state.hasValue, isTrue);
-          expect(state.valueOrNull, isNull);
-        },
-      );
+      test('Given the notifier is freshly built, '
+          'When its state is read, '
+          'Then it is AsyncData(null) (idle)', () {
+        // Then
+        final state = container.read(exportNotifierProvider);
+        expect(state.hasValue, isTrue);
+        expect(state.valueOrNull, isNull);
+      });
     });
 
     // -----------------------------------------------------------------------
@@ -321,23 +320,20 @@ void main() {
     // -----------------------------------------------------------------------
 
     group('RQ-EXP-001 -- tag resolution', () {
-      test(
-        'Given an item with tagIds and corresponding tags exist, '
-        'When exportPdf is called, '
-        'Then the service receives the resolved tag list',
-        () async {
-          // Given
-          await _seedItem(container);
-          await _seedTag(container);
+      test('Given an item with tagIds and corresponding tags exist, '
+          'When exportPdf is called, '
+          'Then the service receives the resolved tag list', () async {
+        // Given
+        await _seedItem(container);
+        await _seedTag(container);
 
-          // When
-          await notifier.exportPdf([_itemId]);
+        // When
+        await notifier.exportPdf([_itemId]);
 
-          // Then
-          expect(fakeService.lastTags, isNotNull);
-          expect(fakeService.lastTags!.any((t) => t.id == _tagId), isTrue);
-        },
-      );
+        // Then
+        expect(fakeService.lastTags, isNotNull);
+        expect(fakeService.lastTags!.any((t) => t.id == _tagId), isTrue);
+      });
     });
   });
 
@@ -378,32 +374,29 @@ void main() {
     // -----------------------------------------------------------------------
 
     group('RQ-EXP-002 -- exportZip (user picks save location)', () {
-      test(
-        'Given a PDF was already generated and items exist, '
-        'When the user chooses a save location via the OS file dialog, '
-        'Then the ZIP is written to the user-chosen path',
-        () async {
-          // Given
-          await _seedItem(container);
-          await _seedTag(container);
-          await notifier.exportPdf([_itemId]);
-          fakeSaveLocationService.pathToReturn = _fakeChosenPath;
+      test('Given a PDF was already generated and items exist, '
+          'When the user chooses a save location via the OS file dialog, '
+          'Then the ZIP is written to the user-chosen path', () async {
+        // Given
+        await _seedItem(container);
+        await _seedTag(container);
+        await notifier.exportPdf([_itemId]);
+        fakeSaveLocationService.pathToReturn = _fakeChosenPath;
 
-          // When
-          await notifier.exportZip([_itemId]);
+        // When
+        await notifier.exportZip([_itemId]);
 
-          // Then
-          final state = container.read(exportNotifierProvider);
-          expect(state.valueOrNull, _fakeChosenPath);
-          expect(fakeZipService.callCount, 1);
-          expect(fakeZipService.lastPdfPath, _fakePdfPath);
-          expect(fakeZipService.lastTargetPath, _fakeChosenPath);
-          expect(fakeZipService.lastItems, hasLength(1));
-          expect(fakeZipService.lastItems!.first.id, _itemId);
-          expect(fakeSaveLocationService.requestCallCount, 1);
-          expect(fakeSaveLocationService.fallbackCallCount, 0);
-        },
-      );
+        // Then
+        final state = container.read(exportNotifierProvider);
+        expect(state.valueOrNull, _fakeChosenPath);
+        expect(fakeZipService.callCount, 1);
+        expect(fakeZipService.lastPdfPath, _fakePdfPath);
+        expect(fakeZipService.lastTargetPath, _fakeChosenPath);
+        expect(fakeZipService.lastItems, hasLength(1));
+        expect(fakeZipService.lastItems!.first.id, _itemId);
+        expect(fakeSaveLocationService.requestCallCount, 1);
+        expect(fakeSaveLocationService.fallbackCallCount, 0);
+      });
     });
 
     // -----------------------------------------------------------------------
@@ -458,10 +451,7 @@ void main() {
           // Then
           final state = container.read(exportNotifierProvider);
           expect(state.hasError, isTrue);
-          expect(
-            state.error.toString(),
-            contains(ExportErrors.noPdfPath),
-          );
+          expect(state.error.toString(), contains(ExportErrors.noPdfPath));
           expect(fakeZipService.callCount, 0);
         },
       );
@@ -533,24 +523,21 @@ void main() {
     // -----------------------------------------------------------------------
 
     group('RQ-EXP-003 -- shareFile (success)', () {
-      test(
-        'Given a PDF was already generated, '
-        'When shareFile is called, '
-        'Then the share service receives the current file path',
-        () async {
-          // Given
-          await _seedItem(container);
-          await _seedTag(container);
-          await notifier.exportPdf([_itemId]);
+      test('Given a PDF was already generated, '
+          'When shareFile is called, '
+          'Then the share service receives the current file path', () async {
+        // Given
+        await _seedItem(container);
+        await _seedTag(container);
+        await notifier.exportPdf([_itemId]);
 
-          // When
-          await notifier.shareFile();
+        // When
+        await notifier.shareFile();
 
-          // Then
-          expect(fakeShareService.callCount, 1);
-          expect(fakeShareService.lastFilePath, _fakePdfPath);
-        },
-      );
+        // Then
+        expect(fakeShareService.callCount, 1);
+        expect(fakeShareService.lastFilePath, _fakePdfPath);
+      });
     });
 
     // -----------------------------------------------------------------------
@@ -569,10 +556,7 @@ void main() {
           // Then
           final state = container.read(exportNotifierProvider);
           expect(state.hasError, isTrue);
-          expect(
-            state.error.toString(),
-            contains(ExportErrors.noFilePath),
-          );
+          expect(state.error.toString(), contains(ExportErrors.noFilePath));
           expect(fakeShareService.callCount, 0);
         },
       );

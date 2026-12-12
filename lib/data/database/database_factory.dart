@@ -1,4 +1,4 @@
-// RQ-DAT-001 / RQ-DAT-002 / RQ-SEC-001 / D-13 / D-15 / ISS-003
+// RQ-DAT-001 / RQ-DAT-002 / RQ-SEC-001 / RQ-SEC-002 / D-13 / D-15 / D-78 / ISS-003
 // Factory that opens the encrypted AppDatabase.
 // Called once in main() before runApp(); the result is injected via ProviderScope.
 
@@ -11,6 +11,7 @@ import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 import 'package:sqlite3/open.dart';
 
+import '../migration/legacy_storage_migrator.dart';
 import 'app_database.dart';
 
 // ---------------------------------------------------------------------------
@@ -68,12 +69,18 @@ void _overrideSqliteLibraryForAndroid() {
 /// (RQ-SEC-001). It is applied via `PRAGMA key` as the very first statement,
 /// before any schema read or write, as required by SQLCipher (D-13).
 ///
-/// The database file is stored in the app documents directory so that it is
-/// included in OS-managed backups and is isolated from other applications.
+/// v2.0 (RQ-SEC-002 / D-78): the database lives in the private application
+/// support directory; a v1.0 file found in the Documents directory is moved
+/// there before opening.
 Future<AppDatabase> createEncryptedDatabase(String encryptionKey) async {
+  final supportDir = await getApplicationSupportDirectory();
   final docsDir = await getApplicationDocumentsDirectory();
+  await const LegacyStorageMigrator().relocateDatabaseFile(
+    legacyDir: docsDir.path,
+    targetDir: supportDir.path,
+  );
   final dbFile = File(
-    p.join(docsDir.path, AppDatabaseConstants.databaseFileName),
+    p.join(supportDir.path, AppDatabaseConstants.databaseFileName),
   );
 
   return AppDatabase(
@@ -83,7 +90,9 @@ Future<AppDatabase> createEncryptedDatabase(String encryptionKey) async {
       // database is opened.  Each isolate has its own copy of global state, so
       // open.overrideFor must be applied here -- a call in the main isolate is
       // invisible to the background isolate and has no effect.
-      isolateSetup: Platform.isAndroid ? _overrideSqliteLibraryForAndroid : null,
+      isolateSetup: Platform.isAndroid
+          ? _overrideSqliteLibraryForAndroid
+          : null,
       setup: (rawDatabase) {
         // Apply the cipher key before any other SQL statement -- D-13.
         // Single quotes around the key value are required by SQLCipher.

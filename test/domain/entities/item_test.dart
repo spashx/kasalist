@@ -108,7 +108,7 @@ void main() {
           itemId: 'item-1',
           type: MediaType.photo,
           fileName: 'photo.jpg',
-          filePath: '/storage/photo.jpg',
+          storageKey: '/storage/photo.jpg',
           isMainPhoto: true,
           createdAt: DateTime(2024, 1, 15),
         );

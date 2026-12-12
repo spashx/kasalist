@@ -1,15 +1,19 @@
-// RQ-OBJ-001 / RQ-TAG-001 / RQ-MED-001 / D-07 / D-16
+// RQ-OBJ-001 / RQ-TAG-001 / RQ-MED-001 / RQ-SET-003 / D-07 / D-16 / D-79
 // Riverpod providers for the three domain repository implementations.
 // Each provider is keepAlive -- repositories are app-lifetime singletons.
 
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../domain/repositories/item_repository.dart';
+import '../../domain/entities/app_settings.dart';
 import '../../domain/repositories/media_repository.dart';
+import '../../domain/repositories/settings_repository.dart';
 import '../../domain/repositories/tag_repository.dart';
 import '../providers/database_providers.dart';
 import '../repositories/item_repository_impl.dart';
 import '../repositories/media_repository_impl.dart';
+import '../repositories/settings_repository_impl.dart';
 import '../repositories/tag_repository_impl.dart';
 
 part 'repository_providers.g.dart';
@@ -37,3 +41,15 @@ MediaRepository mediaRepository(MediaRepositoryRef ref) {
   final db = ref.watch(appDatabaseProvider);
   return MediaRepositoryImpl(db);
 }
+
+/// Settings persistence -- RQ-SET-003 / D-79.
+@Riverpod(keepAlive: true)
+SettingsRepository settingsRepository(Ref ref) {
+  final db = ref.watch(appDatabaseProvider);
+  return SettingsRepositoryImpl(db);
+}
+
+/// Current settings, updated on every change -- RQ-SET-003 / D-79.
+@Riverpod(keepAlive: true)
+Stream<AppSettings> appSettings(Ref ref) =>
+    ref.watch(settingsRepositoryProvider).watch();

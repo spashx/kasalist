@@ -44,80 +44,65 @@ void main() {
     // Initial state
     // -----------------------------------------------------------------------
 
-    test(
-      'Given a fresh SearchNotifier, '
-      'When no action has been taken, '
-      'Then the query is an empty string',
-      () {
-        // Then
-        expect(_readQuery(container), isEmpty);
-      },
-    );
+    test('Given a fresh SearchNotifier, '
+        'When no action has been taken, '
+        'Then the query is an empty string', () {
+      // Then
+      expect(_readQuery(container), isEmpty);
+    });
 
     // -----------------------------------------------------------------------
     // setQuery
     // -----------------------------------------------------------------------
 
-    test(
-      'Given an empty query, '
-      'When setQuery is called with "camera", '
-      'Then the query equals "camera"',
-      () {
-        // When
-        notifier.setQuery('camera');
+    test('Given an empty query, '
+        'When setQuery is called with "camera", '
+        'Then the query equals "camera"', () {
+      // When
+      notifier.setQuery('camera');
 
-        // Then
-        expect(_readQuery(container), equals('camera'));
-      },
-    );
+      // Then
+      expect(_readQuery(container), equals('camera'));
+    });
 
-    test(
-      'Given query is "camera", '
-      'When setQuery is called with "lens", '
-      'Then the query equals "lens"',
-      () {
-        // Given
-        notifier.setQuery('camera');
+    test('Given query is "camera", '
+        'When setQuery is called with "lens", '
+        'Then the query equals "lens"', () {
+      // Given
+      notifier.setQuery('camera');
 
-        // When
-        notifier.setQuery('lens');
+      // When
+      notifier.setQuery('lens');
 
-        // Then
-        expect(_readQuery(container), equals('lens'));
-      },
-    );
+      // Then
+      expect(_readQuery(container), equals('lens'));
+    });
 
     // -----------------------------------------------------------------------
     // clear
     // -----------------------------------------------------------------------
 
-    test(
-      'Given query is "camera", '
-      'When clear is called, '
-      'Then the query is an empty string',
-      () {
-        // Given
-        notifier.setQuery('camera');
+    test('Given query is "camera", '
+        'When clear is called, '
+        'Then the query is an empty string', () {
+      // Given
+      notifier.setQuery('camera');
 
-        // When
-        notifier.clear();
+      // When
+      notifier.clear();
 
-        // Then
-        expect(_readQuery(container), isEmpty);
-      },
-    );
+      // Then
+      expect(_readQuery(container), isEmpty);
+    });
 
-    test(
-      'Given query is already empty, '
-      'When clear is called, '
-      'Then the query remains an empty string',
-      () {
-        // When
-        notifier.clear();
+    test('Given query is already empty, '
+        'When clear is called, '
+        'Then the query remains an empty string', () {
+      // When
+      notifier.clear();
 
-        // Then
-        expect(_readQuery(container), isEmpty);
-      },
-    );
+      // Then
+      expect(_readQuery(container), isEmpty);
+    });
   });
 }

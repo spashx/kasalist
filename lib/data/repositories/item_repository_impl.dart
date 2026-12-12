@@ -34,9 +34,9 @@ class ItemRepositoryImpl implements ItemRepository {
   /// future iteration using Drift's multi-table watch API.
   @override
   Stream<List<Item>> watchItems() {
-    return _db.itemsDao
-        .watchItemRows()
-        .asyncMap((rows) => Future.wait(rows.map(_buildItem)));
+    return _db.itemsDao.watchItemRows().asyncMap(
+      (rows) => Future.wait(rows.map(_buildItem)),
+    );
   }
 
   @override
@@ -95,7 +95,9 @@ class ItemRepositoryImpl implements ItemRepository {
     final propRows = await _db.itemsDao.getPropertiesForItem(row.id);
     final customProperties = {for (final p in propRows) p.key: p.value};
     final mediaRows = await _db.mediaDao.getAttachmentsForItem(row.id);
-    final mediaAttachments = mediaRows.map(MediaAttachmentMapper.fromRow).toList();
+    final mediaAttachments = mediaRows
+        .map(MediaAttachmentMapper.fromRow)
+        .toList();
 
     return ItemMapper.fromRow(
       row: row,

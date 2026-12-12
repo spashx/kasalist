@@ -19,10 +19,8 @@ class MediaRepositoryImpl implements MediaRepository {
   }
 
   @override
-  Future<void> saveAttachment(MediaAttachment attachment) =>
-      _db.mediaDao.upsertAttachment(
-        MediaAttachmentMapper.toCompanion(attachment),
-      );
+  Future<void> saveAttachment(MediaAttachment attachment) => _db.mediaDao
+      .upsertAttachment(MediaAttachmentMapper.toCompanion(attachment));
 
   /// Permanently deletes the attachments in [ids] -- RQ-MED-004.
   @override

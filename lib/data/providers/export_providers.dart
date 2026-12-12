@@ -12,6 +12,7 @@ import '../services/pdf_export_service_impl.dart';
 import '../services/save_location_service_impl.dart';
 import '../services/share_service_impl.dart';
 import '../services/zip_export_service_impl.dart';
+import 'media_providers.dart';
 
 part 'export_providers.g.dart';
 
@@ -19,14 +20,14 @@ part 'export_providers.g.dart';
 /// -- D-49 / RQ-EXP-001.
 @Riverpod(keepAlive: true)
 PdfExportService pdfExportService(PdfExportServiceRef ref) {
-  return PdfExportServiceImpl();
+  return PdfExportServiceImpl(ref.watch(mediaStoreProvider));
 }
 
 /// Provides the singleton [ZipExportService] backed by [ZipExportServiceImpl]
 /// -- RQ-EXP-002.
 @Riverpod(keepAlive: true)
 ZipExportService zipExportService(ZipExportServiceRef ref) {
-  return ZipExportServiceImpl();
+  return ZipExportServiceImpl(ref.watch(mediaStoreProvider));
 }
 
 /// Provides the singleton [SaveLocationService] backed by

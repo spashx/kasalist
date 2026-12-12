@@ -100,10 +100,7 @@ class ExportScreen extends ConsumerWidget {
 // ---------------------------------------------------------------------------
 
 class _ActionButtons extends ConsumerWidget {
-  const _ActionButtons({
-    required this.filePath,
-    required this.selectedIds,
-  });
+  const _ActionButtons({required this.filePath, required this.selectedIds});
 
   final String filePath;
   final List<String> selectedIds;
@@ -131,9 +128,8 @@ class _ActionButtons extends ConsumerWidget {
           child: ElevatedButton.icon(
             icon: const Icon(Icons.share_outlined),
             label: const Text(_Strings.share),
-            onPressed: () => ref
-                .read(exportNotifierProvider.notifier)
-                .shareFile(),
+            onPressed: () =>
+                ref.read(exportNotifierProvider.notifier).shareFile(),
           ),
         ),
       ],
