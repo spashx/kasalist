@@ -13,24 +13,11 @@ import '../services/media_picker_service.dart';
 import '../../common/encrypted_media_image.dart';
 import '../item_form_controller.dart';
 import 'photo_source_sheet.dart';
+import '../../common/l10n_extension.dart';
 
 // ---------------------------------------------------------------------------
 // Constants
 // ---------------------------------------------------------------------------
-
-abstract final class _Strings {
-  _Strings._();
-
-  static const String photosSubHeading = 'Photos';
-  static const String documentsSubHeading = 'Documents';
-  static const String addPhoto = 'Add photo';
-  static const String addDocument = 'Add document';
-  static const String edit = 'Edit';
-  static const String done = 'Done';
-  static const String deleteSelected = 'Delete selected';
-  static const String noPhotos = 'No additional photos';
-  static const String noDocuments = 'No documents';
-}
 
 /// Number of columns in the photo thumbnail grid.
 const int _photoGridColumns = 3;
@@ -109,15 +96,15 @@ class _MediaGallerySectionState extends State<MediaGallerySection> {
         if (hasAnyMedia) _buildEditToggle(context),
 
         // Photos sub-section -- D-39
-        _buildSubHeading(context, _Strings.photosSubHeading),
+        _buildSubHeading(context, context.l10n.galleryPhotos),
         const SizedBox(height: _photoGridSpacing),
         if (photos.isEmpty && !_isEditMode)
-          _buildEmptyHint(context, _Strings.noPhotos),
+          _buildEmptyHint(context, context.l10n.galleryNoPhotos),
         if (photos.isNotEmpty) _buildPhotoGrid(context, photos),
         if (!_isEditMode) ...[
           const SizedBox(height: AppConstants.formFieldSpacing),
           _AddButton(
-            label: _Strings.addPhoto,
+            label: context.l10n.galleryAddPhoto,
             icon: Icons.add_a_photo_outlined,
             onTap: () => _addPhoto(context),
           ),
@@ -126,15 +113,15 @@ class _MediaGallerySectionState extends State<MediaGallerySection> {
         const SizedBox(height: AppConstants.formSectionSpacing),
 
         // Documents sub-section -- D-39
-        _buildSubHeading(context, _Strings.documentsSubHeading),
+        _buildSubHeading(context, context.l10n.galleryDocuments),
         const SizedBox(height: _photoGridSpacing),
         if (documents.isEmpty && !_isEditMode)
-          _buildEmptyHint(context, _Strings.noDocuments),
+          _buildEmptyHint(context, context.l10n.galleryNoDocuments),
         if (documents.isNotEmpty) _buildDocumentList(context, documents),
         if (!_isEditMode) ...[
           const SizedBox(height: AppConstants.formFieldSpacing),
           _AddButton(
-            label: _Strings.addDocument,
+            label: context.l10n.galleryAddDocument,
             icon: Icons.note_add_outlined,
             onTap: _addDocument,
           ),
@@ -158,7 +145,9 @@ class _MediaGallerySectionState extends State<MediaGallerySection> {
       alignment: Alignment.centerRight,
       child: TextButton(
         onPressed: _toggleEditMode,
-        child: Text(_isEditMode ? _Strings.done : _Strings.edit),
+        child: Text(
+          _isEditMode ? context.l10n.commonDone : context.l10n.commonEdit,
+        ),
       ),
     );
   }
@@ -226,7 +215,7 @@ class _MediaGallerySectionState extends State<MediaGallerySection> {
         foregroundColor: Theme.of(context).colorScheme.onError,
       ),
       icon: const Icon(Icons.delete_outline),
-      label: const Text(_Strings.deleteSelected),
+      label: Text(context.l10n.galleryDeleteSelected),
       onPressed: () => _deleteSelected(context),
     );
   }

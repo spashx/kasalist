@@ -4,6 +4,9 @@
 include: package:flutter_lints/flutter.yaml
 
 analyzer:
+  # Local agent worktrees are separate checkouts (not project sources).
+  exclude:
+    - .claude/**
   plugins:
     - custom_lint
   errors:

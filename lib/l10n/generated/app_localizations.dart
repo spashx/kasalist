@@ -98,41 +98,1403 @@ abstract class AppLocalizations {
     Locale('fr'),
   ];
 
-  /// RQ-OBJ-006 -- name field empty
+  /// Application name
+  ///
+  /// In en, this message translates to:
+  /// **'Flutins'**
+  String get appTitle;
+
+  /// Generic cancel
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get commonCancel;
+
+  /// Generic delete
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get commonDelete;
+
+  /// Generic save
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get commonSave;
+
+  /// Generic create
+  ///
+  /// In en, this message translates to:
+  /// **'Create'**
+  String get commonCreate;
+
+  /// Generic edit
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get commonEdit;
+
+  /// Generic done
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get commonDone;
+
+  /// Generic close
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get commonClose;
+
+  /// Generic retry
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get commonRetry;
+
+  /// Discard changes
+  ///
+  /// In en, this message translates to:
+  /// **'Discard'**
+  String get commonDiscard;
+
+  /// Keep editing
+  ///
+  /// In en, this message translates to:
+  /// **'Keep editing'**
+  String get commonKeepEditing;
+
+  /// Clear a value
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get commonClear;
+
+  /// No value
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get commonNone;
+
+  /// Generic error
+  ///
+  /// In en, this message translates to:
+  /// **'Error: {details}'**
+  String commonError(String details);
+
+  /// RQ-OBJ-006
   ///
   /// In en, this message translates to:
   /// **'Name is required.'**
   String get validationNameRequired;
 
-  /// RQ-OBJ-006 -- category field empty
+  /// RQ-OBJ-006
   ///
   /// In en, this message translates to:
   /// **'Category is required.'**
   String get validationCategoryRequired;
 
-  /// RQ-OBJ-006 -- no main photo
+  /// RQ-OBJ-006
   ///
   /// In en, this message translates to:
   /// **'A main photo is required.'**
   String get validationMainPhotoRequired;
 
-  /// RQ-OBJ-019 -- invalid money input
+  /// RQ-OBJ-019
   ///
   /// In en, this message translates to:
   /// **'Enter a positive amount with at most 2 decimals.'**
   String get validationInvalidAmount;
 
-  /// RQ-OBJ-014 -- empty custom property key
+  /// RQ-OBJ-014
   ///
   /// In en, this message translates to:
   /// **'Property name is required.'**
   String get validationPropertyKeyRequired;
 
-  /// RQ-OBJ-014 -- duplicate custom property key
+  /// RQ-OBJ-014
   ///
   /// In en, this message translates to:
   /// **'This property name already exists.'**
   String get validationDuplicatePropertyKey;
+
+  /// RQ-OBJ-001 property label
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get fieldName;
+
+  /// RQ-OBJ-001 property label
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get fieldCategory;
+
+  /// RQ-OBJ-001 property label
+  ///
+  /// In en, this message translates to:
+  /// **'Acquisition date'**
+  String get fieldAcquisitionDate;
+
+  /// RQ-OBJ-001 property label
+  ///
+  /// In en, this message translates to:
+  /// **'Serial number'**
+  String get fieldSerialNumber;
+
+  /// RQ-OBJ-001 property label
+  ///
+  /// In en, this message translates to:
+  /// **'Brand'**
+  String get fieldBrand;
+
+  /// RQ-OBJ-001 property label
+  ///
+  /// In en, this message translates to:
+  /// **'Model'**
+  String get fieldModel;
+
+  /// RQ-OBJ-001 property label
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase price'**
+  String get fieldPurchasePrice;
+
+  /// RQ-OBJ-001 property label
+  ///
+  /// In en, this message translates to:
+  /// **'Replacement value'**
+  String get fieldReplacementValue;
+
+  /// RQ-OBJ-001 property label
+  ///
+  /// In en, this message translates to:
+  /// **'Place of purchase'**
+  String get fieldPurchasePlace;
+
+  /// RQ-OBJ-001 property label
+  ///
+  /// In en, this message translates to:
+  /// **'Room / location'**
+  String get fieldRoom;
+
+  /// RQ-OBJ-001 property label
+  ///
+  /// In en, this message translates to:
+  /// **'Condition'**
+  String get fieldCondition;
+
+  /// RQ-OBJ-001 property label
+  ///
+  /// In en, this message translates to:
+  /// **'Warranty end date'**
+  String get fieldWarrantyEnd;
+
+  /// RQ-OBJ-001 property label
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get fieldNotes;
+
+  /// RQ-OBJ-001 property label
+  ///
+  /// In en, this message translates to:
+  /// **'Tags'**
+  String get fieldTags;
+
+  /// RQ-OBJ-001 property label
+  ///
+  /// In en, this message translates to:
+  /// **'Main photo'**
+  String get fieldMainPhoto;
+
+  /// RQ-OBJ-001 property label
+  ///
+  /// In en, this message translates to:
+  /// **'Date added'**
+  String get fieldCreatedAt;
+
+  /// RQ-OBJ-001 ItemCondition
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get conditionNew;
+
+  /// RQ-OBJ-001 ItemCondition
+  ///
+  /// In en, this message translates to:
+  /// **'Very good'**
+  String get conditionVeryGood;
+
+  /// RQ-OBJ-001 ItemCondition
+  ///
+  /// In en, this message translates to:
+  /// **'Good'**
+  String get conditionGood;
+
+  /// RQ-OBJ-001 ItemCondition
+  ///
+  /// In en, this message translates to:
+  /// **'Fair'**
+  String get conditionFair;
+
+  /// RQ-OBJ-001 ItemCondition
+  ///
+  /// In en, this message translates to:
+  /// **'Poor'**
+  String get conditionPoor;
+
+  /// RQ-MED-010 DocumentType
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice'**
+  String get documentTypeInvoice;
+
+  /// RQ-MED-010 DocumentType
+  ///
+  /// In en, this message translates to:
+  /// **'Warranty'**
+  String get documentTypeWarranty;
+
+  /// RQ-MED-010 DocumentType
+  ///
+  /// In en, this message translates to:
+  /// **'User manual'**
+  String get documentTypeManual;
+
+  /// RQ-MED-010 DocumentType
+  ///
+  /// In en, this message translates to:
+  /// **'Certificate / appraisal'**
+  String get documentTypeCertificate;
+
+  /// RQ-MED-010 DocumentType
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get documentTypeOther;
+
+  /// RQ-OBJ-018 predefined category suggestion
+  ///
+  /// In en, this message translates to:
+  /// **'Electronics'**
+  String get categoryElectronics;
+
+  /// RQ-OBJ-018 predefined category suggestion
+  ///
+  /// In en, this message translates to:
+  /// **'Household appliances'**
+  String get categoryAppliances;
+
+  /// RQ-OBJ-018 predefined category suggestion
+  ///
+  /// In en, this message translates to:
+  /// **'Furniture'**
+  String get categoryFurniture;
+
+  /// RQ-OBJ-018 predefined category suggestion
+  ///
+  /// In en, this message translates to:
+  /// **'Jewellery and watches'**
+  String get categoryJewellery;
+
+  /// RQ-OBJ-018 predefined category suggestion
+  ///
+  /// In en, this message translates to:
+  /// **'Art and collectibles'**
+  String get categoryArt;
+
+  /// RQ-OBJ-018 predefined category suggestion
+  ///
+  /// In en, this message translates to:
+  /// **'Clothing and accessories'**
+  String get categoryClothing;
+
+  /// RQ-OBJ-018 predefined category suggestion
+  ///
+  /// In en, this message translates to:
+  /// **'Sports and leisure'**
+  String get categorySports;
+
+  /// RQ-OBJ-018 predefined category suggestion
+  ///
+  /// In en, this message translates to:
+  /// **'Tools and DIY'**
+  String get categoryTools;
+
+  /// RQ-OBJ-018 predefined category suggestion
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicles and bikes'**
+  String get categoryVehicles;
+
+  /// RQ-OBJ-018 predefined category suggestion
+  ///
+  /// In en, this message translates to:
+  /// **'Musical instruments'**
+  String get categoryMusic;
+
+  /// RQ-OBJ-018 predefined category suggestion
+  ///
+  /// In en, this message translates to:
+  /// **'Kitchenware and tableware'**
+  String get categoryKitchen;
+
+  /// RQ-OBJ-018 predefined category suggestion
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get categoryOther;
+
+  /// RQ-SCR-004
+  ///
+  /// In en, this message translates to:
+  /// **'Search items…'**
+  String get homeSearchHint;
+
+  /// RQ-SCR-009
+  ///
+  /// In en, this message translates to:
+  /// **'Your inventory is empty'**
+  String get homeEmptyTitle;
+
+  /// RQ-SCR-009
+  ///
+  /// In en, this message translates to:
+  /// **'Photograph your valuables and keep their invoices: if they are stolen or damaged, you can prove to your insurer what you owned.'**
+  String get homeEmptyBody;
+
+  /// RQ-SCR-009
+  ///
+  /// In en, this message translates to:
+  /// **'Add my first item'**
+  String get homeEmptyAction;
+
+  /// RQ-SCR-004 / RQ-SCR-007
+  ///
+  /// In en, this message translates to:
+  /// **'No items match your search or filters.'**
+  String get homeNoResults;
+
+  /// RQ-OBJ-005
+  ///
+  /// In en, this message translates to:
+  /// **'Add item'**
+  String get homeAddItem;
+
+  /// RQ-SEL-002
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel selection'**
+  String get homeCancelSelection;
+
+  /// RQ-OBJ-010
+  ///
+  /// In en, this message translates to:
+  /// **'Delete selected'**
+  String get homeDeleteSelected;
+
+  /// RQ-SEL-003
+  ///
+  /// In en, this message translates to:
+  /// **'Select by…'**
+  String get homeSelectBy;
+
+  /// RQ-TAG-001
+  ///
+  /// In en, this message translates to:
+  /// **'Manage tags'**
+  String get homeManageTags;
+
+  /// RQ-EXP-004
+  ///
+  /// In en, this message translates to:
+  /// **'Export selected'**
+  String get homeExportSelected;
+
+  /// RQ-SEL-001
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 selected} other{{count} selected}}'**
+  String homeSelectedCount(int count);
+
+  /// RQ-ABT-001
+  ///
+  /// In en, this message translates to:
+  /// **'About'**
+  String get homeAbout;
+
+  /// RQ-SET-001
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get homeSettings;
+
+  /// RQ-SCR-002
+  ///
+  /// In en, this message translates to:
+  /// **'Sort'**
+  String get homeSort;
+
+  /// RQ-SCR-002
+  ///
+  /// In en, this message translates to:
+  /// **'Ascending'**
+  String get homeSortAscending;
+
+  /// RQ-SCR-002
+  ///
+  /// In en, this message translates to:
+  /// **'Descending'**
+  String get homeSortDescending;
+
+  /// RQ-SCR-008
+  ///
+  /// In en, this message translates to:
+  /// **'List view'**
+  String get homeLayoutList;
+
+  /// RQ-SCR-008
+  ///
+  /// In en, this message translates to:
+  /// **'Grid view'**
+  String get homeLayoutGrid;
+
+  /// RQ-SCR-006
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No items} =1{1 item} other{{count} items}} · total {total}'**
+  String homeSummary(int count, String total);
+
+  /// RQ-SCR-007
+  ///
+  /// In en, this message translates to:
+  /// **'Clear filters'**
+  String get homeFilterClear;
+
+  /// RQ-EXP-001
+  ///
+  /// In en, this message translates to:
+  /// **'Export failed: {details}'**
+  String homeExportFailed(String details);
+
+  /// RQ-OBJ-020
+  ///
+  /// In en, this message translates to:
+  /// **'Warranty expired'**
+  String get warrantyExpired;
+
+  /// RQ-OBJ-020
+  ///
+  /// In en, this message translates to:
+  /// **'Warranty ends soon'**
+  String get warrantyExpiring;
+
+  /// RQ-ABT-001
+  ///
+  /// In en, this message translates to:
+  /// **'Entirely generated by AI following a reproducible, human-defined engineering process -- demonstrating that deterministic results are achievable with Software Generative AI.'**
+  String get aboutAttribution;
+
+  /// RQ-BCK-004
+  ///
+  /// In en, this message translates to:
+  /// **'No recent backup'**
+  String get backupReminderTitle;
+
+  /// RQ-BCK-004
+  ///
+  /// In en, this message translates to:
+  /// **'If this device is lost, your inventory is lost with it. Create an encrypted backup.'**
+  String get backupReminderBody;
+
+  /// RQ-BCK-004
+  ///
+  /// In en, this message translates to:
+  /// **'Back up now'**
+  String get backupReminderAction;
+
+  /// RQ-BCK-004
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get backupReminderLater;
+
+  /// RQ-OBJ-011
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Delete item?} other{Delete {count} items?}}'**
+  String deleteItemsTitle(int count);
+
+  /// RQ-OBJ-011
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{This item and its photos and documents will be permanently deleted.} other{These {count} items and their photos and documents will be permanently deleted.}}'**
+  String deleteItemsBody(int count);
+
+  /// RQ-MED-004
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Delete this file?} other{Delete {count} files?}}'**
+  String deleteMediaTitle(int count);
+
+  /// RQ-MED-004 / RQ-MED-006
+  ///
+  /// In en, this message translates to:
+  /// **'The files will be removed from the item when you save it.'**
+  String get deleteMediaBody;
+
+  /// RQ-SEL-004
+  ///
+  /// In en, this message translates to:
+  /// **'Select all displayed'**
+  String get selectSheetAll;
+
+  /// RQ-SEL-003
+  ///
+  /// In en, this message translates to:
+  /// **'By tag'**
+  String get selectSheetByTag;
+
+  /// RQ-SEL-003
+  ///
+  /// In en, this message translates to:
+  /// **'By category'**
+  String get selectSheetByCategory;
+
+  /// RQ-SEL-003
+  ///
+  /// In en, this message translates to:
+  /// **'By room'**
+  String get selectSheetByRoom;
+
+  /// RQ-SEL-003
+  ///
+  /// In en, this message translates to:
+  /// **'No tags available'**
+  String get selectSheetNoTags;
+
+  /// RQ-SEL-003
+  ///
+  /// In en, this message translates to:
+  /// **'No categories available'**
+  String get selectSheetNoCategories;
+
+  /// RQ-SEL-003
+  ///
+  /// In en, this message translates to:
+  /// **'No rooms available'**
+  String get selectSheetNoRooms;
+
+  /// RQ-OBJ-005
+  ///
+  /// In en, this message translates to:
+  /// **'New item'**
+  String get itemFormTitleCreate;
+
+  /// RQ-OBJ-009
+  ///
+  /// In en, this message translates to:
+  /// **'Edit item'**
+  String get itemFormTitleEdit;
+
+  /// D-106
+  ///
+  /// In en, this message translates to:
+  /// **'Photos'**
+  String get itemFormSectionPhotos;
+
+  /// D-106
+  ///
+  /// In en, this message translates to:
+  /// **'Identification'**
+  String get itemFormSectionIdentification;
+
+  /// D-106
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase and value'**
+  String get itemFormSectionPurchase;
+
+  /// D-106
+  ///
+  /// In en, this message translates to:
+  /// **'Location and tags'**
+  String get itemFormSectionLocation;
+
+  /// D-106
+  ///
+  /// In en, this message translates to:
+  /// **'Documents'**
+  String get itemFormSectionDocuments;
+
+  /// RQ-OBJ-003
+  ///
+  /// In en, this message translates to:
+  /// **'Custom properties'**
+  String get itemFormSectionCustom;
+
+  /// D-106
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get itemFormSectionNotes;
+
+  /// RQ-MED-004
+  ///
+  /// In en, this message translates to:
+  /// **'Media gallery'**
+  String get itemFormGallery;
+
+  /// RQ-OBJ-003
+  ///
+  /// In en, this message translates to:
+  /// **'Property name'**
+  String get itemFormHintCustomKey;
+
+  /// RQ-OBJ-003
+  ///
+  /// In en, this message translates to:
+  /// **'Value'**
+  String get itemFormHintCustomValue;
+
+  /// RQ-OBJ-003
+  ///
+  /// In en, this message translates to:
+  /// **'Add property'**
+  String get itemFormAddProperty;
+
+  /// RQ-OBJ-003
+  ///
+  /// In en, this message translates to:
+  /// **'Remove property'**
+  String get itemFormRemoveProperty;
+
+  /// RQ-OBJ-001
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to add the main photo'**
+  String get itemFormMainPhotoHint;
+
+  /// RQ-OBJ-006
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save: {details}'**
+  String itemFormSaveError(String details);
+
+  /// RQ-OBJ-005
+  ///
+  /// In en, this message translates to:
+  /// **'The item could not be saved.'**
+  String get itemFormSaveFailed;
+
+  /// RQ-OBJ-009
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load the item: {details}'**
+  String itemFormLoadError(String details);
+
+  /// RQ-OBJ-012
+  ///
+  /// In en, this message translates to:
+  /// **'Please complete the required fields.'**
+  String get itemFormFixErrors;
+
+  /// RQ-OBJ-013
+  ///
+  /// In en, this message translates to:
+  /// **'Discard changes?'**
+  String get itemFormDiscardTitle;
+
+  /// RQ-OBJ-013
+  ///
+  /// In en, this message translates to:
+  /// **'Your changes to this item will be lost.'**
+  String get itemFormDiscardBody;
+
+  /// RQ-OBJ-020
+  ///
+  /// In en, this message translates to:
+  /// **'Clear date'**
+  String get itemFormClearDate;
+
+  /// RQ-MED-009
+  ///
+  /// In en, this message translates to:
+  /// **'Set as main photo'**
+  String get itemFormSetAsMain;
+
+  /// RQ-MED-010
+  ///
+  /// In en, this message translates to:
+  /// **'Document type'**
+  String get itemFormDocumentType;
+
+  /// RQ-OBJ-017
+  ///
+  /// In en, this message translates to:
+  /// **'{name} (copy)'**
+  String itemFormCopyName(String name);
+
+  /// RQ-OBJ-006
+  ///
+  /// In en, this message translates to:
+  /// **'* required'**
+  String get itemFormRequiredHint;
+
+  /// RQ-MED-001
+  ///
+  /// In en, this message translates to:
+  /// **'Photos'**
+  String get galleryPhotos;
+
+  /// RQ-MED-003
+  ///
+  /// In en, this message translates to:
+  /// **'Documents'**
+  String get galleryDocuments;
+
+  /// RQ-MED-001
+  ///
+  /// In en, this message translates to:
+  /// **'Add photo'**
+  String get galleryAddPhoto;
+
+  /// RQ-MED-003
+  ///
+  /// In en, this message translates to:
+  /// **'Add document'**
+  String get galleryAddDocument;
+
+  /// RQ-MED-004
+  ///
+  /// In en, this message translates to:
+  /// **'Delete selected'**
+  String get galleryDeleteSelected;
+
+  /// RQ-MED-001
+  ///
+  /// In en, this message translates to:
+  /// **'No additional photos'**
+  String get galleryNoPhotos;
+
+  /// RQ-MED-003
+  ///
+  /// In en, this message translates to:
+  /// **'No documents'**
+  String get galleryNoDocuments;
+
+  /// RQ-MED-001
+  ///
+  /// In en, this message translates to:
+  /// **'Add photo'**
+  String get photoSourceTitle;
+
+  /// RQ-MED-001
+  ///
+  /// In en, this message translates to:
+  /// **'Take a photo'**
+  String get photoSourceCamera;
+
+  /// RQ-MED-001
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from files'**
+  String get photoSourceGallery;
+
+  /// RQ-OBJ-008
+  ///
+  /// In en, this message translates to:
+  /// **'New tag…'**
+  String get tagPickerNew;
+
+  /// RQ-TAG-002
+  ///
+  /// In en, this message translates to:
+  /// **'Tag name'**
+  String get tagNameLabel;
+
+  /// RQ-TAG-002
+  ///
+  /// In en, this message translates to:
+  /// **'Tag name cannot be empty.'**
+  String get tagNameEmpty;
+
+  /// RQ-TAG-005
+  ///
+  /// In en, this message translates to:
+  /// **'A tag with this name already exists.'**
+  String get tagNameDuplicate;
+
+  /// RQ-TAG-001
+  ///
+  /// In en, this message translates to:
+  /// **'Tags'**
+  String get tagsTitle;
+
+  /// RQ-TAG-001
+  ///
+  /// In en, this message translates to:
+  /// **'No tags yet. Tap + to create one.'**
+  String get tagsEmpty;
+
+  /// RQ-TAG-002
+  ///
+  /// In en, this message translates to:
+  /// **'Create tag'**
+  String get tagsCreate;
+
+  /// RQ-TAG-002
+  ///
+  /// In en, this message translates to:
+  /// **'Rename tag'**
+  String get tagsRename;
+
+  /// RQ-TAG-002
+  ///
+  /// In en, this message translates to:
+  /// **'Delete tag'**
+  String get tagsDelete;
+
+  /// RQ-TAG-002
+  ///
+  /// In en, this message translates to:
+  /// **'Operation failed: {details}'**
+  String tagsOperationFailed(String details);
+
+  /// RQ-TAG-006
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Not used} =1{Used by 1 item} other{Used by {count} items}}'**
+  String tagsUsage(int count);
+
+  /// RQ-TAG-002
+  ///
+  /// In en, this message translates to:
+  /// **'New tag'**
+  String get tagEditNewTitle;
+
+  /// RQ-TAG-002
+  ///
+  /// In en, this message translates to:
+  /// **'Rename tag'**
+  String get tagEditRenameTitle;
+
+  /// RQ-TAG-003
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{This tag is used by 1 item.} other{This tag is used by {count} items.}}'**
+  String tagEditAffected(int count);
+
+  /// RQ-TAG-003
+  ///
+  /// In en, this message translates to:
+  /// **'Delete tag?'**
+  String get tagDeleteTitle;
+
+  /// RQ-TAG-003
+  ///
+  /// In en, this message translates to:
+  /// **'Delete the tag “{name}”? This cannot be undone.'**
+  String tagDeleteUnused(String name);
+
+  /// RQ-TAG-003
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Deleting “{name}” will remove it from 1 item. This cannot be undone.} other{Deleting “{name}” will remove it from {count} items. This cannot be undone.}}'**
+  String tagDeleteUsed(int count, String name);
+
+  /// RQ-EXP-004
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Export 1 item} other{Export {count} items}}'**
+  String exportFormatTitle(int count);
+
+  /// RQ-EXP-001
+  ///
+  /// In en, this message translates to:
+  /// **'PDF report'**
+  String get exportFormatPdf;
+
+  /// RQ-EXP-007
+  ///
+  /// In en, this message translates to:
+  /// **'Photos and all properties, with totals'**
+  String get exportFormatPdfDescription;
+
+  /// RQ-EXP-002
+  ///
+  /// In en, this message translates to:
+  /// **'ZIP archive'**
+  String get exportFormatZip;
+
+  /// RQ-EXP-002
+  ///
+  /// In en, this message translates to:
+  /// **'PDF report plus all photos and documents'**
+  String get exportFormatZipDescription;
+
+  /// RQ-EXP-004
+  ///
+  /// In en, this message translates to:
+  /// **'Generating…'**
+  String get exportGenerating;
+
+  /// RQ-EXP-006
+  ///
+  /// In en, this message translates to:
+  /// **'Export ready'**
+  String get exportReadyTitle;
+
+  /// RQ-EXP-003
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get exportShare;
+
+  /// RQ-EXP-006
+  ///
+  /// In en, this message translates to:
+  /// **'Save as…'**
+  String get exportSaveAs;
+
+  /// RQ-EXP-006
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get exportOpen;
+
+  /// RQ-EXP-006
+  ///
+  /// In en, this message translates to:
+  /// **'Saved to {path}'**
+  String exportSaved(String path);
+
+  /// RQ-EXP-006
+  ///
+  /// In en, this message translates to:
+  /// **'Export failed: {details}'**
+  String exportFailed(String details);
+
+  /// RQ-EXP-006
+  ///
+  /// In en, this message translates to:
+  /// **'Save export'**
+  String get exportSaveDialogTitle;
+
+  /// RQ-EXP-003
+  ///
+  /// In en, this message translates to:
+  /// **'Flutins -- asset inventory'**
+  String get exportShareSubject;
+
+  /// RQ-DET-003 / RQ-EXP-006
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open the file: {details}'**
+  String exportOpenFailed(String details);
+
+  /// RQ-OBJ-017
+  ///
+  /// In en, this message translates to:
+  /// **'Duplicate'**
+  String get detailDuplicate;
+
+  /// RQ-DET-001
+  ///
+  /// In en, this message translates to:
+  /// **'Export'**
+  String get detailExport;
+
+  /// RQ-DET-001
+  ///
+  /// In en, this message translates to:
+  /// **'This item no longer exists.'**
+  String get detailNotFound;
+
+  /// RQ-NFR-003
+  ///
+  /// In en, this message translates to:
+  /// **'Select an item to see its details.'**
+  String get detailSelectPrompt;
+
+  /// RQ-DET-001
+  ///
+  /// In en, this message translates to:
+  /// **'No documents'**
+  String get detailNoDocuments;
+
+  /// RQ-DET-002
+  ///
+  /// In en, this message translates to:
+  /// **'{index} / {total}'**
+  String viewerCounter(int index, int total);
+
+  /// RQ-DET-002
+  ///
+  /// In en, this message translates to:
+  /// **'Previous photo'**
+  String get viewerPrevious;
+
+  /// RQ-DET-002
+  ///
+  /// In en, this message translates to:
+  /// **'Next photo'**
+  String get viewerNext;
+
+  /// RQ-SET-001
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settingsTitle;
+
+  /// RQ-SET-002
+  ///
+  /// In en, this message translates to:
+  /// **'General'**
+  String get settingsSectionGeneral;
+
+  /// RQ-SET-002
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get settingsLanguage;
+
+  /// RQ-LNG-001
+  ///
+  /// In en, this message translates to:
+  /// **'System default'**
+  String get settingsLanguageSystem;
+
+  /// RQ-LNG-001 (endonym, not translated)
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get settingsLanguageEnglish;
+
+  /// RQ-LNG-001 (endonym, not translated)
+  ///
+  /// In en, this message translates to:
+  /// **'Français'**
+  String get settingsLanguageFrench;
+
+  /// RQ-SET-002
+  ///
+  /// In en, this message translates to:
+  /// **'Currency'**
+  String get settingsCurrency;
+
+  /// RQ-SET-002
+  ///
+  /// In en, this message translates to:
+  /// **'Owner information (printed in reports)'**
+  String get settingsSectionOwner;
+
+  /// RQ-SET-002
+  ///
+  /// In en, this message translates to:
+  /// **'Full name'**
+  String get settingsOwnerName;
+
+  /// RQ-SET-002
+  ///
+  /// In en, this message translates to:
+  /// **'Postal address'**
+  String get settingsOwnerAddress;
+
+  /// RQ-SET-002
+  ///
+  /// In en, this message translates to:
+  /// **'Insurer'**
+  String get settingsInsurerName;
+
+  /// RQ-SET-002
+  ///
+  /// In en, this message translates to:
+  /// **'Insurance policy number'**
+  String get settingsPolicyNumber;
+
+  /// RQ-SEC-005
+  ///
+  /// In en, this message translates to:
+  /// **'Security'**
+  String get settingsSectionSecurity;
+
+  /// RQ-SEC-005
+  ///
+  /// In en, this message translates to:
+  /// **'Lock the app'**
+  String get settingsAppLock;
+
+  /// RQ-SEC-005
+  ///
+  /// In en, this message translates to:
+  /// **'Require fingerprint, face or device PIN to open the app'**
+  String get settingsAppLockDescription;
+
+  /// RQ-SEC-005
+  ///
+  /// In en, this message translates to:
+  /// **'No device authentication is available on this device'**
+  String get settingsAppLockUnsupported;
+
+  /// RQ-BCK-001
+  ///
+  /// In en, this message translates to:
+  /// **'Backup'**
+  String get settingsSectionBackup;
+
+  /// RQ-BCK-001
+  ///
+  /// In en, this message translates to:
+  /// **'Backup and restore'**
+  String get settingsBackup;
+
+  /// RQ-BCK-004
+  ///
+  /// In en, this message translates to:
+  /// **'Last backup: {date}'**
+  String settingsLastBackup(String date);
+
+  /// RQ-BCK-004
+  ///
+  /// In en, this message translates to:
+  /// **'No backup yet'**
+  String get settingsNeverBackedUp;
+
+  /// RQ-SEC-005
+  ///
+  /// In en, this message translates to:
+  /// **'Flutins is locked'**
+  String get lockTitle;
+
+  /// RQ-SEC-005
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock'**
+  String get lockUnlock;
+
+  /// RQ-SEC-005
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock your inventory'**
+  String get lockReason;
+
+  /// RQ-SEC-005
+  ///
+  /// In en, this message translates to:
+  /// **'Authentication failed. Try again.'**
+  String get lockFailed;
+
+  /// RQ-BCK-001
+  ///
+  /// In en, this message translates to:
+  /// **'Backup and restore'**
+  String get backupTitle;
+
+  /// RQ-BCK-001
+  ///
+  /// In en, this message translates to:
+  /// **'Create a backup'**
+  String get backupCreateTitle;
+
+  /// RQ-BCK-001
+  ///
+  /// In en, this message translates to:
+  /// **'The backup contains all your items, photos, documents and settings, encrypted with a password. Keep it somewhere safe outside this device (USB key, cloud drive, e-mail).'**
+  String get backupCreateBody;
+
+  /// RQ-BCK-001
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get backupPassword;
+
+  /// RQ-BCK-001
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm password'**
+  String get backupPasswordConfirm;
+
+  /// RQ-BCK-001
+  ///
+  /// In en, this message translates to:
+  /// **'At least {min} characters.'**
+  String backupPasswordTooShort(int min);
+
+  /// RQ-BCK-001
+  ///
+  /// In en, this message translates to:
+  /// **'Passwords do not match.'**
+  String get backupPasswordMismatch;
+
+  /// RQ-BCK-001
+  ///
+  /// In en, this message translates to:
+  /// **'Without this password the backup cannot be restored.'**
+  String get backupPasswordWarning;
+
+  /// RQ-BCK-001
+  ///
+  /// In en, this message translates to:
+  /// **'Create backup'**
+  String get backupCreate;
+
+  /// RQ-BCK-001
+  ///
+  /// In en, this message translates to:
+  /// **'Creating backup…'**
+  String get backupCreating;
+
+  /// RQ-BCK-001
+  ///
+  /// In en, this message translates to:
+  /// **'Backup created'**
+  String get backupCreated;
+
+  /// RQ-BCK-002
+  ///
+  /// In en, this message translates to:
+  /// **'Restore a backup'**
+  String get backupRestoreTitle;
+
+  /// RQ-BCK-002
+  ///
+  /// In en, this message translates to:
+  /// **'Replace all current data with the content of a backup file.'**
+  String get backupRestoreBody;
+
+  /// RQ-BCK-002
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a backup file'**
+  String get backupChooseFile;
+
+  /// RQ-BCK-002
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get backupRestore;
+
+  /// RQ-BCK-002
+  ///
+  /// In en, this message translates to:
+  /// **'Restoring…'**
+  String get backupRestoring;
+
+  /// RQ-BCK-002
+  ///
+  /// In en, this message translates to:
+  /// **'Replace all data?'**
+  String get backupRestoreConfirmTitle;
+
+  /// RQ-BCK-002
+  ///
+  /// In en, this message translates to:
+  /// **'All current items, tags, photos and documents will be replaced by the content of the backup. This cannot be undone.'**
+  String get backupRestoreConfirmBody;
+
+  /// RQ-BCK-002
+  ///
+  /// In en, this message translates to:
+  /// **'Backup restored'**
+  String get backupRestored;
+
+  /// RQ-BCK-003
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong password.'**
+  String get backupWrongPassword;
+
+  /// RQ-BCK-003
+  ///
+  /// In en, this message translates to:
+  /// **'This file is not a valid Flutins backup or it is damaged.'**
+  String get backupInvalidFile;
+
+  /// RQ-BCK-003
+  ///
+  /// In en, this message translates to:
+  /// **'Operation failed: {details}'**
+  String backupFailed(String details);
+
+  /// RQ-EXP-007
+  ///
+  /// In en, this message translates to:
+  /// **'Asset inventory'**
+  String get pdfTitle;
+
+  /// RQ-EXP-007
+  ///
+  /// In en, this message translates to:
+  /// **'Generated on {date}'**
+  String pdfGeneratedOn(String date);
+
+  /// RQ-EXP-007
+  ///
+  /// In en, this message translates to:
+  /// **'Owner'**
+  String get pdfOwner;
+
+  /// RQ-EXP-007
+  ///
+  /// In en, this message translates to:
+  /// **'Address'**
+  String get pdfAddress;
+
+  /// RQ-EXP-007
+  ///
+  /// In en, this message translates to:
+  /// **'Insurer'**
+  String get pdfInsurer;
+
+  /// RQ-EXP-007
+  ///
+  /// In en, this message translates to:
+  /// **'Policy number'**
+  String get pdfPolicyNumber;
+
+  /// RQ-EXP-007
+  ///
+  /// In en, this message translates to:
+  /// **'Number of items'**
+  String get pdfItemCount;
+
+  /// RQ-EXP-007 / D-68
+  ///
+  /// In en, this message translates to:
+  /// **'Total value'**
+  String get pdfTotalValue;
+
+  /// RQ-EXP-007
+  ///
+  /// In en, this message translates to:
+  /// **'Summary'**
+  String get pdfSummary;
+
+  /// RQ-EXP-007
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get pdfTotal;
+
+  /// RQ-EXP-007
+  ///
+  /// In en, this message translates to:
+  /// **'Page {page} / {total}'**
+  String pdfPage(int page, int total);
+
+  /// RQ-EXP-007
+  ///
+  /// In en, this message translates to:
+  /// **'Photos'**
+  String get pdfPhotos;
+
+  /// RQ-EXP-007
+  ///
+  /// In en, this message translates to:
+  /// **'Documents'**
+  String get pdfDocuments;
 }
 
 class _AppLocalizationsDelegate

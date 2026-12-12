@@ -16,6 +16,7 @@ import 'package:flutins/domain/value_objects/sort_option.dart';
 import 'package:flutins/presentation/home/home_screen.dart';
 import 'package:flutins/presentation/home/item_list_provider.dart';
 import 'package:flutins/presentation/home/tag_list_provider.dart';
+import '../../helpers/pump_app.dart';
 
 // ---------------------------------------------------------------------------
 // Fakes
@@ -59,7 +60,8 @@ Widget _buildTestApp() {
         ),
       ),
     ],
-    child: const MaterialApp(home: HomeScreen()),
+    // v2.0 (RQ-LNG-001): screens read AppLocalizations.
+    child: localizedApp(const HomeScreen()),
   );
 }
 

@@ -22,38 +22,19 @@ import '../../domain/entities/media_attachment.dart';
 import '../../domain/validation/item_validation.dart';
 import 'item_form_controller.dart';
 import 'services/media_picker_service.dart';
-import '../../l10n/generated/app_localizations.dart';
 import '../common/encrypted_media_image.dart';
 import '../common/validation_messages.dart';
 import 'widgets/media_gallery.dart';
 import 'widgets/photo_source_sheet.dart';
 import 'widgets/tag_picker.dart';
+import '../common/l10n_extension.dart';
 
 // ---------------------------------------------------------------------------
 // Constants
 // ---------------------------------------------------------------------------
 
-abstract final class _Strings {
-  _Strings._();
-
-  static const String screenTitleCreate = 'Add item';
-  static const String screenTitleEdit = 'Edit item';
-  static const String labelName = 'Name *';
-  static const String labelCategory = 'Category *';
-  static const String labelAcquisitionDate = 'Acquisition date *';
-  static const String labelSerialNumber = 'Serial number (optional)';
-  static const String labelTags = 'Tags';
-  static const String labelMainPhoto = 'Main photo *';
-  static const String labelMediaGallery = 'Media gallery';
-  static const String labelCustomProperties = 'Custom properties';
-  static const String hintCustomKey = 'Property name';
-  static const String hintCustomValue = 'Value';
-  static const String buttonSave = 'Save';
-  static const String buttonAddProperty = 'Add property';
-  static const String photoPlaceholderHint = 'Tap to add a main photo';
-  static const String saveErrorTitle = 'Could not save';
-  static const String loadingError = 'Could not load item';
-}
+/// Suffix marking a mandatory field label (RQ-OBJ-006).
+const String _requiredMarker = ' *';
 
 // ---------------------------------------------------------------------------
 // Screen
@@ -105,15 +86,15 @@ class _ItemFormScreenState extends ConsumerState<ItemFormScreen> {
     final asyncState = ref.watch(_provider);
     final isEdit = widget.itemId != null;
     final title = isEdit
-        ? _Strings.screenTitleEdit
-        : _Strings.screenTitleCreate;
+        ? context.l10n.itemFormTitleEdit
+        : context.l10n.itemFormTitleCreate;
 
     return Scaffold(
       appBar: AppBar(title: Text(title)),
       body: asyncState.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (err, _) =>
-            Center(child: Text('${_Strings.loadingError}: $err')),
+            Center(child: Text(context.l10n.itemFormLoadError('$err'))),
         data: (formState) {
           _syncControllersOnce(formState);
           final notifier = ref.read(_provider.notifier);
@@ -153,9 +134,9 @@ class _ItemFormScreenState extends ConsumerState<ItemFormScreen> {
           TextField(
             controller: _nameController,
             decoration: InputDecoration(
-              labelText: _Strings.labelName,
+              labelText: '${context.l10n.fieldName}$_requiredMarker',
               errorText: errors[ItemMandatoryFields.name]?.message(
-                AppLocalizations.of(context),
+                context.l10n,
               ),
             ),
             onChanged: notifier.setName,
@@ -170,9 +151,9 @@ class _ItemFormScreenState extends ConsumerState<ItemFormScreen> {
           TextField(
             controller: _categoryController,
             decoration: InputDecoration(
-              labelText: _Strings.labelCategory,
+              labelText: '${context.l10n.fieldCategory}$_requiredMarker',
               errorText: errors[ItemMandatoryFields.category]?.message(
-                AppLocalizations.of(context),
+                context.l10n,
               ),
             ),
             onChanged: notifier.setCategory,
@@ -185,7 +166,7 @@ class _ItemFormScreenState extends ConsumerState<ItemFormScreen> {
           // ---------------------------------------------------------------
           _DateField(
             value: formState.acquisitionDate,
-            label: _Strings.labelAcquisitionDate,
+            label: '${context.l10n.fieldAcquisitionDate}$_requiredMarker',
             onChanged: notifier.setAcquisitionDate,
           ),
           const SizedBox(height: AppConstants.formFieldSpacing),
@@ -195,8 +176,8 @@ class _ItemFormScreenState extends ConsumerState<ItemFormScreen> {
           // ---------------------------------------------------------------
           TextField(
             controller: _serialController,
-            decoration: const InputDecoration(
-              labelText: _Strings.labelSerialNumber,
+            decoration: InputDecoration(
+              labelText: context.l10n.fieldSerialNumber,
             ),
             onChanged: (v) =>
                 notifier.setSerialNumber(v.trim().isEmpty ? null : v.trim()),
@@ -208,9 +189,9 @@ class _ItemFormScreenState extends ConsumerState<ItemFormScreen> {
           // Main photo -- RQ-OBJ-001 / RQ-MED-001 / D-38
           // ---------------------------------------------------------------
           _SectionHeader(
-            label: _Strings.labelMainPhoto,
+            label: '${context.l10n.fieldMainPhoto}$_requiredMarker',
             errorText: errors[ItemMandatoryFields.mainPhoto]?.message(
-              AppLocalizations.of(context),
+              context.l10n,
             ),
           ),
           const SizedBox(height: AppConstants.formFieldSpacing),
@@ -232,7 +213,7 @@ class _ItemFormScreenState extends ConsumerState<ItemFormScreen> {
           // ---------------------------------------------------------------
           // Media gallery -- RQ-MED-001 / RQ-MED-003 / RQ-MED-004 / D-39 / D-40
           // ---------------------------------------------------------------
-          const _SectionHeader(label: _Strings.labelMediaGallery),
+          _SectionHeader(label: context.l10n.itemFormGallery),
           const SizedBox(height: AppConstants.formFieldSpacing),
           MediaGallerySection(
             attachments: formState.mediaAttachments,
@@ -247,7 +228,7 @@ class _ItemFormScreenState extends ConsumerState<ItemFormScreen> {
           // ---------------------------------------------------------------
           // Tags -- RQ-OBJ-008
           // ---------------------------------------------------------------
-          const _SectionHeader(label: _Strings.labelTags),
+          _SectionHeader(label: context.l10n.fieldTags),
           const SizedBox(height: AppConstants.formFieldSpacing),
           TagPicker(
             selectedTagIds: formState.tagIds,
@@ -260,7 +241,7 @@ class _ItemFormScreenState extends ConsumerState<ItemFormScreen> {
           // ---------------------------------------------------------------
           // Custom properties -- RQ-OBJ-003
           // ---------------------------------------------------------------
-          const _SectionHeader(label: _Strings.labelCustomProperties),
+          _SectionHeader(label: context.l10n.itemFormSectionCustom),
           const SizedBox(height: AppConstants.formFieldSpacing),
           _CustomPropertiesSection(
             properties: formState.customProperties,
@@ -274,7 +255,7 @@ class _ItemFormScreenState extends ConsumerState<ItemFormScreen> {
           // ---------------------------------------------------------------
           FilledButton(
             onPressed: valid ? () => _onSave(context) : null,
-            child: const Text(_Strings.buttonSave),
+            child: Text(context.l10n.commonSave),
           ),
         ],
       ),
@@ -298,8 +279,13 @@ class _ItemFormScreenState extends ConsumerState<ItemFormScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
-              '${_Strings.saveErrorTitle}: '
-              '${errors.values.map((e) => e.message(AppLocalizations.of(context))).join(', ')}',
+              errors.isEmpty
+                  ? context.l10n.itemFormSaveFailed
+                  : context.l10n.itemFormSaveError(
+                      errors.values
+                          .map((e) => e.message(context.l10n))
+                          .join(', '),
+                    ),
             ),
           ),
         );
@@ -431,13 +417,13 @@ class _MainPhotoSection extends StatelessWidget {
           border: Border.all(color: Colors.grey.shade400),
           borderRadius: BorderRadius.circular(AppConstants.cardBorderRadius),
         ),
-        child: const Center(
+        child: Center(
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(Icons.add_a_photo_outlined, size: 36),
-              SizedBox(height: 8),
-              Text(_Strings.photoPlaceholderHint),
+              const Icon(Icons.add_a_photo_outlined, size: 36),
+              const SizedBox(height: 8),
+              Text(context.l10n.itemFormMainPhotoHint),
             ],
           ),
         ),
@@ -550,7 +536,7 @@ class _CustomPropertiesSectionState extends State<_CustomPropertiesSection> {
         ),
         TextButton.icon(
           icon: const Icon(Icons.add),
-          label: const Text(_Strings.buttonAddProperty),
+          label: Text(context.l10n.itemFormAddProperty),
           onPressed: () => setState(() => _drafts.add(_PropertyDraft())),
         ),
       ],
@@ -640,7 +626,9 @@ class _DraftPropertyRowState extends State<_DraftPropertyRow> {
         Expanded(
           child: TextField(
             controller: _keyController,
-            decoration: const InputDecoration(hintText: _Strings.hintCustomKey),
+            decoration: InputDecoration(
+              hintText: context.l10n.itemFormHintCustomKey,
+            ),
             onChanged: (v) => widget.draft.key = v,
           ),
         ),
@@ -648,8 +636,8 @@ class _DraftPropertyRowState extends State<_DraftPropertyRow> {
         Expanded(
           child: TextField(
             controller: _valueController,
-            decoration: const InputDecoration(
-              hintText: _Strings.hintCustomValue,
+            decoration: InputDecoration(
+              hintText: context.l10n.itemFormHintCustomValue,
             ),
             onChanged: (v) => widget.draft.value = v,
           ),

@@ -12,6 +12,7 @@ import 'package:flutins/data/providers/media_providers.dart';
 import 'package:flutins/presentation/item_form/widgets/media_gallery.dart';
 
 import '../../helpers/fake_media_store.dart';
+import '../../helpers/pump_app.dart';
 
 // ---------------------------------------------------------------------------
 // Constants
@@ -94,8 +95,9 @@ Widget _buildGallery({
 }) {
   return ProviderScope(
     overrides: [mediaStoreProvider.overrideWithValue(FakeMediaStore())],
-    child: MaterialApp(
-      home: Scaffold(
+    // v2.0 (RQ-LNG-001): widgets read AppLocalizations.
+    child: localizedApp(
+      Scaffold(
         body: SingleChildScrollView(
           child: MediaGallerySection(
             attachments: attachments,
