@@ -27,5 +27,25 @@ final tagListProvider = AutoDisposeStreamProvider<List<Tag>>.internal(
 @Deprecated('Will be removed in 3.0. Use Ref instead')
 // ignore: unused_element
 typedef TagListRef = AutoDisposeStreamProviderRef<List<Tag>>;
+String _$tagUsageHash() => r'738b72a18e1eb0461e91817411c52b4e2ac70f16';
+
+/// Reactive tag usage counts (tagId -> item count); absent tag = 0 --
+/// RQ-TAG-006 / D-108.
+///
+/// Copied from [tagUsage].
+@ProviderFor(tagUsage)
+final tagUsageProvider = AutoDisposeStreamProvider<Map<String, int>>.internal(
+  tagUsage,
+  name: r'tagUsageProvider',
+  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+      ? null
+      : _$tagUsageHash,
+  dependencies: null,
+  allTransitiveDependencies: null,
+);
+
+@Deprecated('Will be removed in 3.0. Use Ref instead')
+// ignore: unused_element
+typedef TagUsageRef = AutoDisposeStreamProviderRef<Map<String, int>>;
 // ignore_for_file: type=lint
 // ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package

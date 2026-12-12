@@ -1,11 +1,12 @@
-// RQ-TAG-002 / RQ-TAG-003 / D-45
+// RQ-TAG-002 / RQ-TAG-003 / RQ-TAG-005 / D-45 / D-108
 // Modal dialog for creating a new tag or renaming an existing one.
 // In rename mode, displays the number of affected items (RQ-TAG-003).
-// Model: Claude Opus 4.6
+// Generated with Claude Code (v2.0 changes)
 
 import 'package:flutter/material.dart';
 
 import '../../../domain/entities/tag.dart';
+import '../../../domain/validation/tag_validation.dart';
 import '../../common/l10n_extension.dart';
 
 // ---------------------------------------------------------------------------
@@ -22,16 +23,24 @@ import '../../common/l10n_extension.dart';
 /// - **Rename mode** (`existing` is non-null): pre-filled field, title
 ///   "Rename tag", and an item-count warning if [itemCount] > 0 (RQ-TAG-003).
 ///
+/// [tags] are all existing tags; Save is disabled while the trimmed name is
+/// blank or already used (case-insensitive) by another tag -- RQ-TAG-005.
+///
 /// Returns the entered tag name on save, or `null` on cancel.
 Future<String?> showTagEditDialog(
   BuildContext context, {
+  required List<Tag> tags,
   Tag? existing,
   int itemCount = 0,
 }) {
   return showDialog<String>(
     context: context,
     builder: (BuildContext dialogContext) {
-      return _TagEditDialogContent(existing: existing, itemCount: itemCount);
+      return _TagEditDialogContent(
+        tags: tags,
+        existing: existing,
+        itemCount: itemCount,
+      );
     },
   );
 }
@@ -41,8 +50,13 @@ Future<String?> showTagEditDialog(
 // ---------------------------------------------------------------------------
 
 class _TagEditDialogContent extends StatefulWidget {
-  const _TagEditDialogContent({this.existing, this.itemCount = 0});
+  const _TagEditDialogContent({
+    required this.tags,
+    this.existing,
+    this.itemCount = 0,
+  });
 
+  final List<Tag> tags;
   final Tag? existing;
   final int itemCount;
 
@@ -53,6 +67,7 @@ class _TagEditDialogContent extends StatefulWidget {
 class _TagEditDialogContentState extends State<_TagEditDialogContent> {
   late final TextEditingController _controller;
   bool _isValid = false;
+  bool _isDuplicate = false;
 
   bool get _isRenameMode => widget.existing != null;
 
@@ -61,14 +76,22 @@ class _TagEditDialogContentState extends State<_TagEditDialogContent> {
     super.initState();
     final initialText = widget.existing?.name ?? '';
     _controller = TextEditingController(text: initialText);
-    _isValid = initialText.trim().isNotEmpty;
+    _isValid = _validate(initialText);
     _controller.addListener(_onTextChanged);
   }
 
+  bool _validate(String text) =>
+      isTagNameAvailable(text, widget.tags, excludeId: widget.existing?.id);
+
   void _onTextChanged() {
-    final valid = _controller.text.trim().isNotEmpty;
-    if (valid != _isValid) {
-      setState(() => _isValid = valid);
+    final text = _controller.text;
+    final valid = _validate(text);
+    final duplicate = !valid && text.trim().isNotEmpty;
+    if (valid != _isValid || duplicate != _isDuplicate) {
+      setState(() {
+        _isValid = valid;
+        _isDuplicate = duplicate;
+      });
     }
   }
 
@@ -101,7 +124,10 @@ class _TagEditDialogContentState extends State<_TagEditDialogContent> {
           TextField(
             controller: _controller,
             autofocus: true,
-            decoration: InputDecoration(labelText: context.l10n.tagNameLabel),
+            decoration: InputDecoration(
+              labelText: context.l10n.tagNameLabel,
+              errorText: _isDuplicate ? context.l10n.tagNameDuplicate : null,
+            ),
             onSubmitted: _isValid ? (_) => _onSave() : null,
           ),
         ],
@@ -121,7 +147,7 @@ class _TagEditDialogContentState extends State<_TagEditDialogContent> {
 
   void _onSave() {
     final trimmed = _controller.text.trim();
-    if (trimmed.isNotEmpty) {
+    if (_isValid) {
       Navigator.of(context).pop(trimmed);
     }
   }

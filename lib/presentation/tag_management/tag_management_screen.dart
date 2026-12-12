@@ -1,7 +1,7 @@
-// RQ-TAG-001 / RQ-TAG-002 / RQ-TAG-003 / RQ-TAG-004 / D-44
+// RQ-TAG-001 / RQ-TAG-002 / RQ-TAG-003 / RQ-TAG-004 / RQ-TAG-005 / RQ-TAG-006 / D-44 / D-108
 // Tag management screen: reactive list of all tags with create, rename,
 // and delete capabilities. Entry point from HomeScreen AppBar (D-43).
-// Model: Claude Opus 4.6
+// Generated with Claude Code (v2.0 changes)
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -9,6 +9,7 @@ import 'package:uuid/uuid.dart';
 
 import '../../data/providers/repository_providers.dart';
 import '../../domain/entities/tag.dart';
+import '../../domain/validation/tag_validation.dart';
 import '../home/tag_list_provider.dart';
 import 'tag_management_notifier.dart';
 import 'widgets/tag_delete_dialog.dart';
@@ -55,9 +56,15 @@ class TagManagementScreen extends ConsumerWidget {
           if (tags.isEmpty) {
             return Center(child: Text(context.l10n.tagsEmpty));
           }
+          final sorted = sortTagsByName(tags);
+          final usage = ref.watch(tagUsageProvider).valueOrNull ?? const {};
           return ListView.builder(
-            itemCount: tags.length,
-            itemBuilder: (context, index) => _TagTile(tag: tags[index]),
+            itemCount: sorted.length,
+            itemBuilder: (context, index) => _TagTile(
+              tag: sorted[index],
+              allTags: sorted,
+              usageCount: usage[sorted[index].id] ?? 0,
+            ),
           );
         },
       ),
@@ -71,7 +78,8 @@ class TagManagementScreen extends ConsumerWidget {
 
   /// Opens the create-tag dialog and saves the result -- RQ-TAG-002 / D-45.
   Future<void> _onCreateTag(BuildContext context, WidgetRef ref) async {
-    final name = await showTagEditDialog(context);
+    final tags = ref.read(tagListProvider).valueOrNull ?? const <Tag>[];
+    final name = await showTagEditDialog(context, tags: tags);
     if (name == null || name.isEmpty) return;
 
     final tag = Tag(id: const Uuid().v4(), name: name);
@@ -87,15 +95,24 @@ class TagManagementScreen extends ConsumerWidget {
 ///
 /// Trailing actions: rename (D-45) and delete (D-46).
 class _TagTile extends ConsumerWidget {
-  const _TagTile({required this.tag});
+  const _TagTile({
+    required this.tag,
+    required this.allTags,
+    required this.usageCount,
+  });
 
   final Tag tag;
+  final List<Tag> allTags;
+
+  /// Number of items using [tag] -- RQ-TAG-006.
+  final int usageCount;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return ListTile(
       leading: const Icon(Icons.label),
       title: Text(tag.name),
+      subtitle: Text(context.l10n.tagsUsage(usageCount)),
       trailing: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -123,6 +140,7 @@ class _TagTile extends ConsumerWidget {
 
     final newName = await showTagEditDialog(
       context,
+      tags: allTags,
       existing: tag,
       itemCount: itemCount,
     );

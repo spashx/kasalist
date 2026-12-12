@@ -1,12 +1,14 @@
-// RQ-OBJ-008 / D-23
+// RQ-OBJ-008 / RQ-TAG-005 / D-23 / D-108
 // Tag picker widget: displays all existing tags as selectable chips.
 // Allows inline creation of a new tag via an AlertDialog.
+// Generated with Claude Code (v2.0 changes)
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:uuid/uuid.dart';
 
 import '../../../domain/entities/tag.dart';
+import '../../../domain/validation/tag_validation.dart';
 import '../../../data/providers/repository_providers.dart';
 import '../../common/l10n_extension.dart';
 
@@ -63,7 +65,7 @@ class TagPicker extends ConsumerWidget {
         spacing: 8,
         runSpacing: 4,
         children: [
-          ...tags.map(
+          ...sortTagsByName(tags).map(
             (tag) => FilterChip(
               label: Text(tag.name),
               selected: selectedTagIds.contains(tag.id),
@@ -73,16 +75,33 @@ class TagPicker extends ConsumerWidget {
           ActionChip(
             avatar: const Icon(Icons.add, size: 16),
             label: Text(context.l10n.tagPickerNew),
-            onPressed: () => _showCreateTagDialog(context, ref),
+            onPressed: () => _showCreateTagDialog(context, ref, tags),
           ),
         ],
       ),
     );
   }
 
-  Future<void> _showCreateTagDialog(BuildContext context, WidgetRef ref) async {
+  Future<void> _showCreateTagDialog(
+    BuildContext context,
+    WidgetRef ref,
+    List<Tag> tags,
+  ) async {
     final nameController = TextEditingController();
-    await showDialog<void>(
+    try {
+      await _showDialog(context, ref, tags, nameController);
+    } finally {
+      nameController.dispose();
+    }
+  }
+
+  Future<void> _showDialog(
+    BuildContext context,
+    WidgetRef ref,
+    List<Tag> tags,
+    TextEditingController nameController,
+  ) {
+    return showDialog<void>(
       context: context,
       builder: (dialogContext) {
         String? errorText;
@@ -107,6 +126,10 @@ class TagPicker extends ConsumerWidget {
                   final name = nameController.text.trim();
                   if (name.isEmpty) {
                     setState(() => errorText = context.l10n.tagNameEmpty);
+                    return;
+                  }
+                  if (!isTagNameAvailable(name, tags)) {
+                    setState(() => errorText = context.l10n.tagNameDuplicate);
                     return;
                   }
                   final newTag = Tag(id: _uuid.v4(), name: name);

@@ -1,4 +1,4 @@
-// RQ-DAT-001 / RQ-TAG-001 / RQ-TAG-002 / RQ-TAG-003 / RQ-TAG-004
+// RQ-DAT-001 / RQ-TAG-001 / RQ-TAG-002 / RQ-TAG-003 / RQ-TAG-004 / RQ-TAG-006 / D-108
 // Repository interface for tag persistence.
 // Lives in Domain; implementation lives in Data (Clean Architecture D-09).
 // This file must NEVER import from lib/data/ or lib/presentation/.
@@ -11,6 +11,11 @@ import '../entities/tag.dart';
 abstract interface class TagRepository {
   /// Emits the full, up-to-date list of tags whenever any tag changes.
   Stream<List<Tag>> watchTags();
+
+  /// Emits a map tagId -> number of items using the tag -- RQ-TAG-006.
+  ///
+  /// Tags without any item are absent from the map (usage 0).
+  Stream<Map<String, int>> watchTagUsage();
 
   /// Returns the number of items that currently reference the tag [tagId].
   ///
