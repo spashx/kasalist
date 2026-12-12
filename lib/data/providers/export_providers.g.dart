@@ -87,5 +87,24 @@ final shareServiceProvider = Provider<ShareService>.internal(
 @Deprecated('Will be removed in 3.0. Use Ref instead')
 // ignore: unused_element
 typedef ShareServiceRef = ProviderRef<ShareService>;
+String _$documentOpenerHash() => r'2bfb577fc2a6a816d301356751c5f355206a93b5';
+
+/// Opens files with the OS default application -- RQ-DET-003 / D-71.
+///
+/// Copied from [documentOpener].
+@ProviderFor(documentOpener)
+final documentOpenerProvider = Provider<DocumentOpener>.internal(
+  documentOpener,
+  name: r'documentOpenerProvider',
+  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+      ? null
+      : _$documentOpenerHash,
+  dependencies: null,
+  allTransitiveDependencies: null,
+);
+
+@Deprecated('Will be removed in 3.0. Use Ref instead')
+// ignore: unused_element
+typedef DocumentOpenerRef = ProviderRef<DocumentOpener>;
 // ignore_for_file: type=lint
 // ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package

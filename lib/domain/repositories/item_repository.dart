@@ -12,6 +12,10 @@ abstract interface class ItemRepository {
   /// Emits the full, up-to-date list of items whenever any item changes.
   Stream<List<Item>> watchItems();
 
+  /// Emits the item with [id] on every change, or null once it is deleted
+  /// -- RQ-DET-001.
+  Stream<Item?> watchItem(String id);
+
   /// Returns the item with [id], or null when not found.
   Future<Item?> getItemById(String id);
 

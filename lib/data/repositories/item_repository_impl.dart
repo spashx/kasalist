@@ -40,6 +40,18 @@ class ItemRepositoryImpl implements ItemRepository {
   }
 
   @override
+  Stream<Item?> watchItem(String id) {
+    // RQ-DET-001: re-read on any item change (tags / media rows are written
+    // in the same transaction as the item row).
+    return watchItems().map((items) {
+      for (final item in items) {
+        if (item.id == id) return item;
+      }
+      return null;
+    });
+  }
+
+  @override
   Future<Item?> getItemById(String id) async {
     final row = await _db.itemsDao.getItemRowById(id);
     if (row == null) return null;

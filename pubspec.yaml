@@ -94,6 +94,10 @@ dependencies:
   # D-85: photo orientation, downscaling and JPEG re-encoding (RQ-MED-007)
   image: ">=4.8.0 <4.11.0" # 4.11 needs archive >4.0.9, pinned by the SDK
 
+  # D-71: open a document with the OS default app on Android (RQ-DET-003);
+  # Windows uses explorer.exe through dart:io (no plugin).
+  open_filex: ^5.0.0
+
 dev_dependencies:
   flutter_test:
     sdk: flutter
