@@ -1,0 +1,382 @@
+// RQ-BCK-001 / RQ-BCK-002 / RQ-BCK-003 / RQ-BCK-004 / D-91 / D-93 / D-94
+// Backup and restore screen: create an encrypted backup, share or save it, restore one.
+// Generated with Claude Code
+
+import 'package:file_picker/file_picker.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../data/providers/backup_providers.dart';
+import '../../data/providers/export_providers.dart';
+import '../../data/providers/repository_providers.dart';
+import '../../domain/services/backup_service.dart';
+import '../common/l10n_extension.dart';
+import 'backup_file_saver.dart';
+
+abstract final class _Layout {
+  _Layout._();
+
+  static const double screenPadding = 16.0;
+  static const double cardPadding = 16.0;
+  static const double spacing = 12.0;
+  static const double progressSize = 20.0;
+  static const double progressStroke = 2.0;
+}
+
+/// Backup and restore screen -- RQ-BCK-001 / RQ-BCK-002 / RQ-BCK-003.
+class BackupScreen extends StatelessWidget {
+  const BackupScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text(context.l10n.backupTitle)),
+      body: ListView(
+        padding: const EdgeInsets.all(_Layout.screenPadding),
+        children: const [
+          _CreateBackupCard(),
+          SizedBox(height: _Layout.spacing),
+          _RestoreCard(),
+        ],
+      ),
+    );
+  }
+}
+
+/// Validates the password pair of the creation form -- RQ-BCK-001 / D-92.
+String? validateBackupPassword(BuildContext context, String? value) {
+  if ((value ?? '').length < BackupConstants.minPasswordLength) {
+    return context.l10n.backupPasswordTooShort(
+      BackupConstants.minPasswordLength,
+    );
+  }
+  return null;
+}
+
+// ---------------------------------------------------------------------------
+// Create
+// ---------------------------------------------------------------------------
+
+class _CreateBackupCard extends ConsumerStatefulWidget {
+  const _CreateBackupCard();
+
+  @override
+  ConsumerState<_CreateBackupCard> createState() => _CreateBackupCardState();
+}
+
+class _CreateBackupCardState extends ConsumerState<_CreateBackupCard> {
+  final _formKey = GlobalKey<FormState>();
+  final _password = TextEditingController();
+  final _confirm = TextEditingController();
+  bool _working = false;
+  String? _backupPath;
+  String? _error;
+  String? _message;
+
+  @override
+  void dispose() {
+    _password.dispose();
+    _confirm.dispose();
+    super.dispose();
+  }
+
+  Future<void> _create() async {
+    if (!_formKey.currentState!.validate()) return;
+    setState(() {
+      _working = true;
+      _error = null;
+      _message = null;
+      _backupPath = null;
+    });
+    try {
+      final path = await ref
+          .read(backupServiceProvider)
+          .createBackup(_password.text);
+      final repo = ref.read(settingsRepositoryProvider);
+      await repo.save(
+        (await repo.load()).copyWith(lastBackupAt: DateTime.now().toUtc()),
+      );
+      if (!mounted) return;
+      setState(() => _backupPath = path);
+    } on Object catch (e) {
+      if (!mounted) return;
+      setState(() => _error = context.l10n.backupFailed('$e'));
+    } finally {
+      if (mounted) setState(() => _working = false);
+    }
+  }
+
+  Future<void> _share(String path) async {
+    final subject = context.l10n.exportShareSubject;
+    await ref.read(shareServiceProvider).shareFile(path, subject: subject);
+  }
+
+  Future<void> _saveAs(String path) async {
+    final title = context.l10n.exportSaveDialogTitle;
+    try {
+      final saved = await const BackupFileSaver().save(
+        sourcePath: path,
+        dialogTitle: title,
+      );
+      if (saved != null && mounted) {
+        setState(() => _message = context.l10n.exportSaved(saved));
+      }
+    } on Object catch (e) {
+      if (mounted) setState(() => _error = context.l10n.backupFailed('$e'));
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final path = _backupPath;
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(_Layout.cardPadding),
+        child: Form(
+          key: _formKey,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                l10n.backupCreateTitle,
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
+              const SizedBox(height: _Layout.spacing),
+              Text(l10n.backupCreateBody),
+              const SizedBox(height: _Layout.spacing),
+              TextFormField(
+                controller: _password,
+                obscureText: true,
+                enabled: !_working,
+                decoration: InputDecoration(labelText: l10n.backupPassword),
+                validator: (v) => validateBackupPassword(context, v),
+              ),
+              const SizedBox(height: _Layout.spacing),
+              TextFormField(
+                controller: _confirm,
+                obscureText: true,
+                enabled: !_working,
+                decoration: InputDecoration(
+                  labelText: l10n.backupPasswordConfirm,
+                ),
+                validator: (v) =>
+                    v != _password.text ? l10n.backupPasswordMismatch : null,
+              ),
+              const SizedBox(height: _Layout.spacing),
+              Text(
+                l10n.backupPasswordWarning,
+                style: TextStyle(color: Theme.of(context).colorScheme.error),
+              ),
+              const SizedBox(height: _Layout.spacing),
+              if (_working)
+                _Progress(label: l10n.backupCreating)
+              else
+                FilledButton(
+                  onPressed: _create,
+                  child: Text(l10n.backupCreate),
+                ),
+              if (path != null) ...[
+                const SizedBox(height: _Layout.spacing),
+                Text(l10n.backupCreated),
+                const SizedBox(height: _Layout.spacing),
+                Wrap(
+                  spacing: _Layout.spacing,
+                  children: [
+                    OutlinedButton.icon(
+                      icon: const Icon(Icons.share_outlined),
+                      label: Text(l10n.exportShare),
+                      onPressed: () => _share(path),
+                    ),
+                    OutlinedButton.icon(
+                      icon: const Icon(Icons.save_alt),
+                      label: Text(l10n.exportSaveAs),
+                      onPressed: () => _saveAs(path),
+                    ),
+                  ],
+                ),
+              ],
+              if (_message != null) ...[
+                const SizedBox(height: _Layout.spacing),
+                Text(_message!),
+              ],
+              if (_error != null) ...[
+                const SizedBox(height: _Layout.spacing),
+                Text(
+                  _error!,
+                  style: TextStyle(color: Theme.of(context).colorScheme.error),
+                ),
+              ],
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Restore
+// ---------------------------------------------------------------------------
+
+class _RestoreCard extends ConsumerStatefulWidget {
+  const _RestoreCard();
+
+  @override
+  ConsumerState<_RestoreCard> createState() => _RestoreCardState();
+}
+
+class _RestoreCardState extends ConsumerState<_RestoreCard> {
+  final _password = TextEditingController();
+  String? _path;
+  String? _fileName;
+  bool _working = false;
+  String? _error;
+  String? _message;
+
+  @override
+  void dispose() {
+    _password.dispose();
+    super.dispose();
+  }
+
+  Future<void> _pick() async {
+    final result = await FilePicker.platform.pickFiles();
+    final file = result?.files.single;
+    if (file?.path == null) return;
+    setState(() {
+      _path = file!.path;
+      _fileName = file.name;
+      _error = null;
+      _message = null;
+    });
+  }
+
+  Future<void> _restore() async {
+    final path = _path;
+    if (path == null || _password.text.isEmpty) return;
+    final l10n = context.l10n;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(l10n.backupRestoreConfirmTitle),
+        content: Text(l10n.backupRestoreConfirmBody),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(false),
+            child: Text(l10n.commonCancel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(ctx).pop(true),
+            child: Text(l10n.backupRestore),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !mounted) return;
+
+    setState(() {
+      _working = true;
+      _error = null;
+      _message = null;
+    });
+    String? error;
+    try {
+      await ref.read(backupServiceProvider).restore(path, _password.text);
+      // Restored media have new keys: drop images cached under the old ones.
+      PaintingBinding.instance.imageCache
+        ..clear()
+        ..clearLiveImages();
+    } on BackupWrongPasswordException {
+      error = l10n.backupWrongPassword;
+    } on BackupInvalidFileException {
+      error = l10n.backupInvalidFile;
+    } on Object catch (e) {
+      error = l10n.backupFailed('$e');
+    }
+    if (!mounted) return;
+    setState(() {
+      _working = false;
+      _error = error;
+      _message = error == null ? l10n.backupRestored : null;
+      if (error == null) _password.clear();
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(_Layout.cardPadding),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              l10n.backupRestoreTitle,
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
+            const SizedBox(height: _Layout.spacing),
+            Text(l10n.backupRestoreBody),
+            const SizedBox(height: _Layout.spacing),
+            OutlinedButton.icon(
+              icon: const Icon(Icons.folder_open),
+              label: Text(_fileName ?? l10n.backupChooseFile),
+              onPressed: _working ? null : _pick,
+            ),
+            if (_path != null) ...[
+              const SizedBox(height: _Layout.spacing),
+              TextField(
+                controller: _password,
+                obscureText: true,
+                enabled: !_working,
+                decoration: InputDecoration(labelText: l10n.backupPassword),
+                onChanged: (_) => setState(() {}),
+              ),
+              const SizedBox(height: _Layout.spacing),
+              if (_working)
+                _Progress(label: l10n.backupRestoring)
+              else
+                FilledButton(
+                  onPressed: _password.text.isEmpty ? null : _restore,
+                  child: Text(l10n.backupRestore),
+                ),
+            ],
+            if (_message != null) ...[
+              const SizedBox(height: _Layout.spacing),
+              Text(_message!),
+            ],
+            if (_error != null) ...[
+              const SizedBox(height: _Layout.spacing),
+              Text(
+                _error!,
+                style: TextStyle(color: Theme.of(context).colorScheme.error),
+              ),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _Progress extends StatelessWidget {
+  const _Progress({required this.label});
+
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        const SizedBox(
+          width: _Layout.progressSize,
+          height: _Layout.progressSize,
+          child: CircularProgressIndicator(strokeWidth: _Layout.progressStroke),
+        ),
+        const SizedBox(width: _Layout.spacing),
+        Text(label),
+      ],
+    );
+  }
+}

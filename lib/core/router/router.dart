@@ -6,6 +6,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../presentation/backup/backup_screen.dart';
 import '../../presentation/export/export_screen.dart';
 import '../../presentation/home/home_screen.dart';
 import '../../presentation/item_form/item_form_screen.dart';
@@ -58,6 +59,13 @@ final GoRouter appRouter = GoRouter(
       name: 'export',
       builder: (BuildContext context, GoRouterState state) =>
           const ExportScreen(),
+    ),
+    // RQ-BCK-001 / D-100
+    GoRoute(
+      path: AppRoutes.backup,
+      name: 'backup',
+      builder: (BuildContext context, GoRouterState state) =>
+          const BackupScreen(),
     ),
   ],
 );
