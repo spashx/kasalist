@@ -1,4 +1,4 @@
-// RQ-OBJ-001 / D-17 / D-18
+// RQ-OBJ-001 / RQ-OBJ-019 / D-17 / D-18 / D-80
 // Mapper between the Drift ItemRow persistence type and the Item domain entity.
 // This file is the single source of truth for field-level type conversions.
 //
@@ -8,6 +8,8 @@
 import 'package:drift/drift.dart';
 
 import '../../domain/entities/item.dart';
+import '../../domain/entities/item_condition.dart';
+import '../../domain/value_objects/money.dart';
 import '../../domain/entities/media_attachment.dart';
 import '../database/app_database.dart';
 
@@ -44,6 +46,20 @@ abstract final class ItemMapper {
         row.updatedAt,
         isUtc: true,
       ),
+      brand: row.brand,
+      model: row.model,
+      purchasePrice: _money(row.purchasePriceCents),
+      replacementValue: _money(row.replacementValueCents),
+      purchasePlace: row.purchasePlace,
+      room: row.room,
+      condition: ItemCondition.fromName(row.itemCondition),
+      warrantyEndDate: row.warrantyEndDate == null
+          ? null
+          : DateTime.fromMillisecondsSinceEpoch(
+              row.warrantyEndDate!,
+              isUtc: true,
+            ),
+      notes: row.notes,
     );
   }
 
@@ -53,10 +69,26 @@ abstract final class ItemMapper {
       id: Value(item.id),
       name: Value(item.name),
       category: Value(item.category),
-      acquisitionDate: Value(item.acquisitionDate.toUtc().millisecondsSinceEpoch),
+      acquisitionDate: Value(
+        item.acquisitionDate.toUtc().millisecondsSinceEpoch,
+      ),
       serialNumber: Value(item.serialNumber),
       createdAt: Value(item.createdAt.toUtc().millisecondsSinceEpoch),
       updatedAt: Value(item.updatedAt.toUtc().millisecondsSinceEpoch),
+      brand: Value(item.brand),
+      model: Value(item.model),
+      purchasePriceCents: Value(item.purchasePrice?.minorUnits),
+      replacementValueCents: Value(item.replacementValue?.minorUnits),
+      purchasePlace: Value(item.purchasePlace),
+      room: Value(item.room),
+      itemCondition: Value(item.condition?.name),
+      warrantyEndDate: Value(
+        item.warrantyEndDate?.toUtc().millisecondsSinceEpoch,
+      ),
+      notes: Value(item.notes),
     );
   }
+
+  static Money? _money(int? minorUnits) =>
+      minorUnits == null ? null : Money(minorUnits);
 }

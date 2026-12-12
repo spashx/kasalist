@@ -7,18 +7,11 @@
 import 'package:flutter/material.dart';
 
 import '../services/media_picker_service.dart';
+import '../../common/l10n_extension.dart';
 
 // ---------------------------------------------------------------------------
 // Constants
 // ---------------------------------------------------------------------------
-
-abstract final class _Strings {
-  _Strings._();
-
-  static const String sheetTitle = 'Add photo';
-  static const String optionCamera = 'Take a photo';
-  static const String optionGallery = 'Choose from gallery';
-}
 
 // ---------------------------------------------------------------------------
 // Public API
@@ -52,21 +45,19 @@ Future<PickedFile?> showPhotoSourceSheet(
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 12),
               child: Text(
-                _Strings.sheetTitle,
+                context.l10n.photoSourceTitle,
                 style: Theme.of(sheetContext).textTheme.titleMedium,
               ),
             ),
             ListTile(
               leading: const Icon(Icons.camera_alt_outlined),
-              title: const Text(_Strings.optionCamera),
-              onTap: () =>
-                  Navigator.of(sheetContext).pop(_PhotoSource.camera),
+              title: Text(context.l10n.photoSourceCamera),
+              onTap: () => Navigator.of(sheetContext).pop(_PhotoSource.camera),
             ),
             ListTile(
               leading: const Icon(Icons.photo_library_outlined),
-              title: const Text(_Strings.optionGallery),
-              onTap: () =>
-                  Navigator.of(sheetContext).pop(_PhotoSource.gallery),
+              title: Text(context.l10n.photoSourceGallery),
+              onTap: () => Navigator.of(sheetContext).pop(_PhotoSource.gallery),
             ),
           ],
         ),

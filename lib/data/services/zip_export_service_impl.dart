@@ -1,15 +1,17 @@
-// RQ-EXP-002 / D-55
+// RQ-EXP-002 / RQ-EXP-005 / D-55 / D-89
+// Generated with Claude Code (v2.0 changes)
 // Concrete ZIP export implementation using the `archive` package.
 // Bundles the PDF report with all media files into a single ZIP archive.
 // Writes to the caller-provided targetPath (D-55).
 // Model: Claude Opus 4.6
 
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:archive/archive.dart';
-import 'package:path/path.dart' as p;
 
 import '../../domain/entities/item.dart';
+import '../../domain/services/media_store.dart';
 import '../../domain/services/zip_export_service.dart';
 
 // ---------------------------------------------------------------------------
@@ -20,6 +22,9 @@ abstract final class _ZipStrings {
   _ZipStrings._();
 
   static const String mediaFolder = 'media';
+
+  /// ZIP entry separator on every platform (RQ-EXP-005).
+  static const String separator = '/';
 }
 
 // ---------------------------------------------------------------------------
@@ -29,6 +34,29 @@ abstract final class _ZipStrings {
 /// Bundles a PDF report and all item media files into a ZIP archive
 /// -- RQ-EXP-002 / D-55.
 class ZipExportServiceImpl implements ZipExportService {
+  /// v2.0 (ADR-019 D-89): media bytes come from the encrypted store.
+  ZipExportServiceImpl(this._media);
+
+  final MediaStore _media;
+
+  /// Returns [name], or `name (2).ext`, `name (3).ext`... so that the result
+  /// is not in [used]; the returned name is added to [used] -- RQ-EXP-005.
+  static String uniqueEntryName(String name, Set<String> used) {
+    var candidate = name;
+    var counter = 2;
+    while (used.contains(candidate)) {
+      final dot = name.lastIndexOf('.');
+      final slash = name.lastIndexOf(_ZipStrings.separator);
+      final hasExt = dot > slash + 1;
+      final stem = hasExt ? name.substring(0, dot) : name;
+      final ext = hasExt ? name.substring(dot) : '';
+      candidate = '$stem ($counter)$ext';
+      counter++;
+    }
+    used.add(candidate);
+    return candidate;
+  }
+
   @override
   Future<String> exportToZip(
     String pdfPath,
@@ -40,34 +68,40 @@ class ZipExportServiceImpl implements ZipExportService {
     // -- Add the PDF report
     final pdfFile = File(pdfPath);
     final pdfBytes = await pdfFile.readAsBytes();
-    archive.addFile(ArchiveFile(
-      p.basename(pdfPath),
-      pdfBytes.length,
-      pdfBytes,
-    ));
+    archive.addFile(
+      ArchiveFile(
+        pdfPath.split(RegExp(r'[\\/]')).last,
+        pdfBytes.length,
+        pdfBytes,
+      ),
+    );
 
     // -- Add all media files, organized per item
-    final addedPaths = <String>{};
+    // RQ-EXP-005: '/' separators and unique entry names per item folder.
+    final usedEntryNames = <String>{};
+    final addedKeys = <String>{};
     for (final item in items) {
+      final folder = _sanitizeFileName(item.name);
       for (final attachment in item.mediaAttachments) {
-        // Avoid duplicates if items share a file path
-        if (addedPaths.contains(attachment.filePath)) continue;
-
-        final mediaFile = File(attachment.filePath);
-        if (!mediaFile.existsSync()) continue;
-
-        final bytes = await mediaFile.readAsBytes();
-        final archivePath = p.join(
-          _ZipStrings.mediaFolder,
-          _sanitizeFileName(item.name),
-          attachment.fileName,
+        if (!addedKeys.add(attachment.storageKey)) continue;
+        final Uint8List bytes;
+        try {
+          bytes = await _media.read(attachment.storageKey);
+        } on Object {
+          continue; // missing or unreadable file is skipped
+        }
+        final entryName = uniqueEntryName(
+          [
+            _ZipStrings.mediaFolder,
+            folder,
+            _sanitizeFileName(attachment.fileName),
+          ].join(_ZipStrings.separator),
+          usedEntryNames,
         );
-        archive.addFile(ArchiveFile(archivePath, bytes.length, bytes));
-        addedPaths.add(attachment.filePath);
+        archive.addFile(ArchiveFile(entryName, bytes.length, bytes));
       }
     }
 
-    // -- Encode and write to the caller-provided path (D-55)
     final zipBytes = ZipEncoder().encode(archive);
     final file = File(targetPath);
     await file.writeAsBytes(zipBytes);

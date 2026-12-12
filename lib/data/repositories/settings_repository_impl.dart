@@ -1,0 +1,118 @@
+// RQ-SET-003 / RQ-SCR-005 / RQ-SCR-008 / D-79
+// Drift-backed implementation of SettingsRepository (key/value encoding).
+// Generated with Claude Code
+
+import '../../domain/entities/app_settings.dart';
+import '../../domain/repositories/settings_repository.dart';
+import '../../domain/value_objects/sort_option.dart';
+import '../database/app_database.dart';
+
+/// Storage keys of the `app_settings` table -- D-79.
+///
+/// Never rename a key: stored databases and backups reference them.
+abstract final class SettingsKeys {
+  SettingsKeys._();
+
+  static const String languageCode = 'language_code';
+  static const String currencyCode = 'currency_code';
+  static const String ownerName = 'owner_name';
+  static const String ownerAddress = 'owner_address';
+  static const String insurerName = 'insurer_name';
+  static const String policyNumber = 'policy_number';
+  static const String sortField = 'sort_field';
+  static const String sortDirection = 'sort_direction';
+  static const String listLayout = 'list_layout';
+  static const String appLockEnabled = 'app_lock_enabled';
+  static const String lastBackupAt = 'last_backup_at';
+
+  static const String trueValue = 'true';
+}
+
+/// Maps [AppSettings] to and from `app_settings` rows -- RQ-SET-003 / D-79.
+class SettingsRepositoryImpl implements SettingsRepository {
+  SettingsRepositoryImpl(this._db);
+
+  final AppDatabase _db;
+
+  @override
+  Stream<AppSettings> watch() =>
+      _db.settingsDao.watchAll().map((rows) => decode(_toMap(rows)));
+
+  @override
+  Future<AppSettings> load() async =>
+      decode(_toMap(await _db.settingsDao.getAll()));
+
+  @override
+  Future<void> save(AppSettings settings) =>
+      _db.settingsDao.replaceAll(encode(settings));
+
+  static Map<String, String> _toMap(List<AppSettingRow> rows) => {
+    for (final row in rows) row.key: row.value,
+  };
+
+  /// Converts settings to string values; null / blank values are omitted so
+  /// that the corresponding rows are deleted.
+  static Map<String, String> encode(AppSettings s) {
+    final values = <String, String>{
+      SettingsKeys.currencyCode: s.currencyCode,
+      SettingsKeys.sortField: s.sortOption.field.name,
+      SettingsKeys.sortDirection: s.sortOption.direction.name,
+      SettingsKeys.listLayout: s.listLayout.name,
+      SettingsKeys.appLockEnabled: s.appLockEnabled.toString(),
+    };
+    void putText(String key, String? value) {
+      final trimmed = value?.trim();
+      if (trimmed != null && trimmed.isNotEmpty) values[key] = trimmed;
+    }
+
+    putText(SettingsKeys.languageCode, s.languageCode);
+    putText(SettingsKeys.ownerName, s.ownerName);
+    putText(SettingsKeys.ownerAddress, s.ownerAddress);
+    putText(SettingsKeys.insurerName, s.insurerName);
+    putText(SettingsKeys.policyNumber, s.policyNumber);
+    if (s.lastBackupAt != null) {
+      values[SettingsKeys.lastBackupAt] = s.lastBackupAt!
+          .toUtc()
+          .millisecondsSinceEpoch
+          .toString();
+    }
+    return values;
+  }
+
+  /// Builds settings from stored values; unknown keys are ignored and
+  /// missing or invalid values fall back to [AppSettings.defaults].
+  static AppSettings decode(Map<String, String> values) {
+    const d = AppSettings.defaults;
+    final language = values[SettingsKeys.languageCode];
+    final currency = values[SettingsKeys.currencyCode];
+    final backupMillis = int.tryParse(values[SettingsKeys.lastBackupAt] ?? '');
+
+    return AppSettings(
+      languageCode: SupportedLanguages.codes.contains(language)
+          ? language
+          : null,
+      currencyCode: SupportedCurrencies.codes.contains(currency)
+          ? currency!
+          : d.currencyCode,
+      ownerName: values[SettingsKeys.ownerName],
+      ownerAddress: values[SettingsKeys.ownerAddress],
+      insurerName: values[SettingsKeys.insurerName],
+      policyNumber: values[SettingsKeys.policyNumber],
+      sortOption: SortOption(
+        field:
+            ItemSortField.fromName(values[SettingsKeys.sortField]) ??
+            d.sortOption.field,
+        direction:
+            SortDirection.fromName(values[SettingsKeys.sortDirection]) ??
+            d.sortOption.direction,
+      ),
+      listLayout:
+          ListLayout.fromName(values[SettingsKeys.listLayout]) ?? d.listLayout,
+      appLockEnabled:
+          values[SettingsKeys.appLockEnabled] == SettingsKeys.trueValue,
+      lastBackupAt: backupMillis == null
+          ? null
+          : DateTime.fromMillisecondsSinceEpoch(backupMillis, isUtc: true),
+    );
+  }
+}

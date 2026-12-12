@@ -47,37 +47,31 @@ void main() {
     // -----------------------------------------------------------------------
 
     group('RQ-MED-002 -- camera detection', () {
-      test(
-        'Given camera is not available, '
-        'When isCameraAvailable is called, '
-        'Then it returns false',
-        () async {
-          // Given
-          service.cameraAvailable = false;
+      test('Given camera is not available, '
+          'When isCameraAvailable is called, '
+          'Then it returns false', () async {
+        // Given
+        service.cameraAvailable = false;
 
-          // When
-          final result = await service.isCameraAvailable();
+        // When
+        final result = await service.isCameraAvailable();
 
-          // Then
-          expect(result, isFalse);
-        },
-      );
+        // Then
+        expect(result, isFalse);
+      });
 
-      test(
-        'Given camera is available, '
-        'When isCameraAvailable is called, '
-        'Then it returns true',
-        () async {
-          // Given
-          service.cameraAvailable = true;
+      test('Given camera is available, '
+          'When isCameraAvailable is called, '
+          'Then it returns true', () async {
+        // Given
+        service.cameraAvailable = true;
 
-          // When
-          final result = await service.isCameraAvailable();
+        // When
+        final result = await service.isCameraAvailable();
 
-          // Then
-          expect(result, isTrue);
-        },
-      );
+        // Then
+        expect(result, isTrue);
+      });
     });
 
     // -----------------------------------------------------------------------
@@ -85,79 +79,67 @@ void main() {
     // -----------------------------------------------------------------------
 
     group('RQ-MED-001 -- photo picking', () {
-      test(
-        'Given a camera result is configured, '
-        'When pickPhotoFromCamera is called, '
-        'Then it returns the configured PickedFile',
-        () async {
-          // Given
-          const expected = PickedFile(
-            fileName: 'camera.jpg',
-            filePath: '/tmp/camera.jpg',
-          );
-          service.cameraResult = expected;
+      test('Given a camera result is configured, '
+          'When pickPhotoFromCamera is called, '
+          'Then it returns the configured PickedFile', () async {
+        // Given
+        const expected = PickedFile(
+          fileName: 'camera.jpg',
+          filePath: '/tmp/camera.jpg',
+        );
+        service.cameraResult = expected;
 
-          // When
-          final result = await service.pickPhotoFromCamera();
+        // When
+        final result = await service.pickPhotoFromCamera();
 
-          // Then
-          expect(result, isNotNull);
-          expect(result!.fileName, 'camera.jpg');
-          expect(result.filePath, '/tmp/camera.jpg');
-        },
-      );
+        // Then
+        expect(result, isNotNull);
+        expect(result!.fileName, 'camera.jpg');
+        expect(result.filePath, '/tmp/camera.jpg');
+      });
 
-      test(
-        'Given no camera result is configured (user cancelled), '
-        'When pickPhotoFromCamera is called, '
-        'Then it returns null',
-        () async {
-          // Given -- default: cameraResult is null
+      test('Given no camera result is configured (user cancelled), '
+          'When pickPhotoFromCamera is called, '
+          'Then it returns null', () async {
+        // Given -- default: cameraResult is null
 
-          // When
-          final result = await service.pickPhotoFromCamera();
+        // When
+        final result = await service.pickPhotoFromCamera();
 
-          // Then
-          expect(result, isNull);
-        },
-      );
+        // Then
+        expect(result, isNull);
+      });
 
-      test(
-        'Given a gallery result is configured, '
-        'When pickPhotoFromGallery is called, '
-        'Then it returns the configured PickedFile',
-        () async {
-          // Given
-          const expected = PickedFile(
-            fileName: 'gallery.jpg',
-            filePath: '/tmp/gallery.jpg',
-          );
-          service.galleryResult = expected;
+      test('Given a gallery result is configured, '
+          'When pickPhotoFromGallery is called, '
+          'Then it returns the configured PickedFile', () async {
+        // Given
+        const expected = PickedFile(
+          fileName: 'gallery.jpg',
+          filePath: '/tmp/gallery.jpg',
+        );
+        service.galleryResult = expected;
 
-          // When
-          final result = await service.pickPhotoFromGallery();
+        // When
+        final result = await service.pickPhotoFromGallery();
 
-          // Then
-          expect(result, isNotNull);
-          expect(result!.fileName, 'gallery.jpg');
-          expect(result.filePath, '/tmp/gallery.jpg');
-        },
-      );
+        // Then
+        expect(result, isNotNull);
+        expect(result!.fileName, 'gallery.jpg');
+        expect(result.filePath, '/tmp/gallery.jpg');
+      });
 
-      test(
-        'Given no gallery result is configured (user cancelled), '
-        'When pickPhotoFromGallery is called, '
-        'Then it returns null',
-        () async {
-          // Given -- default: galleryResult is null
+      test('Given no gallery result is configured (user cancelled), '
+          'When pickPhotoFromGallery is called, '
+          'Then it returns null', () async {
+        // Given -- default: galleryResult is null
 
-          // When
-          final result = await service.pickPhotoFromGallery();
+        // When
+        final result = await service.pickPhotoFromGallery();
 
-          // Then
-          expect(result, isNull);
-        },
-      );
+        // Then
+        expect(result, isNull);
+      });
     });
 
     // -----------------------------------------------------------------------
@@ -165,42 +147,36 @@ void main() {
     // -----------------------------------------------------------------------
 
     group('RQ-MED-003 -- document picking', () {
-      test(
-        'Given a document result is configured, '
-        'When pickDocument is called, '
-        'Then it returns the configured PickedFile',
-        () async {
-          // Given
-          const expected = PickedFile(
-            fileName: 'invoice.pdf',
-            filePath: '/tmp/invoice.pdf',
-          );
-          service.documentResult = expected;
+      test('Given a document result is configured, '
+          'When pickDocument is called, '
+          'Then it returns the configured PickedFile', () async {
+        // Given
+        const expected = PickedFile(
+          fileName: 'invoice.pdf',
+          filePath: '/tmp/invoice.pdf',
+        );
+        service.documentResult = expected;
 
-          // When
-          final result = await service.pickDocument();
+        // When
+        final result = await service.pickDocument();
 
-          // Then
-          expect(result, isNotNull);
-          expect(result!.fileName, 'invoice.pdf');
-          expect(result.filePath, '/tmp/invoice.pdf');
-        },
-      );
+        // Then
+        expect(result, isNotNull);
+        expect(result!.fileName, 'invoice.pdf');
+        expect(result.filePath, '/tmp/invoice.pdf');
+      });
 
-      test(
-        'Given no document result is configured (user cancelled), '
-        'When pickDocument is called, '
-        'Then it returns null',
-        () async {
-          // Given -- default: documentResult is null
+      test('Given no document result is configured (user cancelled), '
+          'When pickDocument is called, '
+          'Then it returns null', () async {
+        // Given -- default: documentResult is null
 
-          // When
-          final result = await service.pickDocument();
+        // When
+        final result = await service.pickDocument();
 
-          // Then
-          expect(result, isNull);
-        },
-      );
+        // Then
+        expect(result, isNull);
+      });
     });
   });
 }

@@ -1,4 +1,5 @@
-// RQ-EXP-001 / D-48
+// RQ-EXP-001 / RQ-SEC-004 / D-48 / D-89
+// Generated with Claude Code (v2.0 changes)
 // Concrete PDF export implementation using the `pdf` package.
 // Assembles a multi-page PDF report with item data, photos, and metadata.
 // Model: Claude Opus 4.6
@@ -7,13 +8,13 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:path/path.dart' as p;
-import 'package:path_provider/path_provider.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 
 import '../../domain/entities/item.dart';
 import '../../domain/entities/media_attachment.dart';
 import '../../domain/entities/tag.dart';
+import '../../domain/services/media_store.dart';
 import '../../domain/services/pdf_export_service.dart';
 
 // ---------------------------------------------------------------------------
@@ -57,9 +58,30 @@ abstract final class _PdfLayout {
 
 /// Generates a styled PDF report from a list of items -- RQ-EXP-001 / D-48.
 class PdfExportServiceImpl implements PdfExportService {
+  /// v2.0 (ADR-019 D-89): photos are read through the encrypted store and
+  /// the report is written to the temporary export directory (RQ-SEC-004).
+  PdfExportServiceImpl(this._media);
+
+  final MediaStore _media;
+
+  /// Decrypted photo bytes of the current export, by storage key.
+  final Map<String, Uint8List> _photoBytes = {};
+
   @override
   Future<String> exportToPdf(List<Item> items, List<Tag> tags) async {
     final tagMap = {for (final t in tags) t.id: t.name};
+
+    _photoBytes.clear();
+    for (final item in items) {
+      for (final a in item.mediaAttachments) {
+        if (a.type != MediaType.photo) continue;
+        try {
+          _photoBytes[a.storageKey] = await _media.read(a.storageKey);
+        } on Object {
+          // Missing or unreadable file: the photo is skipped in the report.
+        }
+      }
+    }
 
     final pdf = pw.Document();
 
@@ -83,8 +105,7 @@ class PdfExportServiceImpl implements PdfExportService {
 
   pw.Page _buildCoverPage(List<Item> items) {
     final now = DateTime.now();
-    final dateStr =
-        '${now.year}-${_pad(now.month)}-${_pad(now.day)}';
+    final dateStr = '${now.year}-${_pad(now.month)}-${_pad(now.day)}';
 
     return pw.Page(
       pageFormat: PdfPageFormat.a4,
@@ -144,26 +165,27 @@ class PdfExportServiceImpl implements PdfExportService {
         widgets.add(pw.SizedBox(height: _PdfLayout.sectionSpacing));
 
         // -- Core properties table
-        widgets.add(_buildPropertyRow(
-          _PdfStrings.labelCategory,
-          item.category,
-        ));
-        widgets.add(_buildPropertyRow(
-          _PdfStrings.labelAcquisitionDate,
-          _formatDate(item.acquisitionDate),
-        ));
+        widgets.add(
+          _buildPropertyRow(_PdfStrings.labelCategory, item.category),
+        );
+        widgets.add(
+          _buildPropertyRow(
+            _PdfStrings.labelAcquisitionDate,
+            _formatDate(item.acquisitionDate),
+          ),
+        );
         if (item.serialNumber != null && item.serialNumber!.isNotEmpty) {
-          widgets.add(_buildPropertyRow(
-            _PdfStrings.labelSerialNumber,
-            item.serialNumber!,
-          ));
+          widgets.add(
+            _buildPropertyRow(
+              _PdfStrings.labelSerialNumber,
+              item.serialNumber!,
+            ),
+          );
         }
 
         // -- Tags
         if (item.tagIds.isNotEmpty) {
-          final tagNames = item.tagIds
-              .map((id) => tagMap[id] ?? id)
-              .join(', ');
+          final tagNames = item.tagIds.map((id) => tagMap[id] ?? id).join(', ');
           widgets.add(_buildPropertyRow(_PdfStrings.labelTags, tagNames));
         }
 
@@ -189,8 +211,10 @@ class PdfExportServiceImpl implements PdfExportService {
             .where((a) => a.isMainPhoto && a.type == MediaType.photo)
             .firstOrNull;
         if (mainPhoto != null) {
-          final imageWidget = _tryBuildImage(mainPhoto.filePath,
-              height: _PdfLayout.mainPhotoMaxHeight);
+          final imageWidget = _tryBuildImage(
+            mainPhoto.storageKey,
+            height: _PdfLayout.mainPhotoMaxHeight,
+          );
           if (imageWidget != null) {
             widgets.add(pw.SizedBox(height: _PdfLayout.sectionSpacing));
             widgets.add(imageWidget);
@@ -254,9 +278,7 @@ class PdfExportServiceImpl implements PdfExportService {
           pw.Expanded(
             child: pw.Text(
               value,
-              style: const pw.TextStyle(
-                fontSize: _PdfLayout.valueFontSize,
-              ),
+              style: const pw.TextStyle(fontSize: _PdfLayout.valueFontSize),
             ),
           ),
         ],
@@ -271,33 +293,32 @@ class PdfExportServiceImpl implements PdfExportService {
       final cells = <pw.Widget>[];
       for (final photo in chunk) {
         final img = _tryBuildImage(
-          photo.filePath,
+          photo.storageKey,
           width: _PdfLayout.thumbnailSize,
           height: _PdfLayout.thumbnailSize,
         );
-        cells.add(img ?? pw.SizedBox(
-          width: _PdfLayout.thumbnailSize,
-          height: _PdfLayout.thumbnailSize,
-        ));
+        cells.add(
+          img ??
+              pw.SizedBox(
+                width: _PdfLayout.thumbnailSize,
+                height: _PdfLayout.thumbnailSize,
+              ),
+        );
       }
-      rows.add(pw.Row(
-        children: cells,
-      ));
+      rows.add(pw.Row(children: cells));
     }
     return pw.Column(children: rows);
   }
 
   pw.Widget? _tryBuildImage(
-    String filePath, {
+    String storageKey, {
     double? width,
     double? height,
   }) {
     try {
-      final file = File(filePath);
-      if (!file.existsSync()) return null;
-      final bytes = file.readAsBytesSync();
-      if (bytes.isEmpty) return null;
-      final image = pw.MemoryImage(Uint8List.fromList(bytes));
+      final bytes = _photoBytes[storageKey];
+      if (bytes == null || bytes.isEmpty) return null;
+      final image = pw.MemoryImage(bytes);
       return pw.Image(image, width: width, height: height);
     } catch (_) {
       return null;
@@ -311,7 +332,7 @@ class PdfExportServiceImpl implements PdfExportService {
   String _pad(int n) => n.toString().padLeft(2, '0');
 
   Future<String> _writeFile(Uint8List bytes) async {
-    final dir = await getApplicationDocumentsDirectory();
+    final dir = Directory(await _media.tempDirectoryPath());
     final now = DateTime.now();
     final timestamp =
         '${now.year}-${_pad(now.month)}-${_pad(now.day)}'

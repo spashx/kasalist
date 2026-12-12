@@ -13,22 +13,11 @@ import '../home/tag_list_provider.dart';
 import 'tag_management_notifier.dart';
 import 'widgets/tag_delete_dialog.dart';
 import 'widgets/tag_edit_dialog.dart';
+import '../common/l10n_extension.dart';
 
 // ---------------------------------------------------------------------------
 // Constants
 // ---------------------------------------------------------------------------
-
-abstract final class _Strings {
-  _Strings._();
-
-  static const String screenTitle = 'Tags';
-  static const String empty = 'No tags yet. Tap + to create one.';
-  static const String errorPrefix = 'Error: ';
-  static const String tooltipCreate = 'Create tag';
-  static const String tooltipEdit = 'Rename tag';
-  static const String tooltipDelete = 'Delete tag';
-  static const String snackbarErrorPrefix = 'Operation failed: ';
-}
 
 // ---------------------------------------------------------------------------
 // Screen
@@ -46,31 +35,25 @@ class TagManagementScreen extends ConsumerWidget {
     final tagsAsync = ref.watch(tagListProvider);
 
     // -- Phase 3 / D-46: listen for mutation errors and show SnackBar.
-    ref.listen<AsyncValue<void>>(
-      tagManagementNotifierProvider,
-      (_, next) {
-        if (next is AsyncError) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text(
-                '${_Strings.snackbarErrorPrefix}${next.error}',
-              ),
-            ),
-          );
-        }
-      },
-    );
+    ref.listen<AsyncValue<void>>(tagManagementNotifierProvider, (_, next) {
+      if (next is AsyncError) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(context.l10n.tagsOperationFailed('${next.error}')),
+          ),
+        );
+      }
+    });
 
     return Scaffold(
-      appBar: AppBar(title: const Text(_Strings.screenTitle)),
+      appBar: AppBar(title: Text(context.l10n.tagsTitle)),
       body: tagsAsync.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (err, _) => Center(
-          child: Text('${_Strings.errorPrefix}$err'),
-        ),
+        error: (err, _) =>
+            Center(child: Text(context.l10n.commonError('$err'))),
         data: (tags) {
           if (tags.isEmpty) {
-            return const Center(child: Text(_Strings.empty));
+            return Center(child: Text(context.l10n.tagsEmpty));
           }
           return ListView.builder(
             itemCount: tags.length,
@@ -79,7 +62,7 @@ class TagManagementScreen extends ConsumerWidget {
         },
       ),
       floatingActionButton: FloatingActionButton(
-        tooltip: _Strings.tooltipCreate,
+        tooltip: context.l10n.tagsCreate,
         onPressed: () => _onCreateTag(context, ref),
         child: const Icon(Icons.add),
       ),
@@ -118,12 +101,12 @@ class _TagTile extends ConsumerWidget {
         children: [
           IconButton(
             icon: const Icon(Icons.edit_outlined),
-            tooltip: _Strings.tooltipEdit,
+            tooltip: context.l10n.tagsRename,
             onPressed: () => _onRenameTag(context, ref),
           ),
           IconButton(
             icon: const Icon(Icons.delete_outline),
-            tooltip: _Strings.tooltipDelete,
+            tooltip: context.l10n.tagsDelete,
             onPressed: () => _onDeleteTag(context, ref),
           ),
         ],
@@ -133,8 +116,9 @@ class _TagTile extends ConsumerWidget {
 
   /// Fetches item count, opens rename dialog, and saves -- D-45 / RQ-TAG-003.
   Future<void> _onRenameTag(BuildContext context, WidgetRef ref) async {
-    final itemCount =
-        await ref.read(tagRepositoryProvider).getItemCountForTag(tag.id);
+    final itemCount = await ref
+        .read(tagRepositoryProvider)
+        .getItemCountForTag(tag.id);
     if (!context.mounted) return;
 
     final newName = await showTagEditDialog(

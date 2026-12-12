@@ -40,51 +40,45 @@ void main() {
     // -----------------------------------------------------------------------
 
     group('toCompanion', () {
-      test(
-        'Given an Item, When toCompanion is called, '
-        'Then the companion contains the correct field values',
-        () {
-          // When
-          final companion = ItemMapper.toCompanion(_fixedItem);
+      test('Given an Item, When toCompanion is called, '
+          'Then the companion contains the correct field values', () {
+        // When
+        final companion = ItemMapper.toCompanion(_fixedItem);
 
-          // Then
-          expect(companion.id.value, 'item-mapper-001');
-          expect(companion.name.value, 'Vintage Camera');
-          expect(companion.category.value, 'Photography');
-          expect(
-            companion.acquisitionDate.value,
-            _acquisitionDate.millisecondsSinceEpoch,
-          );
-          expect(companion.serialNumber.value, 'SN-12345');
-          expect(companion.createdAt.value, _createdAt.millisecondsSinceEpoch);
-          expect(companion.updatedAt.value, _updatedAt.millisecondsSinceEpoch);
-        },
-      );
+        // Then
+        expect(companion.id.value, 'item-mapper-001');
+        expect(companion.name.value, 'Vintage Camera');
+        expect(companion.category.value, 'Photography');
+        expect(
+          companion.acquisitionDate.value,
+          _acquisitionDate.millisecondsSinceEpoch,
+        );
+        expect(companion.serialNumber.value, 'SN-12345');
+        expect(companion.createdAt.value, _createdAt.millisecondsSinceEpoch);
+        expect(companion.updatedAt.value, _updatedAt.millisecondsSinceEpoch);
+      });
 
-      test(
-        'Given an Item with null serialNumber, When toCompanion is called, '
-        'Then serialNumber wraps null in Value',
-        () {
-          // Given
-          final noSerial = Item(
-            id: 'i',
-            name: 'n',
-            category: 'c',
-            acquisitionDate: DateTime.utc(2024),
-            tagIds: const [],
-            customProperties: const {},
-            mediaAttachments: const [],
-            createdAt: DateTime.utc(2024),
-            updatedAt: DateTime.utc(2024),
-          );
+      test('Given an Item with null serialNumber, When toCompanion is called, '
+          'Then serialNumber wraps null in Value', () {
+        // Given
+        final noSerial = Item(
+          id: 'i',
+          name: 'n',
+          category: 'c',
+          acquisitionDate: DateTime.utc(2024),
+          tagIds: const [],
+          customProperties: const {},
+          mediaAttachments: const [],
+          createdAt: DateTime.utc(2024),
+          updatedAt: DateTime.utc(2024),
+        );
 
-          // When
-          final companion = ItemMapper.toCompanion(noSerial);
+        // When
+        final companion = ItemMapper.toCompanion(noSerial);
 
-          // Then
-          expect(companion.serialNumber, const Value<String?>(null));
-        },
-      );
+        // Then
+        expect(companion.serialNumber, const Value<String?>(null));
+      });
     });
 
     // -----------------------------------------------------------------------
@@ -92,48 +86,44 @@ void main() {
     // -----------------------------------------------------------------------
 
     group('fromRow -- round-trip via in-memory DB', () {
-      test(
-        'Given a companion persisted to the DB, When fromRow is called, '
-        'Then the restored Item has identical field values',
-        () async {
-          // Given
-          final db = createTestDatabase();
-          addTearDown(db.close);
+      test('Given a companion persisted to the DB, When fromRow is called, '
+          'Then the restored Item has identical field values', () async {
+        // Given
+        final db = createTestDatabase();
+        addTearDown(db.close);
 
-          final companion = ItemMapper.toCompanion(_fixedItem);
-          await db.into(db.items).insert(companion);
+        final companion = ItemMapper.toCompanion(_fixedItem);
+        await db.into(db.items).insert(companion);
 
-          // When
-          final row =
-              await (db.select(db.items)
-                    ..where((t) => t.id.equals('item-mapper-001')))
-                  .getSingle();
-          final restored = ItemMapper.fromRow(
-            row: row,
-            tagIds: const [],
-            customProperties: const {},
-            mediaAttachments: const [],
-          );
+        // When
+        final row = await (db.select(
+          db.items,
+        )..where((t) => t.id.equals('item-mapper-001'))).getSingle();
+        final restored = ItemMapper.fromRow(
+          row: row,
+          tagIds: const [],
+          customProperties: const {},
+          mediaAttachments: const [],
+        );
 
-          // Then
-          expect(restored.id, _fixedItem.id);
-          expect(restored.name, _fixedItem.name);
-          expect(restored.category, _fixedItem.category);
-          expect(
-            restored.acquisitionDate.millisecondsSinceEpoch,
-            _fixedItem.acquisitionDate.millisecondsSinceEpoch,
-          );
-          expect(restored.serialNumber, _fixedItem.serialNumber);
-          expect(
-            restored.createdAt.millisecondsSinceEpoch,
-            _fixedItem.createdAt.millisecondsSinceEpoch,
-          );
-          expect(
-            restored.updatedAt.millisecondsSinceEpoch,
-            _fixedItem.updatedAt.millisecondsSinceEpoch,
-          );
-        },
-      );
+        // Then
+        expect(restored.id, _fixedItem.id);
+        expect(restored.name, _fixedItem.name);
+        expect(restored.category, _fixedItem.category);
+        expect(
+          restored.acquisitionDate.millisecondsSinceEpoch,
+          _fixedItem.acquisitionDate.millisecondsSinceEpoch,
+        );
+        expect(restored.serialNumber, _fixedItem.serialNumber);
+        expect(
+          restored.createdAt.millisecondsSinceEpoch,
+          _fixedItem.createdAt.millisecondsSinceEpoch,
+        );
+        expect(
+          restored.updatedAt.millisecondsSinceEpoch,
+          _fixedItem.updatedAt.millisecondsSinceEpoch,
+        );
+      });
     });
   });
 }

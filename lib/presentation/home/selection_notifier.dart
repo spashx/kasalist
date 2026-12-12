@@ -13,10 +13,7 @@ part 'selection_notifier.g.dart';
 
 /// Immutable selection state held by [SelectionNotifier] -- D-28.
 class SelectionState {
-  const SelectionState({
-    this.selectedIds = const {},
-    this.isActive = false,
-  });
+  const SelectionState({this.selectedIds = const {}, this.isActive = false});
 
   /// Ids of currently selected items.
   final Set<String> selectedIds;
@@ -52,10 +49,7 @@ class SelectionNotifier extends _$SelectionNotifier {
 
   /// Enters multi-selection mode and selects [itemId] -- RQ-SEL-001 / D-28.
   void enterSelectionMode(String itemId) {
-    state = SelectionState(
-      selectedIds: {itemId},
-      isActive: true,
-    );
+    state = SelectionState(selectedIds: {itemId}, isActive: true);
   }
 
   /// Toggles the selection of [itemId] -- D-28.

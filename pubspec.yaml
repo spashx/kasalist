@@ -16,7 +16,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
-version: 1.0.0+1
+version: 2.0.0+2
 
 environment:
   sdk: ^3.11.3
@@ -49,6 +49,10 @@ dependencies:
   # v0.7.0 is a tombstone package with no native libraries -- do NOT upgrade.
   sqlcipher_flutter_libs: ^0.6.0
 
+  # ISS-003 / D-13: sqlite3 `open.overrideFor` is used directly by
+  # database_factory.dart; version resolved through drift (RQ-DAT-002).
+  sqlite3: any
+
   # D-14: OS keystore abstraction -- Android Keystore + Windows DPAPI (RQ-SEC-001)
   flutter_secure_storage: ^9.2.2
 
@@ -77,6 +81,23 @@ dependencies:
   # D-63: Runtime package metadata -- version, package name (RQ-ABT-001)
   package_info_plus: ^8.3.0
 
+  # D-81: Localization -- French / English UI (RQ-LNG-001 / RQ-LNG-002)
+  flutter_localizations:
+    sdk: flutter
+  intl: any # D-84: version pinned by flutter_localizations (RQ-LNG-002)
+
+  # D-85 / D-86: AES-256-GCM media encryption at rest (RQ-SEC-003) and
+  # PBKDF2 backup key derivation (RQ-BCK-001, D-92)
+  cryptography: ^2.9.0
+  cryptography_flutter: ^2.3.4 # D-86: native AES-GCM on Android (RQ-SEC-003)
+
+  # D-85: photo orientation, downscaling and JPEG re-encoding (RQ-MED-007)
+  image: ">=4.8.0 <4.11.0" # 4.11 needs archive >4.0.9, pinned by the SDK
+
+  # D-71: open a document with the OS default app on Android (RQ-DET-003);
+  # Windows uses explorer.exe through dart:io (no plugin).
+  open_filex: ^5.0.0
+
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -104,6 +125,9 @@ flutter:
   # included with your application, so that you can use the icons in
   # the material Icons class.
   uses-material-design: true
+
+  # D-81: generate AppLocalizations from lib/l10n/*.arb (RQ-LNG-001)
+  generate: true
 
   # To add assets to your application, add an assets section, like this:
   # assets:

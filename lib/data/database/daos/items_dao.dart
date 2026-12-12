@@ -40,9 +40,9 @@ class ItemsDao extends DatabaseAccessor<AppDatabase> with _$ItemsDaoMixin {
 
   /// Returns all custom properties belonging to the item with [itemId].
   Future<List<ItemCustomProperty>> getPropertiesForItem(String itemId) =>
-      (select(itemCustomProperties)
-            ..where((t) => t.itemId.equals(itemId)))
-          .get();
+      (select(
+        itemCustomProperties,
+      )..where((t) => t.itemId.equals(itemId))).get();
 
   /// Replaces all custom properties for [itemId] with [companions].
   ///
@@ -52,9 +52,9 @@ class ItemsDao extends DatabaseAccessor<AppDatabase> with _$ItemsDaoMixin {
     String itemId,
     List<ItemCustomPropertiesCompanion> companions,
   ) async {
-    await (delete(itemCustomProperties)
-          ..where((t) => t.itemId.equals(itemId)))
-        .go();
+    await (delete(
+      itemCustomProperties,
+    )..where((t) => t.itemId.equals(itemId))).go();
     for (final c in companions) {
       await into(itemCustomProperties).insert(c);
     }
@@ -66,9 +66,9 @@ class ItemsDao extends DatabaseAccessor<AppDatabase> with _$ItemsDaoMixin {
 
   /// Returns the list of tag IDs associated with the item with [itemId].
   Future<List<String>> getTagIdsForItem(String itemId) async {
-    final rows = await (select(itemTags)
-          ..where((t) => t.itemId.equals(itemId)))
-        .get();
+    final rows = await (select(
+      itemTags,
+    )..where((t) => t.itemId.equals(itemId))).get();
     return rows.map((r) => r.tagId).toList();
   }
 
@@ -79,9 +79,9 @@ class ItemsDao extends DatabaseAccessor<AppDatabase> with _$ItemsDaoMixin {
   Future<void> replaceTagsForItem(String itemId, List<String> tagIds) async {
     await (delete(itemTags)..where((t) => t.itemId.equals(itemId))).go();
     for (final tagId in tagIds) {
-      await into(itemTags).insert(
-        ItemTagsCompanion.insert(itemId: itemId, tagId: tagId),
-      );
+      await into(
+        itemTags,
+      ).insert(ItemTagsCompanion.insert(itemId: itemId, tagId: tagId));
     }
   }
 }

@@ -70,6 +70,95 @@ class $ItemsTable extends Items with TableInfo<$ItemsTable, ItemRow> {
     type: DriftSqlType.int,
     requiredDuringInsert: true,
   );
+  static const VerificationMeta _brandMeta = const VerificationMeta('brand');
+  @override
+  late final GeneratedColumn<String> brand = GeneratedColumn<String>(
+    'brand',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _modelMeta = const VerificationMeta('model');
+  @override
+  late final GeneratedColumn<String> model = GeneratedColumn<String>(
+    'model',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _purchasePriceCentsMeta =
+      const VerificationMeta('purchasePriceCents');
+  @override
+  late final GeneratedColumn<int> purchasePriceCents = GeneratedColumn<int>(
+    'purchase_price_cents',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _replacementValueCentsMeta =
+      const VerificationMeta('replacementValueCents');
+  @override
+  late final GeneratedColumn<int> replacementValueCents = GeneratedColumn<int>(
+    'replacement_value_cents',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _purchasePlaceMeta = const VerificationMeta(
+    'purchasePlace',
+  );
+  @override
+  late final GeneratedColumn<String> purchasePlace = GeneratedColumn<String>(
+    'purchase_place',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _roomMeta = const VerificationMeta('room');
+  @override
+  late final GeneratedColumn<String> room = GeneratedColumn<String>(
+    'room',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _itemConditionMeta = const VerificationMeta(
+    'itemCondition',
+  );
+  @override
+  late final GeneratedColumn<String> itemCondition = GeneratedColumn<String>(
+    'item_condition',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _warrantyEndDateMeta = const VerificationMeta(
+    'warrantyEndDate',
+  );
+  @override
+  late final GeneratedColumn<int> warrantyEndDate = GeneratedColumn<int>(
+    'warranty_end_date',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _notesMeta = const VerificationMeta('notes');
+  @override
+  late final GeneratedColumn<String> notes = GeneratedColumn<String>(
+    'notes',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _updatedAtMeta = const VerificationMeta(
     'updatedAt',
   );
@@ -89,6 +178,15 @@ class $ItemsTable extends Items with TableInfo<$ItemsTable, ItemRow> {
     acquisitionDate,
     serialNumber,
     createdAt,
+    brand,
+    model,
+    purchasePriceCents,
+    replacementValueCents,
+    purchasePlace,
+    room,
+    itemCondition,
+    warrantyEndDate,
+    notes,
     updatedAt,
   ];
   @override
@@ -152,6 +250,75 @@ class $ItemsTable extends Items with TableInfo<$ItemsTable, ItemRow> {
     } else if (isInserting) {
       context.missing(_createdAtMeta);
     }
+    if (data.containsKey('brand')) {
+      context.handle(
+        _brandMeta,
+        brand.isAcceptableOrUnknown(data['brand']!, _brandMeta),
+      );
+    }
+    if (data.containsKey('model')) {
+      context.handle(
+        _modelMeta,
+        model.isAcceptableOrUnknown(data['model']!, _modelMeta),
+      );
+    }
+    if (data.containsKey('purchase_price_cents')) {
+      context.handle(
+        _purchasePriceCentsMeta,
+        purchasePriceCents.isAcceptableOrUnknown(
+          data['purchase_price_cents']!,
+          _purchasePriceCentsMeta,
+        ),
+      );
+    }
+    if (data.containsKey('replacement_value_cents')) {
+      context.handle(
+        _replacementValueCentsMeta,
+        replacementValueCents.isAcceptableOrUnknown(
+          data['replacement_value_cents']!,
+          _replacementValueCentsMeta,
+        ),
+      );
+    }
+    if (data.containsKey('purchase_place')) {
+      context.handle(
+        _purchasePlaceMeta,
+        purchasePlace.isAcceptableOrUnknown(
+          data['purchase_place']!,
+          _purchasePlaceMeta,
+        ),
+      );
+    }
+    if (data.containsKey('room')) {
+      context.handle(
+        _roomMeta,
+        room.isAcceptableOrUnknown(data['room']!, _roomMeta),
+      );
+    }
+    if (data.containsKey('item_condition')) {
+      context.handle(
+        _itemConditionMeta,
+        itemCondition.isAcceptableOrUnknown(
+          data['item_condition']!,
+          _itemConditionMeta,
+        ),
+      );
+    }
+    if (data.containsKey('warranty_end_date')) {
+      context.handle(
+        _warrantyEndDateMeta,
+        warrantyEndDate.isAcceptableOrUnknown(
+          data['warranty_end_date']!,
+          _warrantyEndDateMeta,
+        ),
+      );
+    }
+    if (data.containsKey('notes')) {
+      context.handle(
+        _notesMeta,
+        notes.isAcceptableOrUnknown(data['notes']!, _notesMeta),
+      );
+    }
     if (data.containsKey('updated_at')) {
       context.handle(
         _updatedAtMeta,
@@ -193,6 +360,42 @@ class $ItemsTable extends Items with TableInfo<$ItemsTable, ItemRow> {
         DriftSqlType.int,
         data['${effectivePrefix}created_at'],
       )!,
+      brand: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}brand'],
+      ),
+      model: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}model'],
+      ),
+      purchasePriceCents: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}purchase_price_cents'],
+      ),
+      replacementValueCents: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}replacement_value_cents'],
+      ),
+      purchasePlace: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}purchase_place'],
+      ),
+      room: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}room'],
+      ),
+      itemCondition: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}item_condition'],
+      ),
+      warrantyEndDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}warranty_end_date'],
+      ),
+      notes: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}notes'],
+      ),
       updatedAt: attachedDatabase.typeMapping.read(
         DriftSqlType.int,
         data['${effectivePrefix}updated_at'],
@@ -219,6 +422,23 @@ class ItemRow extends DataClass implements Insertable<ItemRow> {
 
   /// Milliseconds since epoch (UTC).
   final int createdAt;
+  final String? brand;
+  final String? model;
+
+  /// Purchase price in minor units (RQ-OBJ-019 / D-66).
+  final int? purchasePriceCents;
+
+  /// Replacement value in minor units (RQ-OBJ-019 / D-66).
+  final int? replacementValueCents;
+  final String? purchasePlace;
+  final String? room;
+
+  /// ItemCondition.name (D-80).
+  final String? itemCondition;
+
+  /// Milliseconds since epoch (UTC) -- RQ-OBJ-020.
+  final int? warrantyEndDate;
+  final String? notes;
 
   /// Milliseconds since epoch (UTC).
   final int updatedAt;
@@ -229,6 +449,15 @@ class ItemRow extends DataClass implements Insertable<ItemRow> {
     required this.acquisitionDate,
     this.serialNumber,
     required this.createdAt,
+    this.brand,
+    this.model,
+    this.purchasePriceCents,
+    this.replacementValueCents,
+    this.purchasePlace,
+    this.room,
+    this.itemCondition,
+    this.warrantyEndDate,
+    this.notes,
     required this.updatedAt,
   });
   @override
@@ -242,6 +471,33 @@ class ItemRow extends DataClass implements Insertable<ItemRow> {
       map['serial_number'] = Variable<String>(serialNumber);
     }
     map['created_at'] = Variable<int>(createdAt);
+    if (!nullToAbsent || brand != null) {
+      map['brand'] = Variable<String>(brand);
+    }
+    if (!nullToAbsent || model != null) {
+      map['model'] = Variable<String>(model);
+    }
+    if (!nullToAbsent || purchasePriceCents != null) {
+      map['purchase_price_cents'] = Variable<int>(purchasePriceCents);
+    }
+    if (!nullToAbsent || replacementValueCents != null) {
+      map['replacement_value_cents'] = Variable<int>(replacementValueCents);
+    }
+    if (!nullToAbsent || purchasePlace != null) {
+      map['purchase_place'] = Variable<String>(purchasePlace);
+    }
+    if (!nullToAbsent || room != null) {
+      map['room'] = Variable<String>(room);
+    }
+    if (!nullToAbsent || itemCondition != null) {
+      map['item_condition'] = Variable<String>(itemCondition);
+    }
+    if (!nullToAbsent || warrantyEndDate != null) {
+      map['warranty_end_date'] = Variable<int>(warrantyEndDate);
+    }
+    if (!nullToAbsent || notes != null) {
+      map['notes'] = Variable<String>(notes);
+    }
     map['updated_at'] = Variable<int>(updatedAt);
     return map;
   }
@@ -256,6 +512,31 @@ class ItemRow extends DataClass implements Insertable<ItemRow> {
           ? const Value.absent()
           : Value(serialNumber),
       createdAt: Value(createdAt),
+      brand: brand == null && nullToAbsent
+          ? const Value.absent()
+          : Value(brand),
+      model: model == null && nullToAbsent
+          ? const Value.absent()
+          : Value(model),
+      purchasePriceCents: purchasePriceCents == null && nullToAbsent
+          ? const Value.absent()
+          : Value(purchasePriceCents),
+      replacementValueCents: replacementValueCents == null && nullToAbsent
+          ? const Value.absent()
+          : Value(replacementValueCents),
+      purchasePlace: purchasePlace == null && nullToAbsent
+          ? const Value.absent()
+          : Value(purchasePlace),
+      room: room == null && nullToAbsent ? const Value.absent() : Value(room),
+      itemCondition: itemCondition == null && nullToAbsent
+          ? const Value.absent()
+          : Value(itemCondition),
+      warrantyEndDate: warrantyEndDate == null && nullToAbsent
+          ? const Value.absent()
+          : Value(warrantyEndDate),
+      notes: notes == null && nullToAbsent
+          ? const Value.absent()
+          : Value(notes),
       updatedAt: Value(updatedAt),
     );
   }
@@ -272,6 +553,17 @@ class ItemRow extends DataClass implements Insertable<ItemRow> {
       acquisitionDate: serializer.fromJson<int>(json['acquisitionDate']),
       serialNumber: serializer.fromJson<String?>(json['serialNumber']),
       createdAt: serializer.fromJson<int>(json['createdAt']),
+      brand: serializer.fromJson<String?>(json['brand']),
+      model: serializer.fromJson<String?>(json['model']),
+      purchasePriceCents: serializer.fromJson<int?>(json['purchasePriceCents']),
+      replacementValueCents: serializer.fromJson<int?>(
+        json['replacementValueCents'],
+      ),
+      purchasePlace: serializer.fromJson<String?>(json['purchasePlace']),
+      room: serializer.fromJson<String?>(json['room']),
+      itemCondition: serializer.fromJson<String?>(json['itemCondition']),
+      warrantyEndDate: serializer.fromJson<int?>(json['warrantyEndDate']),
+      notes: serializer.fromJson<String?>(json['notes']),
       updatedAt: serializer.fromJson<int>(json['updatedAt']),
     );
   }
@@ -285,6 +577,15 @@ class ItemRow extends DataClass implements Insertable<ItemRow> {
       'acquisitionDate': serializer.toJson<int>(acquisitionDate),
       'serialNumber': serializer.toJson<String?>(serialNumber),
       'createdAt': serializer.toJson<int>(createdAt),
+      'brand': serializer.toJson<String?>(brand),
+      'model': serializer.toJson<String?>(model),
+      'purchasePriceCents': serializer.toJson<int?>(purchasePriceCents),
+      'replacementValueCents': serializer.toJson<int?>(replacementValueCents),
+      'purchasePlace': serializer.toJson<String?>(purchasePlace),
+      'room': serializer.toJson<String?>(room),
+      'itemCondition': serializer.toJson<String?>(itemCondition),
+      'warrantyEndDate': serializer.toJson<int?>(warrantyEndDate),
+      'notes': serializer.toJson<String?>(notes),
       'updatedAt': serializer.toJson<int>(updatedAt),
     };
   }
@@ -296,6 +597,15 @@ class ItemRow extends DataClass implements Insertable<ItemRow> {
     int? acquisitionDate,
     Value<String?> serialNumber = const Value.absent(),
     int? createdAt,
+    Value<String?> brand = const Value.absent(),
+    Value<String?> model = const Value.absent(),
+    Value<int?> purchasePriceCents = const Value.absent(),
+    Value<int?> replacementValueCents = const Value.absent(),
+    Value<String?> purchasePlace = const Value.absent(),
+    Value<String?> room = const Value.absent(),
+    Value<String?> itemCondition = const Value.absent(),
+    Value<int?> warrantyEndDate = const Value.absent(),
+    Value<String?> notes = const Value.absent(),
     int? updatedAt,
   }) => ItemRow(
     id: id ?? this.id,
@@ -304,6 +614,25 @@ class ItemRow extends DataClass implements Insertable<ItemRow> {
     acquisitionDate: acquisitionDate ?? this.acquisitionDate,
     serialNumber: serialNumber.present ? serialNumber.value : this.serialNumber,
     createdAt: createdAt ?? this.createdAt,
+    brand: brand.present ? brand.value : this.brand,
+    model: model.present ? model.value : this.model,
+    purchasePriceCents: purchasePriceCents.present
+        ? purchasePriceCents.value
+        : this.purchasePriceCents,
+    replacementValueCents: replacementValueCents.present
+        ? replacementValueCents.value
+        : this.replacementValueCents,
+    purchasePlace: purchasePlace.present
+        ? purchasePlace.value
+        : this.purchasePlace,
+    room: room.present ? room.value : this.room,
+    itemCondition: itemCondition.present
+        ? itemCondition.value
+        : this.itemCondition,
+    warrantyEndDate: warrantyEndDate.present
+        ? warrantyEndDate.value
+        : this.warrantyEndDate,
+    notes: notes.present ? notes.value : this.notes,
     updatedAt: updatedAt ?? this.updatedAt,
   );
   ItemRow copyWithCompanion(ItemsCompanion data) {
@@ -318,6 +647,25 @@ class ItemRow extends DataClass implements Insertable<ItemRow> {
           ? data.serialNumber.value
           : this.serialNumber,
       createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      brand: data.brand.present ? data.brand.value : this.brand,
+      model: data.model.present ? data.model.value : this.model,
+      purchasePriceCents: data.purchasePriceCents.present
+          ? data.purchasePriceCents.value
+          : this.purchasePriceCents,
+      replacementValueCents: data.replacementValueCents.present
+          ? data.replacementValueCents.value
+          : this.replacementValueCents,
+      purchasePlace: data.purchasePlace.present
+          ? data.purchasePlace.value
+          : this.purchasePlace,
+      room: data.room.present ? data.room.value : this.room,
+      itemCondition: data.itemCondition.present
+          ? data.itemCondition.value
+          : this.itemCondition,
+      warrantyEndDate: data.warrantyEndDate.present
+          ? data.warrantyEndDate.value
+          : this.warrantyEndDate,
+      notes: data.notes.present ? data.notes.value : this.notes,
       updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
     );
   }
@@ -331,6 +679,15 @@ class ItemRow extends DataClass implements Insertable<ItemRow> {
           ..write('acquisitionDate: $acquisitionDate, ')
           ..write('serialNumber: $serialNumber, ')
           ..write('createdAt: $createdAt, ')
+          ..write('brand: $brand, ')
+          ..write('model: $model, ')
+          ..write('purchasePriceCents: $purchasePriceCents, ')
+          ..write('replacementValueCents: $replacementValueCents, ')
+          ..write('purchasePlace: $purchasePlace, ')
+          ..write('room: $room, ')
+          ..write('itemCondition: $itemCondition, ')
+          ..write('warrantyEndDate: $warrantyEndDate, ')
+          ..write('notes: $notes, ')
           ..write('updatedAt: $updatedAt')
           ..write(')'))
         .toString();
@@ -344,6 +701,15 @@ class ItemRow extends DataClass implements Insertable<ItemRow> {
     acquisitionDate,
     serialNumber,
     createdAt,
+    brand,
+    model,
+    purchasePriceCents,
+    replacementValueCents,
+    purchasePlace,
+    room,
+    itemCondition,
+    warrantyEndDate,
+    notes,
     updatedAt,
   );
   @override
@@ -356,6 +722,15 @@ class ItemRow extends DataClass implements Insertable<ItemRow> {
           other.acquisitionDate == this.acquisitionDate &&
           other.serialNumber == this.serialNumber &&
           other.createdAt == this.createdAt &&
+          other.brand == this.brand &&
+          other.model == this.model &&
+          other.purchasePriceCents == this.purchasePriceCents &&
+          other.replacementValueCents == this.replacementValueCents &&
+          other.purchasePlace == this.purchasePlace &&
+          other.room == this.room &&
+          other.itemCondition == this.itemCondition &&
+          other.warrantyEndDate == this.warrantyEndDate &&
+          other.notes == this.notes &&
           other.updatedAt == this.updatedAt);
 }
 
@@ -366,6 +741,15 @@ class ItemsCompanion extends UpdateCompanion<ItemRow> {
   final Value<int> acquisitionDate;
   final Value<String?> serialNumber;
   final Value<int> createdAt;
+  final Value<String?> brand;
+  final Value<String?> model;
+  final Value<int?> purchasePriceCents;
+  final Value<int?> replacementValueCents;
+  final Value<String?> purchasePlace;
+  final Value<String?> room;
+  final Value<String?> itemCondition;
+  final Value<int?> warrantyEndDate;
+  final Value<String?> notes;
   final Value<int> updatedAt;
   final Value<int> rowid;
   const ItemsCompanion({
@@ -375,6 +759,15 @@ class ItemsCompanion extends UpdateCompanion<ItemRow> {
     this.acquisitionDate = const Value.absent(),
     this.serialNumber = const Value.absent(),
     this.createdAt = const Value.absent(),
+    this.brand = const Value.absent(),
+    this.model = const Value.absent(),
+    this.purchasePriceCents = const Value.absent(),
+    this.replacementValueCents = const Value.absent(),
+    this.purchasePlace = const Value.absent(),
+    this.room = const Value.absent(),
+    this.itemCondition = const Value.absent(),
+    this.warrantyEndDate = const Value.absent(),
+    this.notes = const Value.absent(),
     this.updatedAt = const Value.absent(),
     this.rowid = const Value.absent(),
   });
@@ -385,6 +778,15 @@ class ItemsCompanion extends UpdateCompanion<ItemRow> {
     required int acquisitionDate,
     this.serialNumber = const Value.absent(),
     required int createdAt,
+    this.brand = const Value.absent(),
+    this.model = const Value.absent(),
+    this.purchasePriceCents = const Value.absent(),
+    this.replacementValueCents = const Value.absent(),
+    this.purchasePlace = const Value.absent(),
+    this.room = const Value.absent(),
+    this.itemCondition = const Value.absent(),
+    this.warrantyEndDate = const Value.absent(),
+    this.notes = const Value.absent(),
     required int updatedAt,
     this.rowid = const Value.absent(),
   }) : id = Value(id),
@@ -400,6 +802,15 @@ class ItemsCompanion extends UpdateCompanion<ItemRow> {
     Expression<int>? acquisitionDate,
     Expression<String>? serialNumber,
     Expression<int>? createdAt,
+    Expression<String>? brand,
+    Expression<String>? model,
+    Expression<int>? purchasePriceCents,
+    Expression<int>? replacementValueCents,
+    Expression<String>? purchasePlace,
+    Expression<String>? room,
+    Expression<String>? itemCondition,
+    Expression<int>? warrantyEndDate,
+    Expression<String>? notes,
     Expression<int>? updatedAt,
     Expression<int>? rowid,
   }) {
@@ -410,6 +821,17 @@ class ItemsCompanion extends UpdateCompanion<ItemRow> {
       if (acquisitionDate != null) 'acquisition_date': acquisitionDate,
       if (serialNumber != null) 'serial_number': serialNumber,
       if (createdAt != null) 'created_at': createdAt,
+      if (brand != null) 'brand': brand,
+      if (model != null) 'model': model,
+      if (purchasePriceCents != null)
+        'purchase_price_cents': purchasePriceCents,
+      if (replacementValueCents != null)
+        'replacement_value_cents': replacementValueCents,
+      if (purchasePlace != null) 'purchase_place': purchasePlace,
+      if (room != null) 'room': room,
+      if (itemCondition != null) 'item_condition': itemCondition,
+      if (warrantyEndDate != null) 'warranty_end_date': warrantyEndDate,
+      if (notes != null) 'notes': notes,
       if (updatedAt != null) 'updated_at': updatedAt,
       if (rowid != null) 'rowid': rowid,
     });
@@ -422,6 +844,15 @@ class ItemsCompanion extends UpdateCompanion<ItemRow> {
     Value<int>? acquisitionDate,
     Value<String?>? serialNumber,
     Value<int>? createdAt,
+    Value<String?>? brand,
+    Value<String?>? model,
+    Value<int?>? purchasePriceCents,
+    Value<int?>? replacementValueCents,
+    Value<String?>? purchasePlace,
+    Value<String?>? room,
+    Value<String?>? itemCondition,
+    Value<int?>? warrantyEndDate,
+    Value<String?>? notes,
     Value<int>? updatedAt,
     Value<int>? rowid,
   }) {
@@ -432,6 +863,16 @@ class ItemsCompanion extends UpdateCompanion<ItemRow> {
       acquisitionDate: acquisitionDate ?? this.acquisitionDate,
       serialNumber: serialNumber ?? this.serialNumber,
       createdAt: createdAt ?? this.createdAt,
+      brand: brand ?? this.brand,
+      model: model ?? this.model,
+      purchasePriceCents: purchasePriceCents ?? this.purchasePriceCents,
+      replacementValueCents:
+          replacementValueCents ?? this.replacementValueCents,
+      purchasePlace: purchasePlace ?? this.purchasePlace,
+      room: room ?? this.room,
+      itemCondition: itemCondition ?? this.itemCondition,
+      warrantyEndDate: warrantyEndDate ?? this.warrantyEndDate,
+      notes: notes ?? this.notes,
       updatedAt: updatedAt ?? this.updatedAt,
       rowid: rowid ?? this.rowid,
     );
@@ -458,6 +899,35 @@ class ItemsCompanion extends UpdateCompanion<ItemRow> {
     if (createdAt.present) {
       map['created_at'] = Variable<int>(createdAt.value);
     }
+    if (brand.present) {
+      map['brand'] = Variable<String>(brand.value);
+    }
+    if (model.present) {
+      map['model'] = Variable<String>(model.value);
+    }
+    if (purchasePriceCents.present) {
+      map['purchase_price_cents'] = Variable<int>(purchasePriceCents.value);
+    }
+    if (replacementValueCents.present) {
+      map['replacement_value_cents'] = Variable<int>(
+        replacementValueCents.value,
+      );
+    }
+    if (purchasePlace.present) {
+      map['purchase_place'] = Variable<String>(purchasePlace.value);
+    }
+    if (room.present) {
+      map['room'] = Variable<String>(room.value);
+    }
+    if (itemCondition.present) {
+      map['item_condition'] = Variable<String>(itemCondition.value);
+    }
+    if (warrantyEndDate.present) {
+      map['warranty_end_date'] = Variable<int>(warrantyEndDate.value);
+    }
+    if (notes.present) {
+      map['notes'] = Variable<String>(notes.value);
+    }
     if (updatedAt.present) {
       map['updated_at'] = Variable<int>(updatedAt.value);
     }
@@ -476,6 +946,15 @@ class ItemsCompanion extends UpdateCompanion<ItemRow> {
           ..write('acquisitionDate: $acquisitionDate, ')
           ..write('serialNumber: $serialNumber, ')
           ..write('createdAt: $createdAt, ')
+          ..write('brand: $brand, ')
+          ..write('model: $model, ')
+          ..write('purchasePriceCents: $purchasePriceCents, ')
+          ..write('replacementValueCents: $replacementValueCents, ')
+          ..write('purchasePlace: $purchasePlace, ')
+          ..write('room: $room, ')
+          ..write('itemCondition: $itemCondition, ')
+          ..write('warrantyEndDate: $warrantyEndDate, ')
+          ..write('notes: $notes, ')
           ..write('updatedAt: $updatedAt, ')
           ..write('rowid: $rowid')
           ..write(')'))
@@ -1295,6 +1774,29 @@ class $MediaAttachmentsTable extends MediaAttachments
     type: DriftSqlType.int,
     requiredDuringInsert: true,
   );
+  static const VerificationMeta _documentTypeMeta = const VerificationMeta(
+    'documentType',
+  );
+  @override
+  late final GeneratedColumn<String> documentType = GeneratedColumn<String>(
+    'document_type',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _sortOrderMeta = const VerificationMeta(
+    'sortOrder',
+  );
+  @override
+  late final GeneratedColumn<int> sortOrder = GeneratedColumn<int>(
+    'sort_order',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -1304,6 +1806,8 @@ class $MediaAttachmentsTable extends MediaAttachments
     filePath,
     isMainPhoto,
     createdAt,
+    documentType,
+    sortOrder,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -1371,6 +1875,21 @@ class $MediaAttachmentsTable extends MediaAttachments
     } else if (isInserting) {
       context.missing(_createdAtMeta);
     }
+    if (data.containsKey('document_type')) {
+      context.handle(
+        _documentTypeMeta,
+        documentType.isAcceptableOrUnknown(
+          data['document_type']!,
+          _documentTypeMeta,
+        ),
+      );
+    }
+    if (data.containsKey('sort_order')) {
+      context.handle(
+        _sortOrderMeta,
+        sortOrder.isAcceptableOrUnknown(data['sort_order']!, _sortOrderMeta),
+      );
+    }
     return context;
   }
 
@@ -1408,6 +1927,14 @@ class $MediaAttachmentsTable extends MediaAttachments
         DriftSqlType.int,
         data['${effectivePrefix}created_at'],
       )!,
+      documentType: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}document_type'],
+      ),
+      sortOrder: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}sort_order'],
+      )!,
     );
   }
 
@@ -1425,6 +1952,9 @@ class MediaAttachmentRow extends DataClass
   /// 'photo' or 'document' -- matches MediaType.name (RQ-MED-001 / RQ-MED-003).
   final String type;
   final String fileName;
+
+  /// Storage key relative to the media root since schema v2 (D-77); absolute
+  /// path in v1 databases until the legacy migration (D-78) rewrites it.
   final String filePath;
 
   /// True only for the mandatory primary photo (RQ-OBJ-001).
@@ -1432,6 +1962,12 @@ class MediaAttachmentRow extends DataClass
 
   /// Milliseconds since epoch (UTC).
   final int createdAt;
+
+  /// DocumentType.name for documents, null for photos (RQ-MED-010 / D-76).
+  final String? documentType;
+
+  /// Display order in the gallery (D-76).
+  final int sortOrder;
   const MediaAttachmentRow({
     required this.id,
     required this.itemId,
@@ -1440,6 +1976,8 @@ class MediaAttachmentRow extends DataClass
     required this.filePath,
     required this.isMainPhoto,
     required this.createdAt,
+    this.documentType,
+    required this.sortOrder,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -1451,6 +1989,10 @@ class MediaAttachmentRow extends DataClass
     map['file_path'] = Variable<String>(filePath);
     map['is_main_photo'] = Variable<bool>(isMainPhoto);
     map['created_at'] = Variable<int>(createdAt);
+    if (!nullToAbsent || documentType != null) {
+      map['document_type'] = Variable<String>(documentType);
+    }
+    map['sort_order'] = Variable<int>(sortOrder);
     return map;
   }
 
@@ -1463,6 +2005,10 @@ class MediaAttachmentRow extends DataClass
       filePath: Value(filePath),
       isMainPhoto: Value(isMainPhoto),
       createdAt: Value(createdAt),
+      documentType: documentType == null && nullToAbsent
+          ? const Value.absent()
+          : Value(documentType),
+      sortOrder: Value(sortOrder),
     );
   }
 
@@ -1479,6 +2025,8 @@ class MediaAttachmentRow extends DataClass
       filePath: serializer.fromJson<String>(json['filePath']),
       isMainPhoto: serializer.fromJson<bool>(json['isMainPhoto']),
       createdAt: serializer.fromJson<int>(json['createdAt']),
+      documentType: serializer.fromJson<String?>(json['documentType']),
+      sortOrder: serializer.fromJson<int>(json['sortOrder']),
     );
   }
   @override
@@ -1492,6 +2040,8 @@ class MediaAttachmentRow extends DataClass
       'filePath': serializer.toJson<String>(filePath),
       'isMainPhoto': serializer.toJson<bool>(isMainPhoto),
       'createdAt': serializer.toJson<int>(createdAt),
+      'documentType': serializer.toJson<String?>(documentType),
+      'sortOrder': serializer.toJson<int>(sortOrder),
     };
   }
 
@@ -1503,6 +2053,8 @@ class MediaAttachmentRow extends DataClass
     String? filePath,
     bool? isMainPhoto,
     int? createdAt,
+    Value<String?> documentType = const Value.absent(),
+    int? sortOrder,
   }) => MediaAttachmentRow(
     id: id ?? this.id,
     itemId: itemId ?? this.itemId,
@@ -1511,6 +2063,8 @@ class MediaAttachmentRow extends DataClass
     filePath: filePath ?? this.filePath,
     isMainPhoto: isMainPhoto ?? this.isMainPhoto,
     createdAt: createdAt ?? this.createdAt,
+    documentType: documentType.present ? documentType.value : this.documentType,
+    sortOrder: sortOrder ?? this.sortOrder,
   );
   MediaAttachmentRow copyWithCompanion(MediaAttachmentsCompanion data) {
     return MediaAttachmentRow(
@@ -1523,6 +2077,10 @@ class MediaAttachmentRow extends DataClass
           ? data.isMainPhoto.value
           : this.isMainPhoto,
       createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      documentType: data.documentType.present
+          ? data.documentType.value
+          : this.documentType,
+      sortOrder: data.sortOrder.present ? data.sortOrder.value : this.sortOrder,
     );
   }
 
@@ -1535,14 +2093,25 @@ class MediaAttachmentRow extends DataClass
           ..write('fileName: $fileName, ')
           ..write('filePath: $filePath, ')
           ..write('isMainPhoto: $isMainPhoto, ')
-          ..write('createdAt: $createdAt')
+          ..write('createdAt: $createdAt, ')
+          ..write('documentType: $documentType, ')
+          ..write('sortOrder: $sortOrder')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode =>
-      Object.hash(id, itemId, type, fileName, filePath, isMainPhoto, createdAt);
+  int get hashCode => Object.hash(
+    id,
+    itemId,
+    type,
+    fileName,
+    filePath,
+    isMainPhoto,
+    createdAt,
+    documentType,
+    sortOrder,
+  );
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -1553,7 +2122,9 @@ class MediaAttachmentRow extends DataClass
           other.fileName == this.fileName &&
           other.filePath == this.filePath &&
           other.isMainPhoto == this.isMainPhoto &&
-          other.createdAt == this.createdAt);
+          other.createdAt == this.createdAt &&
+          other.documentType == this.documentType &&
+          other.sortOrder == this.sortOrder);
 }
 
 class MediaAttachmentsCompanion extends UpdateCompanion<MediaAttachmentRow> {
@@ -1564,6 +2135,8 @@ class MediaAttachmentsCompanion extends UpdateCompanion<MediaAttachmentRow> {
   final Value<String> filePath;
   final Value<bool> isMainPhoto;
   final Value<int> createdAt;
+  final Value<String?> documentType;
+  final Value<int> sortOrder;
   final Value<int> rowid;
   const MediaAttachmentsCompanion({
     this.id = const Value.absent(),
@@ -1573,6 +2146,8 @@ class MediaAttachmentsCompanion extends UpdateCompanion<MediaAttachmentRow> {
     this.filePath = const Value.absent(),
     this.isMainPhoto = const Value.absent(),
     this.createdAt = const Value.absent(),
+    this.documentType = const Value.absent(),
+    this.sortOrder = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   MediaAttachmentsCompanion.insert({
@@ -1583,6 +2158,8 @@ class MediaAttachmentsCompanion extends UpdateCompanion<MediaAttachmentRow> {
     required String filePath,
     this.isMainPhoto = const Value.absent(),
     required int createdAt,
+    this.documentType = const Value.absent(),
+    this.sortOrder = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
        itemId = Value(itemId),
@@ -1598,6 +2175,8 @@ class MediaAttachmentsCompanion extends UpdateCompanion<MediaAttachmentRow> {
     Expression<String>? filePath,
     Expression<bool>? isMainPhoto,
     Expression<int>? createdAt,
+    Expression<String>? documentType,
+    Expression<int>? sortOrder,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -1608,6 +2187,8 @@ class MediaAttachmentsCompanion extends UpdateCompanion<MediaAttachmentRow> {
       if (filePath != null) 'file_path': filePath,
       if (isMainPhoto != null) 'is_main_photo': isMainPhoto,
       if (createdAt != null) 'created_at': createdAt,
+      if (documentType != null) 'document_type': documentType,
+      if (sortOrder != null) 'sort_order': sortOrder,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -1620,6 +2201,8 @@ class MediaAttachmentsCompanion extends UpdateCompanion<MediaAttachmentRow> {
     Value<String>? filePath,
     Value<bool>? isMainPhoto,
     Value<int>? createdAt,
+    Value<String?>? documentType,
+    Value<int>? sortOrder,
     Value<int>? rowid,
   }) {
     return MediaAttachmentsCompanion(
@@ -1630,6 +2213,8 @@ class MediaAttachmentsCompanion extends UpdateCompanion<MediaAttachmentRow> {
       filePath: filePath ?? this.filePath,
       isMainPhoto: isMainPhoto ?? this.isMainPhoto,
       createdAt: createdAt ?? this.createdAt,
+      documentType: documentType ?? this.documentType,
+      sortOrder: sortOrder ?? this.sortOrder,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -1658,6 +2243,12 @@ class MediaAttachmentsCompanion extends UpdateCompanion<MediaAttachmentRow> {
     if (createdAt.present) {
       map['created_at'] = Variable<int>(createdAt.value);
     }
+    if (documentType.present) {
+      map['document_type'] = Variable<String>(documentType.value);
+    }
+    if (sortOrder.present) {
+      map['sort_order'] = Variable<int>(sortOrder.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -1674,6 +2265,216 @@ class MediaAttachmentsCompanion extends UpdateCompanion<MediaAttachmentRow> {
           ..write('filePath: $filePath, ')
           ..write('isMainPhoto: $isMainPhoto, ')
           ..write('createdAt: $createdAt, ')
+          ..write('documentType: $documentType, ')
+          ..write('sortOrder: $sortOrder, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $AppSettingsEntriesTable extends AppSettingsEntries
+    with TableInfo<$AppSettingsEntriesTable, AppSettingRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $AppSettingsEntriesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _keyMeta = const VerificationMeta('key');
+  @override
+  late final GeneratedColumn<String> key = GeneratedColumn<String>(
+    'key',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _valueMeta = const VerificationMeta('value');
+  @override
+  late final GeneratedColumn<String> value = GeneratedColumn<String>(
+    'value',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [key, value];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'app_settings';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<AppSettingRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('key')) {
+      context.handle(
+        _keyMeta,
+        key.isAcceptableOrUnknown(data['key']!, _keyMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_keyMeta);
+    }
+    if (data.containsKey('value')) {
+      context.handle(
+        _valueMeta,
+        value.isAcceptableOrUnknown(data['value']!, _valueMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_valueMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {key};
+  @override
+  AppSettingRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return AppSettingRow(
+      key: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}key'],
+      )!,
+      value: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}value'],
+      )!,
+    );
+  }
+
+  @override
+  $AppSettingsEntriesTable createAlias(String alias) {
+    return $AppSettingsEntriesTable(attachedDatabase, alias);
+  }
+}
+
+class AppSettingRow extends DataClass implements Insertable<AppSettingRow> {
+  final String key;
+  final String value;
+  const AppSettingRow({required this.key, required this.value});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['key'] = Variable<String>(key);
+    map['value'] = Variable<String>(value);
+    return map;
+  }
+
+  AppSettingsEntriesCompanion toCompanion(bool nullToAbsent) {
+    return AppSettingsEntriesCompanion(key: Value(key), value: Value(value));
+  }
+
+  factory AppSettingRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return AppSettingRow(
+      key: serializer.fromJson<String>(json['key']),
+      value: serializer.fromJson<String>(json['value']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'key': serializer.toJson<String>(key),
+      'value': serializer.toJson<String>(value),
+    };
+  }
+
+  AppSettingRow copyWith({String? key, String? value}) =>
+      AppSettingRow(key: key ?? this.key, value: value ?? this.value);
+  AppSettingRow copyWithCompanion(AppSettingsEntriesCompanion data) {
+    return AppSettingRow(
+      key: data.key.present ? data.key.value : this.key,
+      value: data.value.present ? data.value.value : this.value,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AppSettingRow(')
+          ..write('key: $key, ')
+          ..write('value: $value')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(key, value);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is AppSettingRow &&
+          other.key == this.key &&
+          other.value == this.value);
+}
+
+class AppSettingsEntriesCompanion extends UpdateCompanion<AppSettingRow> {
+  final Value<String> key;
+  final Value<String> value;
+  final Value<int> rowid;
+  const AppSettingsEntriesCompanion({
+    this.key = const Value.absent(),
+    this.value = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  AppSettingsEntriesCompanion.insert({
+    required String key,
+    required String value,
+    this.rowid = const Value.absent(),
+  }) : key = Value(key),
+       value = Value(value);
+  static Insertable<AppSettingRow> custom({
+    Expression<String>? key,
+    Expression<String>? value,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (key != null) 'key': key,
+      if (value != null) 'value': value,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  AppSettingsEntriesCompanion copyWith({
+    Value<String>? key,
+    Value<String>? value,
+    Value<int>? rowid,
+  }) {
+    return AppSettingsEntriesCompanion(
+      key: key ?? this.key,
+      value: value ?? this.value,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (key.present) {
+      map['key'] = Variable<String>(key.value);
+    }
+    if (value.present) {
+      map['value'] = Variable<String>(value.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AppSettingsEntriesCompanion(')
+          ..write('key: $key, ')
+          ..write('value: $value, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -1691,9 +2492,12 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $MediaAttachmentsTable mediaAttachments = $MediaAttachmentsTable(
     this,
   );
+  late final $AppSettingsEntriesTable appSettingsEntries =
+      $AppSettingsEntriesTable(this);
   late final ItemsDao itemsDao = ItemsDao(this as AppDatabase);
   late final TagsDao tagsDao = TagsDao(this as AppDatabase);
   late final MediaDao mediaDao = MediaDao(this as AppDatabase);
+  late final SettingsDao settingsDao = SettingsDao(this as AppDatabase);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -1704,6 +2508,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     itemTags,
     itemCustomProperties,
     mediaAttachments,
+    appSettingsEntries,
   ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
@@ -1746,6 +2551,15 @@ typedef $$ItemsTableCreateCompanionBuilder =
       required int acquisitionDate,
       Value<String?> serialNumber,
       required int createdAt,
+      Value<String?> brand,
+      Value<String?> model,
+      Value<int?> purchasePriceCents,
+      Value<int?> replacementValueCents,
+      Value<String?> purchasePlace,
+      Value<String?> room,
+      Value<String?> itemCondition,
+      Value<int?> warrantyEndDate,
+      Value<String?> notes,
       required int updatedAt,
       Value<int> rowid,
     });
@@ -1757,6 +2571,15 @@ typedef $$ItemsTableUpdateCompanionBuilder =
       Value<int> acquisitionDate,
       Value<String?> serialNumber,
       Value<int> createdAt,
+      Value<String?> brand,
+      Value<String?> model,
+      Value<int?> purchasePriceCents,
+      Value<int?> replacementValueCents,
+      Value<String?> purchasePlace,
+      Value<String?> room,
+      Value<String?> itemCondition,
+      Value<int?> warrantyEndDate,
+      Value<String?> notes,
       Value<int> updatedAt,
       Value<int> rowid,
     });
@@ -1868,6 +2691,51 @@ class $$ItemsTableFilterComposer extends Composer<_$AppDatabase, $ItemsTable> {
 
   ColumnFilters<int> get createdAt => $composableBuilder(
     column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get brand => $composableBuilder(
+    column: $table.brand,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get model => $composableBuilder(
+    column: $table.model,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get purchasePriceCents => $composableBuilder(
+    column: $table.purchasePriceCents,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get replacementValueCents => $composableBuilder(
+    column: $table.replacementValueCents,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get purchasePlace => $composableBuilder(
+    column: $table.purchasePlace,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get room => $composableBuilder(
+    column: $table.room,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get itemCondition => $composableBuilder(
+    column: $table.itemCondition,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get warrantyEndDate => $composableBuilder(
+    column: $table.warrantyEndDate,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get notes => $composableBuilder(
+    column: $table.notes,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -1991,6 +2859,51 @@ class $$ItemsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get brand => $composableBuilder(
+    column: $table.brand,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get model => $composableBuilder(
+    column: $table.model,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get purchasePriceCents => $composableBuilder(
+    column: $table.purchasePriceCents,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get replacementValueCents => $composableBuilder(
+    column: $table.replacementValueCents,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get purchasePlace => $composableBuilder(
+    column: $table.purchasePlace,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get room => $composableBuilder(
+    column: $table.room,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get itemCondition => $composableBuilder(
+    column: $table.itemCondition,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get warrantyEndDate => $composableBuilder(
+    column: $table.warrantyEndDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get notes => $composableBuilder(
+    column: $table.notes,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<int> get updatedAt => $composableBuilder(
     column: $table.updatedAt,
     builder: (column) => ColumnOrderings(column),
@@ -2027,6 +2940,43 @@ class $$ItemsTableAnnotationComposer
 
   GeneratedColumn<int> get createdAt =>
       $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<String> get brand =>
+      $composableBuilder(column: $table.brand, builder: (column) => column);
+
+  GeneratedColumn<String> get model =>
+      $composableBuilder(column: $table.model, builder: (column) => column);
+
+  GeneratedColumn<int> get purchasePriceCents => $composableBuilder(
+    column: $table.purchasePriceCents,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get replacementValueCents => $composableBuilder(
+    column: $table.replacementValueCents,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get purchasePlace => $composableBuilder(
+    column: $table.purchasePlace,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get room =>
+      $composableBuilder(column: $table.room, builder: (column) => column);
+
+  GeneratedColumn<String> get itemCondition => $composableBuilder(
+    column: $table.itemCondition,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get warrantyEndDate => $composableBuilder(
+    column: $table.warrantyEndDate,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get notes =>
+      $composableBuilder(column: $table.notes, builder: (column) => column);
 
   GeneratedColumn<int> get updatedAt =>
       $composableBuilder(column: $table.updatedAt, builder: (column) => column);
@@ -2146,6 +3096,15 @@ class $$ItemsTableTableManager
                 Value<int> acquisitionDate = const Value.absent(),
                 Value<String?> serialNumber = const Value.absent(),
                 Value<int> createdAt = const Value.absent(),
+                Value<String?> brand = const Value.absent(),
+                Value<String?> model = const Value.absent(),
+                Value<int?> purchasePriceCents = const Value.absent(),
+                Value<int?> replacementValueCents = const Value.absent(),
+                Value<String?> purchasePlace = const Value.absent(),
+                Value<String?> room = const Value.absent(),
+                Value<String?> itemCondition = const Value.absent(),
+                Value<int?> warrantyEndDate = const Value.absent(),
+                Value<String?> notes = const Value.absent(),
                 Value<int> updatedAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => ItemsCompanion(
@@ -2155,6 +3114,15 @@ class $$ItemsTableTableManager
                 acquisitionDate: acquisitionDate,
                 serialNumber: serialNumber,
                 createdAt: createdAt,
+                brand: brand,
+                model: model,
+                purchasePriceCents: purchasePriceCents,
+                replacementValueCents: replacementValueCents,
+                purchasePlace: purchasePlace,
+                room: room,
+                itemCondition: itemCondition,
+                warrantyEndDate: warrantyEndDate,
+                notes: notes,
                 updatedAt: updatedAt,
                 rowid: rowid,
               ),
@@ -2166,6 +3134,15 @@ class $$ItemsTableTableManager
                 required int acquisitionDate,
                 Value<String?> serialNumber = const Value.absent(),
                 required int createdAt,
+                Value<String?> brand = const Value.absent(),
+                Value<String?> model = const Value.absent(),
+                Value<int?> purchasePriceCents = const Value.absent(),
+                Value<int?> replacementValueCents = const Value.absent(),
+                Value<String?> purchasePlace = const Value.absent(),
+                Value<String?> room = const Value.absent(),
+                Value<String?> itemCondition = const Value.absent(),
+                Value<int?> warrantyEndDate = const Value.absent(),
+                Value<String?> notes = const Value.absent(),
                 required int updatedAt,
                 Value<int> rowid = const Value.absent(),
               }) => ItemsCompanion.insert(
@@ -2175,6 +3152,15 @@ class $$ItemsTableTableManager
                 acquisitionDate: acquisitionDate,
                 serialNumber: serialNumber,
                 createdAt: createdAt,
+                brand: brand,
+                model: model,
+                purchasePriceCents: purchasePriceCents,
+                replacementValueCents: replacementValueCents,
+                purchasePlace: purchasePlace,
+                room: room,
+                itemCondition: itemCondition,
+                warrantyEndDate: warrantyEndDate,
+                notes: notes,
                 updatedAt: updatedAt,
                 rowid: rowid,
               ),
@@ -3186,6 +4172,8 @@ typedef $$MediaAttachmentsTableCreateCompanionBuilder =
       required String filePath,
       Value<bool> isMainPhoto,
       required int createdAt,
+      Value<String?> documentType,
+      Value<int> sortOrder,
       Value<int> rowid,
     });
 typedef $$MediaAttachmentsTableUpdateCompanionBuilder =
@@ -3197,6 +4185,8 @@ typedef $$MediaAttachmentsTableUpdateCompanionBuilder =
       Value<String> filePath,
       Value<bool> isMainPhoto,
       Value<int> createdAt,
+      Value<String?> documentType,
+      Value<int> sortOrder,
       Value<int> rowid,
     });
 
@@ -3271,6 +4261,16 @@ class $$MediaAttachmentsTableFilterComposer
     builder: (column) => ColumnFilters(column),
   );
 
+  ColumnFilters<String> get documentType => $composableBuilder(
+    column: $table.documentType,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get sortOrder => $composableBuilder(
+    column: $table.sortOrder,
+    builder: (column) => ColumnFilters(column),
+  );
+
   $$ItemsTableFilterComposer get itemId {
     final $$ItemsTableFilterComposer composer = $composerBuilder(
       composer: this,
@@ -3334,6 +4334,16 @@ class $$MediaAttachmentsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get documentType => $composableBuilder(
+    column: $table.documentType,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get sortOrder => $composableBuilder(
+    column: $table.sortOrder,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   $$ItemsTableOrderingComposer get itemId {
     final $$ItemsTableOrderingComposer composer = $composerBuilder(
       composer: this,
@@ -3386,6 +4396,14 @@ class $$MediaAttachmentsTableAnnotationComposer
 
   GeneratedColumn<int> get createdAt =>
       $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<String> get documentType => $composableBuilder(
+    column: $table.documentType,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get sortOrder =>
+      $composableBuilder(column: $table.sortOrder, builder: (column) => column);
 
   $$ItemsTableAnnotationComposer get itemId {
     final $$ItemsTableAnnotationComposer composer = $composerBuilder(
@@ -3448,6 +4466,8 @@ class $$MediaAttachmentsTableTableManager
                 Value<String> filePath = const Value.absent(),
                 Value<bool> isMainPhoto = const Value.absent(),
                 Value<int> createdAt = const Value.absent(),
+                Value<String?> documentType = const Value.absent(),
+                Value<int> sortOrder = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => MediaAttachmentsCompanion(
                 id: id,
@@ -3457,6 +4477,8 @@ class $$MediaAttachmentsTableTableManager
                 filePath: filePath,
                 isMainPhoto: isMainPhoto,
                 createdAt: createdAt,
+                documentType: documentType,
+                sortOrder: sortOrder,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -3468,6 +4490,8 @@ class $$MediaAttachmentsTableTableManager
                 required String filePath,
                 Value<bool> isMainPhoto = const Value.absent(),
                 required int createdAt,
+                Value<String?> documentType = const Value.absent(),
+                Value<int> sortOrder = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => MediaAttachmentsCompanion.insert(
                 id: id,
@@ -3477,6 +4501,8 @@ class $$MediaAttachmentsTableTableManager
                 filePath: filePath,
                 isMainPhoto: isMainPhoto,
                 createdAt: createdAt,
+                documentType: documentType,
+                sortOrder: sortOrder,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
@@ -3548,6 +4574,158 @@ typedef $$MediaAttachmentsTableProcessedTableManager =
       MediaAttachmentRow,
       PrefetchHooks Function({bool itemId})
     >;
+typedef $$AppSettingsEntriesTableCreateCompanionBuilder =
+    AppSettingsEntriesCompanion Function({
+      required String key,
+      required String value,
+      Value<int> rowid,
+    });
+typedef $$AppSettingsEntriesTableUpdateCompanionBuilder =
+    AppSettingsEntriesCompanion Function({
+      Value<String> key,
+      Value<String> value,
+      Value<int> rowid,
+    });
+
+class $$AppSettingsEntriesTableFilterComposer
+    extends Composer<_$AppDatabase, $AppSettingsEntriesTable> {
+  $$AppSettingsEntriesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get key => $composableBuilder(
+    column: $table.key,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get value => $composableBuilder(
+    column: $table.value,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$AppSettingsEntriesTableOrderingComposer
+    extends Composer<_$AppDatabase, $AppSettingsEntriesTable> {
+  $$AppSettingsEntriesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get key => $composableBuilder(
+    column: $table.key,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get value => $composableBuilder(
+    column: $table.value,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$AppSettingsEntriesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $AppSettingsEntriesTable> {
+  $$AppSettingsEntriesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get key =>
+      $composableBuilder(column: $table.key, builder: (column) => column);
+
+  GeneratedColumn<String> get value =>
+      $composableBuilder(column: $table.value, builder: (column) => column);
+}
+
+class $$AppSettingsEntriesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $AppSettingsEntriesTable,
+          AppSettingRow,
+          $$AppSettingsEntriesTableFilterComposer,
+          $$AppSettingsEntriesTableOrderingComposer,
+          $$AppSettingsEntriesTableAnnotationComposer,
+          $$AppSettingsEntriesTableCreateCompanionBuilder,
+          $$AppSettingsEntriesTableUpdateCompanionBuilder,
+          (
+            AppSettingRow,
+            BaseReferences<
+              _$AppDatabase,
+              $AppSettingsEntriesTable,
+              AppSettingRow
+            >,
+          ),
+          AppSettingRow,
+          PrefetchHooks Function()
+        > {
+  $$AppSettingsEntriesTableTableManager(
+    _$AppDatabase db,
+    $AppSettingsEntriesTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$AppSettingsEntriesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$AppSettingsEntriesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$AppSettingsEntriesTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> key = const Value.absent(),
+                Value<String> value = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => AppSettingsEntriesCompanion(
+                key: key,
+                value: value,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String key,
+                required String value,
+                Value<int> rowid = const Value.absent(),
+              }) => AppSettingsEntriesCompanion.insert(
+                key: key,
+                value: value,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$AppSettingsEntriesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $AppSettingsEntriesTable,
+      AppSettingRow,
+      $$AppSettingsEntriesTableFilterComposer,
+      $$AppSettingsEntriesTableOrderingComposer,
+      $$AppSettingsEntriesTableAnnotationComposer,
+      $$AppSettingsEntriesTableCreateCompanionBuilder,
+      $$AppSettingsEntriesTableUpdateCompanionBuilder,
+      (
+        AppSettingRow,
+        BaseReferences<_$AppDatabase, $AppSettingsEntriesTable, AppSettingRow>,
+      ),
+      AppSettingRow,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -3561,4 +4739,6 @@ class $AppDatabaseManager {
       $$ItemCustomPropertiesTableTableManager(_db, _db.itemCustomProperties);
   $$MediaAttachmentsTableTableManager get mediaAttachments =>
       $$MediaAttachmentsTableTableManager(_db, _db.mediaAttachments);
+  $$AppSettingsEntriesTableTableManager get appSettingsEntries =>
+      $$AppSettingsEntriesTableTableManager(_db, _db.appSettingsEntries);
 }

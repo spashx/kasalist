@@ -1,0 +1,71 @@
+// RQ-MED-005 / RQ-MED-006 / RQ-MED-007 / RQ-SEC-002 / RQ-SEC-003 / RQ-SEC-004 / D-85
+// Domain contract of the media store: the single owner of media bytes.
+// Lives in Domain; implementation lives in Data (Clean Architecture D-09).
+// This file must NEVER import from lib/data/ or lib/presentation/.
+// Generated with Claude Code
+
+import 'dart:typed_data';
+
+import '../entities/media_attachment.dart';
+
+/// Stores, reads and deletes media files -- ADR-019 D-85.
+///
+/// A file is identified by its storage key (`<itemId>/<file>`, D-77).
+/// Implementations compress photos (RQ-MED-007) and encrypt every file at
+/// rest (RQ-SEC-003).
+abstract interface class MediaStore {
+  /// Imports the file at [sourcePath] for [itemId] and returns its key.
+  Future<String> importFile(
+    String sourcePath, {
+    required String itemId,
+    required MediaType type,
+  });
+
+  /// Imports a plaintext file left by v1.0 at [absolutePath] (ADR-017 D-78),
+  /// moving it into the store. Returns the new key.
+  Future<String> importLegacyFile(
+    String absolutePath, {
+    required String itemId,
+    required MediaType type,
+  });
+
+  /// Stores [bytes] (already plaintext) for [itemId] under a new key keeping
+  /// the extension of [fileName]. Used by restore (ADR-020).
+  Future<String> importBytes(
+    Uint8List bytes, {
+    required String itemId,
+    required String fileName,
+    required MediaType type,
+  });
+
+  /// Copies the file [storageKey] into the folder of [targetItemId]
+  /// (RQ-OBJ-017) and returns the new key.
+  Future<String> duplicate(String storageKey, {required String targetItemId});
+
+  /// Returns the decrypted bytes of [storageKey].
+  Future<Uint8List> read(String storageKey);
+
+  /// Returns the decrypted thumbnail of a photo, or the full file when no
+  /// thumbnail exists.
+  Future<Uint8List> readThumbnail(String storageKey);
+
+  /// Writes a decrypted copy of [storageKey] named [fileName] in the
+  /// temporary export directory (RQ-SEC-004) and returns its path.
+  Future<String> exportToTemp(String storageKey, {required String fileName});
+
+  /// Deletes the given files (missing files are ignored) -- RQ-MED-006.
+  Future<void> delete(Iterable<String> storageKeys);
+
+  /// Deletes every file of [itemId] -- RQ-MED-005.
+  Future<void> deleteItemFolder(String itemId);
+
+  /// Empties the temporary export directory -- RQ-SEC-004.
+  Future<void> purgeTemp();
+
+  /// Deletes every stored file not listed in [referencedKeys] and returns the
+  /// number of files removed (ADR-019 D-88).
+  Future<int> collectGarbage(Set<String> referencedKeys);
+
+  /// Directory where temporary decrypted files are written (RQ-SEC-004).
+  Future<String> tempDirectoryPath();
+}

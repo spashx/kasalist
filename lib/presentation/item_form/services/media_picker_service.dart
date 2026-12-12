@@ -49,9 +49,8 @@ abstract interface class MediaPickerService {
 /// Concrete [MediaPickerService] delegating to `image_picker` and
 /// `file_picker` -- D-36.
 class MediaPickerServiceImpl implements MediaPickerService {
-  MediaPickerServiceImpl({
-    ImagePicker? imagePicker,
-  }) : _imagePicker = imagePicker ?? ImagePicker();
+  MediaPickerServiceImpl({ImagePicker? imagePicker})
+    : _imagePicker = imagePicker ?? ImagePicker();
 
   final ImagePicker _imagePicker;
 

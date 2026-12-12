@@ -9,24 +9,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../home/selection_notifier.dart';
 import 'export_notifier.dart';
+import '../common/l10n_extension.dart';
 
 // ---------------------------------------------------------------------------
 // Constants
 // ---------------------------------------------------------------------------
-
-abstract final class _Strings {
-  _Strings._();
-
-  static const String title = 'Export';
-  static const String idle = 'Select items and tap export to generate a PDF.';
-  static const String generating = 'Generating...';
-  static const String successPrefix = 'Saved to:\n';
-  static const String errorPrefix = 'Export failed: ';
-  static const String exportZip = 'Export ZIP';
-  static const String share = 'Share';
-  static const String tooltipZip = 'Bundle PDF and media into a ZIP archive';
-  static const String tooltipShare = 'Share via native OS share sheet';
-}
 
 abstract final class _Layout {
   _Layout._();
@@ -55,30 +42,30 @@ class ExportScreen extends ConsumerWidget {
     final selectedIds = selectionState.selectedIds.toList();
 
     return Scaffold(
-      appBar: AppBar(title: const Text(_Strings.title)),
+      appBar: AppBar(title: Text(context.l10n.detailExport)),
       body: Center(
         child: Padding(
           padding: const EdgeInsets.all(_Layout.screenPadding),
           child: exportState.when(
-            loading: () => const Column(
+            loading: () => Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                CircularProgressIndicator(),
-                SizedBox(height: _Layout.verticalSpacing),
-                Text(_Strings.generating),
+                const CircularProgressIndicator(),
+                const SizedBox(height: _Layout.verticalSpacing),
+                Text(context.l10n.exportGenerating),
               ],
             ),
             error: (err, _) => Text(
-              '${_Strings.errorPrefix}$err',
+              context.l10n.exportFailed('$err'),
               textAlign: TextAlign.center,
             ),
             data: (filePath) => filePath == null
-                ? const Text(_Strings.idle)
+                ? Text(context.l10n.exportGenerating)
                 : Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Text(
-                        '${_Strings.successPrefix}$filePath',
+                        context.l10n.exportSaved(filePath),
                         textAlign: TextAlign.center,
                       ),
                       const SizedBox(height: _Layout.verticalSpacing),
@@ -100,10 +87,7 @@ class ExportScreen extends ConsumerWidget {
 // ---------------------------------------------------------------------------
 
 class _ActionButtons extends ConsumerWidget {
-  const _ActionButtons({
-    required this.filePath,
-    required this.selectedIds,
-  });
+  const _ActionButtons({required this.filePath, required this.selectedIds});
 
   final String filePath;
   final List<String> selectedIds;
@@ -115,10 +99,10 @@ class _ActionButtons extends ConsumerWidget {
       children: [
         // -- RQ-EXP-002: Export ZIP
         Tooltip(
-          message: _Strings.tooltipZip,
+          message: context.l10n.exportFormatZipDescription,
           child: ElevatedButton.icon(
             icon: const Icon(Icons.archive_outlined),
-            label: const Text(_Strings.exportZip),
+            label: Text(context.l10n.exportFormatZip),
             onPressed: () => ref
                 .read(exportNotifierProvider.notifier)
                 .exportZip(selectedIds),
@@ -127,13 +111,12 @@ class _ActionButtons extends ConsumerWidget {
         const SizedBox(width: _Layout.buttonSpacing),
         // -- RQ-EXP-003: Share
         Tooltip(
-          message: _Strings.tooltipShare,
+          message: context.l10n.exportShare,
           child: ElevatedButton.icon(
             icon: const Icon(Icons.share_outlined),
-            label: const Text(_Strings.share),
-            onPressed: () => ref
-                .read(exportNotifierProvider.notifier)
-                .shareFile(),
+            label: Text(context.l10n.exportShare),
+            onPressed: () =>
+                ref.read(exportNotifierProvider.notifier).shareFile(),
           ),
         ),
       ],

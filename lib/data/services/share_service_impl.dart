@@ -28,9 +28,6 @@ class ShareServiceImpl implements ShareService {
     String filePath, {
     String subject = _ShareStrings.defaultSubject,
   }) async {
-    await Share.shareXFiles(
-      [XFile(filePath)],
-      subject: subject,
-    );
+    await Share.shareXFiles([XFile(filePath)], subject: subject);
   }
 }

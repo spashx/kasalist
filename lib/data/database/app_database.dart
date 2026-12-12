@@ -1,12 +1,16 @@
-// RQ-DAT-001 / RQ-DAT-002 / RQ-SEC-001
+// RQ-DAT-001 / RQ-DAT-002 / RQ-SEC-001 / RQ-NFR-005 / RQ-SET-003 / D-76
 // Drift database class -- registers all tables and DAOs.
 // The database file is opened with SQLCipher encryption in database_factory.dart.
+// v2.0: schema version 2 with the v1 -> v2 migration (ADR-017 D-76).
+// Generated with Claude Code (v2.0 changes)
 
 import 'package:drift/drift.dart';
 
 import 'daos/items_dao.dart';
 import 'daos/media_dao.dart';
+import 'daos/settings_dao.dart';
 import 'daos/tags_dao.dart';
+import 'tables/app_settings_table.dart';
 import 'tables/item_custom_properties_table.dart';
 import 'tables/item_tags_table.dart';
 import 'tables/items_table.dart';
@@ -19,18 +23,16 @@ part 'app_database.g.dart';
 abstract final class AppDatabaseConstants {
   AppDatabaseConstants._();
 
-  /// Incremented whenever the schema changes; triggers Drift migrations.
-  static const int schemaVersion = 1;
+  /// Current schema version -- D-76 (v1: initial, v2: insurance fields,
+  /// document type, sort order, settings table).
+  static const int schemaVersion = 2;
 
-  /// SQLite file name inside the app documents directory.
+  /// First schema version shipped with v2.0 of the application.
+  static const int schemaVersionV2 = 2;
+
   static const String databaseFileName = 'flutins.db';
 }
 
-/// Root Drift database -- RQ-DAT-001.
-///
-/// Encrypted via SQLCipher (RQ-DAT-002) using a key from the OS keystore
-/// (RQ-SEC-001). The QueryExecutor is supplied by createEncryptedDatabase()
-/// in database_factory.dart; this class has no knowledge of the key.
 @DriftDatabase(
   tables: [
     Items,
@@ -38,16 +40,58 @@ abstract final class AppDatabaseConstants {
     ItemTags,
     ItemCustomProperties,
     MediaAttachments,
+    AppSettingsEntries,
   ],
-  daos: [
-    ItemsDao,
-    TagsDao,
-    MediaDao,
-  ],
+  daos: [ItemsDao, TagsDao, MediaDao, SettingsDao],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
 
   @override
   int get schemaVersion => AppDatabaseConstants.schemaVersion;
+
+  /// Schema creation and upgrades -- RQ-NFR-005 / D-76.
+  @override
+  MigrationStrategy get migration => MigrationStrategy(
+    onCreate: (Migrator m) => m.createAll(),
+    onUpgrade: (Migrator m, int from, int to) async {
+      if (from < AppDatabaseConstants.schemaVersionV2) {
+        await _migrateToV2(m);
+      }
+    },
+    beforeOpen: (OpeningDetails details) async {
+      // RQ-TAG-004: cascades require foreign keys to be enforced.
+      await customStatement('PRAGMA foreign_keys = ON');
+    },
+  );
+
+  /// v1 -> v2: additive only, no existing data is modified (RQ-NFR-005).
+  Future<void> _migrateToV2(Migrator m) async {
+    await m.addColumn(items, items.brand);
+    await m.addColumn(items, items.model);
+    await m.addColumn(items, items.purchasePriceCents);
+    await m.addColumn(items, items.replacementValueCents);
+    await m.addColumn(items, items.purchasePlace);
+    await m.addColumn(items, items.room);
+    await m.addColumn(items, items.itemCondition);
+    await m.addColumn(items, items.warrantyEndDate);
+    await m.addColumn(items, items.notes);
+    await m.addColumn(mediaAttachments, mediaAttachments.documentType);
+    await m.addColumn(mediaAttachments, mediaAttachments.sortOrder);
+    await m.createTable(appSettingsEntries);
+    // ISS-007: v1 never enabled foreign keys, so deleted tags / items could
+    // leave dangling association rows. Remove only rows whose parent is gone.
+    for (final statement in _orphanCleanupStatements) {
+      await customStatement(statement);
+    }
+  }
+
+  static const List<String> _orphanCleanupStatements = [
+    'DELETE FROM item_tags WHERE item_id NOT IN (SELECT id FROM items) '
+        'OR tag_id NOT IN (SELECT id FROM tags)',
+    'DELETE FROM item_custom_properties '
+        'WHERE item_id NOT IN (SELECT id FROM items)',
+    'DELETE FROM media_attachments '
+        'WHERE item_id NOT IN (SELECT id FROM items)',
+  ];
 }

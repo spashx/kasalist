@@ -6,22 +6,11 @@
 import 'package:flutter/material.dart';
 
 import '../../../domain/entities/tag.dart';
+import '../../common/l10n_extension.dart';
 
 // ---------------------------------------------------------------------------
 // Constants
 // ---------------------------------------------------------------------------
-
-abstract final class _Strings {
-  _Strings._();
-
-  static const String titleCreate = 'New tag';
-  static const String titleRename = 'Rename tag';
-  static const String fieldLabel = 'Tag name';
-  static const String cancel = 'Cancel';
-  static const String save = 'Save';
-  static const String affectedSuffix = ' item(s).';
-  static const String affectedPrefix = 'This tag is currently used by ';
-}
 
 // ---------------------------------------------------------------------------
 // Public API
@@ -42,10 +31,7 @@ Future<String?> showTagEditDialog(
   return showDialog<String>(
     context: context,
     builder: (BuildContext dialogContext) {
-      return _TagEditDialogContent(
-        existing: existing,
-        itemCount: itemCount,
-      );
+      return _TagEditDialogContent(existing: existing, itemCount: itemCount);
     },
   );
 }
@@ -55,10 +41,7 @@ Future<String?> showTagEditDialog(
 // ---------------------------------------------------------------------------
 
 class _TagEditDialogContent extends StatefulWidget {
-  const _TagEditDialogContent({
-    this.existing,
-    this.itemCount = 0,
-  });
+  const _TagEditDialogContent({this.existing, this.itemCount = 0});
 
   final Tag? existing;
   final int itemCount;
@@ -99,7 +82,9 @@ class _TagEditDialogContentState extends State<_TagEditDialogContent> {
   Widget build(BuildContext context) {
     return AlertDialog(
       title: Text(
-        _isRenameMode ? _Strings.titleRename : _Strings.titleCreate,
+        _isRenameMode
+            ? context.l10n.tagEditRenameTitle
+            : context.l10n.tagEditNewTitle,
       ),
       content: Column(
         mainAxisSize: MainAxisSize.min,
@@ -109,16 +94,14 @@ class _TagEditDialogContentState extends State<_TagEditDialogContent> {
             Padding(
               padding: const EdgeInsets.only(bottom: 8.0),
               child: Text(
-                '${_Strings.affectedPrefix}${widget.itemCount}${_Strings.affectedSuffix}',
+                context.l10n.tagEditAffected(widget.itemCount),
                 style: Theme.of(context).textTheme.bodySmall,
               ),
             ),
           TextField(
             controller: _controller,
             autofocus: true,
-            decoration: const InputDecoration(
-              labelText: _Strings.fieldLabel,
-            ),
+            decoration: InputDecoration(labelText: context.l10n.tagNameLabel),
             onSubmitted: _isValid ? (_) => _onSave() : null,
           ),
         ],
@@ -126,11 +109,11 @@ class _TagEditDialogContentState extends State<_TagEditDialogContent> {
       actions: [
         TextButton(
           onPressed: () => Navigator.of(context).pop(),
-          child: const Text(_Strings.cancel),
+          child: Text(context.l10n.commonCancel),
         ),
         TextButton(
           onPressed: _isValid ? _onSave : null,
-          child: const Text(_Strings.save),
+          child: Text(context.l10n.commonSave),
         ),
       ],
     );

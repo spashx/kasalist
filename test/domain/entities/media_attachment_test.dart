@@ -12,7 +12,7 @@ void main() {
       itemId: 'item-1',
       type: MediaType.photo,
       fileName: 'front.jpg',
-      filePath: '/storage/front.jpg',
+      storageKey: '/storage/front.jpg',
       isMainPhoto: true,
       createdAt: DateTime(2024, 6),
     );
@@ -60,8 +60,8 @@ void main() {
       // Then only filePath changes
       'copyWith replaces only the specified fields',
       () {
-        final updated = baseAttachment.copyWith(filePath: '/new/path.jpg');
-        expect(updated.filePath, '/new/path.jpg');
+        final updated = baseAttachment.copyWith(storageKey: '/new/path.jpg');
+        expect(updated.storageKey, '/new/path.jpg');
         expect(updated.fileName, baseAttachment.fileName);
         expect(updated.isMainPhoto, baseAttachment.isMainPhoto);
       },

@@ -1,0 +1,145 @@
+// RQ-SET-002 / RQ-SET-003 / RQ-SCR-005 / RQ-SCR-008 / RQ-SEC-005 / RQ-BCK-004 / D-79
+// Immutable user settings persisted in the encrypted database.
+// Pure Dart -- no dependency on Flutter or any infrastructure package.
+// Generated with Claude Code
+
+import '../value_objects/sort_option.dart';
+
+/// Layout of the main screen item list -- RQ-SCR-008.
+///
+/// Persisted by [name]; never rename a value.
+enum ListLayout {
+  list,
+  grid;
+
+  static ListLayout? fromName(String? value) {
+    for (final layout in values) {
+      if (layout.name == value) return layout;
+    }
+    return null;
+  }
+}
+
+/// Currencies offered for the inventory -- RQ-SET-002 / D-67.
+abstract final class SupportedCurrencies {
+  SupportedCurrencies._();
+
+  static const String defaultCode = 'EUR';
+  static const List<String> codes = ['EUR', 'USD', 'GBP', 'CHF', 'CAD'];
+}
+
+/// Languages offered in settings -- RQ-LNG-001 / RQ-SET-002.
+///
+/// A `null` language code in [AppSettings] means "system default".
+abstract final class SupportedLanguages {
+  SupportedLanguages._();
+
+  static const String english = 'en';
+  static const String french = 'fr';
+  static const List<String> codes = [english, french];
+}
+
+/// All user settings -- RQ-SET-003 / D-79.
+class AppSettings {
+  const AppSettings({
+    this.languageCode,
+    this.currencyCode = SupportedCurrencies.defaultCode,
+    this.ownerName,
+    this.ownerAddress,
+    this.insurerName,
+    this.policyNumber,
+    this.sortOption = SortOption.defaultSort,
+    this.listLayout = ListLayout.list,
+    this.appLockEnabled = false,
+    this.lastBackupAt,
+  });
+
+  /// Default settings used before anything is saved.
+  static const AppSettings defaults = AppSettings();
+
+  /// `null` = follow the operating system language (RQ-LNG-001).
+  final String? languageCode;
+
+  /// ISO 4217 code of the inventory currency (RQ-SET-002 / D-67).
+  final String currencyCode;
+
+  // Owner information printed in reports (RQ-SET-002 / RQ-EXP-007).
+  final String? ownerName;
+  final String? ownerAddress;
+  final String? insurerName;
+  final String? policyNumber;
+
+  /// Last sort selected on the main screen (RQ-SCR-005).
+  final SortOption sortOption;
+
+  /// Last layout selected on the main screen (RQ-SCR-008).
+  final ListLayout listLayout;
+
+  /// Optional app lock (RQ-SEC-005); disabled by default.
+  final bool appLockEnabled;
+
+  /// Time of the last successful backup (RQ-BCK-004).
+  final DateTime? lastBackupAt;
+
+  static const Object _keep = Object();
+
+  /// Returns a copy with the given fields replaced; nullable fields can be
+  /// cleared by passing `null` explicitly.
+  AppSettings copyWith({
+    Object? languageCode = _keep,
+    String? currencyCode,
+    Object? ownerName = _keep,
+    Object? ownerAddress = _keep,
+    Object? insurerName = _keep,
+    Object? policyNumber = _keep,
+    SortOption? sortOption,
+    ListLayout? listLayout,
+    bool? appLockEnabled,
+    Object? lastBackupAt = _keep,
+  }) {
+    T? pick<T>(Object? candidate, T? current) =>
+        identical(candidate, _keep) ? current : candidate as T?;
+
+    return AppSettings(
+      languageCode: pick<String>(languageCode, this.languageCode),
+      currencyCode: currencyCode ?? this.currencyCode,
+      ownerName: pick<String>(ownerName, this.ownerName),
+      ownerAddress: pick<String>(ownerAddress, this.ownerAddress),
+      insurerName: pick<String>(insurerName, this.insurerName),
+      policyNumber: pick<String>(policyNumber, this.policyNumber),
+      sortOption: sortOption ?? this.sortOption,
+      listLayout: listLayout ?? this.listLayout,
+      appLockEnabled: appLockEnabled ?? this.appLockEnabled,
+      lastBackupAt: pick<DateTime>(lastBackupAt, this.lastBackupAt),
+    );
+  }
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is AppSettings &&
+          languageCode == other.languageCode &&
+          currencyCode == other.currencyCode &&
+          ownerName == other.ownerName &&
+          ownerAddress == other.ownerAddress &&
+          insurerName == other.insurerName &&
+          policyNumber == other.policyNumber &&
+          sortOption == other.sortOption &&
+          listLayout == other.listLayout &&
+          appLockEnabled == other.appLockEnabled &&
+          lastBackupAt == other.lastBackupAt;
+
+  @override
+  int get hashCode => Object.hash(
+    languageCode,
+    currencyCode,
+    ownerName,
+    ownerAddress,
+    insurerName,
+    policyNumber,
+    sortOption,
+    listLayout,
+    appLockEnabled,
+    lastBackupAt,
+  );
+}

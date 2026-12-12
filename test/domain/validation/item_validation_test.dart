@@ -1,5 +1,6 @@
-// RQ-OBJ-004
+// RQ-OBJ-004 / RQ-OBJ-006 / RQ-OBJ-014 / D-83
 // Unit tests for ItemValidator -- verifies mandatory-field enforcement.
+// Generated with Claude Code
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutins/domain/entities/item.dart';
@@ -15,7 +16,7 @@ final _mainPhoto = MediaAttachment(
   itemId: 'item-1',
   type: MediaType.photo,
   fileName: 'cover.jpg',
-  filePath: '/photos/cover.jpg',
+  storageKey: '/photos/cover.jpg',
   isMainPhoto: true,
   createdAt: DateTime.utc(2024),
 );
@@ -33,6 +34,9 @@ final _validItem = Item(
   updatedAt: DateTime.utc(2024),
 );
 
+const String _keyColor = 'Color';
+const String _keyWarranty = 'Warranty';
+
 // ---------------------------------------------------------------------------
 // Tests
 // ---------------------------------------------------------------------------
@@ -43,172 +47,148 @@ void main() {
     // Happy path
     // -----------------------------------------------------------------------
 
-    test(
-      'Given a valid item with name, category, and a main photo, '
-      'When validate is called, '
-      'Then the error map is empty',
-      () {
-        // When
-        final errors = ItemValidator.validate(_validItem);
+    test('Given a valid item with name, category, and a main photo, '
+        'When validate is called, '
+        'Then the error map is empty', () {
+      // When
+      final errors = ItemValidator.validate(_validItem);
 
-        // Then
-        expect(errors, isEmpty);
-        expect(ItemValidator.isValid(_validItem), isTrue);
-      },
-    );
+      // Then
+      expect(errors, isEmpty);
+      expect(ItemValidator.isValid(_validItem), isTrue);
+    });
 
     // -----------------------------------------------------------------------
     // Mandatory: name
     // -----------------------------------------------------------------------
 
-    test(
-      'Given an item with a blank name, '
-      'When validate is called, '
-      'Then errors contain a name entry',
-      () {
-        // Given
-        final item = _validItem.copyWith(name: '');
+    test('Given an item with a blank name, '
+        'When validate is called, '
+        'Then errors contain a name entry', () {
+      // Given
+      final item = _validItem.copyWith(name: '');
 
-        // When
-        final errors = ItemValidator.validate(item);
+      // When
+      final errors = ItemValidator.validate(item);
 
-        // Then
-        expect(errors.containsKey(ItemMandatoryFields.name), isTrue);
-      },
-    );
+      // Then
+      expect(errors.containsKey(ItemMandatoryFields.name), isTrue);
+    });
 
-    test(
-      'Given an item whose name is only whitespace, '
-      'When validate is called, '
-      'Then errors contain a name entry',
-      () {
-        // Given
-        final item = _validItem.copyWith(name: '   ');
+    test('Given an item whose name is only whitespace, '
+        'When validate is called, '
+        'Then errors contain a name entry', () {
+      // Given
+      final item = _validItem.copyWith(name: '   ');
 
-        // When
-        final errors = ItemValidator.validate(item);
+      // When
+      final errors = ItemValidator.validate(item);
 
-        // Then
-        expect(errors.containsKey(ItemMandatoryFields.name), isTrue);
-      },
-    );
+      // Then
+      expect(errors.containsKey(ItemMandatoryFields.name), isTrue);
+    });
 
     // -----------------------------------------------------------------------
     // Mandatory: category
     // -----------------------------------------------------------------------
 
-    test(
-      'Given an item with a blank category, '
-      'When validate is called, '
-      'Then errors contain a category entry',
-      () {
-        // Given
-        final item = _validItem.copyWith(category: '');
+    test('Given an item with a blank category, '
+        'When validate is called, '
+        'Then errors contain a category entry', () {
+      // Given
+      final item = _validItem.copyWith(category: '');
 
-        // When
-        final errors = ItemValidator.validate(item);
+      // When
+      final errors = ItemValidator.validate(item);
 
-        // Then
-        expect(errors.containsKey(ItemMandatoryFields.category), isTrue);
-      },
-    );
+      // Then
+      expect(errors.containsKey(ItemMandatoryFields.category), isTrue);
+    });
 
     // -----------------------------------------------------------------------
     // Mandatory: main photo
     // -----------------------------------------------------------------------
 
-    test(
-      'Given an item with no media attachments, '
-      'When validate is called, '
-      'Then errors contain a mainPhoto entry',
-      () {
-        // Given
-        final item = _validItem.copyWith(mediaAttachments: []);
+    test('Given an item with no media attachments, '
+        'When validate is called, '
+        'Then errors contain a mainPhoto entry', () {
+      // Given
+      final item = _validItem.copyWith(mediaAttachments: []);
 
-        // When
-        final errors = ItemValidator.validate(item);
+      // When
+      final errors = ItemValidator.validate(item);
 
-        // Then
-        expect(errors.containsKey(ItemMandatoryFields.mainPhoto), isTrue);
-      },
-    );
+      // Then
+      expect(errors.containsKey(ItemMandatoryFields.mainPhoto), isTrue);
+    });
 
-    test(
-      'Given an item whose only attachment is a document (not a photo), '
-      'When validate is called, '
-      'Then errors contain a mainPhoto entry',
-      () {
-        // Given
-        final doc = MediaAttachment(
-          id: 'doc-1',
-          itemId: 'item-1',
-          type: MediaType.document,
-          fileName: 'receipt.pdf',
-          filePath: '/docs/receipt.pdf',
-          isMainPhoto: false,
-          createdAt: DateTime.utc(2024),
-        );
-        final item = _validItem.copyWith(mediaAttachments: [doc]);
+    test('Given an item whose only attachment is a document (not a photo), '
+        'When validate is called, '
+        'Then errors contain a mainPhoto entry', () {
+      // Given
+      final doc = MediaAttachment(
+        id: 'doc-1',
+        itemId: 'item-1',
+        type: MediaType.document,
+        fileName: 'receipt.pdf',
+        storageKey: '/docs/receipt.pdf',
+        isMainPhoto: false,
+        createdAt: DateTime.utc(2024),
+      );
+      final item = _validItem.copyWith(mediaAttachments: [doc]);
 
-        // When
-        final errors = ItemValidator.validate(item);
+      // When
+      final errors = ItemValidator.validate(item);
 
-        // Then
-        expect(errors.containsKey(ItemMandatoryFields.mainPhoto), isTrue);
-      },
-    );
+      // Then
+      expect(errors.containsKey(ItemMandatoryFields.mainPhoto), isTrue);
+    });
 
-    test(
-      'Given an item with a photo but isMainPhoto is false, '
-      'When validate is called, '
-      'Then errors contain a mainPhoto entry',
-      () {
-        // Given
-        final nonMain = MediaAttachment(
-          id: 'photo-2',
-          itemId: 'item-1',
-          type: MediaType.photo,
-          fileName: 'extra.jpg',
-          filePath: '/photos/extra.jpg',
-          isMainPhoto: false,
-          createdAt: DateTime.utc(2024),
-        );
-        final item = _validItem.copyWith(mediaAttachments: [nonMain]);
+    test('Given an item with a photo but isMainPhoto is false, '
+        'When validate is called, '
+        'Then errors contain a mainPhoto entry', () {
+      // Given
+      final nonMain = MediaAttachment(
+        id: 'photo-2',
+        itemId: 'item-1',
+        type: MediaType.photo,
+        fileName: 'extra.jpg',
+        storageKey: '/photos/extra.jpg',
+        isMainPhoto: false,
+        createdAt: DateTime.utc(2024),
+      );
+      final item = _validItem.copyWith(mediaAttachments: [nonMain]);
 
-        // When
-        final errors = ItemValidator.validate(item);
+      // When
+      final errors = ItemValidator.validate(item);
 
-        // Then
-        expect(errors.containsKey(ItemMandatoryFields.mainPhoto), isTrue);
-      },
-    );
+      // Then
+      expect(errors.containsKey(ItemMandatoryFields.mainPhoto), isTrue);
+    });
 
     // -----------------------------------------------------------------------
     // Multiple violations
     // -----------------------------------------------------------------------
 
-    test(
-      'Given an item with blank name, blank category, and no main photo, '
-      'When validate is called, '
-      'Then errors contain all three entries',
-      () {
-        // Given
-        final item = _validItem.copyWith(
-          name: '',
-          category: '',
-          mediaAttachments: [],
-        );
+    test('Given an item with blank name, blank category, and no main photo, '
+        'When validate is called, '
+        'Then errors contain all three entries', () {
+      // Given
+      final item = _validItem.copyWith(
+        name: '',
+        category: '',
+        mediaAttachments: [],
+      );
 
-        // When
-        final errors = ItemValidator.validate(item);
+      // When
+      final errors = ItemValidator.validate(item);
 
-        // Then
-        expect(errors.length, 3);
-        expect(errors.containsKey(ItemMandatoryFields.name), isTrue);
-        expect(errors.containsKey(ItemMandatoryFields.category), isTrue);
-        expect(errors.containsKey(ItemMandatoryFields.mainPhoto), isTrue);
-      },
-    );
+      // Then
+      expect(errors.length, 3);
+      expect(errors.containsKey(ItemMandatoryFields.name), isTrue);
+      expect(errors.containsKey(ItemMandatoryFields.category), isTrue);
+      expect(errors.containsKey(ItemMandatoryFields.mainPhoto), isTrue);
+    });
   });
 
   // -------------------------------------------------------------------------
@@ -232,5 +212,58 @@ void main() {
         expect(ItemMandatoryFields.isMandatory('serialNumber'), isFalse);
       },
     );
+  });
+
+  group('ItemValidator error codes -- RQ-OBJ-006 / D-83', () {
+    test('Given a blank item, When validate, Then codes are reported', () {
+      final bad = _validItem.copyWith(
+        name: ' ',
+        category: '',
+        mediaAttachments: const [],
+      );
+      final errors = ItemValidator.validate(bad);
+      expect(
+        errors[ItemMandatoryFields.name],
+        ItemValidationError.nameRequired,
+      );
+      expect(
+        errors[ItemMandatoryFields.category],
+        ItemValidationError.categoryRequired,
+      );
+      expect(
+        errors[ItemMandatoryFields.mainPhoto],
+        ItemValidationError.mainPhotoRequired,
+      );
+    });
+  });
+
+  group('ItemValidator.validatePropertyKey -- RQ-OBJ-014', () {
+    test('Given an empty key, When validated, Then key required', () {
+      expect(
+        ItemValidator.validatePropertyKey('', const []),
+        ItemValidationError.propertyKeyRequired,
+      );
+    });
+
+    test('Given a whitespace key, When validated, Then key required', () {
+      expect(
+        ItemValidator.validatePropertyKey('   ', const [_keyColor]),
+        ItemValidationError.propertyKeyRequired,
+      );
+    });
+
+    test('Given a case-insensitive duplicate, When validated, Then error', () {
+      expect(
+        ItemValidator.validatePropertyKey(' color ', const [_keyColor]),
+        ItemValidationError.duplicatePropertyKey,
+      );
+    });
+
+    test('Given a distinct key, When validated, Then null', () {
+      expect(
+        ItemValidator.validatePropertyKey(_keyWarranty, const [_keyColor]),
+        isNull,
+      );
+    });
   });
 }

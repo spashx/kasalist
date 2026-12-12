@@ -9,16 +9,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:flutins/main.dart';
 
 void main() {
-  testWidgets(
-    'Home screen renders app bar title -- RQ-NFR-001',
-    (WidgetTester tester) async {
-      await tester.pumpWidget(
-        const ProviderScope(
-          child: FlutinsApp(),
-        ),
-      );
-      await tester.pumpAndSettle();
-      expect(find.text('Flutins'), findsOneWidget);
-    },
-  );
+  testWidgets('Home screen renders app bar title -- RQ-NFR-001', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(const ProviderScope(child: FlutinsApp()));
+    await tester.pumpAndSettle();
+    expect(find.text('Flutins'), findsOneWidget);
+  });
 }

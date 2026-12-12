@@ -29,11 +29,21 @@ final GoRouter appRouter = GoRouter(
       builder: (BuildContext context, GoRouterState state) =>
           const ItemFormScreen(),
     ),
+    // v2.0 (D-100): /item/:id becomes the detail view (WP-5); until then it
+    // keeps opening the form so that existing navigation still works.
+    GoRoute(
+      path: AppRoutes.itemDetail,
+      name: 'itemDetail',
+      builder: (BuildContext context, GoRouterState state) {
+        final itemId = state.pathParameters[AppRoutes.idParam]!;
+        return ItemFormScreen(itemId: itemId);
+      },
+    ),
     GoRoute(
       path: AppRoutes.itemEdit,
       name: 'itemEdit',
       builder: (BuildContext context, GoRouterState state) {
-        final itemId = state.pathParameters['id']!;
+        final itemId = state.pathParameters[AppRoutes.idParam]!;
         return ItemFormScreen(itemId: itemId);
       },
     ),

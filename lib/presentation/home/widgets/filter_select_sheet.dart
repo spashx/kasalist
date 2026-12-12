@@ -10,21 +10,11 @@ import '../../../domain/entities/item.dart';
 import '../../../domain/entities/tag.dart';
 import '../../../data/providers/repository_providers.dart';
 import '../selection_notifier.dart';
+import '../../common/l10n_extension.dart';
 
 // ---------------------------------------------------------------------------
 // Constants
 // ---------------------------------------------------------------------------
-
-abstract final class _Strings {
-  _Strings._();
-
-  static const String title = 'Select by...';
-  static const String selectAll = 'Select all';
-  static const String selectByTag = 'By tag';
-  static const String selectByCategory = 'By category';
-  static const String noTags = 'No tags available';
-  static const String noCategories = 'No categories available';
-}
 
 // ---------------------------------------------------------------------------
 // Public API
@@ -52,10 +42,7 @@ void showFilterSelectSheet({
 // ---------------------------------------------------------------------------
 
 class _FilterSelectContent extends StatelessWidget {
-  const _FilterSelectContent({
-    required this.items,
-    required this.ref,
-  });
+  const _FilterSelectContent({required this.items, required this.ref});
 
   final List<Item> items;
   final WidgetRef ref;
@@ -69,14 +56,14 @@ class _FilterSelectContent extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.all(16.0),
             child: Text(
-              _Strings.title,
+              context.l10n.homeSelectBy,
               style: Theme.of(context).textTheme.titleMedium,
             ),
           ),
           // Select all
           ListTile(
             leading: const Icon(Icons.select_all),
-            title: const Text(_Strings.selectAll),
+            title: Text(context.l10n.selectSheetAll),
             onTap: () {
               _selectAllItems(context);
             },
@@ -84,7 +71,7 @@ class _FilterSelectContent extends StatelessWidget {
           // Select by tag
           ListTile(
             leading: const Icon(Icons.label_outline),
-            title: const Text(_Strings.selectByTag),
+            title: Text(context.l10n.selectSheetByTag),
             onTap: () {
               Navigator.of(context).pop();
               _showTagSubList(context);
@@ -93,7 +80,7 @@ class _FilterSelectContent extends StatelessWidget {
           // Select by category
           ListTile(
             leading: const Icon(Icons.category_outlined),
-            title: const Text(_Strings.selectByCategory),
+            title: Text(context.l10n.selectSheetByCategory),
             onTap: () {
               Navigator.of(context).pop();
               _showCategorySubList(context);
@@ -120,10 +107,10 @@ class _FilterSelectContent extends StatelessWidget {
           stream: tagRepo.watchTags(),
           builder: (context, snapshot) {
             if (!snapshot.hasData || snapshot.data!.isEmpty) {
-              return const SafeArea(
+              return SafeArea(
                 child: Padding(
-                  padding: EdgeInsets.all(24.0),
-                  child: Center(child: Text(_Strings.noTags)),
+                  padding: const EdgeInsets.all(24.0),
+                  child: Center(child: Text(context.l10n.selectSheetNoTags)),
                 ),
               );
             }
@@ -158,20 +145,19 @@ class _FilterSelectContent extends StatelessWidget {
   }
 
   void _showCategorySubList(BuildContext outerContext) {
-    final categories = items
-        .map((item) => item.category)
-        .toSet()
-        .toList()
+    final categories = items.map((item) => item.category).toSet().toList()
       ..sort();
 
     if (categories.isEmpty) {
       showModalBottomSheet<void>(
         context: outerContext,
         builder: (BuildContext sheetContext) {
-          return const SafeArea(
+          return SafeArea(
             child: Padding(
-              padding: EdgeInsets.all(24.0),
-              child: Center(child: Text(_Strings.noCategories)),
+              padding: const EdgeInsets.all(24.0),
+              child: Center(
+                child: Text(sheetContext.l10n.selectSheetNoCategories),
+              ),
             ),
           );
         },

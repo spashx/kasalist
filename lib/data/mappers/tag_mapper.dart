@@ -16,8 +16,6 @@ abstract final class TagMapper {
   static Tag fromRow(TagRow row) => Tag(id: row.id, name: row.name);
 
   /// Produces a [TagsCompanion] suitable for Drift upsert from a domain [Tag].
-  static TagsCompanion toCompanion(Tag tag) => TagsCompanion(
-        id: Value(tag.id),
-        name: Value(tag.name),
-      );
+  static TagsCompanion toCompanion(Tag tag) =>
+      TagsCompanion(id: Value(tag.id), name: Value(tag.name));
 }

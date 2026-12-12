@@ -1,7 +1,9 @@
-// RQ-OBJ-005 / RQ-OBJ-006 / RQ-OBJ-008 / RQ-OBJ-009 / D-22 / D-24 / D-25
+// RQ-OBJ-005 / RQ-OBJ-006 / RQ-OBJ-008 / RQ-OBJ-009 / RQ-MED-006 / D-22 / D-24 / D-25 / D-88
 // Riverpod AsyncNotifier family managing the mutable draft state for the item
 // create/edit form. Validates on each mutation; exposes a type-safe save result.
 // Model: Claude Opus 4.6
+// v2.0: media imported through the MediaStore and tracked by a
+// MediaEditSession (RQ-MED-006 / D-88). Generated with Claude Code (v2.0 changes).
 
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:uuid/uuid.dart';
@@ -10,7 +12,10 @@ import '../../domain/entities/item.dart';
 import '../../domain/entities/media_attachment.dart';
 import '../../domain/repositories/item_repository.dart';
 import '../../domain/validation/item_validation.dart';
+import '../../data/providers/media_providers.dart';
 import '../../data/providers/repository_providers.dart';
+import 'media_edit_session.dart';
+import 'services/media_picker_service.dart';
 
 part 'item_form_controller.g.dart';
 
@@ -32,8 +37,17 @@ class ItemSaveFailure extends ItemSaveResult {
   ItemSaveFailure(this.errors);
 
   /// Field-level validation errors (may be empty when failure is from the repo).
-  final Map<String, String> errors;
+  final Map<String, ItemValidationError> errors;
 }
+
+/// Imports a picked file into the media store and returns the attachment
+/// to add to the draft -- RQ-MED-001 / RQ-MED-003 / D-85.
+typedef MediaImporter =
+    Future<MediaAttachment> Function(
+      PickedFile picked,
+      MediaType type, {
+      required bool isMainPhoto,
+    });
 
 // ---------------------------------------------------------------------------
 // Draft state
@@ -57,11 +71,11 @@ class ItemFormState {
     Map<String, String>? customProperties,
     List<MediaAttachment>? mediaAttachments,
     this.createdAt,
-  })  : id = id ?? _uuid.v4(),
-        acquisitionDate = acquisitionDate ?? DateTime.now(),
-        tagIds = tagIds ?? const [],
-        customProperties = customProperties ?? const {},
-        mediaAttachments = mediaAttachments ?? const [];
+  }) : id = id ?? _uuid.v4(),
+       acquisitionDate = acquisitionDate ?? DateTime.now(),
+       tagIds = tagIds ?? const [],
+       customProperties = customProperties ?? const {},
+       mediaAttachments = mediaAttachments ?? const [];
 
   /// Constructs a form state pre-populated from an existing [Item] -- D-25.
   factory ItemFormState.fromItem(Item item) {
@@ -153,8 +167,16 @@ const _sentinel = Object();
 /// Auto-disposed: each form navigation gets a fresh draft; no stale data leaks.
 @riverpod
 class ItemFormController extends _$ItemFormController {
+  /// Tracks files imported / removed during this editing session (D-88).
+  MediaEditSession? _session;
+
   @override
   Future<ItemFormState> build({String? itemId}) async {
+    final session = MediaEditSession(ref.read(mediaStoreProvider));
+    _session = session;
+    // RQ-MED-006: leaving the form without saving discards imported files.
+    ref.onDispose(session.discard);
+
     if (itemId == null) return ItemFormState();
 
     final ItemRepository repo = ref.read(itemRepositoryProvider);
@@ -162,7 +184,35 @@ class ItemFormController extends _$ItemFormController {
     if (item == null) {
       throw StateError('Item not found: $itemId');
     }
+    session.registerOriginal(item.mediaAttachments.map((a) => a.storageKey));
     return ItemFormState.fromItem(item);
+  }
+
+  /// Imports [picked] into the encrypted media store and returns the new
+  /// attachment (not yet added to the draft) -- RQ-MED-001 / RQ-MED-007.
+  Future<MediaAttachment> importPickedMedia(
+    PickedFile picked,
+    MediaType type, {
+    required bool isMainPhoto,
+  }) async {
+    final itemId = state.requireValue.id;
+    final key = await _session!.importFile(
+      picked.filePath,
+      itemId: itemId,
+      type: type,
+    );
+    return MediaAttachment(
+      id: _uuid.v4(),
+      itemId: itemId,
+      type: type,
+      fileName: picked.fileName,
+      storageKey: key,
+      isMainPhoto: isMainPhoto,
+      createdAt: DateTime.now().toUtc(),
+      documentType: type == MediaType.document
+          ? DocumentType.defaultType
+          : null,
+    );
   }
 
   // -------------------------------------------------------------------------
@@ -201,9 +251,11 @@ class ItemFormController extends _$ItemFormController {
 
   void removeTag(String tagId) {
     final current = state.requireValue;
-    state = AsyncData(current.copyWith(
-      tagIds: current.tagIds.where((id) => id != tagId).toList(),
-    ));
+    state = AsyncData(
+      current.copyWith(
+        tagIds: current.tagIds.where((id) => id != tagId).toList(),
+      ),
+    );
   }
 
   // -------------------------------------------------------------------------
@@ -230,18 +282,22 @@ class ItemFormController extends _$ItemFormController {
 
   void addMediaAttachment(MediaAttachment attachment) {
     final current = state.requireValue;
-    state = AsyncData(current.copyWith(
-      mediaAttachments: [...current.mediaAttachments, attachment],
-    ));
+    state = AsyncData(
+      current.copyWith(
+        mediaAttachments: [...current.mediaAttachments, attachment],
+      ),
+    );
   }
 
   void removeMediaAttachment(String attachmentId) {
     final current = state.requireValue;
-    state = AsyncData(current.copyWith(
-      mediaAttachments: current.mediaAttachments
-          .where((a) => a.id != attachmentId)
-          .toList(),
-    ));
+    state = AsyncData(
+      current.copyWith(
+        mediaAttachments: current.mediaAttachments
+            .where((a) => a.id != attachmentId)
+            .toList(),
+      ),
+    );
   }
 
   // -------------------------------------------------------------------------
@@ -252,10 +308,9 @@ class ItemFormController extends _$ItemFormController {
   ///
   /// Returns an empty map when the state is not yet loaded or all mandatory
   /// fields are satisfied.
-  Map<String, String> get errors =>
-      state.hasValue
-          ? ItemValidator.validate(state.requireValue.toItem())
-          : const {};
+  Map<String, ItemValidationError> get errors => state.hasValue
+      ? ItemValidator.validate(state.requireValue.toItem())
+      : const {};
 
   /// True when [errors] is empty and the state is loaded -- RQ-OBJ-006.
   bool get isValid => state.hasValue && errors.isEmpty;
@@ -278,6 +333,8 @@ class ItemFormController extends _$ItemFormController {
     final ItemRepository repo = ref.read(itemRepositoryProvider);
     try {
       await repo.saveItem(item);
+      // RQ-MED-006: delete files removed or replaced during the session.
+      await _session?.commit(item.mediaAttachments.map((a) => a.storageKey));
       return ItemSaveSuccess(item);
     } catch (_) {
       return ItemSaveFailure(const {});

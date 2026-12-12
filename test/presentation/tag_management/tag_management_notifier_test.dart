@@ -69,21 +69,18 @@ void main() {
     // -----------------------------------------------------------------------
 
     group('RQ-TAG-002 -- saveTag (create)', () {
-      test(
-        'Given an empty database, '
-        'When saveTag is called with a new Tag, '
-        'Then the tag list stream contains that tag',
-        () async {
-          // When
-          await notifier.saveTag(_tag);
+      test('Given an empty database, '
+          'When saveTag is called with a new Tag, '
+          'Then the tag list stream contains that tag', () async {
+        // When
+        await notifier.saveTag(_tag);
 
-          // Then
-          final tags = await _awaitTagList(container);
-          expect(tags, hasLength(1));
-          expect(tags.first.id, _tagId);
-          expect(tags.first.name, _tagName);
-        },
-      );
+        // Then
+        final tags = await _awaitTagList(container);
+        expect(tags, hasLength(1));
+        expect(tags.first.id, _tagId);
+        expect(tags.first.name, _tagName);
+      });
     });
 
     // -----------------------------------------------------------------------
@@ -116,22 +113,19 @@ void main() {
     // -----------------------------------------------------------------------
 
     group('RQ-TAG-002 / RQ-TAG-004 -- deleteTag', () {
-      test(
-        'Given a tag exists in the database, '
-        'When deleteTag is called with that tag id, '
-        'Then the tag list stream is empty',
-        () async {
-          // Given
-          await notifier.saveTag(_tag);
+      test('Given a tag exists in the database, '
+          'When deleteTag is called with that tag id, '
+          'Then the tag list stream is empty', () async {
+        // Given
+        await notifier.saveTag(_tag);
 
-          // When
-          await notifier.deleteTag(_tagId);
+        // When
+        await notifier.deleteTag(_tagId);
 
-          // Then
-          final tags = await _awaitTagList(container);
-          expect(tags, isEmpty);
-        },
-      );
+        // Then
+        final tags = await _awaitTagList(container);
+        expect(tags, isEmpty);
+      });
     });
 
     // -----------------------------------------------------------------------
@@ -139,36 +133,30 @@ void main() {
     // -----------------------------------------------------------------------
 
     group('state transitions', () {
-      test(
-        'Given an idle notifier, '
-        'When saveTag completes successfully, '
-        'Then state is AsyncData',
-        () async {
-          // When
-          await notifier.saveTag(_tag);
+      test('Given an idle notifier, '
+          'When saveTag completes successfully, '
+          'Then state is AsyncData', () async {
+        // When
+        await notifier.saveTag(_tag);
 
-          // Then
-          final state = container.read(tagManagementNotifierProvider);
-          expect(state, isA<AsyncData<void>>());
-        },
-      );
+        // Then
+        final state = container.read(tagManagementNotifierProvider);
+        expect(state, isA<AsyncData<void>>());
+      });
 
-      test(
-        'Given an idle notifier, '
-        'When deleteTag completes successfully, '
-        'Then state is AsyncData',
-        () async {
-          // Given
-          await notifier.saveTag(_tag);
+      test('Given an idle notifier, '
+          'When deleteTag completes successfully, '
+          'Then state is AsyncData', () async {
+        // Given
+        await notifier.saveTag(_tag);
 
-          // When
-          await notifier.deleteTag(_tagId);
+        // When
+        await notifier.deleteTag(_tagId);
 
-          // Then
-          final state = container.read(tagManagementNotifierProvider);
-          expect(state, isA<AsyncData<void>>());
-        },
-      );
+        // Then
+        final state = container.read(tagManagementNotifierProvider);
+        expect(state, isA<AsyncData<void>>());
+      });
     });
   });
 }

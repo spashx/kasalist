@@ -91,41 +91,36 @@ void main() {
     // -----------------------------------------------------------------------
 
     group('RQ-SCR-003 -- default sort', () {
-      test(
-        'Given empty database, '
-        'When the notifier builds, '
-        'Then it emits an empty list with SortOption.defaultSort',
-        () async {
-          // When: no inserts, just start and read first emission
-          final state = await _startAndAwaitFirst(container);
+      test('Given empty database, '
+          'When the notifier builds, '
+          'Then it emits an empty list with SortOption.defaultSort', () async {
+        // When: no inserts, just start and read first emission
+        final state = await _startAndAwaitFirst(container);
 
-          // Then
-          expect(state.items, isEmpty);
-          expect(state.sort, equals(SortOption.defaultSort));
-        },
-      );
+        // Then
+        expect(state.items, isEmpty);
+        expect(state.sort, equals(SortOption.defaultSort));
+      });
 
-      test(
-        'Given three items with names Zebra, Apple, Mango in the DB, '
-        'When the notifier builds with default sort, '
-        'Then items are emitted in name-ascending order',
-        () async {
-          // Given: insert BEFORE starting the notifier
-          final repo = container.read(itemRepositoryProvider);
-          await repo.saveItem(_makeItem(id: 'z', name: 'Zebra'));
-          await repo.saveItem(_makeItem(id: 'a', name: 'Apple'));
-          await repo.saveItem(_makeItem(id: 'm', name: 'Mango'));
+      test('Given three items with names Zebra, Apple, Mango in the DB, '
+          'When the notifier builds with default sort, '
+          'Then items are emitted in name-ascending order', () async {
+        // Given: insert BEFORE starting the notifier
+        final repo = container.read(itemRepositoryProvider);
+        await repo.saveItem(_makeItem(id: 'z', name: 'Zebra'));
+        await repo.saveItem(_makeItem(id: 'a', name: 'Apple'));
+        await repo.saveItem(_makeItem(id: 'm', name: 'Mango'));
 
-          // When
-          final state = await _startAndAwaitFirst(container);
+        // When
+        final state = await _startAndAwaitFirst(container);
 
-          // Then
-          expect(
-            state.items.map((i) => i.name).toList(),
-            ['Apple', 'Mango', 'Zebra'],
-          );
-        },
-      );
+        // Then
+        expect(state.items.map((i) => i.name).toList(), [
+          'Apple',
+          'Mango',
+          'Zebra',
+        ]);
+      });
     });
 
     // -----------------------------------------------------------------------
@@ -133,60 +128,58 @@ void main() {
     // -----------------------------------------------------------------------
 
     group('RQ-SCR-002 -- setSort', () {
-      test(
-        'Given items sorted ascending, '
-        'When setSort is called with descending direction, '
-        'Then items are immediately reversed in the current state',
-        () async {
-          // Given: insert before starting
-          final repo = container.read(itemRepositoryProvider);
-          await repo.saveItem(_makeItem(id: 'a', name: 'Apple'));
-          await repo.saveItem(_makeItem(id: 'z', name: 'Zebra'));
-          await _startAndAwaitFirst(container);
+      test('Given items sorted ascending, '
+          'When setSort is called with descending direction, '
+          'Then items are immediately reversed in the current state', () async {
+        // Given: insert before starting
+        final repo = container.read(itemRepositoryProvider);
+        await repo.saveItem(_makeItem(id: 'a', name: 'Apple'));
+        await repo.saveItem(_makeItem(id: 'z', name: 'Zebra'));
+        await _startAndAwaitFirst(container);
 
-          // When
-          container.read(itemListNotifierProvider.notifier).setSort(
-                SortOption.defaultSort.toggleDirection(),
-              );
+        // When
+        unawaited(
+          container
+              .read(itemListNotifierProvider.notifier)
+              .setSort(SortOption.defaultSort.toggleDirection()),
+        );
 
-          // Then: setSort is synchronous -- state updates immediately
-          final state = container.read(itemListNotifierProvider).requireValue;
-          expect(
-            state.items.map((i) => i.name).toList(),
-            ['Zebra', 'Apple'],
-          );
-          expect(state.sort.direction, SortDirection.descending);
-        },
-      );
+        // Then: setSort is synchronous -- state updates immediately
+        final state = container.read(itemListNotifierProvider).requireValue;
+        expect(state.items.map((i) => i.name).toList(), ['Zebra', 'Apple']);
+        expect(state.sort.direction, SortDirection.descending);
+      });
 
-      test(
-        'Given items sorted by name, '
-        'When setSort is called with category field, '
-        'Then items are emitted sorted by category ascending',
-        () async {
-          // Given: insert before starting
-          final repo = container.read(itemRepositoryProvider);
-          await repo.saveItem(
-              _makeItem(id: 'a', name: 'Apple', category: 'Furniture'));
-          await repo.saveItem(_makeItem(id: 'b', name: 'Banana'));
-          await _startAndAwaitFirst(container);
+      test('Given items sorted by name, '
+          'When setSort is called with category field, '
+          'Then items are emitted sorted by category ascending', () async {
+        // Given: insert before starting
+        final repo = container.read(itemRepositoryProvider);
+        await repo.saveItem(
+          _makeItem(id: 'a', name: 'Apple', category: 'Furniture'),
+        );
+        await repo.saveItem(_makeItem(id: 'b', name: 'Banana'));
+        await _startAndAwaitFirst(container);
 
-          // When
-          container.read(itemListNotifierProvider.notifier).setSort(
+        // When
+        unawaited(
+          container
+              .read(itemListNotifierProvider.notifier)
+              .setSort(
                 const SortOption(
                   field: ItemSortField.category,
                   direction: SortDirection.ascending,
                 ),
-              );
+              ),
+        );
 
-          // Then
-          final state = container.read(itemListNotifierProvider).requireValue;
-          expect(
-            state.items.map((i) => i.category).toList(),
-            ['Electronics', 'Furniture'],
-          );
-        },
-      );
+        // Then
+        final state = container.read(itemListNotifierProvider).requireValue;
+        expect(state.items.map((i) => i.category).toList(), [
+          'Electronics',
+          'Furniture',
+        ]);
+      });
     });
 
     // -----------------------------------------------------------------------
@@ -229,10 +222,11 @@ void main() {
           );
 
           // Then
-          expect(
-            state.items.map((i) => i.name).toList(),
-            ['Apple', 'Mango', 'Zebra'],
-          );
+          expect(state.items.map((i) => i.name).toList(), [
+            'Apple',
+            'Mango',
+            'Zebra',
+          ]);
         },
       );
     });

@@ -8,21 +8,11 @@ import 'package:uuid/uuid.dart';
 
 import '../../../domain/entities/tag.dart';
 import '../../../data/providers/repository_providers.dart';
+import '../../common/l10n_extension.dart';
 
 // ---------------------------------------------------------------------------
 // Constants
 // ---------------------------------------------------------------------------
-
-abstract final class _Strings {
-  _Strings._();
-
-  static const String newTagChipLabel = 'New tag...';
-  static const String dialogTitle = 'New tag';
-  static const String dialogHint = 'Tag name';
-  static const String dialogCancel = 'Cancel';
-  static const String dialogCreate = 'Create';
-  static const String tagNameEmpty = 'Tag name cannot be empty.';
-}
 
 const _uuid = Uuid();
 
@@ -82,7 +72,7 @@ class TagPicker extends ConsumerWidget {
           ),
           ActionChip(
             avatar: const Icon(Icons.add, size: 16),
-            label: const Text(_Strings.newTagChipLabel),
+            label: Text(context.l10n.tagPickerNew),
             onPressed: () => _showCreateTagDialog(context, ref),
           ),
         ],
@@ -98,25 +88,25 @@ class TagPicker extends ConsumerWidget {
         String? errorText;
         return StatefulBuilder(
           builder: (sbContext, setState) => AlertDialog(
-            title: const Text(_Strings.dialogTitle),
+            title: Text(context.l10n.tagEditNewTitle),
             content: TextField(
               controller: nameController,
               autofocus: true,
               decoration: InputDecoration(
-                hintText: _Strings.dialogHint,
+                hintText: context.l10n.tagNameLabel,
                 errorText: errorText,
               ),
             ),
             actions: [
               TextButton(
                 onPressed: () => Navigator.of(sbContext).pop(),
-                child: const Text(_Strings.dialogCancel),
+                child: Text(context.l10n.commonCancel),
               ),
               TextButton(
                 onPressed: () async {
                   final name = nameController.text.trim();
                   if (name.isEmpty) {
-                    setState(() => errorText = _Strings.tagNameEmpty);
+                    setState(() => errorText = context.l10n.tagNameEmpty);
                     return;
                   }
                   final newTag = Tag(id: _uuid.v4(), name: name);
@@ -124,7 +114,7 @@ class TagPicker extends ConsumerWidget {
                   onTagCreated(newTag);
                   if (sbContext.mounted) Navigator.of(sbContext).pop();
                 },
-                child: const Text(_Strings.dialogCreate),
+                child: Text(context.l10n.commonCreate),
               ),
             ],
           ),

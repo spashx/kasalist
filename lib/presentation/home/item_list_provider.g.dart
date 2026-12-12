@@ -6,11 +6,12 @@ part of 'item_list_provider.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$itemListNotifierHash() => r'd5f9c8427ee6888cdc2e41fd6503b6df0e5b98d5';
+String _$itemListNotifierHash() => r'cb31a4420b27e9953a445c0538ca5828b559d352';
 
 /// Stream-backed notifier that emits a sorted list of [Item] -- RQ-OBJ-007 / D-21.
 ///
-/// Default sort: [SortOption.defaultSort] (name ascending, RQ-SCR-003).
+/// v2.0: the sort option comes from, and is saved to, the persisted settings
+/// (RQ-SCR-005), and comparison follows D-69 (missing values last).
 /// Call [setSort] to change sort field or direction at runtime (RQ-SCR-002).
 ///
 /// Copied from [ItemListNotifier].
