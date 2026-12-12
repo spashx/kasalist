@@ -1,4 +1,4 @@
-// RQ-SCR-001 / RQ-OBJ-005 / RQ-OBJ-007 / RQ-SCR-003 / RQ-SCR-004
+// RQ-SCR-001 / RQ-OBJ-005 / RQ-OBJ-007 / RQ-SCR-003 / RQ-SCR-004 / RQ-SET-001
 // RQ-SEL-001 / RQ-SEL-002 / RQ-SEL-003 / RQ-OBJ-010 / RQ-OBJ-011
 // RQ-ABT-001
 // Home screen: displays the sorted item list, provides navigation to the
@@ -157,6 +157,11 @@ class HomeScreen extends ConsumerWidget {
           icon: const Icon(Icons.label_outline),
           tooltip: context.l10n.homeManageTags,
           onPressed: () => context.push(AppRoutes.tagManagement),
+        ),
+        IconButton(
+          icon: const Icon(Icons.settings_outlined),
+          tooltip: context.l10n.homeSettings,
+          onPressed: () => context.push(AppRoutes.settings),
         ),
         IconButton(
           icon: const Icon(Icons.info_outline),

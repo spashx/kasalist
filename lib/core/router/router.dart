@@ -1,4 +1,4 @@
-// RQ-NFR-001 / RQ-OBJ-009 / D-08 / D-27
+// RQ-NFR-001 / RQ-OBJ-009 / D-08 / D-27 / RQ-SET-001
 // Declarative navigation graph for the application.
 // All routes reference AppRoutes constants -- no inline path strings.
 // Model: Claude Opus 4.6
@@ -9,6 +9,7 @@ import 'package:go_router/go_router.dart';
 import '../../presentation/export/export_screen.dart';
 import '../../presentation/home/home_screen.dart';
 import '../../presentation/item_form/item_form_screen.dart';
+import '../../presentation/settings/settings_screen.dart';
 import '../../presentation/tag_management/tag_management_screen.dart';
 import 'app_routes.dart';
 
@@ -52,6 +53,12 @@ final GoRouter appRouter = GoRouter(
       name: 'tagManagement',
       builder: (BuildContext context, GoRouterState state) =>
           const TagManagementScreen(),
+    ),
+    GoRoute(
+      path: AppRoutes.settings,
+      name: 'settings',
+      builder: (BuildContext context, GoRouterState state) =>
+          const SettingsScreen(),
     ),
     GoRoute(
       path: AppRoutes.export,
