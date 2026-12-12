@@ -1,4 +1,4 @@
-// RQ-MED-005 / RQ-SEC-003 / D-85 / D-88
+// RQ-MED-005 / RQ-SEC-003 / RQ-OBJ-017 / D-85 / D-88
 // Riverpod providers for the media store and the delete-items use case.
 // Generated with Claude Code
 
@@ -7,6 +7,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../domain/services/media_store.dart';
 import '../../domain/usecases/delete_items_use_case.dart';
+import '../../domain/usecases/duplicate_item_use_case.dart';
 import 'repository_providers.dart';
 
 part 'media_providers.g.dart';
@@ -25,6 +26,13 @@ MediaStore mediaStore(Ref ref) {
 /// Deletes items and their media files -- RQ-OBJ-010 / RQ-MED-005.
 @Riverpod(keepAlive: true)
 DeleteItemsUseCase deleteItemsUseCase(Ref ref) => DeleteItemsUseCase(
+  ref.watch(itemRepositoryProvider),
+  ref.watch(mediaStoreProvider),
+);
+
+/// Duplicates an item and its media files -- RQ-OBJ-017.
+@Riverpod(keepAlive: true)
+DuplicateItemUseCase duplicateItemUseCase(Ref ref) => DuplicateItemUseCase(
   ref.watch(itemRepositoryProvider),
   ref.watch(mediaStoreProvider),
 );
