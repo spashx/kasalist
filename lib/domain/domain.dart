@@ -19,5 +19,6 @@ export 'services/share_service.dart';
 export 'services/zip_export_service.dart';
 export 'usecases/delete_items_use_case.dart';
 export 'validation/item_validation.dart';
+export 'validation/tag_validation.dart';
 export 'value_objects/money.dart';
 export 'value_objects/sort_option.dart';

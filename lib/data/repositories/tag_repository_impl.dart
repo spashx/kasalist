@@ -1,4 +1,4 @@
-// RQ-TAG-001 / RQ-TAG-002 / RQ-TAG-003 / RQ-TAG-004 / D-16 / D-18
+// RQ-TAG-001 / RQ-TAG-002 / RQ-TAG-003 / RQ-TAG-004 / RQ-TAG-006 / D-108 / D-16 / D-18
 // Concrete implementation of TagRepository using Drift TagsDao.
 
 import '../../domain/entities/tag.dart';
@@ -18,6 +18,10 @@ class TagRepositoryImpl implements TagRepository {
       (rows) => rows.map(TagMapper.fromRow).toList(),
     );
   }
+
+  /// Emits tagId -> item count in one grouped query -- RQ-TAG-006.
+  @override
+  Stream<Map<String, int>> watchTagUsage() => _db.tagsDao.watchTagUsage();
 
   /// Returns the count of items referencing [tagId] -- RQ-TAG-003.
   @override

@@ -1,4 +1,4 @@
-// RQ-TAG-001 / RQ-TAG-002 / RQ-TAG-003 / D-16
+// RQ-TAG-001 / RQ-TAG-002 / RQ-TAG-003 / RQ-TAG-006 / D-16
 // Drift DAO for tag rows and item-count queries.
 // Scoped to Tags and ItemTags tables (D-16).
 
@@ -27,6 +27,21 @@ class TagsDao extends DatabaseAccessor<AppDatabase> with _$TagsDaoMixin {
   /// (RQ-TAG-004).
   Future<void> deleteTag(String id) =>
       (delete(tags)..where((t) => t.id.equals(id))).go();
+
+  /// Emits tagId -> number of items, from one grouped query -- RQ-TAG-006.
+  ///
+  /// Tags with no item are absent from the map.
+  Stream<Map<String, int>> watchTagUsage() {
+    final count = itemTags.itemId.count();
+    final query = selectOnly(itemTags)
+      ..addColumns([itemTags.tagId, count])
+      ..groupBy([itemTags.tagId]);
+    return query.watch().map(
+      (rows) => {
+        for (final row in rows) row.read(itemTags.tagId)!: row.read(count) ?? 0,
+      },
+    );
+  }
 
   /// Returns the number of items that reference the tag [tagId] -- RQ-TAG-003.
   Future<int> getItemCountForTag(String tagId) async {
