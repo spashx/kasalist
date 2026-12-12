@@ -138,9 +138,11 @@ void main() {
         await _startAndAwaitFirst(container);
 
         // When
-        container
-            .read(itemListNotifierProvider.notifier)
-            .setSort(SortOption.defaultSort.toggleDirection());
+        unawaited(
+          container
+              .read(itemListNotifierProvider.notifier)
+              .setSort(SortOption.defaultSort.toggleDirection()),
+        );
 
         // Then: setSort is synchronous -- state updates immediately
         final state = container.read(itemListNotifierProvider).requireValue;
@@ -160,14 +162,16 @@ void main() {
         await _startAndAwaitFirst(container);
 
         // When
-        container
-            .read(itemListNotifierProvider.notifier)
-            .setSort(
-              const SortOption(
-                field: ItemSortField.category,
-                direction: SortDirection.ascending,
+        unawaited(
+          container
+              .read(itemListNotifierProvider.notifier)
+              .setSort(
+                const SortOption(
+                  field: ItemSortField.category,
+                  direction: SortDirection.ascending,
+                ),
               ),
-            );
+        );
 
         // Then
         final state = container.read(itemListNotifierProvider).requireValue;

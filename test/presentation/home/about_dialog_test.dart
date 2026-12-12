@@ -26,7 +26,7 @@ import 'package:flutins/presentation/home/tag_list_provider.dart';
 class _FakeItemListNotifier extends ItemListNotifier {
   @override
   Stream<ItemListState> build() => Stream.value(
-    ItemListState(items: const [], sort: SortOption.defaultSort),
+    const ItemListState(items: [], sort: SortOption.defaultSort),
   );
 }
 

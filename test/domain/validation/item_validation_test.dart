@@ -1,5 +1,6 @@
-// RQ-OBJ-004
+// RQ-OBJ-004 / RQ-OBJ-006 / RQ-OBJ-014 / D-83
 // Unit tests for ItemValidator -- verifies mandatory-field enforcement.
+// Generated with Claude Code
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutins/domain/entities/item.dart';
@@ -32,6 +33,9 @@ final _validItem = Item(
   createdAt: DateTime.utc(2024),
   updatedAt: DateTime.utc(2024),
 );
+
+const String _keyColor = 'Color';
+const String _keyWarranty = 'Warranty';
 
 // ---------------------------------------------------------------------------
 // Tests
@@ -208,5 +212,58 @@ void main() {
         expect(ItemMandatoryFields.isMandatory('serialNumber'), isFalse);
       },
     );
+  });
+
+  group('ItemValidator error codes -- RQ-OBJ-006 / D-83', () {
+    test('Given a blank item, When validate, Then codes are reported', () {
+      final bad = _validItem.copyWith(
+        name: ' ',
+        category: '',
+        mediaAttachments: const [],
+      );
+      final errors = ItemValidator.validate(bad);
+      expect(
+        errors[ItemMandatoryFields.name],
+        ItemValidationError.nameRequired,
+      );
+      expect(
+        errors[ItemMandatoryFields.category],
+        ItemValidationError.categoryRequired,
+      );
+      expect(
+        errors[ItemMandatoryFields.mainPhoto],
+        ItemValidationError.mainPhotoRequired,
+      );
+    });
+  });
+
+  group('ItemValidator.validatePropertyKey -- RQ-OBJ-014', () {
+    test('Given an empty key, When validated, Then key required', () {
+      expect(
+        ItemValidator.validatePropertyKey('', const []),
+        ItemValidationError.propertyKeyRequired,
+      );
+    });
+
+    test('Given a whitespace key, When validated, Then key required', () {
+      expect(
+        ItemValidator.validatePropertyKey('   ', const [_keyColor]),
+        ItemValidationError.propertyKeyRequired,
+      );
+    });
+
+    test('Given a case-insensitive duplicate, When validated, Then error', () {
+      expect(
+        ItemValidator.validatePropertyKey(' color ', const [_keyColor]),
+        ItemValidationError.duplicatePropertyKey,
+      );
+    });
+
+    test('Given a distinct key, When validated, Then null', () {
+      expect(
+        ItemValidator.validatePropertyKey(_keyWarranty, const [_keyColor]),
+        isNull,
+      );
+    });
   });
 }
