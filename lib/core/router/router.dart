@@ -1,13 +1,15 @@
-// RQ-NFR-001 / RQ-OBJ-009 / D-08 / D-27 / RQ-SET-001
+// RQ-NFR-001 / RQ-OBJ-009 / RQ-DET-001 / RQ-DET-002 / RQ-SET-001 / RQ-BCK-001 / D-08 / D-27 / D-100
 // Declarative navigation graph for the application.
 // All routes reference AppRoutes constants -- no inline path strings.
-// Model: Claude Opus 4.6
+// Generated with Claude Code (v2.0 changes)
 
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../presentation/export/export_screen.dart';
 import '../../presentation/home/home_screen.dart';
+import '../../presentation/item_detail/item_detail_screen.dart';
+import '../../presentation/item_detail/photo_viewer_screen.dart';
 import '../../presentation/item_form/item_form_screen.dart';
 import '../../presentation/settings/settings_screen.dart';
 import '../../presentation/tag_management/tag_management_screen.dart';
@@ -30,14 +32,24 @@ final GoRouter appRouter = GoRouter(
       builder: (BuildContext context, GoRouterState state) =>
           const ItemFormScreen(),
     ),
-    // v2.0 (D-100): /item/:id becomes the detail view (WP-5); until then it
-    // keeps opening the form so that existing navigation still works.
+    // v2.0 (D-100): read-only detail view (RQ-DET-001).
     GoRoute(
       path: AppRoutes.itemDetail,
       name: 'itemDetail',
       builder: (BuildContext context, GoRouterState state) {
         final itemId = state.pathParameters[AppRoutes.idParam]!;
-        return ItemFormScreen(itemId: itemId);
+        return ItemDetailScreen(itemId: itemId);
+      },
+    ),
+    // Full-screen photo viewer (RQ-DET-002).
+    GoRoute(
+      path: AppRoutes.itemPhotos,
+      name: 'itemPhotos',
+      builder: (BuildContext context, GoRouterState state) {
+        final itemId = state.pathParameters[AppRoutes.idParam]!;
+        final index =
+            int.tryParse(state.pathParameters[AppRoutes.indexParam] ?? '') ?? 0;
+        return PhotoViewerScreen(itemId: itemId, initialIndex: index);
       },
     ),
     GoRoute(

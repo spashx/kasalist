@@ -291,7 +291,7 @@ class _ItemTile extends ConsumerWidget {
       onTap: isSelectionActive
           ? () =>
                 ref.read(selectionNotifierProvider.notifier).toggleItem(item.id)
-          : () => context.push(AppRoutes.itemEditOf(item.id)),
+          : () => context.push(AppRoutes.itemDetailOf(item.id)),
       onLongPress: isSelectionActive
           ? null
           : () => ref
