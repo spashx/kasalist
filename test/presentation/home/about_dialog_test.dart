@@ -27,7 +27,7 @@ import '../../helpers/pump_app.dart';
 class _FakeItemListNotifier extends ItemListNotifier {
   @override
   Stream<ItemListState> build() => Stream.value(
-    ItemListState(items: const [], sort: SortOption.defaultSort),
+    const ItemListState(items: [], sort: SortOption.defaultSort),
   );
 }
 

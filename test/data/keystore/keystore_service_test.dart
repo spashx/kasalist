@@ -1,6 +1,7 @@
-// RQ-SEC-001
+// RQ-SEC-001 / RQ-SEC-003 / D-86
 // Unit tests for KeystoreService.
 // Uses a mock FlutterSecureStorage to avoid OS keystore access in unit tests.
+// Generated with Claude Code
 
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -10,6 +11,10 @@ import 'package:mockito/mockito.dart';
 import 'package:flutins/data/keystore/keystore_service.dart';
 
 import 'keystore_service_test.mocks.dart';
+
+const int _mediaKeyBytes = 32;
+const String _storedHex =
+    'a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4';
 
 @GenerateNiceMocks([MockSpec<FlutterSecureStorage>()])
 void main() {
@@ -85,5 +90,69 @@ void main() {
         expect(hexPattern.hasMatch(key2), isTrue);
       },
     );
+  });
+
+  group('KeystoreService media key -- RQ-SEC-003 / D-86', () {
+    late MockFlutterSecureStorage mockStorage;
+    late KeystoreService service;
+
+    setUp(() {
+      mockStorage = MockFlutterSecureStorage();
+      service = KeystoreService(storage: mockStorage);
+      when(
+        mockStorage.write(key: anyNamed('key'), value: anyNamed('value')),
+      ).thenAnswer((_) async {});
+    });
+
+    test(
+      'Given no key stored, When getOrCreateMediaKey, '
+      'Then 32 bytes are created under a key distinct from the DB key',
+      () async {
+        when(
+          mockStorage.read(key: anyNamed('key')),
+        ).thenAnswer((_) async => null);
+
+        final dbKey = await service.getOrCreateEncryptionKey();
+        final mediaKey = await service.getOrCreateMediaKey();
+
+        expect(mediaKey, hasLength(_mediaKeyBytes));
+        final writes = verify(
+          mockStorage.write(
+            key: captureAnyNamed('key'),
+            value: captureAnyNamed('value'),
+          ),
+        ).captured;
+        final dbStorageKey = writes[0] as String;
+        final mediaStorageKey = writes[2] as String;
+        final mediaValue = writes[3] as String;
+        expect(writes[1], dbKey);
+        expect(mediaStorageKey, isNot(dbStorageKey));
+        expect(KeystoreService.hexToBytes(mediaValue), mediaKey);
+      },
+    );
+
+    test('Given a stored media key, When getOrCreateMediaKey, '
+        'Then the stored value is decoded and nothing is written', () async {
+      when(
+        mockStorage.read(key: anyNamed('key')),
+      ).thenAnswer((_) async => _storedHex);
+
+      final mediaKey = await service.getOrCreateMediaKey();
+
+      expect(mediaKey, KeystoreService.hexToBytes(_storedHex));
+      verifyNever(
+        mockStorage.write(key: anyNamed('key'), value: anyNamed('value')),
+      );
+    });
+  });
+
+  group('KeystoreService.hexToBytes -- RQ-SEC-003', () {
+    test('Given a hex string, When decoded, Then bytes match', () {
+      expect(KeystoreService.hexToBytes('00ff10a5'), [0, 255, 16, 165]);
+    });
+
+    test('Given an empty string, When decoded, Then empty list', () {
+      expect(KeystoreService.hexToBytes(''), isEmpty);
+    });
   });
 }
