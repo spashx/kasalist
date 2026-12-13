@@ -6,13 +6,13 @@ part of 'selection_notifier.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$selectionNotifierHash() => r'd845d4bd746363ec41f09f57997f09e04d978ea2';
+String _$selectionNotifierHash() => r'8b6c9f1e8e6960c07b99530e3cfa031486a45ff0';
 
 /// Manages multi-selection mode for the home screen item list -- D-28.
 ///
 /// - [enterSelectionMode]: activates selection and marks the first item (RQ-SEL-001).
 /// - [toggleItem]: adds or removes an item; exits if selection becomes empty.
-/// - [selectAll]: replaces current selection with the given ids (RQ-SEL-003).
+/// - [selectAll]: ADDS the given ids to the current selection (RQ-SEL-003 / D-103).
 /// - [cancel]: clears all selections and exits selection mode (RQ-SEL-002).
 ///
 /// Copied from [SelectionNotifier].

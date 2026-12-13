@@ -1,0 +1,18 @@
+// RQ-NFR-003 / D-101
+// Id of the item shown in the detail pane of the master-detail layout.
+// Generated with Claude Code
+
+import 'package:riverpod_annotation/riverpod_annotation.dart';
+
+part 'selected_item_provider.g.dart';
+
+/// Item currently displayed in the detail pane (wide layout) -- D-101.
+@riverpod
+class SelectedItemId extends _$SelectedItemId {
+  @override
+  String? build() => null;
+
+  void select(String id) => state = id;
+
+  void clear() => state = null;
+}

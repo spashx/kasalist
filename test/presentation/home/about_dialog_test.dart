@@ -11,7 +11,10 @@ import 'package:package_info_plus/package_info_plus.dart';
 
 import 'package:flutins/core/constants/app_constants.dart';
 import 'package:flutins/data/providers/package_info_provider.dart';
+import 'package:flutins/data/providers/repository_providers.dart';
+import 'package:flutins/domain/entities/app_settings.dart';
 import 'package:flutins/domain/entities/tag.dart';
+import 'package:flutins/presentation/backup/backup_reminder_provider.dart';
 import 'package:flutins/domain/value_objects/sort_option.dart';
 import 'package:flutins/presentation/home/home_screen.dart';
 import 'package:flutins/presentation/home/item_list_provider.dart';
@@ -50,6 +53,10 @@ Widget _buildTestApp() {
   return ProviderScope(
     overrides: [
       itemListNotifierProvider.overrideWith(_FakeItemListNotifier.new),
+      appSettingsProvider.overrideWith(
+        (ref) => Stream.value(const AppSettings()),
+      ),
+      backupReminderDueProvider.overrideWithValue(false),
       tagListProvider.overrideWith((ref) => Stream.value(const <Tag>[])),
       packageInfoProvider.overrideWith(
         (_) async => PackageInfo(
@@ -63,6 +70,14 @@ Widget _buildTestApp() {
     // v2.0 (RQ-LNG-001): screens read AppLocalizations.
     child: localizedApp(const HomeScreen()),
   );
+}
+
+/// The About entry lives in the overflow menu since v2.0 (RQ-SCR-001).
+Future<void> _openAbout(WidgetTester tester) async {
+  await tester.tap(find.byIcon(Icons.more_vert));
+  await tester.pumpAndSettle();
+  await tester.tap(find.byIcon(Icons.info_outline));
+  await tester.pumpAndSettle();
 }
 
 // ---------------------------------------------------------------------------
@@ -81,6 +96,8 @@ void main() {
       await tester.pumpWidget(_buildTestApp());
       await tester.pumpAndSettle();
 
+      await tester.tap(find.byIcon(Icons.more_vert));
+      await tester.pumpAndSettle();
       expect(find.byIcon(Icons.info_outline), findsOneWidget);
     });
 
@@ -96,8 +113,7 @@ void main() {
       await tester.pumpWidget(_buildTestApp());
       await tester.pumpAndSettle();
 
-      await tester.tap(find.byIcon(Icons.info_outline));
-      await tester.pumpAndSettle();
+      await _openAbout(tester);
 
       // App name appears in the dialog
       expect(find.text(AppConstants.appName), findsWidgets);
@@ -116,8 +132,7 @@ void main() {
       await tester.pumpWidget(_buildTestApp());
       await tester.pumpAndSettle();
 
-      await tester.tap(find.byIcon(Icons.info_outline));
-      await tester.pumpAndSettle();
+      await _openAbout(tester);
 
       expect(find.textContaining(_aboutLicence), findsOneWidget);
       expect(find.textContaining(_aboutAuthor), findsOneWidget);
@@ -133,8 +148,7 @@ void main() {
       await tester.pumpWidget(_buildTestApp());
       await tester.pumpAndSettle();
 
-      await tester.tap(find.byIcon(Icons.info_outline));
-      await tester.pumpAndSettle();
+      await _openAbout(tester);
 
       expect(find.textContaining(_attributionFragment), findsOneWidget);
     });
@@ -149,8 +163,7 @@ void main() {
       await tester.pumpWidget(_buildTestApp());
       await tester.pumpAndSettle();
 
-      await tester.tap(find.byIcon(Icons.info_outline));
-      await tester.pumpAndSettle();
+      await _openAbout(tester);
 
       expect(find.text('View licenses', skipOffstage: false), findsOneWidget);
     });
