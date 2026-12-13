@@ -6,7 +6,7 @@ part of 'export_providers.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$pdfExportServiceHash() => r'50fcc3d84d7c767c5912a294094f794686dae4c9';
+String _$pdfExportServiceHash() => r'f1d40abbd4f6a8ff5d74ad55f9075280faff8ef7';
 
 /// Provides the singleton [PdfExportService] backed by [PdfExportServiceImpl]
 /// -- D-49 / RQ-EXP-001.

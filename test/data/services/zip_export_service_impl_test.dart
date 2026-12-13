@@ -2,9 +2,27 @@
 // Unit tests for ZipExportServiceImpl.uniqueEntryName.
 // Generated with Claude Code
 
+import 'dart:io';
+import 'dart:typed_data';
+
+import 'package:archive/archive.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:path/path.dart' as p;
 
 import 'package:flutins/data/services/zip_export_service_impl.dart';
+
+import '../../helpers/fake_media_store.dart';
+import '../../helpers/item_factory.dart';
+
+/// MediaStore whose temp directory is a real, writable folder.
+class _TempMediaStore extends FakeMediaStore {
+  _TempMediaStore(this.dir);
+
+  final String dir;
+
+  @override
+  Future<String> tempDirectoryPath() async => dir;
+}
 
 const String _name = 'media/item/photo.jpg';
 const String _second = 'media/item/photo (2).jpg';
@@ -43,6 +61,63 @@ void main() {
         ZipExportServiceImpl.uniqueEntryName(_dotFolder, used),
         '$_dotFolder (2)',
       );
+    });
+  });
+
+  group('ZipExportServiceImpl.exportToZip -- RQ-EXP-002 / RQ-SEC-004', () {
+    late Directory tempDir;
+    late _TempMediaStore media;
+
+    setUp(() {
+      tempDir = Directory.systemTemp.createTempSync('flutins_zip_test');
+      media = _TempMediaStore(p.join(tempDir.path, 'flutins_tmp'));
+    });
+
+    tearDown(() => tempDir.deleteSync(recursive: true));
+
+    test('Given a PDF and two items with the same photo name, When zipped, '
+        'Then the PDF is at the root, media are under media/<item>/ with '
+        'unique names, and the archive is in the temp directory', () async {
+      final pdf = File(p.join(tempDir.path, 'flutins_report_x.pdf'))
+        ..writeAsBytesSync([1, 2, 3]);
+      media.files['a/1.jpg'] = Uint8List.fromList([9]);
+      media.files['b/2.jpg'] = Uint8List.fromList([8]);
+      media.files['a/3.jpg'] = Uint8List.fromList([7]);
+      final items = [
+        makeItem(
+          id: 'a',
+          name: 'Lamp',
+          mediaAttachments: [
+            makeAttachment(id: '1', storageKey: 'a/1.jpg', isMainPhoto: true),
+            makeAttachment(id: '3', storageKey: 'a/3.jpg'),
+          ],
+        ),
+        makeItem(
+          id: 'b',
+          name: 'Desk',
+          mediaAttachments: [
+            makeAttachment(id: '2', storageKey: 'b/2.jpg', isMainPhoto: true),
+          ],
+        ),
+      ];
+
+      final path = await ZipExportServiceImpl(
+        media,
+      ).exportToZip(pdf.path, items);
+
+      expect(p.dirname(path), media.dir);
+      expect(p.basename(path), startsWith('flutins_export_'));
+      expect(path, endsWith('.zip'));
+      final names = ZipDecoder()
+          .decodeBytes(File(path).readAsBytesSync())
+          .files
+          .map((f) => f.name)
+          .toList();
+      expect(names, contains('flutins_report_x.pdf'));
+      expect(names, contains('media/Lamp/photo.jpg'));
+      expect(names, contains('media/Lamp/photo (2).jpg'));
+      expect(names, contains('media/Desk/photo.jpg'));
+      expect(names.toSet(), hasLength(names.length));
     });
   });
 }

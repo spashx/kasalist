@@ -1,9 +1,9 @@
-// RQ-EXP-001 / RQ-EXP-002 / RQ-EXP-003 / D-50 / D-56
-// Riverpod AsyncNotifier for export operations (PDF, ZIP, share).
-// Owns the async state for the generated file path.
-// Model: Claude Opus 4.6
+// RQ-EXP-001 / RQ-EXP-002 / RQ-EXP-003 / RQ-EXP-004 / RQ-EXP-006 / D-104
+// Riverpod notifier driving the export flow: generation (PDF / ZIP) and the
+// actions on the generated file (share, save as, open).
+// Generated with Claude Code (v2.0 changes)
 
-import 'dart:async';
+import 'dart:io';
 
 import 'package:path/path.dart' as p;
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -11,118 +11,131 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../../data/providers/export_providers.dart';
 import '../../data/providers/repository_providers.dart';
 import '../../domain/entities/item.dart';
+import '../../domain/services/pdf_report_request.dart';
 
 part 'export_notifier.g.dart';
 
-// ---------------------------------------------------------------------------
-// Constants
-// ---------------------------------------------------------------------------
-
+/// Messages of internal export errors (not user-facing).
 abstract final class ExportErrors {
   ExportErrors._();
 
   static const String noItemsFound = 'No items found for the given ids.';
-  static const String noPdfPath = 'No PDF has been generated yet.';
-  static const String noFilePath = 'No file has been generated yet.';
+  static const String noFile = 'No file has been generated yet.';
 }
 
-abstract final class _ExportFileNames {
-  _ExportFileNames._();
+/// Kind of generated file -- RQ-EXP-001 / RQ-EXP-002.
+enum ExportFormat { pdf, zip }
 
-  static const String prefix = 'flutins_export_';
-  static const String zipExtension = 'zip';
+/// State of the export flow -- D-104.
+sealed class ExportState {
+  const ExportState();
 }
 
-// ---------------------------------------------------------------------------
-// Notifier
-// ---------------------------------------------------------------------------
+/// Nothing generated.
+class ExportIdle extends ExportState {
+  const ExportIdle();
+}
 
-/// Async controller for export operations -- RQ-EXP-001 / RQ-EXP-002 / D-50.
-///
-/// State is `AsyncValue<String?>`:
-/// - `AsyncData(null)` -- idle.
-/// - `AsyncLoading` -- export in progress.
-/// - `AsyncData(filePath)` -- export completed; holds the output file path.
-/// - `AsyncError` -- generation failed.
+/// A file is being generated.
+class ExportGenerating extends ExportState {
+  const ExportGenerating();
+}
+
+/// A file was generated and is ready for share / save / open.
+class ExportReady extends ExportState {
+  const ExportReady(this.path, this.format);
+
+  final String path;
+  final ExportFormat format;
+
+  /// File name shown in the result sheet.
+  String get fileName => p.basename(path);
+}
+
+/// Generation failed; [message] is the error text for the user.
+class ExportError extends ExportState {
+  const ExportError(this.message);
+
+  final String message;
+}
+
+/// Controller of the export flow -- RQ-EXP-004 / D-104.
 @riverpod
 class ExportNotifier extends _$ExportNotifier {
-  /// Tracks the last generated PDF path so exportZip can reference it.
-  String? _lastPdfPath;
-
   @override
-  FutureOr<String?> build() => null;
+  ExportState build() => const ExportIdle();
 
-  /// Generates a PDF report for the items identified by [itemIds] and stores
-  /// the resulting file path in state -- RQ-EXP-001.
-  Future<void> exportPdf(List<String> itemIds) async {
-    state = const AsyncLoading();
-    state = await AsyncValue.guard(() async {
-      final items = await _loadItems(itemIds);
+  /// Generates the PDF report of [itemIds] -- RQ-EXP-001.
+  Future<void> exportPdf(List<String> itemIds, ReportTexts texts) =>
+      _generate(ExportFormat.pdf, itemIds, texts);
 
-      // Resolve tags for label display in the PDF
-      final tagRepo = ref.read(tagRepositoryProvider);
-      final tags = await tagRepo.watchTags().first;
+  /// Generates a ZIP archive (own PDF plus media) of [itemIds]
+  /// -- RQ-EXP-002.
+  Future<void> exportZip(List<String> itemIds, ReportTexts texts) =>
+      _generate(ExportFormat.zip, itemIds, texts);
 
-      final service = ref.read(pdfExportServiceProvider);
-      final path = await service.exportToPdf(items, tags);
-      _lastPdfPath = path;
-      return path;
-    });
+  /// Shares the generated file through the OS -- RQ-EXP-003.
+  Future<void> share({String subject = ''}) async {
+    final ready = _ready;
+    await ref
+        .read(shareServiceProvider)
+        .shareFile(ready.path, subject: subject);
   }
 
-  /// Creates a ZIP archive containing the last generated PDF and all media
-  /// files for the given [itemIds]. Shows a native OS save dialog to let the
-  /// user choose the destination; falls back to the documents/home folder
-  /// if the dialog is unavailable or cancelled -- RQ-EXP-002 / D-56.
-  Future<void> exportZip(List<String> itemIds) async {
-    state = const AsyncLoading();
-    state = await AsyncValue.guard(() async {
-      if (_lastPdfPath == null) {
-        throw StateError(ExportErrors.noPdfPath);
-      }
-
-      final items = await _loadItems(itemIds);
-
-      // -- Resolve destination path via dialog + fallback (D-56)
-      final saveLocationSvc = ref.read(saveLocationServiceProvider);
-      final defaultFileName = _buildZipFileName(DateTime.now());
-      final chosenPath = await saveLocationSvc.requestSavePath(
-        defaultFileName: defaultFileName,
-        extension: _ExportFileNames.zipExtension,
-      );
-
-      final String targetPath;
-      if (chosenPath != null) {
-        targetPath = chosenPath;
-      } else {
-        final fallbackDir = await saveLocationSvc.getFallbackDirectory();
-        targetPath = p.join(fallbackDir, defaultFileName);
-      }
-
-      final service = ref.read(zipExportServiceProvider);
-      return service.exportToZip(_lastPdfPath!, items, targetPath);
-    });
+  /// Copies the generated file to a user-chosen place -- RQ-EXP-004.
+  /// Returns the saved path, or null when the user cancels.
+  Future<String?> saveAs() async {
+    final ready = _ready;
+    return ref
+        .read(saveLocationServiceProvider)
+        .saveCopy(ready.path, suggestedName: ready.fileName);
   }
 
-  /// Shares the current exported file via the native OS share mechanism
-  /// -- RQ-EXP-003.
-  Future<void> shareFile() async {
-    final currentPath = state.valueOrNull;
-    if (currentPath == null) {
-      state = AsyncError(
-        StateError(ExportErrors.noFilePath),
-        StackTrace.current,
+  /// Opens the generated file with the OS default application -- RQ-EXP-006.
+  Future<void> open() async =>
+      ref.read(documentOpenerProvider).open(_ready.path);
+
+  /// Back to idle (flow finished).
+  void reset() => state = const ExportIdle();
+
+  ExportReady get _ready {
+    final current = state;
+    if (current is! ExportReady) throw StateError(ExportErrors.noFile);
+    return current;
+  }
+
+  Future<void> _generate(
+    ExportFormat format,
+    List<String> itemIds,
+    ReportTexts texts,
+  ) async {
+    state = const ExportGenerating();
+    try {
+      final items = await _loadItems(itemIds);
+      final tags = await ref.read(tagRepositoryProvider).watchTags().first;
+      final settings = await ref.read(settingsRepositoryProvider).load();
+      final request = PdfReportRequest(
+        items: items,
+        tagNames: {for (final t in tags) t.id: t.name},
+        settings: settings,
+        texts: texts,
       );
-      return;
+      final pdfPath = await ref
+          .read(pdfExportServiceProvider)
+          .exportToPdf(request);
+      if (format == ExportFormat.pdf) {
+        state = ExportReady(pdfPath, format);
+        return;
+      }
+      final zipPath = await ref
+          .read(zipExportServiceProvider)
+          .exportToZip(pdfPath, items);
+      await _deleteQuietly(pdfPath);
+      state = ExportReady(zipPath, format);
+    } on Object catch (e) {
+      state = ExportError('$e');
     }
-
-    final service = ref.read(shareServiceProvider);
-    await service.shareFile(currentPath);
   }
-
-  // -----------------------------------------------------------------------
-  // Helpers
-  // -----------------------------------------------------------------------
 
   Future<List<Item>> _loadItems(List<String> itemIds) async {
     final repo = ref.read(itemRepositoryProvider);
@@ -131,20 +144,17 @@ class ExportNotifier extends _$ExportNotifier {
       final item = await repo.getItemById(id);
       if (item != null) items.add(item);
     }
-    if (items.isEmpty) {
-      throw StateError(ExportErrors.noItemsFound);
-    }
+    if (items.isEmpty) throw StateError(ExportErrors.noItemsFound);
     return items;
   }
 
-  /// Builds a default ZIP file name with a timestamp -- D-56.
-  /// Example: `flutins_export_2026-03-31_130045.zip`
-  String _buildZipFileName(DateTime now) {
-    final timestamp =
-        '${now.year}-${_pad(now.month)}-${_pad(now.day)}'
-        '_${_pad(now.hour)}${_pad(now.minute)}${_pad(now.second)}';
-    return '${_ExportFileNames.prefix}$timestamp.${_ExportFileNames.zipExtension}';
+  /// The intermediate PDF of a ZIP export is an unencrypted temp file
+  /// (RQ-SEC-004): remove it as soon as it is archived.
+  Future<void> _deleteQuietly(String path) async {
+    try {
+      await File(path).delete();
+    } on Object {
+      // Left to the temp purge at the next start.
+    }
   }
-
-  String _pad(int n) => n.toString().padLeft(2, '0');
 }

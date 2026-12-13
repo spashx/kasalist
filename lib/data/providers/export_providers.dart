@@ -1,7 +1,8 @@
-// RQ-EXP-001 / RQ-EXP-002 / RQ-EXP-003 / D-49
+// RQ-EXP-001 / RQ-EXP-002 / RQ-EXP-003 / RQ-EXP-004 / D-49 / D-110
 // Riverpod providers for export services.
-// Model: Claude Opus 4.6
+// Generated with Claude Code (v2.0 changes)
 
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -19,11 +20,27 @@ import 'media_providers.dart';
 
 part 'export_providers.g.dart';
 
+/// Loads the embedded Roboto fonts -- RQ-EXP-008 / D-110.
+Future<PdfFontData> _loadReportFonts() async => PdfFontData(
+  regular: await rootBundle.load(_ReportFontAssets.regular),
+  bold: await rootBundle.load(_ReportFontAssets.bold),
+);
+
+abstract final class _ReportFontAssets {
+  _ReportFontAssets._();
+
+  static const String regular = 'assets/fonts/Roboto-Regular.ttf';
+  static const String bold = 'assets/fonts/Roboto-Bold.ttf';
+}
+
 /// Provides the singleton [PdfExportService] backed by [PdfExportServiceImpl]
 /// -- D-49 / RQ-EXP-001.
 @Riverpod(keepAlive: true)
 PdfExportService pdfExportService(PdfExportServiceRef ref) {
-  return PdfExportServiceImpl(ref.watch(mediaStoreProvider));
+  return PdfExportServiceImpl(
+    ref.watch(mediaStoreProvider),
+    fontLoader: _loadReportFonts,
+  );
 }
 
 /// Provides the singleton [ZipExportService] backed by [ZipExportServiceImpl]

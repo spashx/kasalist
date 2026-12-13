@@ -22,7 +22,7 @@ import '../../domain/entities/item.dart';
 import 'item_list_provider.dart';
 import 'item_search_filter.dart';
 import 'search_notifier.dart';
-import '../export/export_notifier.dart';
+import '../export/export_flow.dart';
 import 'selection_notifier.dart';
 import 'tag_list_provider.dart';
 import 'widgets/delete_confirmation_dialog.dart';
@@ -62,24 +62,6 @@ class HomeScreen extends ConsumerWidget {
     final tagsAsync = ref.watch(tagListProvider);
     // -- D-63: pre-load package metadata so it is ready when the dialog opens.
     final packageInfo = ref.watch(packageInfoProvider).valueOrNull;
-
-    // -- D-51: listen for export state changes and show feedback
-    ref.listen<AsyncValue<String?>>(exportNotifierProvider, (prev, next) {
-      if (!context.mounted) return;
-      next.whenOrNull(
-        data: (path) {
-          if (path != null && prev is AsyncLoading) {
-            // Navigate to export screen for ZIP / share actions
-            context.push(AppRoutes.export);
-          }
-        },
-        error: (err, _) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(context.l10n.homeExportFailed('$err'))),
-          );
-        },
-      );
-    });
 
     return Scaffold(
       appBar: selectionState.isActive
@@ -205,9 +187,11 @@ class HomeScreen extends ConsumerWidget {
           icon: const Icon(Icons.ios_share_outlined),
           tooltip: context.l10n.homeExportSelected,
           onPressed: selectionState.count > 0
-              ? () => ref
-                    .read(exportNotifierProvider.notifier)
-                    .exportPdf(selectionState.selectedIds.toList())
+              ? () => startExportFlow(
+                  context,
+                  ref,
+                  selectionState.selectedIds.toList(),
+                )
               : null,
         ),
         IconButton(
