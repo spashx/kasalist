@@ -1,4 +1,4 @@
-// RQ-MED-005 / RQ-SEC-003 / RQ-OBJ-017 / D-85 / D-88
+// RQ-BCK-001 / RQ-MED-005 / RQ-SEC-003 / RQ-OBJ-017 / D-85 / D-88
 // Riverpod providers for the media store and the delete-items use case.
 // Generated with Claude Code
 
@@ -6,6 +6,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../domain/services/media_store.dart';
+import '../media/media_cipher.dart';
+import '../media/media_paths.dart';
 import '../../domain/usecases/delete_items_use_case.dart';
 import '../../domain/usecases/duplicate_item_use_case.dart';
 import 'repository_providers.dart';
@@ -20,6 +22,24 @@ part 'media_providers.g.dart';
 MediaStore mediaStore(Ref ref) {
   throw UnimplementedError(
     'mediaStoreProvider must be overridden in ProviderScope at app startup.',
+  );
+}
+
+/// File-system layout of the media store, shared with the backup service
+/// (RQ-BCK-002 / D-94). Overridden at startup.
+@Riverpod(keepAlive: true)
+MediaPaths mediaPaths(Ref ref) {
+  throw UnimplementedError(
+    'mediaPathsProvider must be overridden in ProviderScope at app startup.',
+  );
+}
+
+/// Device media cipher, shared with the backup service (RQ-BCK-002 / D-86).
+/// Overridden at startup.
+@Riverpod(keepAlive: true)
+MediaCipher mediaCipher(Ref ref) {
+  throw UnimplementedError(
+    'mediaCipherProvider must be overridden in ProviderScope at app startup.',
   );
 }
 

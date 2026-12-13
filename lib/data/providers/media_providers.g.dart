@@ -28,6 +28,46 @@ final mediaStoreProvider = Provider<MediaStore>.internal(
 @Deprecated('Will be removed in 3.0. Use Ref instead')
 // ignore: unused_element
 typedef MediaStoreRef = ProviderRef<MediaStore>;
+String _$mediaPathsHash() => r'212785db18094e88e16e4fa444455ef5c290159c';
+
+/// File-system layout of the media store, shared with the backup service
+/// (RQ-BCK-002 / D-94). Overridden at startup.
+///
+/// Copied from [mediaPaths].
+@ProviderFor(mediaPaths)
+final mediaPathsProvider = Provider<MediaPaths>.internal(
+  mediaPaths,
+  name: r'mediaPathsProvider',
+  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+      ? null
+      : _$mediaPathsHash,
+  dependencies: null,
+  allTransitiveDependencies: null,
+);
+
+@Deprecated('Will be removed in 3.0. Use Ref instead')
+// ignore: unused_element
+typedef MediaPathsRef = ProviderRef<MediaPaths>;
+String _$mediaCipherHash() => r'beb968f4c043c453cdb98acdd6573079c8840ebe';
+
+/// Device media cipher, shared with the backup service (RQ-BCK-002 / D-86).
+/// Overridden at startup.
+///
+/// Copied from [mediaCipher].
+@ProviderFor(mediaCipher)
+final mediaCipherProvider = Provider<MediaCipher>.internal(
+  mediaCipher,
+  name: r'mediaCipherProvider',
+  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+      ? null
+      : _$mediaCipherHash,
+  dependencies: null,
+  allTransitiveDependencies: null,
+);
+
+@Deprecated('Will be removed in 3.0. Use Ref instead')
+// ignore: unused_element
+typedef MediaCipherRef = ProviderRef<MediaCipher>;
 String _$deleteItemsUseCaseHash() =>
     r'68ba36981c98234a4a415db05d1f1e1bc99bda44';
 

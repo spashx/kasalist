@@ -1,4 +1,4 @@
-// RQ-NFR-001 / RQ-NFR-002 / RQ-LNG-001 / RQ-SEC-002 / RQ-SEC-003 / RQ-SEC-004 / D-07 / D-08 / D-09 / D-11 / D-15 / D-58 / D-59 / D-60 / D-61
+// RQ-BCK-002 / RQ-NFR-001 / RQ-NFR-002 / RQ-LNG-001 / RQ-SEC-002 / RQ-SEC-003 / RQ-SEC-004 / D-07 / D-08 / D-09 / D-11 / D-15 / D-58 / D-59 / D-60 / D-61
 // Application entry point.
 //
 // Initialisation order (D-15):
@@ -40,9 +40,11 @@ Future<void> main() async {
   final database = await createEncryptedDatabase(encryptionKey);
 
   // RQ-SEC-003 / D-85 / D-86: encrypted media store.
+  final mediaPaths = await MediaPaths.resolve();
+  final mediaCipher = MediaCipher(await keystore.getOrCreateMediaKey());
   final mediaStore = EncryptedMediaStore(
-    paths: await MediaPaths.resolve(),
-    cipher: MediaCipher(await keystore.getOrCreateMediaKey()),
+    paths: mediaPaths,
+    cipher: mediaCipher,
   );
 
   // RQ-SEC-002 / RQ-SEC-004 / D-78 / D-88: storage maintenance before UI.
@@ -54,6 +56,9 @@ Future<void> main() async {
         // D-07 / D-15: inject the pre-opened database before any widget renders.
         appDatabaseProvider.overrideWithValue(database),
         mediaStoreProvider.overrideWithValue(mediaStore),
+        // RQ-BCK-002 / D-94: the backup service needs the same paths and key.
+        mediaPathsProvider.overrideWithValue(mediaPaths),
+        mediaCipherProvider.overrideWithValue(mediaCipher),
       ],
       child: const FlutinsApp(),
     ),

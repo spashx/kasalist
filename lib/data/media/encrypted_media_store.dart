@@ -1,4 +1,4 @@
-// RQ-MED-005 / RQ-MED-006 / RQ-MED-007 / RQ-OBJ-017 / RQ-SEC-002 / RQ-SEC-003 / RQ-SEC-004 / D-85 / D-88 / D-89
+// RQ-BCK-002 / RQ-MED-005 / RQ-MED-006 / RQ-MED-007 / RQ-OBJ-017 / RQ-SEC-002 / RQ-SEC-003 / RQ-SEC-004 / D-85 / D-88 / D-89
 // MediaStore implementation: compressed photos, AES-256-GCM encrypted files,
 // thumbnails, temporary decrypted copies and garbage collection.
 // Generated with Claude Code
@@ -79,11 +79,28 @@ class EncryptedMediaStore implements MediaStore {
     required MediaType type,
   }) => _store(bytes, itemId: itemId, fileName: fileName, type: type);
 
+  /// Stores [bytes] exactly as given (no re-encoding) under a fresh key and
+  /// regenerates the thumbnail of photos -- used by restore (RQ-BCK-002 /
+  /// D-94) so that restored media are byte-identical to the backed-up ones.
+  Future<String> importVerbatim(
+    Uint8List bytes, {
+    required String itemId,
+    required String fileName,
+    required MediaType type,
+  }) => _store(
+    bytes,
+    itemId: itemId,
+    fileName: fileName,
+    type: type,
+    recompress: false,
+  );
+
   Future<String> _store(
     Uint8List bytes, {
     required String itemId,
     required String fileName,
     required MediaType type,
+    bool recompress = true,
   }) async {
     var content = bytes;
     Uint8List? thumbnail;
@@ -91,9 +108,11 @@ class EncryptedMediaStore implements MediaStore {
 
     if (type == MediaType.photo) {
       final processed = await _processor.normalize(bytes);
-      content = processed.bytes;
       thumbnail = processed.thumbnail;
-      if (processed.isJpeg) extension = PhotoProcessor.jpegExtension;
+      if (recompress) {
+        content = processed.bytes;
+        if (processed.isJpeg) extension = PhotoProcessor.jpegExtension;
+      }
     }
 
     final key = MediaPaths.buildKey(itemId, '${_uuid.v4()}$extension');
