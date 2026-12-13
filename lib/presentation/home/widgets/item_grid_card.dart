@@ -1,10 +1,11 @@
-// RQ-SCR-008 / RQ-SCR-010 / RQ-OBJ-020 / RQ-SEL-001 / RQ-SEL-005 / D-103 / D-114
+// RQ-SCR-008 / RQ-SCR-010 / RQ-SCR-012 / RQ-OBJ-020 / RQ-SEL-001 / RQ-SEL-005 / D-103 / D-114 / D-117
 // One card of the home grid: 4:3 thumbnail, name, value, warranty badge.
 // Generated with Claude Code
 
 import 'package:flutter/material.dart';
 
 import '../../../core/formatting/app_formatters.dart';
+import '../../../core/theme/app_theme.dart';
 import '../../../domain/entities/item.dart';
 import '../../common/warranty_badge.dart';
 import 'item_display.dart';
@@ -40,25 +41,27 @@ class ItemGridCard extends StatelessWidget {
   static const double cardMargin = 4;
   static const double _overlayInset = 4;
 
+  /// Photo-first card (direction "Galerie") -- RQ-SCR-012 / D-117.
+  static const double _photoAspect = 1;
+  static const double _chipRadius = 12;
+  static const double _chipPaddingH = 10;
+  static const double _chipPaddingV = 4;
+  static const double _nameGap = 8;
+  static const double _selectedBorder = 2;
+  static const int _nameMaxLines = 2;
+
   @override
   Widget build(BuildContext context) {
     final value = itemValueText(item, formatters);
-    final scheme = Theme.of(context).colorScheme;
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
     final highlighted = isSelected || isCurrent;
-    return Card(
+    final radius = BorderRadius.circular(AppShape.cardRadius);
+    return Padding(
       key: ValueKey('item-card-${item.id}'),
-      margin: const EdgeInsets.all(cardMargin),
-      clipBehavior: Clip.antiAlias,
-      color: isSelected
-          ? scheme.primaryContainer
-          : (isCurrent ? scheme.secondaryContainer : null),
-      shape: highlighted
-          ? RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(12),
-              side: BorderSide(color: scheme.primary, width: 2),
-            )
-          : null,
+      padding: const EdgeInsets.all(cardMargin),
       child: InkWell(
+        borderRadius: radius,
         onTap: onTap,
         onLongPress: onLongPress,
         onSecondaryTap: onSecondaryTap,
@@ -66,40 +69,91 @@ class ItemGridCard extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             AspectRatio(
-              aspectRatio: thumbnailAspect,
-              child: Stack(
-                fit: StackFit.expand,
-                children: [
-                  ItemThumbnail(item: item),
-                  if (isSelectionActive)
-                    Positioned(
-                      top: _overlayInset,
-                      left: _overlayInset,
-                      child: Checkbox(
-                        value: isSelected,
-                        onChanged: (_) => onTap(),
+              aspectRatio: _photoAspect,
+              child: Container(
+                foregroundDecoration: highlighted
+                    ? BoxDecoration(
+                        borderRadius: radius,
+                        border: Border.all(
+                          color: scheme.primary,
+                          width: _selectedBorder,
+                        ),
+                      )
+                    : null,
+                decoration: BoxDecoration(
+                  color: theme.cardTheme.color,
+                  borderRadius: radius,
+                ),
+                clipBehavior: Clip.antiAlias,
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    ItemThumbnail(item: item),
+                    if (value != null)
+                      Positioned(
+                        left: _padding,
+                        bottom: _padding,
+                        child: _ValueChip(text: value),
                       ),
+                    Positioned(
+                      right: _overlayInset,
+                      top: _overlayInset,
+                      child: WarrantyBadge(endDate: item.warrantyEndDate),
                     ),
-                ],
+                    if (isSelectionActive)
+                      Positioned(
+                        top: _overlayInset,
+                        left: _overlayInset,
+                        child: Checkbox(
+                          value: isSelected,
+                          onChanged: (_) => onTap(),
+                        ),
+                      ),
+                  ],
+                ),
               ),
             ),
-            Padding(
-              padding: const EdgeInsets.all(_padding),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    item.name,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: Theme.of(context).textTheme.titleSmall,
-                  ),
-                  if (value != null) Text(value),
-                  WarrantyBadge(endDate: item.warrantyEndDate),
-                ],
+            const SizedBox(height: _nameGap),
+            Text(
+              item.name,
+              maxLines: _nameMaxLines,
+              overflow: TextOverflow.ellipsis,
+              style: theme.textTheme.titleSmall?.copyWith(
+                fontWeight: FontWeight.w700,
               ),
             ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Value overlaid on the photo -- RQ-SCR-012.
+class _ValueChip extends StatelessWidget {
+  const _ValueChip({required this.text});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: theme.cardTheme.color,
+        borderRadius: BorderRadius.circular(ItemGridCard._chipRadius),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(
+          horizontal: ItemGridCard._chipPaddingH,
+          vertical: ItemGridCard._chipPaddingV,
+        ),
+        child: Text(
+          text,
+          style: theme.textTheme.labelLarge?.copyWith(
+            fontWeight: FontWeight.w800,
+            color: theme.colorScheme.onSurface,
+          ),
         ),
       ),
     );

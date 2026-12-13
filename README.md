@@ -11,12 +11,21 @@ Built entirely by AI (Claude Opus 4.6) following a reproducible, human-defined e
 | **Architecture** | Domain-driven, 3-layer (Domain / Data / Presentation) |
 | **State Management** | Riverpod with code generation |
 | **Database** | Drift ORM + SQLCipher (AES-256 encryption) |
-| **Tests** | v1.0: 140 tests -- v2.0: 497 unit and widget tests, all green |
+| **Tests** | v1.0: 140 tests -- v3.0: 542 unit and widget tests, all green |
 | **ADRs** | v1.0: 15 ADRs / 65 decisions -- v2.0: 23 ADRs / 111 decisions |
 
 ---
 
-## 0. Version 2.0 (December 2026)
+## 0. Version 3.0 (December 2026)
+
+Design v3 (ADR-025, requirements section 5): the home screen becomes an **insurance dossier
+dashboard** -- greeting, total insured value, *N of M items justified* (an item is justified when
+it has an invoice or certificate **and** a value) with a progress ring, the next recommended
+action (most valuable unjustified item), a warranty alert and "By room" cards -- above a
+photo-first grid. New "Sérénité" identity: sand and sage palette (contrast >= 4.5:1, unit-tested)
+and the Manrope typeface bundled with the app (SIL OFL).
+
+## 0.1 Version 2.0 (December 2026)
 
 Version 2.0 was produced by AI from a functional audit of v1.0
 (`1_requirements/functional-analysis-v1.fr.md`), following the same process with an explicit

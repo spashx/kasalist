@@ -1,4 +1,4 @@
-// RQ-SCR-001 / RQ-SCR-008 / RQ-SCR-010 / RQ-SEL-001 / RQ-SEL-005 / D-101 / D-103 / D-114
+// RQ-SCR-001 / RQ-SCR-008 / RQ-SCR-010 / RQ-DOS-002 / RQ-SEL-001 / RQ-SEL-005 / D-101 / D-103 / D-114 / D-116
 // Scrollable list or grid of the displayed items, with the tap and
 // selection gestures.
 // Generated with Claude Code
@@ -30,12 +30,16 @@ class ItemCollectionView extends ConsumerWidget {
     required this.layout,
     required this.onOpen,
     this.currentId,
+    this.header,
   });
 
   final List<Item> items;
   final ListLayout layout;
   final ValueChanged<String> onOpen;
   final String? currentId;
+
+  /// Optional widget scrolled above the items (dossier dashboard, D-116).
+  final Widget? header;
 
   /// Maximum card width of the grid.
   static const double gridMaxExtent = 220;
@@ -97,8 +101,10 @@ class ItemCollectionView extends ConsumerWidget {
               _gridPadding,
               _fabClearance,
             ),
-            itemCount: rowCount,
-            itemBuilder: (context, row) {
+            itemCount: rowCount + (header == null ? 0 : 1),
+            itemBuilder: (context, index) {
+              if (header != null && index == 0) return header!;
+              final row = header == null ? index : index - 1;
               final cells = <Widget>[];
               for (var c = 0; c < columns; c++) {
                 final index = row * columns + c;
@@ -135,9 +141,10 @@ class ItemCollectionView extends ConsumerWidget {
 
     return ListView.builder(
       padding: const EdgeInsets.only(bottom: _fabClearance),
-      itemCount: items.length,
+      itemCount: items.length + (header == null ? 0 : 1),
       itemBuilder: (context, index) {
-        final item = items[index];
+        if (header != null && index == 0) return header!;
+        final item = items[header == null ? index : index - 1];
         return ItemListTile(
           item: item,
           formatters: formatters,

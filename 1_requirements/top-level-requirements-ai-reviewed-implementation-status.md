@@ -105,6 +105,14 @@
 | RQ-DET-004 | Detail app bar: Edit + overflow menu below 600 px, two-line title (v2.1) | Implemented and tested | ADR-024 | WP-9 |
 | RQ-DET-005 | Detail photo capped at 40 % of window height, max 360 px (v2.1) | Implemented and tested | ADR-024 | WP-9 |
 | RQ-SCR-010 | Grid rows sized to their content (v2.1) | Implemented and tested | ADR-024 | WP-9 |
+| RQ-DOS-001 | Justified item = proof document (invoice / certificate) + value (v3.0) | Implemented and tested | ADR-025 | WP-10 |
+| RQ-DOS-002 | Dossier summary: greeting, total, N/M justified, ring (v3.0) | Implemented and tested | ADR-025 | WP-10 |
+| RQ-DOS-003 | Next recommended action, opens the edit screen (v3.0) | Implemented and tested | ADR-025 | WP-10 |
+| RQ-DOS-004 | Warranty alert for the closest end within +/-30 days (v3.0) | Implemented and tested | ADR-025 | WP-10 |
+| RQ-SCR-011 | "By room" cards applying the room filter (v3.0) | Implemented and tested | ADR-025 | WP-10 |
+| RQ-SCR-012 | Photo-first grid card with overlaid value and warranty (v3.0) | Implemented and tested | ADR-025 | WP-10 |
+| RQ-NFR-006 | "Sérénité" identity, bundled Manrope, contrast >= 4.5:1 (v3.0) | Implemented and tested | ADR-025 | WP-10 |
+| RQ-SCR-006 (amended v3.0) | Figures carried by the dashboard while shown | Implemented and tested | ADR-025 | WP-10 |
 | RQ-NFR-003 | Master-detail >= 840 px | Implemented and tested | ADR-022 | WP-3 |
 | RQ-NFR-004 | Windows keyboard shortcuts | Implemented and tested | ADR-022 | WP-3 |
 

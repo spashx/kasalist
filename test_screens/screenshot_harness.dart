@@ -51,6 +51,16 @@ Future<void> loadRealFonts() async {
     ..addFont(bytes('Roboto-Medium.ttf'))
     ..addFont(bytes('Roboto-Bold.ttf'));
   await roboto.load();
+  // RQ-NFR-006: the bundled UI typeface.
+  final manrope = FontLoader('Manrope');
+  for (final weight in ['400', '500', '600', '700', '800']) {
+    manrope.addFont(
+      File('assets/fonts/Manrope-$weight.ttf')
+          .readAsBytes()
+          .then(ByteData.sublistView),
+    );
+  }
+  await manrope.load();
   final icons = FontLoader('MaterialIcons')
     ..addFont(bytes('MaterialIcons-Regular.otf'));
   await icons.load();

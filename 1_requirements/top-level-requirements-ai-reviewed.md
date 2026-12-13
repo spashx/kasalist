@@ -1,8 +1,8 @@
 # Functional and Non-Functional Requirements
 ## Asset Inventory Application for Insurance Justification
 
-> **Version:** 2.1
-> **Date:** 2026-12-13 (v2.0: 2026-12-12, v1.1: 2026-03-23)
+> **Version:** 3.0
+> **Date:** 2026-12-13 (v2.1 and v2.0: 2026-12-12/13, v1.1: 2026-03-23)
 > **Status:** v1.1 AI-reviewed and stakeholder validated -- v2.0 (section 4 and amendments marked *[v2.0]*) AI-authored under stakeholder-delegated autonomy -- Implementation in progress
 
 ---
@@ -235,6 +235,8 @@ The system shall keep the selected sort option when the item list is refreshed a
 ### RQ-SCR-006
 The system shall display above the item list the number of displayed items and the total of their values, where the value of an item is its replacement value if defined, otherwise its purchase price, otherwise zero.
 
+*[v3.0 amendment]* While the dossier dashboard is shown (RQ-DOS-002: no search, filter or selection, so all items are displayed), the dashboard carries these figures and the separate summary line is not displayed.
+
 ### RQ-SCR-007
 The system shall allow the user to filter the displayed items by category, by room and by tag. Active filters shall combine with each other and with the text search (an item is displayed only if it satisfies all of them).
 
@@ -377,6 +379,41 @@ On Windows, the system shall support the keyboard shortcuts: Ctrl+N (new item), 
 
 ---
 
+# 5 VERSION 3.0 REQUIREMENTS -- DOSSIER AND VISUAL IDENTITY
+
+> Source: design exploration "Flutins -- 3 directions de design" (canvas), stakeholder choice
+> 2026-12-13: direction C "Sérénité" (dashboard) combined with direction B "Galerie" (photo grid),
+> with the proof figures computed for real (`features-v2.md`, FEAT-21).
+
+## 5.1 Insurance dossier
+
+### RQ-DOS-001
+The system shall consider an item **justified** when it has at least one document of type invoice or certificate / appraisal (RQ-MED-010) and a declared value (purchase price or replacement value, RQ-OBJ-019).
+
+### RQ-DOS-002
+While no text search, filter or multi-selection is active, the main screen shall display a dossier summary showing: a greeting with the owner's first name when it is set (RQ-SET-002), the total value of all items (D-68), the number of justified items out of the total number of items, and the corresponding percentage as a progress ring.
+
+### RQ-DOS-003
+While at least one item is not justified, the dossier summary shall show the next recommended action: the unjustified item with the highest value (ties broken by name), stating what is missing (proof document, value, or both). When the user selects it, the system shall open that item's edit screen.
+
+### RQ-DOS-004
+While at least one item has a warranty that ends within the next 30 days or has ended within the last 30 days, the main screen shall display an alert naming the item whose warranty end is the closest to today; when the user selects it, the system shall open that item's detail view.
+
+## 5.2 Main screen
+
+### RQ-SCR-011
+While no text search, filter or multi-selection is active and the inventory has items with a room, the main screen shall display a "By room" section with one card per room showing the number of items, their total value and up to three thumbnails. When the user selects a card, the system shall apply the corresponding room filter (RQ-SCR-007).
+
+### RQ-SCR-012
+The grid layout (RQ-SCR-008) shall show each item as a square photo with its value overlaid on the photo and, when relevant, the warranty indicator (RQ-OBJ-020) overlaid on the top of the photo, followed by the item name.
+
+## 5.3 Visual identity
+
+### RQ-NFR-006
+The system shall use the "Sérénité" visual identity in light and dark modes: warm sand background, sage green accent, the Manrope typeface bundled with the application (no network download), cards with 20 to 24 logical pixels corner radius and soft elevation, with every text meeting a 4.5:1 contrast ratio.
+
+---
+
 # APPENDIX A -- AI REVIEW CHANGE LOG
 
 | # | Type | Detail |
@@ -402,3 +439,5 @@ On Windows, the system shall support the keyboard shortcuts: Ctrl+N (new item), 
 | 17 | v2.0 Added | Section 4: 48 new requirements (foundation, settings, language, main screen, form, detail, media, tags, export, security, backup, desktop). See `features-v2.md`. |
 | 18 | v2.0 Note | Draft item "les propriétés énumérées sont des entrées prédéfinies de la collection des propriétés" is kept implemented as typed fields (ADR-004); custom properties remain a separate per-item collection. |
 | 19 | v2.1 Added | RQ-DET-004, RQ-DET-005, RQ-SCR-010: three defects found by the visual review of the v2.0 captures (truncated detail title, oversized detail photo on wide windows, empty space in grid cards). |
+| 20 | v3.0 Added | Section 5: RQ-DOS-001..004 (insurance dossier, proof figures), RQ-SCR-011..012 (rooms, photo grid), RQ-NFR-006 (visual identity). Design direction C + B chosen by the stakeholder. |
+| 21 | v3.0 Amended | RQ-SCR-006: figures carried by the dossier dashboard while it is shown. |

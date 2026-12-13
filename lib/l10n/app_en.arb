@@ -1093,5 +1093,135 @@
   "commonMore": "More actions",
   "@commonMore": {
     "description": "RQ-DET-004 -- tooltip of the overflow menu button"
+  },
+  "dossierGreeting": "Hello {name}",
+  "@dossierGreeting": {
+    "description": "RQ-DOS-002 -- greeting with the owner's first name",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dossierGreetingAnonymous": "Your inventory",
+  "@dossierGreetingAnonymous": {
+    "description": "RQ-DOS-002 -- greeting when no owner name is set"
+  },
+  "dossierTitleComplete": "Your dossier is complete",
+  "@dossierTitleComplete": {
+    "description": "RQ-DOS-002 -- every item justified"
+  },
+  "dossierTitleInProgress": "Your dossier is taking shape",
+  "@dossierTitleInProgress": {
+    "description": "RQ-DOS-002 -- some items not justified"
+  },
+  "dossierJustified": "{justified} of {total} items justified",
+  "@dossierJustified": {
+    "description": "RQ-DOS-002 -- justified items count",
+    "placeholders": {
+      "justified": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "dossierRingSemantics": "{percent} percent of the items are justified",
+  "@dossierRingSemantics": {
+    "description": "RQ-DOS-002 -- screen reader label of the ring",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "dossierRingPercent": "{percent} %",
+  "@dossierRingPercent": {
+    "description": "RQ-DOS-002 -- percentage inside the ring",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "dossierNextDocument": "Add a proof for “{name}”",
+  "@dossierNextDocument": {
+    "description": "RQ-DOS-003 -- missing invoice or certificate",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dossierNextValue": "Enter the value of “{name}”",
+  "@dossierNextValue": {
+    "description": "RQ-DOS-003 -- missing value",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dossierNextBoth": "Add a proof and the value of “{name}”",
+  "@dossierNextBoth": {
+    "description": "RQ-DOS-003 -- both missing",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dossierNextHint": "Invoice or certificate, and a price",
+  "@dossierNextHint": {
+    "description": "RQ-DOS-001 -- what counts as justified"
+  },
+  "dossierAllJustified": "Every item has its proof and value.",
+  "@dossierAllJustified": {
+    "description": "RQ-DOS-003 -- nothing left to do"
+  },
+  "dossierWarrantyEndsIn": "{name}: warranty ends in {days, plural, =0{less than a day} =1{1 day} other{{days} days}}",
+  "@dossierWarrantyEndsIn": {
+    "description": "RQ-DOS-004 -- upcoming end",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "dossierWarrantyEndedAgo": "{name}: warranty ended {days, plural, =0{today} =1{1 day ago} other{{days} days ago}}",
+  "@dossierWarrantyEndedAgo": {
+    "description": "RQ-DOS-004 -- recent end",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "dossierByRoom": "By room",
+  "@dossierByRoom": {
+    "description": "RQ-SCR-011 -- section title"
+  },
+  "dossierRoomCard": "{count, plural, =1{1 item} other{{count} items}} · {total}",
+  "@dossierRoomCard": {
+    "description": "RQ-SCR-011 -- room card figures",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "dossierAllItems": "All items",
+  "@dossierAllItems": {
+    "description": "RQ-DOS-002 -- title above the collection"
   }
 }

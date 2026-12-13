@@ -17,6 +17,7 @@ import 'package:flutins/domain/value_objects/money.dart';
 import 'package:flutins/l10n/generated/app_localizations.dart';
 import 'package:flutins/presentation/backup/backup_reminder_provider.dart';
 import 'package:flutins/presentation/home/home_screen.dart';
+import 'package:flutins/presentation/home/widgets/item_collection_view.dart';
 import 'package:flutins/presentation/home/widgets/item_grid_card.dart';
 import 'package:flutins/presentation/home/tag_list_provider.dart';
 import 'package:flutter/gestures.dart';
@@ -94,6 +95,9 @@ final Item _lamp = makeItem(
   room: 'Office',
 ).copyWith(warrantyEndDate: DateTime(2020));
 
+/// Scroll step used to reach items below the dossier dashboard (D-116).
+const double _scrollStep = 200;
+
 void main() {
   late _FakeItemRepo repo;
   late _FakeSettingsRepo settings;
@@ -164,8 +168,10 @@ void main() {
       expect(find.text(r'€1,000.00'), findsWidgets);
       expect(find.text('Electronics · Office'), findsOneWidget);
       expect(find.text('Warranty expired'), findsOneWidget);
-      expect(find.textContaining('3 items'), findsOneWidget);
-      expect(find.textContaining(r'total €1,500.00'), findsOneWidget);
+      // v3.0 (RQ-SCR-006 amended, RQ-DOS-002): without search or filter the
+      // dossier dashboard shows the item count and the total value.
+      expect(find.textContaining('of 3 items justified'), findsOneWidget);
+      expect(find.text(r'€1,500.00'), findsOneWidget);
     });
   });
 
@@ -348,6 +354,17 @@ void main() {
         'detail pane shows it instead of navigating', (tester) async {
       await pump(tester, [_laptop, _sofa], size: const Size(1280, 800));
       expect(find.text('Select an item to see its details.'), findsOneWidget);
+      // v3.0 (D-116): the dossier dashboard now heads the list.
+      await tester.scrollUntilVisible(
+        find.text('Sofa'),
+        _scrollStep,
+        scrollable: find
+            .descendant(
+              of: find.byType(ItemCollectionView),
+              matching: find.byType(Scrollable),
+            )
+            .first,
+      );
       await tester.tap(find.text('Sofa'));
       await tester.pumpAndSettle();
       expect(find.text('Select an item to see its details.'), findsNothing);

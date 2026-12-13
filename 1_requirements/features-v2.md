@@ -51,6 +51,7 @@ The v1.0 audit identified three families of problems:
 | FEAT-17 | Desktop adaptation (master-detail, shortcuts, right-click) | E | RQ-NFR-003, RQ-NFR-004, RQ-SEL-005 |
 | FEAT-18 | Export flow v2 (format choice, save / share / open, Android fix) | E | RQ-EXP-004, RQ-EXP-005, RQ-EXP-006 |
 | FEAT-20 | UI review fixes (detail app bar, wide photo, grid card height) | F | RQ-DET-004, RQ-DET-005, RQ-SCR-010 |
+| FEAT-21 | Design v3: dossier dashboard (proof figures, next action, warranty alert, rooms) + photo grid + Sérénité identity | G | RQ-DOS-001..004, RQ-SCR-011, RQ-SCR-012, RQ-NFR-006 |
 | FEAT-19 | Insurance-grade PDF report | F | RQ-EXP-007, RQ-EXP-008 |
 
 ---
