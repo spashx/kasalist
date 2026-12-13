@@ -17,6 +17,8 @@ import 'package:flutins/data/repositories/item_repository_impl.dart';
 import '../../helpers/image_factory.dart';
 import '../../helpers/item_factory.dart';
 import '../../helpers/test_database.dart';
+import 'package:flutins/domain/entities/media_attachment.dart';
+import 'package:flutins/domain/services/media_store.dart';
 
 const String _dbName = AppDatabaseConstants.databaseFileName;
 const String _legacyDirName = 'legacy';
@@ -204,4 +206,89 @@ void main() {
       },
     );
   });
+
+  group('LegacyStorageMigrator safety -- RQ-NFR-005 (D3 / D10 / D11)', () {
+    late AppDatabase db;
+    late EncryptedMediaStore store;
+
+    setUp(() {
+      db = createTestDatabase();
+      store = EncryptedMediaStore(
+        paths: MediaPaths(
+          rootPath: p.join(tmp.path, MediaPaths.mediaFolderName),
+          tempPath: p.join(tmp.path, MediaPaths.tempFolderName),
+        ),
+        cipher: MediaCipher(List<int>.filled(MediaCipher.keyLength, _keyFill)),
+      );
+    });
+
+    tearDown(() => db.close());
+
+    test('Given a legacy file, When importLegacyFile, Then the source is NOT '
+        'deleted and the bytes are stored verbatim (D3 / D10)', () async {
+      final bytes = makeJpeg(_photoEdge, _photoEdge);
+      final source = File(p.join(legacyDir, 'keep.jpg'))
+        ..writeAsBytesSync(bytes);
+
+      final key = await store.importLegacyFile(
+        source.path,
+        itemId: _itemId,
+        type: MediaType.photo,
+      );
+
+      expect(source.existsSync(), isTrue);
+      expect(await store.read(key), bytes);
+    });
+
+    test('Given one failing legacy file, When migrated, Then its row is left '
+        'unchanged and the other rows are migrated (D11)', () async {
+      final good = File(p.join(legacyDir, 'good.jpg'))
+        ..writeAsBytesSync(makeJpeg(_photoEdge, _photoEdge));
+      final bad = File(p.join(legacyDir, 'bad.jpg'))
+        ..writeAsBytesSync(makeJpeg(_photoEdge, _photoEdge));
+      await ItemRepositoryImpl(db).saveItem(
+        makeItem(
+          mediaAttachments: [
+            makeAttachment(id: 'bad', storageKey: bad.path, isMainPhoto: true),
+            makeAttachment(id: 'good', storageKey: good.path),
+          ],
+        ),
+      );
+
+      final report = await migrator.migrateMedia(
+        db,
+        _FailingStore(store, failingPath: bad.path),
+      );
+
+      expect(report.migrated, 1);
+      final rows = {
+        for (final r in await db.mediaDao.getAllAttachments()) r.id: r.filePath,
+      };
+      expect(rows['bad'], bad.path);
+      expect(bad.existsSync(), isTrue);
+      expect(MediaPaths.isLegacyAbsolutePath(rows['good']!), isFalse);
+      expect(good.existsSync(), isFalse);
+    });
+  });
+}
+
+/// Store whose legacy import fails for one path.
+class _FailingStore implements MediaStore {
+  _FailingStore(this._inner, {required this.failingPath});
+
+  final MediaStore _inner;
+  final String failingPath;
+
+  @override
+  Future<String> importLegacyFile(
+    String absolutePath, {
+    required String itemId,
+    required MediaType type,
+  }) {
+    if (absolutePath == failingPath) throw const FileSystemException('boom');
+    return _inner.importLegacyFile(absolutePath, itemId: itemId, type: type);
+  }
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }

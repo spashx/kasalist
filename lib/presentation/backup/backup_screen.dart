@@ -92,10 +92,6 @@ class _CreateBackupCardState extends ConsumerState<_CreateBackupCard> {
       final path = await ref
           .read(backupServiceProvider)
           .createBackup(_password.text);
-      final repo = ref.read(settingsRepositoryProvider);
-      await repo.save(
-        (await repo.load()).copyWith(lastBackupAt: DateTime.now().toUtc()),
-      );
       if (!mounted) return;
       setState(() => _backupPath = path);
     } on Object catch (e) {
@@ -108,7 +104,22 @@ class _CreateBackupCardState extends ConsumerState<_CreateBackupCard> {
 
   Future<void> _share(String path) async {
     final subject = context.l10n.exportShareSubject;
-    await ref.read(shareServiceProvider).shareFile(path, subject: subject);
+    try {
+      await ref.read(shareServiceProvider).shareFile(path, subject: subject);
+    } on Object catch (e) {
+      if (mounted) setState(() => _error = context.l10n.backupFailed('$e'));
+      return;
+    }
+    await _markBackedUp();
+  }
+
+  /// RQ-BCK-004: the backup date changes only once the file has really left
+  /// the app (Share completed or Save-as confirmed).
+  Future<void> _markBackedUp() async {
+    final repo = ref.read(settingsRepositoryProvider);
+    await repo.save(
+      (await repo.load()).copyWith(lastBackupAt: DateTime.now().toUtc()),
+    );
   }
 
   Future<void> _saveAs(String path) async {
@@ -118,8 +129,11 @@ class _CreateBackupCardState extends ConsumerState<_CreateBackupCard> {
         sourcePath: path,
         dialogTitle: title,
       );
-      if (saved != null && mounted) {
-        setState(() => _message = context.l10n.exportSaved(saved));
+      if (saved != null) {
+        await _markBackedUp();
+        if (mounted) {
+          setState(() => _message = context.l10n.exportSaved(saved));
+        }
       }
     } on Object catch (e) {
       if (mounted) setState(() => _error = context.l10n.backupFailed('$e'));

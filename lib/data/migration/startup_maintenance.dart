@@ -1,8 +1,9 @@
-// RQ-SEC-002 / RQ-SEC-003 / RQ-SEC-004 / RQ-MED-005 / RQ-MED-006 / D-78 / D-88
+// RQ-BCK-003 / RQ-SEC-002 / RQ-SEC-003 / RQ-SEC-004 / RQ-MED-005 / RQ-MED-006 / D-78 / D-88
 // Storage maintenance executed once at startup, before the first frame.
-// Generated with Claude Code
+// Generated with Claude Code (v2.0 changes)
 
 import '../../domain/services/media_store.dart';
+import '../backup/restore_recovery.dart';
 import '../database/app_database.dart';
 import 'legacy_storage_migrator.dart';
 
@@ -19,22 +20,40 @@ class StartupMaintenanceReport {
 
 /// Startup storage maintenance -- ADR-017 D-78 / ADR-019 D-88.
 ///
-/// Order matters: legacy media are imported first so that their new keys
-/// are referenced before garbage collection runs.
+/// Order matters: an interrupted restore is recovered first (RQ-BCK-003),
+/// then legacy media are imported so that their new keys are referenced
+/// before garbage collection runs. Garbage collection never runs while a
+/// restore marker or staging folder still exists.
 class StartupMaintenance {
   const StartupMaintenance(
     this._db,
     this._store, {
     LegacyStorageMigrator migrator = const LegacyStorageMigrator(),
-  }) : _migrator = migrator;
+    RestoreRecovery? recovery,
+  }) : _migrator = migrator,
+       _recovery = recovery;
 
   final AppDatabase _db;
   final MediaStore _store;
   final LegacyStorageMigrator _migrator;
+  final RestoreRecovery? _recovery;
 
   Future<StartupMaintenanceReport> run() async {
+    final recovery = _recovery;
+    var restoreSettled = true;
+    if (recovery != null) {
+      try {
+        await recovery.recoverInterruptedRestore();
+      } on Object {
+        restoreSettled = false;
+      }
+      if (restoreSettled) restoreSettled = !await recovery.hasPendingState();
+    }
     final legacy = await _migrator.migrateMedia(_db, _store);
     await _store.purgeTemp();
+    if (!restoreSettled) {
+      return StartupMaintenanceReport(legacy: legacy, garbageFilesRemoved: 0);
+    }
     final referenced = {
       for (final row in await _db.mediaDao.getAllAttachments()) row.filePath,
     };

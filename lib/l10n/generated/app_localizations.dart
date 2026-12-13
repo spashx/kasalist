@@ -1495,6 +1495,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Documents'**
   String get pdfDocuments;
+
+  /// RQ-EXP-006
+  ///
+  /// In en, this message translates to:
+  /// **'No items found for the export.'**
+  String get exportNoItemsFound;
+
+  /// RQ-EXP-006
+  ///
+  /// In en, this message translates to:
+  /// **'No file has been generated yet.'**
+  String get exportNoFile;
+
+  /// RQ-MED-006
+  ///
+  /// In en, this message translates to:
+  /// **'Could not add the file: {details}'**
+  String itemFormImportFailed(String details);
+
+  /// RQ-DET-002 / RQ-MED-001
+  ///
+  /// In en, this message translates to:
+  /// **'Replace main photo'**
+  String get itemFormReplaceMainPhoto;
 }
 
 class _AppLocalizationsDelegate

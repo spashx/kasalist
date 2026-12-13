@@ -1,6 +1,6 @@
-// RQ-MED-003 / RQ-MED-004 / RQ-MED-010 / D-80 / D-106
+// RQ-MED-006 / RQ-MED-003 / RQ-MED-004 / RQ-MED-010 / D-80 / D-106
 // Documents card of the item form: typed document list, multi-add, delete.
-// Generated with Claude Code
+// Generated with Claude Code (v2.0 changes)
 
 import 'package:flutter/material.dart';
 
@@ -11,6 +11,7 @@ import '../item_form_controller.dart';
 import '../services/media_picker_service.dart';
 import 'delete_media_dialog.dart';
 import 'form_section_card.dart';
+import 'import_guard.dart';
 
 /// Documents section -- RQ-MED-003 / RQ-MED-010.
 class DocumentsSection extends StatelessWidget {
@@ -49,23 +50,26 @@ class DocumentsSection extends StatelessWidget {
         OutlinedButton.icon(
           icon: const Icon(Icons.note_add_outlined),
           label: Text(l10n.galleryAddDocument),
-          onPressed: _add,
+          onPressed: () => _add(context),
         ),
       ],
     );
   }
 
-  Future<void> _add() async {
+  Future<void> _add(BuildContext context) async {
     final picked = await pickerService.pickDocuments();
-    for (final file in picked) {
-      notifier.addMediaAttachment(
-        await notifier.importPickedMedia(
-          file,
-          MediaType.document,
-          isMainPhoto: false,
-        ),
-      );
-    }
+    if (!context.mounted) return;
+    await guardImport(context, () async {
+      for (final file in picked) {
+        notifier.addMediaAttachment(
+          await notifier.importPickedMedia(
+            file,
+            MediaType.document,
+            isMainPhoto: false,
+          ),
+        );
+      }
+    });
   }
 
   Future<void> _delete(BuildContext context, MediaAttachment doc) async {

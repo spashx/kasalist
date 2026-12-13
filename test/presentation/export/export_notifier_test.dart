@@ -165,7 +165,10 @@ void main() {
       await notifier().exportPdf(['missing'], makeReportTexts());
 
       final error = state() as ExportError;
-      expect(error.message, contains(ExportErrors.noItemsFound));
+      expect(
+        error.code,
+        ExportErrorCode.noItemsFound,
+      ); // D-review: code, not text
       expect(pdf.request, isNull);
     });
 
@@ -175,7 +178,7 @@ void main() {
 
       await notifier().exportPdf([_itemId], makeReportTexts());
 
-      expect((state() as ExportError).message, contains(_failure));
+      expect((state() as ExportError).details, contains(_failure));
     });
   });
 
@@ -237,11 +240,11 @@ void main() {
     });
 
     test(
-      'Given no ready file, When share, Then a StateError is thrown',
+      'Given no ready file, When share, Then an ExportException is thrown',
       () async {
         notifier().reset();
 
-        await expectLater(notifier().share(), throwsStateError);
+        await expectLater(notifier().share(), throwsA(isA<ExportException>()));
       },
     );
   });

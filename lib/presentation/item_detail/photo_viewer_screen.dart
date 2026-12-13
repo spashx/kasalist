@@ -19,7 +19,7 @@ abstract final class _Layout {
 }
 
 /// Viewer over the photos of [itemId], opened at [initialIndex] -- RQ-DET-002.
-class PhotoViewerScreen extends ConsumerStatefulWidget {
+class PhotoViewerScreen extends ConsumerWidget {
   const PhotoViewerScreen({
     super.key,
     required this.itemId,
@@ -30,10 +30,35 @@ class PhotoViewerScreen extends ConsumerStatefulWidget {
   final int initialIndex;
 
   @override
-  ConsumerState<PhotoViewerScreen> createState() => _PhotoViewerScreenState();
+  Widget build(BuildContext context, WidgetRef ref) {
+    final item = ref.watch(itemDetailProvider(itemId)).value;
+    final photos = item == null
+        ? const <MediaAttachment>[]
+        : orderedPhotosOf(item);
+    return PhotoViewer(
+      storageKeys: [for (final p in photos) p.storageKey],
+      initialIndex: initialIndex,
+    );
+  }
 }
 
-class _PhotoViewerScreenState extends ConsumerState<PhotoViewerScreen> {
+/// Full-screen viewer over [storageKeys] (swipe, zoom, arrows), usable from
+/// the detail screen and from the item form -- RQ-DET-002.
+class PhotoViewer extends StatefulWidget {
+  const PhotoViewer({
+    super.key,
+    required this.storageKeys,
+    this.initialIndex = 0,
+  });
+
+  final List<String> storageKeys;
+  final int initialIndex;
+
+  @override
+  State<PhotoViewer> createState() => _PhotoViewerState();
+}
+
+class _PhotoViewerState extends State<PhotoViewer> {
   late final PageController _controller;
   late int _current;
 
@@ -63,10 +88,7 @@ class _PhotoViewerScreenState extends ConsumerState<PhotoViewerScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final item = ref.watch(itemDetailProvider(widget.itemId)).value;
-    final photos = item == null
-        ? const <MediaAttachment>[]
-        : orderedPhotosOf(item);
+    final photos = widget.storageKeys;
     final total = photos.length;
     final index = total == 0 ? 0 : _current.clamp(0, total - 1);
 
@@ -105,7 +127,7 @@ class _PhotoViewerScreenState extends ConsumerState<PhotoViewerScreen> {
                         maxScale: _Layout.maxScale,
                         child: Center(
                           child: MediaImage(
-                            storageKey: photos[i].storageKey,
+                            storageKey: photos[i],
                             fit: BoxFit.contain,
                           ),
                         ),

@@ -22,7 +22,9 @@ abstract interface class MediaStore {
   });
 
   /// Imports a plaintext file left by v1.0 at [absolutePath] (ADR-017 D-78),
-  /// moving it into the store. Returns the new key.
+  /// copying it verbatim into the store (the source is left in place so that
+  /// the caller can delete it after the database row is updated).
+  /// Returns the new key.
   Future<String> importLegacyFile(
     String absolutePath, {
     required String itemId,

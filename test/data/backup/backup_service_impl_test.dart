@@ -12,6 +12,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;
 
 import 'package:flutins/data/backup/backup_service_impl.dart';
+import 'package:flutins/data/backup/restore_recovery.dart';
 import 'package:flutins/data/database/app_database.dart';
 import 'package:flutins/data/media/encrypted_media_store.dart';
 import 'package:flutins/data/media/media_cipher.dart';
@@ -477,6 +478,141 @@ void main() {
         );
       },
     );
+  });
+  group('Crash-safe restore -- RQ-BCK-002 / RQ-BCK-003 (D1)', () {
+    Directory support() => Directory(p.dirname(target.paths.rootPath));
+    Directory sub(String name) => Directory(p.join(support().path, name));
+    File marker() => File(p.join(support().path, RestoreFiles.markerFileName));
+
+    Future<void> seedTargetMedia() async {
+      await target.addItem('old-item', 'Old');
+      await target.addMedia(
+        'old-item',
+        'old-m',
+        MediaType.document,
+        Uint8List.fromList([1, 2, 3]),
+      );
+    }
+
+    RestoreRecovery recovery() =>
+        RestoreRecovery(database: target.db, paths: target.paths);
+
+    test('Given a restore, When completed, Then restore_id is stored and no '
+        'marker or old folder remains (D1)', () async {
+      final path = await source.service.createBackup(_password);
+      await target.service.restore(path, _password);
+
+      final ids = await (target.db.select(
+        target.db.appSettingsEntries,
+      )..where((t) => t.key.equals(SettingsKeys.restoreId))).get();
+      expect(ids, hasLength(1));
+      expect(marker().existsSync(), isFalse);
+      expect(sub(RestoreFiles.oldFolderName).existsSync(), isFalse);
+      expect(sub(RestoreFiles.stagingFolderName).existsSync(), isFalse);
+    });
+
+    test('Given a crash after the folder swap and before the DB commit, '
+        'When recovering, Then the previous media are back (D1)', () async {
+      await seedTargetMedia();
+      final before = target.filesOnDisk();
+      // Simulated crash state: media <- restored, media_old <- previous.
+      Directory(
+        target.paths.rootPath,
+      ).renameSync(sub(RestoreFiles.oldFolderName).path);
+      Directory(p.join(target.paths.rootPath, 'x')).createSync(recursive: true);
+      File(p.join(target.paths.rootPath, 'x', 'new.enc')).writeAsBytesSync([9]);
+      marker().writeAsStringSync(jsonEncode({'restoreId': 'abc'}));
+
+      await recovery().recoverInterruptedRestore();
+
+      expect(target.filesOnDisk(), before);
+      expect(marker().existsSync(), isFalse);
+      expect(sub(RestoreFiles.oldFolderName).existsSync(), isFalse);
+    });
+
+    test('Given a crash after the DB commit, When recovering, Then the new '
+        'media are kept and media_old is deleted (D1)', () async {
+      await seedTargetMedia();
+      Directory(
+        target.paths.rootPath,
+      ).renameSync(sub(RestoreFiles.oldFolderName).path);
+      Directory(p.join(target.paths.rootPath, 'x')).createSync(recursive: true);
+      File(p.join(target.paths.rootPath, 'x', 'new.enc')).writeAsBytesSync([9]);
+      marker().writeAsStringSync(jsonEncode({'restoreId': 'abc'}));
+      await target.db
+          .into(target.db.appSettingsEntries)
+          .insert(
+            const AppSettingRow(key: SettingsKeys.restoreId, value: 'abc'),
+          );
+      sub(RestoreFiles.stagingFolderName).createSync();
+
+      await recovery().recoverInterruptedRestore();
+
+      expect(target.filesOnDisk(), {p.join('x', 'new.enc')});
+      expect(sub(RestoreFiles.oldFolderName).existsSync(), isFalse);
+      expect(sub(RestoreFiles.stagingFolderName).existsSync(), isFalse);
+      expect(marker().existsSync(), isFalse);
+    });
+
+    test('Given a leftover staging folder without marker, When recovering, '
+        'Then it is removed and media are untouched (D1)', () async {
+      await seedTargetMedia();
+      final before = target.filesOnDisk();
+      sub(RestoreFiles.stagingFolderName).createSync();
+
+      await recovery().recoverInterruptedRestore();
+
+      expect(sub(RestoreFiles.stagingFolderName).existsSync(), isFalse);
+      expect(target.filesOnDisk(), before);
+    });
+
+    test('Given a failing DB transaction, When restoring, Then media folders '
+        'are rolled back and the marker deleted (D1)', () async {
+      await seedTargetMedia();
+      final before = target.filesOnDisk();
+      final path = await source.service.createBackup(_password);
+      // Make the transaction fail: a trigger rejects settings inserts.
+      await target.db.customStatement(
+        'CREATE TRIGGER fail_restore BEFORE INSERT ON app_settings '
+        "WHEN NEW.key = 'restore_id' "
+        'BEGIN SELECT RAISE(ABORT, \'boom\'); END',
+      );
+
+      await expectLater(
+        target.service.restore(path, _password),
+        throwsA(anything),
+      );
+
+      expect(target.filesOnDisk(), before);
+      expect(marker().existsSync(), isFalse);
+      expect(sub(RestoreFiles.oldFolderName).existsSync(), isFalse);
+      expect(await target.db.select(target.db.items).get(), hasLength(1));
+    });
+  });
+
+  group('Missing media files -- RQ-BCK-001 (D5)', () {
+    test('Given a row whose file is missing, When backed up and restored, '
+        'Then the row is kept without a file (D5)', () async {
+      await source.paths
+          .fileOf(
+            (await source.db.select(source.db.mediaAttachments).get())
+                .firstWhere((r) => r.id == 'm3')
+                .filePath,
+          )
+          .delete();
+
+      final path = await source.service.createBackup(_password);
+      final manifest = await target.service.readManifest(path);
+      expect(manifest.mediaCount, 2);
+
+      await target.service.restore(path, _password);
+
+      final rows = await target.db.select(target.db.mediaAttachments).get();
+      expect(rows, hasLength(3));
+      final missing = rows.firstWhere((r) => r.id == 'm3');
+      expect(target.paths.fileOf(missing.filePath).existsSync(), isFalse);
+      expect(target.filesOnDisk().length, greaterThanOrEqualTo(2));
+    });
   });
 }
 

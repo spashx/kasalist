@@ -68,25 +68,33 @@ class LegacyStorageMigrator {
     for (final row in await db.mediaDao.getAllAttachments()) {
       if (!MediaPaths.isLegacyAbsolutePath(row.filePath)) continue;
 
-      final source = File(row.filePath);
-      final String key;
-      if (await source.exists()) {
-        key = await store.importLegacyFile(
-          row.filePath,
-          itemId: row.itemId,
-          type: MediaType.values.byName(row.type),
-        );
-        migrated++;
-      } else {
-        // Keep the row (RQ-NFR-005) with a key that resolves to no file, so
-        // the UI shows the broken-image placeholder as v1.0 did.
-        key = MediaPaths.buildKey(
-          row.itemId,
-          '$_missingFilePrefix${row.id}${p.extension(row.filePath)}',
-        );
-        missing++;
+      try {
+        final source = File(row.filePath);
+        if (await source.exists()) {
+          final key = await store.importLegacyFile(
+            row.filePath,
+            itemId: row.itemId,
+            type: MediaType.values.byName(row.type),
+          );
+          // Row first, then the source: a crash in between loses nothing.
+          await db.mediaDao.updateFilePath(row.id, key);
+          await source.delete();
+          migrated++;
+        } else {
+          // Keep the row (RQ-NFR-005) with a key that resolves to no file,
+          // so the UI shows the broken-image placeholder as v1.0 did.
+          final key = MediaPaths.buildKey(
+            row.itemId,
+            '$_missingFilePrefix${row.id}${p.extension(row.filePath)}',
+          );
+          await db.mediaDao.updateFilePath(row.id, key);
+          missing++;
+        }
+      } on Object {
+        // D11: one unreadable legacy file must not stop the others; the row
+        // stays unchanged and is retried at the next start.
+        continue;
       }
-      await db.mediaDao.updateFilePath(row.id, key);
     }
     return LegacyMediaReport(migrated: migrated, missing: missing);
   }

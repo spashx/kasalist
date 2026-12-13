@@ -1068,5 +1068,26 @@
   "pdfDocuments": "Documents",
   "@pdfDocuments": {
     "description": "RQ-EXP-007"
+  },
+  "exportNoItemsFound": "No items found for the export.",
+  "@exportNoItemsFound": {
+    "description": "RQ-EXP-006"
+  },
+  "exportNoFile": "No file has been generated yet.",
+  "@exportNoFile": {
+    "description": "RQ-EXP-006"
+  },
+  "itemFormImportFailed": "Could not add the file: {details}",
+  "@itemFormImportFailed": {
+    "description": "RQ-MED-006",
+    "placeholders": {
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "itemFormReplaceMainPhoto": "Replace main photo",
+  "@itemFormReplaceMainPhoto": {
+    "description": "RQ-DET-002 / RQ-MED-001"
   }
 }

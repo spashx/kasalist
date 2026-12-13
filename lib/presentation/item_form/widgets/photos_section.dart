@@ -1,6 +1,6 @@
-// RQ-OBJ-001 / RQ-MED-001 / RQ-MED-002 / RQ-MED-004 / RQ-MED-008 / RQ-MED-009 / D-38 / D-90
+// RQ-DET-002 / RQ-OBJ-001 / RQ-MED-001 / RQ-MED-002 / RQ-MED-004 / RQ-MED-008 / RQ-MED-009 / D-38 / D-90
 // Photos card of the item form: main photo, additional photo grid, multi-add.
-// Generated with Claude Code
+// Generated with Claude Code (v2.0 changes)
 
 import 'package:flutter/material.dart';
 
@@ -8,18 +8,18 @@ import '../../../core/constants/app_constants.dart';
 import '../../../domain/entities/media_attachment.dart';
 import '../../common/encrypted_media_image.dart';
 import '../../common/l10n_extension.dart';
+import '../../item_detail/photo_viewer_screen.dart';
 import '../item_form_controller.dart';
 import '../services/media_picker_service.dart';
 import 'delete_media_dialog.dart';
 import 'form_section_card.dart';
+import 'import_guard.dart';
 import 'photo_source_sheet.dart';
 
 const int _gridColumns = 3;
 const double _gridSpacing = 4;
 const double _brokenIconLarge = 48;
 const double _brokenIconSmall = 32;
-const double _overlayRadius = 16;
-const int _overlayAlpha = 200;
 
 /// Photos section -- RQ-MED-001 / RQ-MED-008 / RQ-MED-009.
 class PhotosSection extends StatelessWidget {
@@ -46,17 +46,31 @@ class PhotosSection extends StatelessWidget {
       .where((a) => a.type == MediaType.photo && !a.isMainPhoto)
       .toList();
 
+  void _openViewer(BuildContext context, int index) {
+    final keys = [
+      for (final p in [?_main, ..._extras]) p.storageKey,
+    ];
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => PhotoViewer(storageKeys: keys, initialIndex: index),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
     final extras = _extras;
+    final firstExtraIndex = _main == null ? 0 : 1;
     return FormSectionCard(
       title: l10n.itemFormSectionPhotos,
       children: [
         _MainPhoto(
           photo: _main,
-          onTap: () => _pickMain(context),
+          onTap: () =>
+              _main == null ? _pickMain(context) : _openViewer(context, 0),
+          onReplace: () => _pickMain(context),
           hasError: errorText != null,
         ),
         if (errorText != null)
@@ -80,6 +94,7 @@ class PhotosSection extends StatelessWidget {
             itemCount: extras.length,
             itemBuilder: (context, i) => _PhotoTile(
               photo: extras[i],
+              onOpen: () => _openViewer(context, firstExtraIndex + i),
               onSetMain: () => notifier.setMainPhoto(extras[i].id),
               onDelete: () => _delete(context, extras[i]),
             ),
@@ -95,13 +110,15 @@ class PhotosSection extends StatelessWidget {
 
   Future<void> _pickMain(BuildContext context) async {
     final picked = await showPhotoSourceSheet(context, pickerService);
-    if (picked.isEmpty) return;
-    final photo = await notifier.importPickedMedia(
-      picked.first,
-      MediaType.photo,
-      isMainPhoto: true,
-    );
-    notifier.replaceMainPhoto(photo);
+    if (picked.isEmpty || !context.mounted) return;
+    await guardImport(context, () async {
+      final photo = await notifier.importPickedMedia(
+        picked.first,
+        MediaType.photo,
+        isMainPhoto: true,
+      );
+      notifier.replaceMainPhoto(photo);
+    });
   }
 
   Future<void> _addPhotos(BuildContext context) async {
@@ -110,15 +127,18 @@ class PhotosSection extends StatelessWidget {
       pickerService,
       multiple: true,
     );
-    for (final file in picked) {
-      notifier.addMediaAttachment(
-        await notifier.importPickedMedia(
-          file,
-          MediaType.photo,
-          isMainPhoto: false,
-        ),
-      );
-    }
+    if (!context.mounted) return;
+    await guardImport(context, () async {
+      for (final file in picked) {
+        notifier.addMediaAttachment(
+          await notifier.importPickedMedia(
+            file,
+            MediaType.photo,
+            isMainPhoto: false,
+          ),
+        );
+      }
+    });
   }
 
   Future<void> _delete(BuildContext context, MediaAttachment photo) async {
@@ -132,11 +152,17 @@ class _MainPhoto extends StatelessWidget {
   const _MainPhoto({
     required this.photo,
     required this.onTap,
+    required this.onReplace,
     required this.hasError,
   });
 
   final MediaAttachment? photo;
+
+  /// Opens the viewer (photo present) or picks a photo (placeholder).
   final VoidCallback onTap;
+
+  /// Explicit replace action, shown over an existing photo.
+  final VoidCallback onReplace;
   final bool hasError;
 
   @override
@@ -183,12 +209,10 @@ class _MainPhoto extends StatelessWidget {
                     Positioned(
                       right: 8,
                       bottom: 8,
-                      child: CircleAvatar(
-                        radius: _overlayRadius,
-                        backgroundColor: scheme.surface.withAlpha(
-                          _overlayAlpha,
-                        ),
-                        child: Icon(Icons.edit, color: scheme.onSurface),
+                      child: IconButton.filledTonal(
+                        icon: const Icon(Icons.edit),
+                        tooltip: context.l10n.itemFormReplaceMainPhoto,
+                        onPressed: onReplace,
                       ),
                     ),
                   ],
@@ -202,11 +226,13 @@ class _MainPhoto extends StatelessWidget {
 class _PhotoTile extends StatelessWidget {
   const _PhotoTile({
     required this.photo,
+    required this.onOpen,
     required this.onSetMain,
     required this.onDelete,
   });
 
   final MediaAttachment photo;
+  final VoidCallback onOpen;
   final VoidCallback onSetMain;
   final VoidCallback onDelete;
 
@@ -223,6 +249,7 @@ class _PhotoTile extends StatelessWidget {
             thumbnail: true,
             fallbackIconSize: _brokenIconSmall,
           ),
+          Positioned.fill(child: InkWell(onTap: onOpen)),
           Positioned(
             top: 0,
             right: 0,

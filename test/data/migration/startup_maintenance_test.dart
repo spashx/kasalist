@@ -13,6 +13,10 @@ import 'package:flutins/data/repositories/item_repository_impl.dart';
 import '../../helpers/fake_media_store.dart';
 import '../../helpers/item_factory.dart';
 import '../../helpers/test_database.dart';
+import 'dart:io';
+import 'package:path/path.dart' as p;
+import 'package:flutins/data/backup/restore_recovery.dart';
+import 'package:flutins/data/media/media_paths.dart';
 
 const String _itemId = 'item-1';
 const String _keptKey = '$_itemId/kept.jpg';
@@ -64,4 +68,76 @@ void main() {
       },
     );
   });
+
+  group('StartupMaintenance restore recovery -- RQ-BCK-003 (D1)', () {
+    late AppDatabase db;
+    late FakeMediaStore store;
+    late Directory tmp;
+    late RestoreRecovery recovery;
+
+    setUp(() {
+      db = createTestDatabase();
+      store = FakeMediaStore();
+      tmp = Directory.systemTemp.createTempSync('flutins_startup_');
+      recovery = RestoreRecovery(
+        database: db,
+        paths: MediaPaths(
+          rootPath: p.join(tmp.path, MediaPaths.mediaFolderName),
+          tempPath: p.join(tmp.path, MediaPaths.tempFolderName),
+        ),
+      );
+    });
+
+    tearDown(() async {
+      await db.close();
+      tmp.deleteSync(recursive: true);
+    });
+
+    test('Given an uncommitted interrupted restore, When run, Then recovery '
+        'runs first and garbage collection proceeds (D1)', () async {
+      recovery.oldDir.createSync(recursive: true);
+      recovery.mediaDir.createSync(recursive: true);
+      recovery.markerFile.writeAsStringSync('{"restoreId":"x"}');
+      store.files[_orphanKey] = Uint8List(1);
+
+      final report = await StartupMaintenance(
+        db,
+        store,
+        recovery: recovery,
+      ).run();
+
+      expect(recovery.markerFile.existsSync(), isFalse);
+      expect(recovery.oldDir.existsSync(), isFalse);
+      expect(report.garbageFilesRemoved, 1);
+    });
+
+    test('Given recovery fails, When run, Then garbage collection is skipped '
+        'so media survive (D1)', () async {
+      store.files[_orphanKey] = Uint8List(1);
+
+      final report = await StartupMaintenance(
+        db,
+        store,
+        recovery: _FailingRecovery(db, recovery),
+      ).run();
+
+      expect(report.garbageFilesRemoved, 0);
+      expect(store.files.keys, [_orphanKey]);
+    });
+  });
+}
+
+class _FailingRecovery extends RestoreRecovery {
+  _FailingRecovery(AppDatabase db, RestoreRecovery real)
+    : super(
+        database: db,
+        paths: MediaPaths(
+          rootPath: real.mediaDir.path,
+          tempPath: real.mediaDir.path,
+        ),
+      );
+
+  @override
+  Future<void> recoverInterruptedRestore() async =>
+      throw const FileSystemException('boom');
 }

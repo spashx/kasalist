@@ -79,4 +79,22 @@ void main() {
       expect(store.files.containsKey(imported), isFalse);
     });
   });
+
+  group('MediaEditSession late import -- RQ-MED-006 (D8)', () {
+    test('Given a discarded session, When an import completes, Then the new '
+        'key is deleted immediately (D8)', () async {
+      final store = FakeMediaStore();
+      final session = MediaEditSession(store);
+      await session.discard();
+
+      final key = await session.importFile(
+        _sourceOne,
+        itemId: _itemId,
+        type: MediaType.photo,
+      );
+
+      expect(store.deletedKeys, contains(key));
+      expect(store.files.containsKey(key), isFalse);
+    });
+  });
 }
