@@ -845,4 +845,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get itemFormReplaceMainPhoto => 'Replace main photo';
+
+  @override
+  String get commonMore => 'More actions';
 }

@@ -1519,6 +1519,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Replace main photo'**
   String get itemFormReplaceMainPhoto;
+
+  /// RQ-DET-004 -- tooltip of the overflow menu button
+  ///
+  /// In en, this message translates to:
+  /// **'More actions'**
+  String get commonMore;
 }
 
 class _AppLocalizationsDelegate

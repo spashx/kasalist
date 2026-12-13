@@ -1,4 +1,4 @@
-// RQ-SCR-008 / RQ-OBJ-020 / RQ-SEL-001 / RQ-SEL-005 / D-103
+// RQ-SCR-008 / RQ-SCR-010 / RQ-OBJ-020 / RQ-SEL-001 / RQ-SEL-005 / D-103 / D-114
 // One card of the home grid: 4:3 thumbnail, name, value, warranty badge.
 // Generated with Claude Code
 
@@ -35,6 +35,9 @@ class ItemGridCard extends StatelessWidget {
 
   static const double thumbnailAspect = 4 / 3;
   static const double _padding = 8;
+
+  /// Outer margin of the card.
+  static const double cardMargin = 4;
   static const double _overlayInset = 4;
 
   @override
@@ -44,6 +47,7 @@ class ItemGridCard extends StatelessWidget {
     final highlighted = isSelected || isCurrent;
     return Card(
       key: ValueKey('item-card-${item.id}'),
+      margin: const EdgeInsets.all(cardMargin),
       clipBehavior: Clip.antiAlias,
       color: isSelected
           ? scheme.primaryContainer

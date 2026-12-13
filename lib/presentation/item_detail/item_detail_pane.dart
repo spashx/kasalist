@@ -1,6 +1,8 @@
-// RQ-OBJ-009 / RQ-DET-001 / RQ-DET-002 / RQ-DET-003 / RQ-OBJ-020 / D-100 / D-105
+// RQ-OBJ-009 / RQ-DET-001 / RQ-DET-002 / RQ-DET-003 / RQ-DET-005 / RQ-OBJ-020 / D-100 / D-105 / D-113
 // Reusable read-only body of the item detail view (screen and master-detail).
 // Generated with Claude Code
+
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -26,6 +28,11 @@ abstract final class _Layout {
   static const double gap = 12;
   static const double smallGap = 8;
   static const double mainPhotoAspect = 4 / 3;
+
+  /// Photo height cap: 40 % of the window height, at most 360 (RQ-DET-005 /
+  /// D-113).
+  static const double maxPhotoHeightFraction = 0.4;
+  static const double maxPhotoHeight = 360;
 
   /// Readable content width on large windows (UI review of v2 captures).
   static const double maxContentWidth = 720;
@@ -212,18 +219,27 @@ class _PhotoHeader extends StatelessWidget {
     void openViewer(int index) =>
         context.push(AppRoutes.itemPhotosOf(itemId, index));
     final additional = photos.skip(1).toList();
+    final maxPhotoHeight = math.min(
+      MediaQuery.sizeOf(context).height * _Layout.maxPhotoHeightFraction,
+      _Layout.maxPhotoHeight,
+    );
     return Padding(
       padding: const EdgeInsets.only(bottom: _Layout.gap),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          ClipRRect(
-            borderRadius: BorderRadius.circular(_Layout.photoRadius),
-            child: AspectRatio(
-              aspectRatio: _Layout.mainPhotoAspect,
-              child: InkWell(
-                onTap: () => openViewer(0),
-                child: MediaImage(storageKey: photos.first.storageKey),
+          Center(
+            child: ConstrainedBox(
+              constraints: BoxConstraints(maxHeight: maxPhotoHeight),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(_Layout.photoRadius),
+                child: AspectRatio(
+                  aspectRatio: _Layout.mainPhotoAspect,
+                  child: InkWell(
+                    onTap: () => openViewer(0),
+                    child: MediaImage(storageKey: photos.first.storageKey),
+                  ),
+                ),
               ),
             ),
           ),

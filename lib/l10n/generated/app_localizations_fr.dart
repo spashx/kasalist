@@ -852,4 +852,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get itemFormReplaceMainPhoto => 'Remplacer la photo principale';
+
+  @override
+  String get commonMore => 'Plus d\'actions';
 }

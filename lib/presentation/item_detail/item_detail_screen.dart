@@ -1,7 +1,8 @@
-// RQ-OBJ-009 / RQ-DET-001 / RQ-OBJ-016 / RQ-OBJ-017 / D-100
+// RQ-DET-004 / RQ-OBJ-009 / RQ-DET-001 / RQ-OBJ-016 / RQ-OBJ-017 / D-100 / D-112
 // Full-screen item detail (narrow layouts): app bar with the item actions.
 // Generated with Claude Code
 
+import '../../core/constants/app_breakpoints.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -21,10 +22,23 @@ class ItemDetailScreen extends ConsumerWidget {
     final item = ref.watch(itemDetailProvider(itemId)).value;
     return Scaffold(
       appBar: AppBar(
-        title: Text(item?.name ?? ''),
+        // RQ-DET-004: the name may use two lines and the actions collapse on
+        // narrow windows so that it stays readable.
+        title: Text(
+          item?.name ?? '',
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+          style: Theme.of(context).textTheme.titleMedium,
+        ),
         actions: [
           if (item != null)
-            ItemDetailActions(item: item, onDeleted: () => _close(context)),
+            ItemDetailActions(
+              item: item,
+              onDeleted: () => _close(context),
+              compact:
+                  MediaQuery.sizeOf(context).width <
+                  AppBreakpoints.compactActions,
+            ),
         ],
       ),
       body: ItemDetailPane(itemId: itemId, onDeleted: () => _close(context)),

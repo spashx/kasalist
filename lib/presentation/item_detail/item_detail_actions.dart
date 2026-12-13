@@ -1,4 +1,4 @@
-// RQ-OBJ-009 / RQ-OBJ-016 / RQ-OBJ-017 / RQ-DET-001 / RQ-DET-003 / D-100 / D-101 / D-71
+// RQ-OBJ-009 / RQ-OBJ-016 / RQ-OBJ-017 / RQ-DET-001 / RQ-DET-003 / RQ-DET-004 / D-100 / D-101 / D-71 / D-112
 // Actions of the detail view: edit, duplicate, export, delete, open document.
 // Generated with Claude Code
 
@@ -15,26 +15,69 @@ import '../common/l10n_extension.dart';
 import '../export/export_flow.dart';
 import '../home/widgets/delete_confirmation_dialog.dart';
 
+// Actions of the overflow menu in compact mode (RQ-DET-004).
+enum _DetailAction { duplicate, export, delete }
+
 /// Row of icon buttons Edit / Duplicate / Export / Delete -- RQ-DET-001.
 ///
 /// [onDeleted] runs once the item has been deleted (RQ-OBJ-016).
 class ItemDetailActions extends ConsumerWidget {
-  const ItemDetailActions({super.key, required this.item, this.onDeleted});
+  const ItemDetailActions({
+    super.key,
+    required this.item,
+    this.onDeleted,
+    this.compact = false,
+  });
 
   final Item item;
   final VoidCallback? onDeleted;
 
+  /// When true only Edit stays visible; Duplicate, Export and Delete move
+  /// into an overflow menu (RQ-DET-004 / D-112).
+  final bool compact;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
+    final edit = IconButton(
+      icon: const Icon(Icons.edit_outlined),
+      tooltip: l10n.commonEdit,
+      onPressed: () => context.push(AppRoutes.itemEditOf(item.id)),
+    );
+    if (compact) {
+      return Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          edit,
+          PopupMenuButton<_DetailAction>(
+            tooltip: l10n.commonMore,
+            onSelected: (action) => switch (action) {
+              _DetailAction.duplicate => _duplicate(context, ref),
+              _DetailAction.export => startExportFlow(context, ref, [item.id]),
+              _DetailAction.delete => _delete(context, ref),
+            },
+            itemBuilder: (_) => [
+              PopupMenuItem(
+                value: _DetailAction.duplicate,
+                child: Text(l10n.detailDuplicate),
+              ),
+              PopupMenuItem(
+                value: _DetailAction.export,
+                child: Text(l10n.detailExport),
+              ),
+              PopupMenuItem(
+                value: _DetailAction.delete,
+                child: Text(l10n.commonDelete),
+              ),
+            ],
+          ),
+        ],
+      );
+    }
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        IconButton(
-          icon: const Icon(Icons.edit_outlined),
-          tooltip: l10n.commonEdit,
-          onPressed: () => context.push(AppRoutes.itemEditOf(item.id)),
-        ),
+        edit,
         IconButton(
           icon: const Icon(Icons.copy_outlined),
           tooltip: l10n.detailDuplicate,
