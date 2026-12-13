@@ -1,8 +1,8 @@
-// RQ-MED-001 / RQ-MED-002 / D-37
+// RQ-MED-001 / RQ-MED-002 / RQ-MED-008 / D-37
 // Bottom sheet for choosing a photo source (camera or gallery).
 // Conditionally hides the camera option when no camera is detected (RQ-MED-002).
 // When only one option is available, skips the sheet entirely (D-37).
-// Model: Claude Opus 4.6
+// Generated with Claude Code (v2.0 changes)
 
 import 'package:flutter/material.dart';
 
@@ -20,20 +20,31 @@ import '../../common/l10n_extension.dart';
 /// Shows a photo source selection sheet -- D-37.
 ///
 /// When camera is unavailable (RQ-MED-002), opens the gallery picker
-/// directly without showing a sheet. Returns a [PickedFile] or null
-/// if the user cancelled.
-Future<PickedFile?> showPhotoSourceSheet(
+/// directly without showing a sheet. Returns the picked files, empty when
+/// the user cancelled. With [multiple] the gallery allows selecting several
+/// photos at once (RQ-MED-008); the camera always yields one.
+Future<List<PickedFile>> showPhotoSourceSheet(
   BuildContext context,
-  MediaPickerService pickerService,
-) async {
+  MediaPickerService pickerService, {
+  bool multiple = false,
+}) async {
+  Future<List<PickedFile>> fromGallery() async {
+    if (multiple) return pickerService.pickPhotosFromGallery();
+    final file = await pickerService.pickPhotoFromGallery();
+    return [?file];
+  }
+
+  Future<List<PickedFile>> fromCamera() async {
+    final file = await pickerService.pickPhotoFromCamera();
+    return [?file];
+  }
+
   final hasCamera = await pickerService.isCameraAvailable();
 
   // D-37: Skip sheet when only one option exists.
-  if (!hasCamera) {
-    return pickerService.pickPhotoFromGallery();
-  }
+  if (!hasCamera) return fromGallery();
 
-  if (!context.mounted) return null;
+  if (!context.mounted) return const [];
 
   final _PhotoSource? source = await showModalBottomSheet<_PhotoSource>(
     context: context,
@@ -65,11 +76,11 @@ Future<PickedFile?> showPhotoSourceSheet(
     },
   );
 
-  if (source == null) return null;
+  if (source == null) return const [];
 
   return switch (source) {
-    _PhotoSource.camera => pickerService.pickPhotoFromCamera(),
-    _PhotoSource.gallery => pickerService.pickPhotoFromGallery(),
+    _PhotoSource.camera => fromCamera(),
+    _PhotoSource.gallery => fromGallery(),
   };
 }
 

@@ -1,0 +1,116 @@
+// RQ-OBJ-001 / RQ-OBJ-005 / RQ-OBJ-012 / RQ-OBJ-018 / D-106
+// Identification card of the item form: name, category, brand, model, serial.
+// Generated with Claude Code
+
+import 'package:flutter/material.dart';
+
+import '../../../domain/validation/item_validation.dart';
+import '../../common/enum_labels.dart';
+import '../../common/l10n_extension.dart';
+import '../../common/validation_messages.dart';
+import '../item_form_controller.dart';
+import 'autocomplete_text_field.dart';
+import 'form_section_card.dart';
+
+/// Suffix marking a mandatory field label (RQ-OBJ-006).
+const String requiredMarker = ' *';
+
+/// Identification section -- RQ-OBJ-005.
+class IdentificationSection extends StatefulWidget {
+  const IdentificationSection({
+    super.key,
+    required this.state,
+    required this.notifier,
+    required this.errors,
+    required this.autofocusName,
+  });
+
+  final ItemFormState state;
+  final ItemFormController notifier;
+
+  /// Visible validation errors (RQ-OBJ-012).
+  final Map<String, ItemValidationError> errors;
+
+  /// True in create mode only.
+  final bool autofocusName;
+
+  @override
+  State<IdentificationSection> createState() => _IdentificationSectionState();
+}
+
+class _IdentificationSectionState extends State<IdentificationSection> {
+  late final _name = TextEditingController(text: widget.state.name);
+  late final _brand = TextEditingController(text: widget.state.brand ?? '');
+  late final _model = TextEditingController(text: widget.state.model ?? '');
+  late final _serial = TextEditingController(
+    text: widget.state.serialNumber ?? '',
+  );
+
+  @override
+  void dispose() {
+    _name.dispose();
+    _brand.dispose();
+    _model.dispose();
+    _serial.dispose();
+    super.dispose();
+  }
+
+  String? _nullIfBlank(String v) => v.trim().isEmpty ? null : v.trim();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final notifier = widget.notifier;
+    final suggestions = <String>{
+      ...predefinedCategories(l10n),
+      ...notifier.existingCategories,
+    }.toList()..sort((a, b) => a.toLowerCase().compareTo(b.toLowerCase()));
+
+    return FormSectionCard(
+      title: l10n.itemFormSectionIdentification,
+      children: [
+        Focus(
+          onFocusChange: (f) {
+            if (!f) notifier.markTouched(ItemMandatoryFields.name);
+          },
+          child: TextField(
+            controller: _name,
+            autofocus: widget.autofocusName,
+            decoration: InputDecoration(
+              labelText: '${l10n.fieldName}$requiredMarker',
+              errorText: widget.errors[ItemMandatoryFields.name]?.message(l10n),
+            ),
+            textInputAction: TextInputAction.next,
+            onChanged: notifier.setName,
+          ),
+        ),
+        AutocompleteTextField(
+          initialText: widget.state.category,
+          label: '${l10n.fieldCategory}$requiredMarker',
+          options: suggestions,
+          errorText: widget.errors[ItemMandatoryFields.category]?.message(l10n),
+          onChanged: notifier.setCategory,
+          onTouched: () => notifier.markTouched(ItemMandatoryFields.category),
+        ),
+        TextField(
+          controller: _brand,
+          decoration: InputDecoration(labelText: l10n.fieldBrand),
+          textInputAction: TextInputAction.next,
+          onChanged: (v) => notifier.setBrand(_nullIfBlank(v)),
+        ),
+        TextField(
+          controller: _model,
+          decoration: InputDecoration(labelText: l10n.fieldModel),
+          textInputAction: TextInputAction.next,
+          onChanged: (v) => notifier.setModel(_nullIfBlank(v)),
+        ),
+        TextField(
+          controller: _serial,
+          decoration: InputDecoration(labelText: l10n.fieldSerialNumber),
+          textInputAction: TextInputAction.next,
+          onChanged: (v) => notifier.setSerialNumber(_nullIfBlank(v)),
+        ),
+      ],
+    );
+  }
+}

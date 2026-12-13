@@ -1,0 +1,251 @@
+// RQ-OBJ-001 / RQ-MED-001 / RQ-MED-002 / RQ-MED-004 / RQ-MED-008 / RQ-MED-009 / D-38 / D-90
+// Photos card of the item form: main photo, additional photo grid, multi-add.
+// Generated with Claude Code
+
+import 'package:flutter/material.dart';
+
+import '../../../core/constants/app_constants.dart';
+import '../../../domain/entities/media_attachment.dart';
+import '../../common/encrypted_media_image.dart';
+import '../../common/l10n_extension.dart';
+import '../item_form_controller.dart';
+import '../services/media_picker_service.dart';
+import 'delete_media_dialog.dart';
+import 'form_section_card.dart';
+import 'photo_source_sheet.dart';
+
+const int _gridColumns = 3;
+const double _gridSpacing = 4;
+const double _brokenIconLarge = 48;
+const double _brokenIconSmall = 32;
+const double _overlayRadius = 16;
+const int _overlayAlpha = 200;
+
+/// Photos section -- RQ-MED-001 / RQ-MED-008 / RQ-MED-009.
+class PhotosSection extends StatelessWidget {
+  const PhotosSection({
+    super.key,
+    required this.attachments,
+    required this.notifier,
+    required this.pickerService,
+    this.errorText,
+  });
+
+  final List<MediaAttachment> attachments;
+  final ItemFormController notifier;
+  final MediaPickerService pickerService;
+
+  /// Visible error of the mandatory main photo (RQ-OBJ-012).
+  final String? errorText;
+
+  MediaAttachment? get _main => attachments
+      .where((a) => a.isMainPhoto && a.type == MediaType.photo)
+      .firstOrNull;
+
+  List<MediaAttachment> get _extras => attachments
+      .where((a) => a.type == MediaType.photo && !a.isMainPhoto)
+      .toList();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    final extras = _extras;
+    return FormSectionCard(
+      title: l10n.itemFormSectionPhotos,
+      children: [
+        _MainPhoto(
+          photo: _main,
+          onTap: () => _pickMain(context),
+          hasError: errorText != null,
+        ),
+        if (errorText != null)
+          Text(
+            errorText!,
+            style: theme.textTheme.bodySmall?.copyWith(
+              color: theme.colorScheme.error,
+            ),
+          ),
+        if (extras.isEmpty)
+          Text(l10n.galleryNoPhotos, style: theme.textTheme.bodySmall)
+        else
+          GridView.builder(
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: _gridColumns,
+              crossAxisSpacing: _gridSpacing,
+              mainAxisSpacing: _gridSpacing,
+            ),
+            itemCount: extras.length,
+            itemBuilder: (context, i) => _PhotoTile(
+              photo: extras[i],
+              onSetMain: () => notifier.setMainPhoto(extras[i].id),
+              onDelete: () => _delete(context, extras[i]),
+            ),
+          ),
+        OutlinedButton.icon(
+          icon: const Icon(Icons.add_a_photo_outlined),
+          label: Text(l10n.galleryAddPhoto),
+          onPressed: () => _addPhotos(context),
+        ),
+      ],
+    );
+  }
+
+  Future<void> _pickMain(BuildContext context) async {
+    final picked = await showPhotoSourceSheet(context, pickerService);
+    if (picked.isEmpty) return;
+    final photo = await notifier.importPickedMedia(
+      picked.first,
+      MediaType.photo,
+      isMainPhoto: true,
+    );
+    notifier.replaceMainPhoto(photo);
+  }
+
+  Future<void> _addPhotos(BuildContext context) async {
+    final picked = await showPhotoSourceSheet(
+      context,
+      pickerService,
+      multiple: true,
+    );
+    for (final file in picked) {
+      notifier.addMediaAttachment(
+        await notifier.importPickedMedia(
+          file,
+          MediaType.photo,
+          isMainPhoto: false,
+        ),
+      );
+    }
+  }
+
+  Future<void> _delete(BuildContext context, MediaAttachment photo) async {
+    if (await confirmMediaDeletion(context)) {
+      notifier.removeMediaAttachment(photo.id);
+    }
+  }
+}
+
+class _MainPhoto extends StatelessWidget {
+  const _MainPhoto({
+    required this.photo,
+    required this.onTap,
+    required this.hasError,
+  });
+
+  final MediaAttachment? photo;
+  final VoidCallback onTap;
+  final bool hasError;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final radius = BorderRadius.circular(AppConstants.cardBorderRadius);
+    return InkWell(
+      onTap: onTap,
+      borderRadius: radius,
+      child: ClipRRect(
+        borderRadius: radius,
+        child: Container(
+          height: AppConstants.photoPlaceholderHeight,
+          decoration: photo == null
+              ? BoxDecoration(
+                  border: Border.all(
+                    color: hasError ? scheme.error : scheme.outline,
+                  ),
+                  borderRadius: radius,
+                )
+              : null,
+          child: photo == null
+              ? Center(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Icon(Icons.add_a_photo_outlined, size: 36),
+                      const SizedBox(height: 8),
+                      Text(
+                        '${context.l10n.fieldMainPhoto} *',
+                        style: Theme.of(context).textTheme.titleSmall,
+                      ),
+                      Text(context.l10n.itemFormMainPhotoHint),
+                    ],
+                  ),
+                )
+              : Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    MediaImage(
+                      storageKey: photo!.storageKey,
+                      fallbackIconSize: _brokenIconLarge,
+                    ),
+                    Positioned(
+                      right: 8,
+                      bottom: 8,
+                      child: CircleAvatar(
+                        radius: _overlayRadius,
+                        backgroundColor: scheme.surface.withAlpha(
+                          _overlayAlpha,
+                        ),
+                        child: Icon(Icons.edit, color: scheme.onSurface),
+                      ),
+                    ),
+                  ],
+                ),
+        ),
+      ),
+    );
+  }
+}
+
+class _PhotoTile extends StatelessWidget {
+  const _PhotoTile({
+    required this.photo,
+    required this.onSetMain,
+    required this.onDelete,
+  });
+
+  final MediaAttachment photo;
+  final VoidCallback onSetMain;
+  final VoidCallback onDelete;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(AppConstants.cardBorderRadius),
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          MediaImage(
+            storageKey: photo.storageKey,
+            thumbnail: true,
+            fallbackIconSize: _brokenIconSmall,
+          ),
+          Positioned(
+            top: 0,
+            right: 0,
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                IconButton.filledTonal(
+                  visualDensity: VisualDensity.compact,
+                  icon: const Icon(Icons.star_outline),
+                  tooltip: l10n.itemFormSetAsMain,
+                  onPressed: onSetMain,
+                ),
+                IconButton.filledTonal(
+                  visualDensity: VisualDensity.compact,
+                  icon: const Icon(Icons.delete_outline),
+                  tooltip: l10n.commonDelete,
+                  onPressed: onDelete,
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
