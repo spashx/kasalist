@@ -1,0 +1,366 @@
+// RQ-SCR-002 / RQ-SCR-005 / RQ-SCR-006 / RQ-SCR-007 / RQ-SCR-008 / RQ-SCR-009
+// RQ-SEL-001 / RQ-SEL-003 / RQ-SEL-004 / RQ-NFR-003 / RQ-NFR-004 / RQ-BCK-004
+// RQ-OBJ-020 / D-101 / D-103 / D-107
+// Widget tests of the v2 home screen.
+// Generated with Claude Code
+
+import 'dart:async';
+
+import 'package:flutins/data/providers/media_providers.dart';
+import 'package:flutins/data/providers/repository_providers.dart';
+import 'package:flutins/domain/entities/app_settings.dart';
+import 'package:flutins/domain/entities/item.dart';
+import 'package:flutins/domain/entities/tag.dart';
+import 'package:flutins/domain/repositories/item_repository.dart';
+import 'package:flutins/domain/repositories/settings_repository.dart';
+import 'package:flutins/domain/value_objects/money.dart';
+import 'package:flutins/l10n/generated/app_localizations.dart';
+import 'package:flutins/presentation/backup/backup_reminder_provider.dart';
+import 'package:flutins/presentation/home/home_screen.dart';
+import 'package:flutins/presentation/home/tag_list_provider.dart';
+import 'package:flutter/gestures.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../helpers/fake_media_store.dart';
+import '../../helpers/item_factory.dart';
+
+const String _newScreen = 'NEW-SCREEN';
+const String _detailScreen = 'DETAIL-SCREEN';
+
+class _FakeItemRepo implements ItemRepository {
+  _FakeItemRepo(this.items);
+  final List<Item> items;
+  final List<List<String>> deleted = [];
+
+  @override
+  Stream<List<Item>> watchItems() => Stream.value(items);
+
+  @override
+  Stream<Item?> watchItem(String id) =>
+      Stream.value(items.where((i) => i.id == id).firstOrNull);
+
+  @override
+  Future<void> deleteItems(List<String> ids) async => deleted.add(ids);
+
+  @override
+  Future<Item?> getItemById(String id) async => null;
+
+  @override
+  Future<void> saveItem(Item item) async {}
+}
+
+class _FakeSettingsRepo implements SettingsRepository {
+  AppSettings current = const AppSettings();
+  final StreamController<AppSettings> _changes = StreamController.broadcast();
+
+  @override
+  Stream<AppSettings> watch() async* {
+    yield current;
+    yield* _changes.stream;
+  }
+
+  @override
+  Future<AppSettings> load() async => current;
+
+  @override
+  Future<void> save(AppSettings settings) async {
+    current = settings;
+    _changes.add(settings);
+  }
+}
+
+final Item _laptop = makeItem(
+  id: 'a',
+  name: 'Laptop',
+  room: 'Office',
+  replacementValue: const Money(100000),
+);
+final Item _sofa = makeItem(
+  id: 'b',
+  name: 'Sofa',
+  category: 'Furniture',
+  room: 'Living',
+  purchasePrice: const Money(50000),
+);
+final Item _lamp = makeItem(
+  id: 'c',
+  name: 'Lamp',
+  category: 'Furniture',
+  room: 'Office',
+).copyWith(warrantyEndDate: DateTime(2020));
+
+void main() {
+  late _FakeItemRepo repo;
+  late _FakeSettingsRepo settings;
+
+  Future<void> pump(
+    WidgetTester tester,
+    List<Item> items, {
+    bool backupDue = false,
+    Size size = const Size(600, 900),
+  }) async {
+    repo = _FakeItemRepo(items);
+    settings = _FakeSettingsRepo();
+    tester.view.physicalSize = size;
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final router = GoRouter(
+      routes: [
+        GoRoute(path: '/', builder: (_, _) => const HomeScreen()),
+        GoRoute(
+          path: '/item/new',
+          builder: (_, _) => const Scaffold(body: Text(_newScreen)),
+        ),
+        GoRoute(
+          path: '/item/:id',
+          builder: (_, _) => const Scaffold(body: Text(_detailScreen)),
+        ),
+      ],
+    );
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          itemRepositoryProvider.overrideWithValue(repo),
+          settingsRepositoryProvider.overrideWithValue(settings),
+          mediaStoreProvider.overrideWithValue(FakeMediaStore()),
+          tagListProvider.overrideWith((ref) => Stream.value(const <Tag>[])),
+          backupReminderDueProvider.overrideWithValue(backupDue),
+        ],
+        child: MaterialApp.router(
+          locale: const Locale('en'),
+          supportedLocales: AppLocalizations.supportedLocales,
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          routerConfig: router,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+  }
+
+  double top(WidgetTester tester, String text) =>
+      tester.getTopLeft(find.text(text)).dy;
+
+  group('RQ-SCR-009 empty state', () {
+    testWidgets('Given no item, When shown, Then the empty view and its '
+        'action are displayed', (tester) async {
+      await pump(tester, []);
+      expect(find.text('Your inventory is empty'), findsOneWidget);
+      expect(find.text('Add my first item'), findsOneWidget);
+      await tester.tap(find.text('Add my first item'));
+      await tester.pumpAndSettle();
+      expect(find.text(_newScreen), findsOneWidget);
+    });
+  });
+
+  group('RQ-SCR-001 / RQ-OBJ-020 / RQ-SCR-006 list', () {
+    testWidgets('Given items, When shown, Then values, subtitle, badge and '
+        'summary are displayed', (tester) async {
+      await pump(tester, [_laptop, _sofa, _lamp]);
+      expect(find.text(r'€1,000.00'), findsWidgets);
+      expect(find.text('Electronics · Office'), findsOneWidget);
+      expect(find.text('Warranty expired'), findsOneWidget);
+      expect(find.textContaining('3 items'), findsOneWidget);
+      expect(find.textContaining(r'total €1,500.00'), findsOneWidget);
+    });
+  });
+
+  group('RQ-SCR-008 layout', () {
+    testWidgets('Given the list, When the grid toggle is tapped, Then the '
+        'grid is shown and the choice is persisted', (tester) async {
+      await pump(tester, [_laptop, _sofa]);
+      expect(find.byType(GridView), findsNothing);
+      await tester.tap(find.byTooltip('Grid view'));
+      await tester.pumpAndSettle();
+      expect(settings.current.listLayout, ListLayout.grid);
+      expect(find.byType(GridView), findsOneWidget);
+      expect(find.text('Laptop'), findsOneWidget);
+    });
+  });
+
+  group('RQ-SCR-002 / RQ-SCR-005 sort', () {
+    testWidgets('Given the default sort, When Category is chosen, Then the '
+        'order changes and is persisted', (tester) async {
+      await pump(tester, [_laptop, _sofa, _lamp]);
+      expect(top(tester, 'Lamp'), lessThan(top(tester, 'Laptop')));
+      await tester.tap(find.byTooltip('Sort'));
+      await tester.pumpAndSettle();
+      await tester.tap(
+        find.widgetWithText(CheckedPopupMenuItem<Object>, 'Category'),
+      );
+      await tester.pumpAndSettle();
+      expect(top(tester, 'Laptop'), lessThan(top(tester, 'Lamp')));
+      expect(settings.current.sortOption.field.name, 'category');
+
+      await tester.tap(find.byTooltip('Sort'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Ascending'));
+      await tester.pumpAndSettle();
+      expect(top(tester, 'Sofa'), lessThan(top(tester, 'Laptop')));
+    });
+  });
+
+  group('RQ-SCR-007 filters', () {
+    testWidgets('Given a category filter, When chosen, Then the list and the '
+        'summary narrow and can be cleared', (tester) async {
+      await pump(tester, [_laptop, _sofa, _lamp]);
+      await tester.tap(find.widgetWithText(FilterChip, 'Category'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Electronics').last);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Done'));
+      await tester.pumpAndSettle();
+      expect(find.text('Sofa'), findsNothing);
+      expect(find.text('Laptop'), findsOneWidget);
+      expect(find.text('Category (1)'), findsOneWidget);
+      expect(find.textContaining('1 item'), findsOneWidget);
+      expect(find.textContaining(r'total €1,000.00'), findsOneWidget);
+
+      await tester.tap(find.text('Clear filters'));
+      await tester.pumpAndSettle();
+      expect(find.text('Sofa'), findsOneWidget);
+    });
+
+    testWidgets('Given filters hiding everything, When shown, Then the no '
+        'results state offers to clear', (tester) async {
+      await pump(tester, [_laptop]);
+      await tester.enterText(find.byType(TextField), 'zzz');
+      await tester.pumpAndSettle();
+      expect(find.text('No items match your search or filters.'), findsOne);
+      await tester.tap(find.widgetWithText(OutlinedButton, 'Clear filters'));
+      await tester.pumpAndSettle();
+      expect(find.text('Laptop'), findsOneWidget);
+    });
+  });
+
+  group('RQ-BCK-004 backup reminder', () {
+    testWidgets('Given a due reminder, When Later is tapped, Then it is '
+        'hidden', (tester) async {
+      await pump(tester, [_laptop], backupDue: true);
+      expect(find.text('No recent backup'), findsOneWidget);
+      await tester.tap(find.text('Later'));
+      await tester.pumpAndSettle();
+      expect(find.text('No recent backup'), findsNothing);
+    });
+
+    testWidgets('Given no due reminder, When shown, Then no banner', (
+      tester,
+    ) async {
+      await pump(tester, [_laptop]);
+      expect(find.text('No recent backup'), findsNothing);
+    });
+  });
+
+  group('RQ-SEL-001 / RQ-SEL-003 / RQ-SEL-004 selection', () {
+    testWidgets('Given the list, When long-pressing an item, Then selection '
+        'mode starts', (tester) async {
+      await pump(tester, [_laptop, _sofa]);
+      await tester.longPress(find.text('Laptop'));
+      await tester.pumpAndSettle();
+      expect(find.text('1 selected'), findsOneWidget);
+      await tester.tap(find.text('Sofa'));
+      await tester.pumpAndSettle();
+      expect(find.text('2 selected'), findsOneWidget);
+    });
+
+    testWidgets('Given the list, When secondary-tapping an item, Then '
+        'selection mode starts', (tester) async {
+      await pump(tester, [_laptop, _sofa]);
+      await tester.tap(find.text('Laptop'), buttons: kSecondaryMouseButton);
+      await tester.pumpAndSettle();
+      expect(find.text('1 selected'), findsOneWidget);
+    });
+
+    testWidgets('Given a filtered list, When selecting all displayed, Then '
+        'only displayed items are selected', (tester) async {
+      await pump(tester, [_laptop, _sofa, _lamp]);
+      await tester.tap(find.widgetWithText(FilterChip, 'Category'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Furniture').last);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Done'));
+      await tester.pumpAndSettle();
+      await tester.longPress(find.text('Sofa'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('Select by…'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Select all displayed'));
+      await tester.pumpAndSettle();
+      expect(find.text('2 selected'), findsOneWidget);
+    });
+
+    testWidgets('Given a selection, When Escape is pressed, Then it is '
+        'cancelled', (tester) async {
+      await pump(tester, [_laptop, _sofa]);
+      await tester.longPress(find.text('Laptop'));
+      await tester.pumpAndSettle();
+      await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+      await tester.pumpAndSettle();
+      expect(find.text('1 selected'), findsNothing);
+      expect(find.text('Flutins'), findsOneWidget);
+    });
+
+    testWidgets('Given a selection, When Delete is pressed and confirmed, '
+        'Then the items are deleted', (tester) async {
+      await pump(tester, [_laptop, _sofa]);
+      await tester.longPress(find.text('Laptop'));
+      await tester.pumpAndSettle();
+      await tester.sendKeyEvent(LogicalKeyboardKey.delete);
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(TextButton, 'Delete'));
+      await tester.pumpAndSettle();
+      expect(repo.deleted, [
+        ['a'],
+      ]);
+      expect(find.text('1 selected'), findsNothing);
+    });
+  });
+
+  group('RQ-NFR-004 shortcuts', () {
+    testWidgets('Given the home screen, When Ctrl+N is pressed, Then the '
+        'creation screen opens', (tester) async {
+      await pump(tester, [_laptop]);
+      await tester.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);
+      await tester.sendKeyEvent(LogicalKeyboardKey.keyN);
+      await tester.sendKeyUpEvent(LogicalKeyboardKey.controlLeft);
+      await tester.pumpAndSettle();
+      expect(find.text(_newScreen), findsOneWidget);
+    });
+
+    testWidgets('Given the home screen, When Ctrl+F is pressed, Then the '
+        'search field gets focus', (tester) async {
+      await pump(tester, [_laptop]);
+      await tester.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);
+      await tester.sendKeyEvent(LogicalKeyboardKey.keyF);
+      await tester.sendKeyUpEvent(LogicalKeyboardKey.controlLeft);
+      await tester.pumpAndSettle();
+      final field = tester.widget<TextField>(find.byType(TextField));
+      expect(field.focusNode!.hasFocus, isTrue);
+    });
+  });
+
+  group('RQ-NFR-003 / D-101 adaptive layout', () {
+    testWidgets('Given a wide window, When an item is tapped, Then the '
+        'detail pane shows it instead of navigating', (tester) async {
+      await pump(tester, [_laptop, _sofa], size: const Size(1280, 800));
+      expect(find.text('Select an item to see its details.'), findsOneWidget);
+      await tester.tap(find.text('Sofa'));
+      await tester.pumpAndSettle();
+      expect(find.text('Select an item to see its details.'), findsNothing);
+      expect(find.text(_detailScreen), findsNothing);
+      expect(find.text('Living'), findsWidgets);
+      expect(find.byType(FloatingActionButton), findsOneWidget);
+    });
+
+    testWidgets('Given a narrow window, When an item is tapped, Then the '
+        'detail route opens', (tester) async {
+      await pump(tester, [_laptop]);
+      await tester.tap(find.text('Laptop'));
+      await tester.pumpAndSettle();
+      expect(find.text(_detailScreen), findsOneWidget);
+    });
+  });
+}

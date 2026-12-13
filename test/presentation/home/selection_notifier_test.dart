@@ -135,7 +135,7 @@ void main() {
     group('RQ-SEL-003 -- selectAll', () {
       test('Given selection mode active with item-1 selected, '
           'When selectAll is called with [item-2, item-3], '
-          'Then selectedIds is replaced with {item-2, item-3}', () {
+          'Then {item-2, item-3} are ADDED to the selection (D-103)', () {
         // Given
         notifier.enterSelectionMode('item-1');
 
@@ -145,7 +145,7 @@ void main() {
         // Then
         final state = _readState(container);
         expect(state.isActive, isTrue);
-        expect(state.selectedIds, equals({'item-2', 'item-3'}));
+        expect(state.selectedIds, equals({'item-1', 'item-2', 'item-3'}));
       });
 
       test('Given selection mode active, '
@@ -160,6 +160,16 @@ void main() {
         // Then
         final state = _readState(container);
         expect(state.selectedIds, equals({'item-1'}));
+      });
+    });
+
+    group('RQ-SEL-003 / D-103 -- selectAll adds', () {
+      test('Given inactive selection, When selectAll is called, '
+          'Then selection mode is active with those ids', () {
+        notifier.selectAll(['x', 'y']);
+        final state = _readState(container);
+        expect(state.isActive, isTrue);
+        expect(state.selectedIds, equals({'x', 'y'}));
       });
     });
 

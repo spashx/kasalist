@@ -1,0 +1,67 @@
+// RQ-SCR-004 / RQ-NFR-004 / D-33
+// Search field owning its controller (fixes the v1 per-build controller).
+// Generated with Claude Code
+
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../common/l10n_extension.dart';
+import '../search_notifier.dart';
+
+/// Search field bound to [SearchNotifier]; [focusNode] lets Ctrl+F focus it.
+class HomeSearchField extends ConsumerStatefulWidget {
+  const HomeSearchField({super.key, required this.focusNode});
+
+  final FocusNode focusNode;
+
+  @override
+  ConsumerState<HomeSearchField> createState() => _HomeSearchFieldState();
+}
+
+class _HomeSearchFieldState extends ConsumerState<HomeSearchField> {
+  static const double _padding = 8;
+
+  late final TextEditingController _controller = TextEditingController(
+    text: ref.read(searchNotifierProvider),
+  );
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final query = ref.watch(searchNotifierProvider);
+    // Sync when the query is changed elsewhere (e.g. "clear filters").
+    if (_controller.text != query) {
+      _controller.value = TextEditingValue(
+        text: query,
+        selection: TextSelection.collapsed(offset: query.length),
+      );
+    }
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(_padding, _padding, _padding, 0),
+      child: TextField(
+        controller: _controller,
+        focusNode: widget.focusNode,
+        decoration: InputDecoration(
+          prefixIcon: const Icon(Icons.search),
+          hintText: context.l10n.homeSearchHint,
+          suffixIcon: query.isNotEmpty
+              ? IconButton(
+                  icon: const Icon(Icons.clear),
+                  onPressed: () =>
+                      ref.read(searchNotifierProvider.notifier).clear(),
+                )
+              : null,
+          border: const OutlineInputBorder(),
+          isDense: true,
+        ),
+        onChanged: (value) =>
+            ref.read(searchNotifierProvider.notifier).setQuery(value),
+      ),
+    );
+  }
+}
