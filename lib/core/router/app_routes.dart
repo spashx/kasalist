@@ -24,9 +24,6 @@ abstract final class AppRoutes {
 
   static const String tagManagement = '/tags';
 
-  /// v1 export result screen; replaced by the export sheets of D-104 (WP-6).
-  static const String export = '/export';
-
   /// Settings -- RQ-SET-001 / D-100.
   static const String settings = '/settings';
 

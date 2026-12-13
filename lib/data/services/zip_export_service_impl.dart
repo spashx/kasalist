@@ -1,14 +1,14 @@
-// RQ-EXP-002 / RQ-EXP-005 / D-55 / D-89
+// RQ-EXP-002 / RQ-EXP-005 / RQ-SEC-004 / D-55 / D-89
 // Generated with Claude Code (v2.0 changes)
 // Concrete ZIP export implementation using the `archive` package.
-// Bundles the PDF report with all media files into a single ZIP archive.
-// Writes to the caller-provided targetPath (D-55).
-// Model: Claude Opus 4.6
+// Bundles the PDF report (archive root) with all media files; the archive is
+// written to the temporary export directory.
 
 import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:archive/archive.dart';
+import 'package:path/path.dart' as p;
 
 import '../../domain/entities/item.dart';
 import '../../domain/services/media_store.dart';
@@ -25,6 +25,9 @@ abstract final class _ZipStrings {
 
   /// ZIP entry separator on every platform (RQ-EXP-005).
   static const String separator = '/';
+
+  static const String filePrefix = 'flutins_export_';
+  static const String fileExtension = '.zip';
 }
 
 // ---------------------------------------------------------------------------
@@ -58,19 +61,16 @@ class ZipExportServiceImpl implements ZipExportService {
   }
 
   @override
-  Future<String> exportToZip(
-    String pdfPath,
-    List<Item> items,
-    String targetPath,
-  ) async {
+  Future<String> exportToZip(String pdfPath, List<Item> items) async {
     final archive = Archive();
 
     // -- Add the PDF report
     final pdfFile = File(pdfPath);
     final pdfBytes = await pdfFile.readAsBytes();
+    final usedEntryNames = <String>{};
     archive.addFile(
       ArchiveFile(
-        pdfPath.split(RegExp(r'[\\/]')).last,
+        uniqueEntryName(p.basename(pdfPath), usedEntryNames),
         pdfBytes.length,
         pdfBytes,
       ),
@@ -78,7 +78,6 @@ class ZipExportServiceImpl implements ZipExportService {
 
     // -- Add all media files, organized per item
     // RQ-EXP-005: '/' separators and unique entry names per item folder.
-    final usedEntryNames = <String>{};
     final addedKeys = <String>{};
     for (final item in items) {
       final folder = _sanitizeFileName(item.name);
@@ -103,14 +102,26 @@ class ZipExportServiceImpl implements ZipExportService {
     }
 
     final zipBytes = ZipEncoder().encode(archive);
-    final file = File(targetPath);
-    await file.writeAsBytes(zipBytes);
+    final dir = Directory(await _media.tempDirectoryPath());
+    await dir.create(recursive: true);
+    final targetPath = p.join(
+      dir.path,
+      '${_ZipStrings.filePrefix}${_timestamp(DateTime.now())}'
+      '${_ZipStrings.fileExtension}',
+    );
+    await File(targetPath).writeAsBytes(zipBytes);
     return targetPath;
   }
 
   // -----------------------------------------------------------------------
   // Helpers
   // -----------------------------------------------------------------------
+
+  static String _timestamp(DateTime now) {
+    String two(int n) => n.toString().padLeft(2, '0');
+    return '${now.year}-${two(now.month)}-${two(now.day)}'
+        '_${two(now.hour)}${two(now.minute)}${two(now.second)}';
+  }
 
   /// Replaces characters that are invalid in file/folder names with
   /// underscores.
