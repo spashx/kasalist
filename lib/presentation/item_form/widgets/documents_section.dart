@@ -1,0 +1,129 @@
+// RQ-MED-003 / RQ-MED-004 / RQ-MED-010 / D-80 / D-106
+// Documents card of the item form: typed document list, multi-add, delete.
+// Generated with Claude Code
+
+import 'package:flutter/material.dart';
+
+import '../../../domain/entities/media_attachment.dart';
+import '../../common/enum_labels.dart';
+import '../../common/l10n_extension.dart';
+import '../item_form_controller.dart';
+import '../services/media_picker_service.dart';
+import 'delete_media_dialog.dart';
+import 'form_section_card.dart';
+
+/// Documents section -- RQ-MED-003 / RQ-MED-010.
+class DocumentsSection extends StatelessWidget {
+  const DocumentsSection({
+    super.key,
+    required this.attachments,
+    required this.notifier,
+    required this.pickerService,
+  });
+
+  final List<MediaAttachment> attachments;
+  final ItemFormController notifier;
+  final MediaPickerService pickerService;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final documents = attachments
+        .where((a) => a.type == MediaType.document)
+        .toList();
+    return FormSectionCard(
+      title: l10n.itemFormSectionDocuments,
+      children: [
+        if (documents.isEmpty)
+          Text(
+            l10n.galleryNoDocuments,
+            style: Theme.of(context).textTheme.bodySmall,
+          ),
+        for (final doc in documents)
+          _DocumentRow(
+            key: ValueKey(doc.id),
+            document: doc,
+            onTypeChanged: (t) => notifier.setDocumentType(doc.id, t),
+            onDelete: () => _delete(context, doc),
+          ),
+        OutlinedButton.icon(
+          icon: const Icon(Icons.note_add_outlined),
+          label: Text(l10n.galleryAddDocument),
+          onPressed: _add,
+        ),
+      ],
+    );
+  }
+
+  Future<void> _add() async {
+    final picked = await pickerService.pickDocuments();
+    for (final file in picked) {
+      notifier.addMediaAttachment(
+        await notifier.importPickedMedia(
+          file,
+          MediaType.document,
+          isMainPhoto: false,
+        ),
+      );
+    }
+  }
+
+  Future<void> _delete(BuildContext context, MediaAttachment doc) async {
+    if (await confirmMediaDeletion(context)) {
+      notifier.removeMediaAttachment(doc.id);
+    }
+  }
+}
+
+class _DocumentRow extends StatelessWidget {
+  const _DocumentRow({
+    super.key,
+    required this.document,
+    required this.onTypeChanged,
+    required this.onDelete,
+  });
+
+  final MediaAttachment document;
+  final ValueChanged<DocumentType> onTypeChanged;
+  final VoidCallback onDelete;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return Row(
+      children: [
+        const Icon(Icons.insert_drive_file_outlined),
+        const SizedBox(width: 8),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(document.fileName, overflow: TextOverflow.ellipsis),
+              DropdownButton<DocumentType>(
+                value: document.documentType ?? DocumentType.defaultType,
+                isDense: true,
+                isExpanded: true,
+                underline: const SizedBox.shrink(),
+                onChanged: (t) {
+                  if (t != null) onTypeChanged(t);
+                },
+                items: [
+                  for (final type in DocumentType.values)
+                    DropdownMenuItem(
+                      value: type,
+                      child: Text(type.label(l10n)),
+                    ),
+                ],
+              ),
+            ],
+          ),
+        ),
+        IconButton(
+          icon: const Icon(Icons.delete_outline),
+          tooltip: l10n.commonDelete,
+          onPressed: onDelete,
+        ),
+      ],
+    );
+  }
+}

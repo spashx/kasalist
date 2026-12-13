@@ -1,34 +1,12 @@
-// RQ-MED-001 / RQ-MED-002 / RQ-MED-003 / D-36
+// RQ-MED-001 / RQ-MED-002 / RQ-MED-003 / RQ-MED-008 / D-36
 // Unit tests for MediaPickerService: verifies interface contract
 // delegation to image_picker and file_picker via mock.
-// Model: Claude Opus 4.6
+// Generated with Claude Code (v2.0 changes)
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutins/presentation/item_form/services/media_picker_service.dart';
 
-// ---------------------------------------------------------------------------
-// Fake implementation for testing
-// ---------------------------------------------------------------------------
-
-/// Fake [MediaPickerService] that returns configurable results.
-class FakeMediaPickerService implements MediaPickerService {
-  bool cameraAvailable = false;
-  PickedFile? cameraResult;
-  PickedFile? galleryResult;
-  PickedFile? documentResult;
-
-  @override
-  Future<bool> isCameraAvailable() async => cameraAvailable;
-
-  @override
-  Future<PickedFile?> pickPhotoFromCamera() async => cameraResult;
-
-  @override
-  Future<PickedFile?> pickPhotoFromGallery() async => galleryResult;
-
-  @override
-  Future<PickedFile?> pickDocument() async => documentResult;
-}
+import '../../helpers/fake_media_picker_service.dart';
 
 // ---------------------------------------------------------------------------
 // Tests
@@ -148,34 +126,52 @@ void main() {
 
     group('RQ-MED-003 -- document picking', () {
       test('Given a document result is configured, '
-          'When pickDocument is called, '
+          'When pickDocuments is called, '
           'Then it returns the configured PickedFile', () async {
         // Given
         const expected = PickedFile(
           fileName: 'invoice.pdf',
           filePath: '/tmp/invoice.pdf',
         );
-        service.documentResult = expected;
+        service.documentsResult = [expected];
 
         // When
-        final result = await service.pickDocument();
+        final result = await service.pickDocuments();
 
         // Then
-        expect(result, isNotNull);
-        expect(result!.fileName, 'invoice.pdf');
-        expect(result.filePath, '/tmp/invoice.pdf');
+        expect(result, hasLength(1));
+        expect(result.single.fileName, 'invoice.pdf');
+        expect(result.single.filePath, '/tmp/invoice.pdf');
       });
 
       test('Given no document result is configured (user cancelled), '
-          'When pickDocument is called, '
-          'Then it returns null', () async {
+          'When pickDocuments is called, '
+          'Then it returns an empty list', () async {
         // Given -- default: documentResult is null
 
         // When
-        final result = await service.pickDocument();
+        final result = await service.pickDocuments();
 
         // Then
-        expect(result, isNull);
+        expect(result, isEmpty);
+      });
+    });
+
+    group('RQ-MED-008 -- multi photo picking', () {
+      test('Given three gallery photos are configured, '
+          'When pickPhotosFromGallery is called, '
+          'Then all three files are returned in order', () async {
+        // Given
+        service.galleryMultiResult = [
+          for (final n in ['a', 'b', 'c'])
+            PickedFile(fileName: '$n.jpg', filePath: '/tmp/$n.jpg'),
+        ];
+
+        // When
+        final result = await service.pickPhotosFromGallery();
+
+        // Then
+        expect(result.map((f) => f.fileName), ['a.jpg', 'b.jpg', 'c.jpg']);
       });
     });
   });

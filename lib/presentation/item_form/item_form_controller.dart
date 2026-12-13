@@ -1,19 +1,22 @@
-// RQ-OBJ-005 / RQ-OBJ-006 / RQ-OBJ-008 / RQ-OBJ-009 / RQ-MED-006 / D-22 / D-24 / D-25 / D-88
+// RQ-OBJ-005 / RQ-OBJ-006 / RQ-OBJ-008 / RQ-OBJ-009 / RQ-OBJ-012 / RQ-OBJ-013
+// RQ-OBJ-014 / RQ-OBJ-015 / RQ-OBJ-018 / RQ-OBJ-019 / RQ-MED-006 / RQ-MED-009
+// RQ-MED-010 / D-22 / D-24 / D-25 / D-83 / D-88 / D-106
 // Riverpod AsyncNotifier family managing the mutable draft state for the item
-// create/edit form. Validates on each mutation; exposes a type-safe save result.
-// Model: Claude Opus 4.6
-// v2.0: media imported through the MediaStore and tracked by a
-// MediaEditSession (RQ-MED-006 / D-88). Generated with Claude Code (v2.0 changes).
+// create/edit form: v2 fields, dirty tracking, touched-field validation display,
+// media and custom-property editing, and save.
+// Generated with Claude Code (v2.0 changes)
 
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:uuid/uuid.dart';
 
+import '../../data/providers/media_providers.dart';
+import '../../data/providers/repository_providers.dart';
 import '../../domain/entities/item.dart';
+import '../../domain/entities/item_condition.dart';
 import '../../domain/entities/media_attachment.dart';
 import '../../domain/repositories/item_repository.dart';
 import '../../domain/validation/item_validation.dart';
-import '../../data/providers/media_providers.dart';
-import '../../data/providers/repository_providers.dart';
+import '../../domain/value_objects/money.dart';
 import 'media_edit_session.dart';
 import 'services/media_picker_service.dart';
 
@@ -49,9 +52,14 @@ typedef MediaImporter =
       required bool isMainPhoto,
     });
 
-// ---------------------------------------------------------------------------
-// Draft state
-// ---------------------------------------------------------------------------
+/// Field identifiers of the v2 amount fields, used as validation keys
+/// (RQ-OBJ-019). Mandatory field keys live in [ItemMandatoryFields].
+abstract final class ItemFormFields {
+  ItemFormFields._();
+
+  static const String purchasePrice = 'purchasePrice';
+  static const String replacementValue = 'replacementValue';
+}
 
 const _uuid = Uuid();
 
@@ -60,6 +68,10 @@ const _uuid = Uuid();
 /// Created fresh for each form navigation. In create mode, [createdAt] is null
 /// and [toItem] stamps a fresh UTC timestamp. In edit mode (D-25),
 /// [ItemFormState.fromItem] preserves the original [createdAt].
+///
+/// Amounts are kept as the raw text typed by the user ([purchasePriceText],
+/// [replacementValueText]) so that invalid input is reported, not lost
+/// (RQ-OBJ-019).
 class ItemFormState {
   ItemFormState({
     String? id,
@@ -71,6 +83,18 @@ class ItemFormState {
     Map<String, String>? customProperties,
     List<MediaAttachment>? mediaAttachments,
     this.createdAt,
+    this.brand,
+    this.model,
+    this.purchasePriceText = '',
+    this.replacementValueText = '',
+    this.purchasePlace,
+    this.room,
+    this.condition,
+    this.warrantyEndDate,
+    this.notes,
+    this.touchedFields = const {},
+    this.submitAttempted = false,
+    this.hasPendingProperty = false,
   }) : id = id ?? _uuid.v4(),
        acquisitionDate = acquisitionDate ?? DateTime.now(),
        tagIds = tagIds ?? const [],
@@ -89,6 +113,15 @@ class ItemFormState {
       customProperties: Map<String, String>.from(item.customProperties),
       mediaAttachments: List<MediaAttachment>.from(item.mediaAttachments),
       createdAt: item.createdAt,
+      brand: item.brand,
+      model: item.model,
+      purchasePriceText: item.purchasePrice?.toDecimalString() ?? '',
+      replacementValueText: item.replacementValue?.toDecimalString() ?? '',
+      purchasePlace: item.purchasePlace,
+      room: item.room,
+      condition: item.condition,
+      warrantyEndDate: item.warrantyEndDate,
+      notes: item.notes,
     );
   }
 
@@ -104,6 +137,40 @@ class ItemFormState {
   /// Original creation timestamp -- null in create mode, preserved in edit mode (D-25).
   final DateTime? createdAt;
 
+  // -- v2.0 fields (RQ-OBJ-001 amendment) ------------------------------------
+
+  final String? brand;
+  final String? model;
+
+  /// Raw text of the purchase price field (RQ-OBJ-019).
+  final String purchasePriceText;
+
+  /// Raw text of the replacement value field (RQ-OBJ-019).
+  final String replacementValueText;
+  final String? purchasePlace;
+  final String? room;
+  final ItemCondition? condition;
+  final DateTime? warrantyEndDate;
+  final String? notes;
+
+  // -- Presentation bookkeeping (not part of the item) -----------------------
+
+  /// Fields the user has interacted with -- RQ-OBJ-012.
+  final Set<String> touchedFields;
+
+  /// True once the user pressed Save -- RQ-OBJ-012.
+  final bool submitAttempted;
+
+  /// True while a custom-property row has been typed but not committed
+  /// (RQ-OBJ-015); counts as unsaved input for [ItemFormController.isDirty].
+  final bool hasPendingProperty;
+
+  /// Parsed purchase price, or null when empty or invalid (RQ-OBJ-019).
+  Money? get purchasePrice => Money.tryParse(purchasePriceText);
+
+  /// Parsed replacement value, or null when empty or invalid (RQ-OBJ-019).
+  Money? get replacementValue => Money.tryParse(replacementValueText);
+
   ItemFormState copyWith({
     String? name,
     String? category,
@@ -112,20 +179,86 @@ class ItemFormState {
     List<String>? tagIds,
     Map<String, String>? customProperties,
     List<MediaAttachment>? mediaAttachments,
+    Object? brand = _sentinel,
+    Object? model = _sentinel,
+    String? purchasePriceText,
+    String? replacementValueText,
+    Object? purchasePlace = _sentinel,
+    Object? room = _sentinel,
+    Object? condition = _sentinel,
+    Object? warrantyEndDate = _sentinel,
+    Object? notes = _sentinel,
+    Set<String>? touchedFields,
+    bool? submitAttempted,
+    bool? hasPendingProperty,
   }) {
+    T? pick<T>(Object? candidate, T? current) =>
+        identical(candidate, _sentinel) ? current : candidate as T?;
+
     return ItemFormState(
       id: id,
       name: name ?? this.name,
       category: category ?? this.category,
       acquisitionDate: acquisitionDate ?? this.acquisitionDate,
-      serialNumber: serialNumber == _sentinel
-          ? this.serialNumber
-          : serialNumber as String?,
+      serialNumber: pick<String>(serialNumber, this.serialNumber),
       tagIds: tagIds ?? this.tagIds,
       customProperties: customProperties ?? this.customProperties,
       mediaAttachments: mediaAttachments ?? this.mediaAttachments,
       createdAt: createdAt,
+      brand: pick<String>(brand, this.brand),
+      model: pick<String>(model, this.model),
+      purchasePriceText: purchasePriceText ?? this.purchasePriceText,
+      replacementValueText: replacementValueText ?? this.replacementValueText,
+      purchasePlace: pick<String>(purchasePlace, this.purchasePlace),
+      room: pick<String>(room, this.room),
+      condition: pick<ItemCondition>(condition, this.condition),
+      warrantyEndDate: pick<DateTime>(warrantyEndDate, this.warrantyEndDate),
+      notes: pick<String>(notes, this.notes),
+      touchedFields: touchedFields ?? this.touchedFields,
+      submitAttempted: submitAttempted ?? this.submitAttempted,
+      hasPendingProperty: hasPendingProperty ?? this.hasPendingProperty,
     );
+  }
+
+  /// True when [other] holds the same editable draft (ignores touched /
+  /// submit bookkeeping) -- RQ-OBJ-013.
+  bool sameDraftAs(ItemFormState other) {
+    return name == other.name &&
+        category == other.category &&
+        acquisitionDate == other.acquisitionDate &&
+        serialNumber == other.serialNumber &&
+        brand == other.brand &&
+        model == other.model &&
+        purchasePriceText == other.purchasePriceText &&
+        replacementValueText == other.replacementValueText &&
+        purchasePlace == other.purchasePlace &&
+        room == other.room &&
+        condition == other.condition &&
+        warrantyEndDate == other.warrantyEndDate &&
+        notes == other.notes &&
+        _sameList(tagIds, other.tagIds) &&
+        _sameMap(customProperties, other.customProperties) &&
+        _sameList(_mediaSignature(this), _mediaSignature(other));
+  }
+
+  static List<String> _mediaSignature(ItemFormState s) => [
+    for (final a in s.mediaAttachments)
+      '${a.id}|${a.isMainPhoto}|${a.documentType?.name}|${a.sortOrder}',
+  ];
+
+  static bool _sameList(List<String> a, List<String> b) {
+    if (a.length != b.length) return false;
+    for (var i = 0; i < a.length; i++) {
+      if (a[i] != b[i]) return false;
+    }
+    return true;
+  }
+
+  static bool _sameMap(Map<String, String> a, Map<String, String> b) {
+    if (a.length != b.length) return false;
+    final aKeys = a.keys.toList();
+    final bKeys = b.keys.toList();
+    return _sameList(aKeys, bKeys) && aKeys.every((k) => a[k] == b[k]);
   }
 
   /// Returns the current form state as a domain [Item].
@@ -145,6 +278,15 @@ class ItemFormState {
       mediaAttachments: mediaAttachments,
       createdAt: createdAt ?? now,
       updatedAt: now,
+      brand: brand,
+      model: model,
+      purchasePrice: purchasePrice,
+      replacementValue: replacementValue,
+      purchasePlace: purchasePlace,
+      room: room,
+      condition: condition,
+      warrantyEndDate: warrantyEndDate?.toUtc(),
+      notes: notes,
     );
   }
 }
@@ -170,6 +312,18 @@ class ItemFormController extends _$ItemFormController {
   /// Tracks files imported / removed during this editing session (D-88).
   MediaEditSession? _session;
 
+  /// Snapshot of the draft when the form opened -- RQ-OBJ-013.
+  ItemFormState? _initial;
+
+  List<String> _categories = const [];
+  List<String> _rooms = const [];
+
+  /// Distinct, sorted categories already used by items -- RQ-OBJ-018.
+  List<String> get existingCategories => _categories;
+
+  /// Distinct, sorted rooms already used by items -- RQ-OBJ-018.
+  List<String> get existingRooms => _rooms;
+
   @override
   Future<ItemFormState> build({String? itemId}) async {
     final session = MediaEditSession(ref.read(mediaStoreProvider));
@@ -177,15 +331,43 @@ class ItemFormController extends _$ItemFormController {
     // RQ-MED-006: leaving the form without saving discards imported files.
     ref.onDispose(session.discard);
 
-    if (itemId == null) return ItemFormState();
-
     final ItemRepository repo = ref.read(itemRepositoryProvider);
+    await _loadSuggestions(repo);
+
+    if (itemId == null) {
+      final fresh = ItemFormState();
+      _initial = fresh;
+      return fresh;
+    }
+
     final item = await repo.getItemById(itemId);
     if (item == null) {
       throw StateError('Item not found: $itemId');
     }
     session.registerOriginal(item.mediaAttachments.map((a) => a.storageKey));
-    return ItemFormState.fromItem(item);
+    final loaded = ItemFormState.fromItem(item);
+    _initial = loaded;
+    return loaded;
+  }
+
+  Future<void> _loadSuggestions(ItemRepository repo) async {
+    try {
+      final items = await repo.watchItems().first;
+      _categories = _distinctSorted(items.map((i) => i.category));
+      _rooms = _distinctSorted(items.map((i) => i.room ?? ''));
+    } catch (_) {
+      // Suggestions are a convenience; the form works without them.
+    }
+  }
+
+  static List<String> _distinctSorted(Iterable<String> values) {
+    final byLower = <String, String>{};
+    for (final v in values) {
+      final t = v.trim();
+      if (t.isNotEmpty) byLower.putIfAbsent(t.toLowerCase(), () => t);
+    }
+    return byLower.values.toList()
+      ..sort((a, b) => a.toLowerCase().compareTo(b.toLowerCase()));
   }
 
   /// Imports [picked] into the encrypted media store and returns the new
@@ -215,29 +397,49 @@ class ItemFormController extends _$ItemFormController {
     );
   }
 
+  void _update(ItemFormState Function(ItemFormState current) change) {
+    state = AsyncData(change(state.requireValue));
+  }
+
   // -------------------------------------------------------------------------
   // Mutations -- RQ-OBJ-005
   // -------------------------------------------------------------------------
 
-  void setName(String value) {
-    final current = state.requireValue;
-    state = AsyncData(current.copyWith(name: value));
-  }
+  void setName(String value) => _update((s) => s.copyWith(name: value));
 
-  void setCategory(String value) {
-    final current = state.requireValue;
-    state = AsyncData(current.copyWith(category: value));
-  }
+  void setCategory(String value) => _update((s) => s.copyWith(category: value));
 
-  void setAcquisitionDate(DateTime value) {
-    final current = state.requireValue;
-    state = AsyncData(current.copyWith(acquisitionDate: value));
-  }
+  void setAcquisitionDate(DateTime value) =>
+      _update((s) => s.copyWith(acquisitionDate: value));
 
-  void setSerialNumber(String? value) {
-    final current = state.requireValue;
-    state = AsyncData(current.copyWith(serialNumber: value));
-  }
+  void setSerialNumber(String? value) =>
+      _update((s) => s.copyWith(serialNumber: value));
+
+  void setBrand(String? value) => _update((s) => s.copyWith(brand: value));
+
+  void setModel(String? value) => _update((s) => s.copyWith(model: value));
+
+  /// Sets the raw purchase price text -- RQ-OBJ-019.
+  void setPurchasePrice(String text) =>
+      _update((s) => s.copyWith(purchasePriceText: text));
+
+  /// Sets the raw replacement value text -- RQ-OBJ-019.
+  void setReplacementValue(String text) =>
+      _update((s) => s.copyWith(replacementValueText: text));
+
+  void setPurchasePlace(String? value) =>
+      _update((s) => s.copyWith(purchasePlace: value));
+
+  void setRoom(String? value) => _update((s) => s.copyWith(room: value));
+
+  void setCondition(ItemCondition? value) =>
+      _update((s) => s.copyWith(condition: value));
+
+  /// Sets or clears (null) the warranty end date -- RQ-OBJ-020.
+  void setWarrantyEndDate(DateTime? value) =>
+      _update((s) => s.copyWith(warrantyEndDate: value));
+
+  void setNotes(String? value) => _update((s) => s.copyWith(notes: value));
 
   // -------------------------------------------------------------------------
   // Tag mutations -- RQ-OBJ-008
@@ -259,7 +461,7 @@ class ItemFormController extends _$ItemFormController {
   }
 
   // -------------------------------------------------------------------------
-  // Custom properties -- RQ-OBJ-003
+  // Custom properties -- RQ-OBJ-003 / RQ-OBJ-014 / RQ-OBJ-015
   // -------------------------------------------------------------------------
 
   void setCustomProperty(String key, String value) {
@@ -276,8 +478,52 @@ class ItemFormController extends _$ItemFormController {
     state = AsyncData(current.copyWith(customProperties: updated));
   }
 
+  /// Validates a property key against the other keys of the draft --
+  /// RQ-OBJ-014. [ignoreKey] is the key being renamed, if any.
+  ItemValidationError? validatePropertyKey(String key, {String? ignoreKey}) {
+    final others = state.requireValue.customProperties.keys.where(
+      (k) => k != ignoreKey,
+    );
+    return ItemValidator.validatePropertyKey(key, others);
+  }
+
+  /// Renames [oldKey] to [newKey] keeping its value and position -- RQ-OBJ-014.
+  ///
+  /// Returns the validation error (and changes nothing) when [newKey] is
+  /// empty or duplicates another key.
+  ItemValidationError? renameCustomProperty(String oldKey, String newKey) {
+    final trimmed = newKey.trim();
+    final error = validatePropertyKey(trimmed, ignoreKey: oldKey);
+    if (error != null) return error;
+    final current = state.requireValue;
+    if (!current.customProperties.containsKey(oldKey)) return null;
+    final renamed = <String, String>{
+      for (final e in current.customProperties.entries)
+        (e.key == oldKey ? trimmed : e.key): e.value,
+    };
+    state = AsyncData(current.copyWith(customProperties: renamed));
+    return null;
+  }
+
+  /// Adds a pending property row if [key] is valid -- RQ-OBJ-015.
+  ///
+  /// Returns the validation error, or null when committed.
+  ItemValidationError? commitPendingProperty(String key, String value) {
+    final error = validatePropertyKey(key);
+    if (error != null) return error;
+    setCustomProperty(key.trim(), value);
+    return null;
+  }
+
+  /// Tells the draft whether a custom-property row is typed but uncommitted.
+  void setHasPendingProperty(bool value) {
+    final current = state.requireValue;
+    if (current.hasPendingProperty == value) return;
+    state = AsyncData(current.copyWith(hasPendingProperty: value));
+  }
+
   // -------------------------------------------------------------------------
-  // Media -- RQ-OBJ-001 / RQ-MED-001
+  // Media -- RQ-OBJ-001 / RQ-MED-001 / RQ-MED-009 / RQ-MED-010
   // -------------------------------------------------------------------------
 
   void addMediaAttachment(MediaAttachment attachment) {
@@ -300,17 +546,122 @@ class ItemFormController extends _$ItemFormController {
     );
   }
 
+  /// Replaces the current main photo by [photo] (flagged as main); the old
+  /// file is deleted on save -- RQ-MED-001.
+  void replaceMainPhoto(MediaAttachment photo) {
+    final current = state.requireValue;
+    state = AsyncData(
+      current.copyWith(
+        mediaAttachments: [
+          ...current.mediaAttachments.where(
+            (a) => !(a.isMainPhoto && a.type == MediaType.photo),
+          ),
+          photo.copyWith(isMainPhoto: true),
+        ],
+      ),
+    );
+  }
+
+  /// Makes [attachmentId] the main photo; the previous main photo becomes an
+  /// additional photo -- RQ-MED-009.
+  void setMainPhoto(String attachmentId) {
+    final current = state.requireValue;
+    final target = current.mediaAttachments
+        .where((a) => a.id == attachmentId && a.type == MediaType.photo)
+        .firstOrNull;
+    if (target == null) return;
+    state = AsyncData(
+      current.copyWith(
+        mediaAttachments: [
+          for (final a in current.mediaAttachments)
+            if (a.type == MediaType.photo)
+              a.copyWith(isMainPhoto: a.id == attachmentId)
+            else
+              a,
+        ],
+      ),
+    );
+  }
+
+  /// Sets the document type of a document attachment -- RQ-MED-010.
+  void setDocumentType(String attachmentId, DocumentType type) {
+    final current = state.requireValue;
+    state = AsyncData(
+      current.copyWith(
+        mediaAttachments: [
+          for (final a in current.mediaAttachments)
+            if (a.id == attachmentId && a.type == MediaType.document)
+              a.copyWith(documentType: type)
+            else
+              a,
+        ],
+      ),
+    );
+  }
+
   // -------------------------------------------------------------------------
-  // Validation -- RQ-OBJ-006
+  // Dirty tracking, touched fields -- RQ-OBJ-012 / RQ-OBJ-013
   // -------------------------------------------------------------------------
 
-  /// Live validation errors from [ItemValidator] for the current draft -- RQ-OBJ-006.
+  /// True when the draft differs from the state when the form opened, or a
+  /// property row is pending -- RQ-OBJ-013.
+  bool get isDirty {
+    if (!state.hasValue) return false;
+    final current = state.requireValue;
+    final initial = _initial;
+    if (initial == null) return false;
+    return current.hasPendingProperty || !current.sameDraftAs(initial);
+  }
+
+  /// Marks [field] as interacted with so its error becomes visible -- RQ-OBJ-012.
+  void markTouched(String field) {
+    final current = state.requireValue;
+    if (current.touchedFields.contains(field)) return;
+    state = AsyncData(
+      current.copyWith(touchedFields: {...current.touchedFields, field}),
+    );
+  }
+
+  /// Makes every error visible without saving -- RQ-OBJ-012.
+  void markSubmitAttempted() =>
+      _update((s) => s.copyWith(submitAttempted: true));
+
+  // -------------------------------------------------------------------------
+  // Validation -- RQ-OBJ-006 / RQ-OBJ-019
+  // -------------------------------------------------------------------------
+
+  /// Live validation errors for the current draft -- RQ-OBJ-006 / RQ-OBJ-019.
   ///
-  /// Returns an empty map when the state is not yet loaded or all mandatory
-  /// fields are satisfied.
-  Map<String, ItemValidationError> get errors => state.hasValue
-      ? ItemValidator.validate(state.requireValue.toItem())
-      : const {};
+  /// Returns an empty map when the state is not yet loaded or the draft is valid.
+  Map<String, ItemValidationError> get errors {
+    if (!state.hasValue) return const {};
+    final current = state.requireValue;
+    final result = ItemValidator.validate(current.toItem());
+    if (_isInvalidAmount(current.purchasePriceText)) {
+      result[ItemFormFields.purchasePrice] = ItemValidationError.invalidAmount;
+    }
+    if (_isInvalidAmount(current.replacementValueText)) {
+      result[ItemFormFields.replacementValue] =
+          ItemValidationError.invalidAmount;
+    }
+    return result;
+  }
+
+  static bool _isInvalidAmount(String text) =>
+      text.trim().isNotEmpty && Money.tryParse(text) == null;
+
+  /// Errors the user should currently see: those of touched fields, or all
+  /// of them after a save attempt -- RQ-OBJ-012.
+  Map<String, ItemValidationError> get visibleErrors {
+    if (!state.hasValue) return const {};
+    final current = state.requireValue;
+    final all = errors;
+    if (current.submitAttempted) return all;
+    return {
+      for (final e in all.entries)
+        if (current.touchedFields.contains(e.key)) e.key: e.value,
+    };
+  }
 
   /// True when [errors] is empty and the state is loaded -- RQ-OBJ-006.
   bool get isValid => state.hasValue && errors.isEmpty;
@@ -321,9 +672,11 @@ class ItemFormController extends _$ItemFormController {
 
   /// Validates and persists the draft. Returns [ItemSaveSuccess] or [ItemSaveFailure].
   ///
+  /// Marks the draft as submitted so every error becomes visible (RQ-OBJ-012).
   /// Does NOT navigate -- the form screen is responsible for navigation after
   /// receiving [ItemSaveSuccess].
   Future<ItemSaveResult> save() async {
+    markSubmitAttempted();
     final validationErrors = errors;
     if (validationErrors.isNotEmpty) {
       return ItemSaveFailure(validationErrors);

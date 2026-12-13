@@ -1,52 +1,36 @@
-// RQ-OBJ-005 / RQ-OBJ-006 / RQ-OBJ-007 / RQ-OBJ-008 / RQ-OBJ-009
-// RQ-MED-001 / RQ-MED-002 / RQ-MED-003 / RQ-MED-004
-// Item create / edit form screen -- D-26 / D-38 / D-39.
-//
-// Responsibilities:
-//   - Collect all item properties (name, category, acquisitionDate, serialNumber,
-//     custom properties, tags, main photo) -- RQ-OBJ-005.
-//   - Disable Save until all mandatory fields are satisfied -- RQ-OBJ-006.
-//   - On successful save, pop so the home list (sorted by ItemListNotifier)
-//     reflects the new item at the correct position -- RQ-OBJ-007.
-//   - Embed TagPicker for tag association -- RQ-OBJ-008.
-//   - Main photo picker with camera/gallery support -- RQ-MED-001 / D-38.
-//   - Media gallery with photo grid and document list -- RQ-MED-003 / D-39.
-//   - In edit mode (RQ-OBJ-009), pre-populate from the existing item.
-// Model: Claude Opus 4.6
+// RQ-OBJ-005 / RQ-OBJ-006 / RQ-OBJ-007 / RQ-OBJ-009 / RQ-OBJ-012 / RQ-OBJ-013
+// RQ-OBJ-015 / RQ-MED-001 / RQ-MED-002 / RQ-MED-008 / D-26 / D-106
+// Item create / edit form screen (v2): sectioned Material 3 cards, always
+// enabled Save, error display after touch or submit, discard confirmation,
+// and capture-first photo prompt in create mode.
+// Generated with Claude Code (v2.0 changes)
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/constants/app_constants.dart';
+import '../../core/formatting/app_formatters.dart';
+import '../../data/providers/repository_providers.dart';
+import '../../domain/entities/app_settings.dart';
 import '../../domain/entities/media_attachment.dart';
 import '../../domain/validation/item_validation.dart';
+import '../common/validation_messages.dart';
+import '../common/l10n_extension.dart';
 import 'item_form_controller.dart';
 import 'services/media_picker_service.dart';
-import '../common/encrypted_media_image.dart';
-import '../common/validation_messages.dart';
-import 'widgets/media_gallery.dart';
+import 'widgets/custom_properties_section.dart';
+import 'widgets/documents_section.dart';
+import 'widgets/identification_section.dart';
+import 'widgets/location_section.dart';
+import 'widgets/notes_section.dart';
 import 'widgets/photo_source_sheet.dart';
-import 'widgets/tag_picker.dart';
-import '../common/l10n_extension.dart';
+import 'widgets/photos_section.dart';
+import 'widgets/purchase_section.dart';
 
-// ---------------------------------------------------------------------------
-// Constants
-// ---------------------------------------------------------------------------
-
-/// Suffix marking a mandatory field label (RQ-OBJ-006).
-const String _requiredMarker = ' *';
-
-// ---------------------------------------------------------------------------
-// Screen
-// ---------------------------------------------------------------------------
-
-/// Item creation / edit form screen -- RQ-OBJ-005 / RQ-OBJ-009 / D-22 / D-23 / D-26.
+/// Item creation / edit form screen -- RQ-OBJ-005 / RQ-OBJ-009 / D-106.
 ///
-/// Uses [ItemFormController] for all mutable state; pure Riverpod,
-/// no local form key required (validation is domain-driven via [ItemValidator]).
-///
-/// When [itemId] is null the screen operates in create mode (RQ-OBJ-005).
-/// When [itemId] is non-null the screen operates in edit mode (RQ-OBJ-009).
+/// When [itemId] is null the screen operates in create mode (RQ-OBJ-005),
+/// otherwise in edit mode (RQ-OBJ-009).
 class ItemFormScreen extends ConsumerStatefulWidget {
   const ItemFormScreen({super.key, this.itemId});
 
@@ -58,603 +42,180 @@ class ItemFormScreen extends ConsumerStatefulWidget {
 }
 
 class _ItemFormScreenState extends ConsumerState<ItemFormScreen> {
-  final _nameController = TextEditingController();
-  final _categoryController = TextEditingController();
-  final _serialController = TextEditingController();
+  final _propertiesKey = GlobalKey<CustomPropertiesSectionState>();
 
-  /// Guard flag: true once the controllers have been synced with loaded data.
-  bool _controllersSynced = false;
+  /// Capture-first prompt is shown at most once -- RQ-MED-002.
+  bool _capturePrompted = false;
 
-  @override
-  void dispose() {
-    _nameController.dispose();
-    _categoryController.dispose();
-    _serialController.dispose();
-    super.dispose();
-  }
-
-  // -------------------------------------------------------------------------
-  // Build
-  // -------------------------------------------------------------------------
-
-  /// Provider key for this screen instance -- parameterised by item id (D-24).
   ItemFormControllerProvider get _provider =>
       itemFormControllerProvider(itemId: widget.itemId);
 
+  bool get _isEdit => widget.itemId != null;
+
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final asyncState = ref.watch(_provider);
-    final isEdit = widget.itemId != null;
-    final title = isEdit
-        ? context.l10n.itemFormTitleEdit
-        : context.l10n.itemFormTitleCreate;
+    final notifier = ref.read(_provider.notifier);
+    final dirty = asyncState.hasValue && notifier.isDirty;
 
-    return Scaffold(
-      appBar: AppBar(title: Text(title)),
-      body: asyncState.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (err, _) =>
-            Center(child: Text(context.l10n.itemFormLoadError('$err'))),
-        data: (formState) {
-          _syncControllersOnce(formState);
-          final notifier = ref.read(_provider.notifier);
-          final errors = notifier.errors;
-          final valid = notifier.isValid;
-
-          return _buildForm(context, formState, notifier, errors, valid);
-        },
+    return PopScope(
+      canPop: !dirty,
+      onPopInvokedWithResult: (didPop, _) async {
+        if (didPop) return;
+        final discard = await _confirmDiscard(context);
+        if (discard && context.mounted) Navigator.of(context).pop();
+      },
+      child: Scaffold(
+        appBar: AppBar(
+          title: Text(
+            _isEdit ? l10n.itemFormTitleEdit : l10n.itemFormTitleCreate,
+          ),
+          actions: [
+            Padding(
+              padding: const EdgeInsets.only(right: AppConstants.formPadding),
+              child: FilledButton(
+                onPressed: () => _onSave(context),
+                child: Text(l10n.commonSave),
+              ),
+            ),
+          ],
+        ),
+        body: asyncState.when(
+          loading: () => const Center(child: CircularProgressIndicator()),
+          error: (err, _) =>
+              Center(child: Text(l10n.itemFormLoadError('$err'))),
+          data: (formState) => _buildForm(context, formState, notifier),
+        ),
       ),
     );
-  }
-
-  /// Populate TextEditingControllers once from loaded state (D-26).
-  void _syncControllersOnce(ItemFormState formState) {
-    if (_controllersSynced) return;
-    _controllersSynced = true;
-    _nameController.text = formState.name;
-    _categoryController.text = formState.category;
-    _serialController.text = formState.serialNumber ?? '';
   }
 
   Widget _buildForm(
     BuildContext context,
     ItemFormState formState,
     ItemFormController notifier,
-    Map<String, ItemValidationError> errors,
-    bool valid,
   ) {
+    _scheduleCapturePrompt(notifier);
+    final errors = notifier.visibleErrors;
+    final currency =
+        ref.watch(appSettingsProvider).value?.currencyCode ??
+        SupportedCurrencies.defaultCode;
+    final formatters = AppFormatters(context.l10n.localeName, currency);
+    final picker = ref.read(mediaPickerServiceProvider);
+
     return SingleChildScrollView(
       padding: const EdgeInsets.all(AppConstants.formPadding),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          // ---------------------------------------------------------------
-          // Name
-          // ---------------------------------------------------------------
-          TextField(
-            controller: _nameController,
-            decoration: InputDecoration(
-              labelText: '${context.l10n.fieldName}$_requiredMarker',
-              errorText: errors[ItemMandatoryFields.name]?.message(
-                context.l10n,
-              ),
-            ),
-            onChanged: notifier.setName,
-            textInputAction: TextInputAction.next,
-            autofocus: true,
-          ),
-          const SizedBox(height: AppConstants.formFieldSpacing),
-
-          // ---------------------------------------------------------------
-          // Category
-          // ---------------------------------------------------------------
-          TextField(
-            controller: _categoryController,
-            decoration: InputDecoration(
-              labelText: '${context.l10n.fieldCategory}$_requiredMarker',
-              errorText: errors[ItemMandatoryFields.category]?.message(
-                context.l10n,
-              ),
-            ),
-            onChanged: notifier.setCategory,
-            textInputAction: TextInputAction.next,
-          ),
-          const SizedBox(height: AppConstants.formFieldSpacing),
-
-          // ---------------------------------------------------------------
-          // Acquisition date
-          // ---------------------------------------------------------------
-          _DateField(
-            value: formState.acquisitionDate,
-            label: '${context.l10n.fieldAcquisitionDate}$_requiredMarker',
-            onChanged: notifier.setAcquisitionDate,
-          ),
-          const SizedBox(height: AppConstants.formFieldSpacing),
-
-          // ---------------------------------------------------------------
-          // Serial number (optional)
-          // ---------------------------------------------------------------
-          TextField(
-            controller: _serialController,
-            decoration: InputDecoration(
-              labelText: context.l10n.fieldSerialNumber,
-            ),
-            onChanged: (v) =>
-                notifier.setSerialNumber(v.trim().isEmpty ? null : v.trim()),
-            textInputAction: TextInputAction.done,
-          ),
-          const SizedBox(height: AppConstants.formSectionSpacing),
-
-          // ---------------------------------------------------------------
-          // Main photo -- RQ-OBJ-001 / RQ-MED-001 / D-38
-          // ---------------------------------------------------------------
-          _SectionHeader(
-            label: '${context.l10n.fieldMainPhoto}$_requiredMarker',
+          PhotosSection(
+            attachments: formState.mediaAttachments,
+            notifier: notifier,
+            pickerService: picker,
             errorText: errors[ItemMandatoryFields.mainPhoto]?.message(
               context.l10n,
             ),
           ),
-          const SizedBox(height: AppConstants.formFieldSpacing),
-          _MainPhotoSection(
-            mainPhoto: formState.mediaAttachments
-                .where((a) => a.isMainPhoto && a.type == MediaType.photo)
-                .firstOrNull,
-            itemId: formState.id,
-            onPhotoPicked: notifier.addMediaAttachment,
-            onPhotoReplaced: (oldId, newAttachment) {
-              notifier.removeMediaAttachment(oldId);
-              notifier.addMediaAttachment(newAttachment);
-            },
-            pickerService: ref.read(mediaPickerServiceProvider),
-            importer: notifier.importPickedMedia,
+          IdentificationSection(
+            state: formState,
+            notifier: notifier,
+            errors: errors,
+            autofocusName: !_isEdit,
           ),
-          const SizedBox(height: AppConstants.formSectionSpacing),
-
-          // ---------------------------------------------------------------
-          // Media gallery -- RQ-MED-001 / RQ-MED-003 / RQ-MED-004 / D-39 / D-40
-          // ---------------------------------------------------------------
-          _SectionHeader(label: context.l10n.itemFormGallery),
-          const SizedBox(height: AppConstants.formFieldSpacing),
-          MediaGallerySection(
+          PurchaseSection(
+            state: formState,
+            notifier: notifier,
+            errors: errors,
+            formatters: formatters,
+          ),
+          LocationSection(state: formState, notifier: notifier),
+          DocumentsSection(
             attachments: formState.mediaAttachments,
-            itemId: formState.id,
-            onAdd: notifier.addMediaAttachment,
-            onRemove: notifier.removeMediaAttachment,
-            pickerService: ref.read(mediaPickerServiceProvider),
-            importer: notifier.importPickedMedia,
+            notifier: notifier,
+            pickerService: picker,
           ),
-          const SizedBox(height: AppConstants.formSectionSpacing),
-
-          // ---------------------------------------------------------------
-          // Tags -- RQ-OBJ-008
-          // ---------------------------------------------------------------
-          _SectionHeader(label: context.l10n.fieldTags),
-          const SizedBox(height: AppConstants.formFieldSpacing),
-          TagPicker(
-            selectedTagIds: formState.tagIds,
-            onToggle: (tagId, selected) =>
-                selected ? notifier.addTag(tagId) : notifier.removeTag(tagId),
-            onTagCreated: (tag) => notifier.addTag(tag.id),
-          ),
-          const SizedBox(height: AppConstants.formSectionSpacing),
-
-          // ---------------------------------------------------------------
-          // Custom properties -- RQ-OBJ-003
-          // ---------------------------------------------------------------
-          _SectionHeader(label: context.l10n.itemFormSectionCustom),
-          const SizedBox(height: AppConstants.formFieldSpacing),
-          _CustomPropertiesSection(
+          CustomPropertiesSection(
+            key: _propertiesKey,
             properties: formState.customProperties,
-            onSet: notifier.setCustomProperty,
-            onRemove: notifier.removeCustomProperty,
+            notifier: notifier,
           ),
-          const SizedBox(height: AppConstants.formSectionSpacing),
-
-          // ---------------------------------------------------------------
-          // Save
-          // ---------------------------------------------------------------
-          FilledButton(
-            onPressed: valid ? () => _onSave(context) : null,
-            child: Text(context.l10n.commonSave),
-          ),
+          NotesSection(state: formState, notifier: notifier),
         ],
       ),
     );
   }
 
-  // -------------------------------------------------------------------------
-  // Actions
-  // -------------------------------------------------------------------------
+  /// Capture-first: in create mode, offer the camera once -- RQ-MED-002.
+  void _scheduleCapturePrompt(ItemFormController notifier) {
+    if (_isEdit || _capturePrompted) return;
+    _capturePrompted = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      if (!mounted) return;
+      final picker = ref.read(mediaPickerServiceProvider);
+      if (!await picker.isCameraAvailable() || !mounted) return;
+      // ignore: use_build_context_synchronously
+      final picked = await showPhotoSourceSheet(context, picker);
+      if (picked.isEmpty || !mounted) return;
+      notifier.replaceMainPhoto(
+        await notifier.importPickedMedia(
+          picked.first,
+          MediaType.photo,
+          isMainPhoto: true,
+        ),
+      );
+    });
+  }
+
+  Future<bool> _confirmDiscard(BuildContext context) async {
+    final l10n = context.l10n;
+    final result = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(l10n.itemFormDiscardTitle),
+        content: Text(l10n.itemFormDiscardBody),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: Text(l10n.commonKeepEditing),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            child: Text(l10n.commonDiscard),
+          ),
+        ],
+      ),
+    );
+    return result ?? false;
+  }
 
   Future<void> _onSave(BuildContext context) async {
     final notifier = ref.read(_provider.notifier);
+    final l10n = context.l10n;
+    final messenger = ScaffoldMessenger.of(context);
+    final navigator = Navigator.of(context);
+
+    // RQ-OBJ-015: commit pending custom-property rows first.
+    final propertiesOk = _propertiesKey.currentState?.commitPending() ?? true;
+    if (!propertiesOk) {
+      notifier.markSubmitAttempted();
+      messenger.showSnackBar(SnackBar(content: Text(l10n.itemFormFixErrors)));
+      return;
+    }
+
     final result = await notifier.save();
-
-    if (!context.mounted) return;
-
+    if (!mounted) return;
     switch (result) {
       case ItemSaveSuccess():
-        Navigator.of(context).pop();
+        navigator.pop();
       case ItemSaveFailure(:final errors):
-        ScaffoldMessenger.of(context).showSnackBar(
+        messenger.showSnackBar(
           SnackBar(
             content: Text(
-              errors.isEmpty
-                  ? context.l10n.itemFormSaveFailed
-                  : context.l10n.itemFormSaveError(
-                      errors.values
-                          .map((e) => e.message(context.l10n))
-                          .join(', '),
-                    ),
+              errors.isEmpty ? l10n.itemFormSaveFailed : l10n.itemFormFixErrors,
             ),
           ),
         );
     }
-  }
-}
-
-// ---------------------------------------------------------------------------
-// Private sub-widgets
-// ---------------------------------------------------------------------------
-
-/// Section heading with optional field-level error -- DRY helper.
-class _SectionHeader extends StatelessWidget {
-  const _SectionHeader({required this.label, this.errorText});
-
-  final String label;
-  final String? errorText;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(label, style: theme.textTheme.titleSmall),
-        if (errorText != null)
-          Padding(
-            padding: const EdgeInsets.only(top: 2),
-            child: Text(
-              errorText!,
-              style: theme.textTheme.bodySmall?.copyWith(
-                color: theme.colorScheme.error,
-              ),
-            ),
-          ),
-      ],
-    );
-  }
-}
-
-// ---------------------------------------------------------------------------
-// Date field
-// ---------------------------------------------------------------------------
-
-/// Read-only text field that opens a [DatePickerDialog] on tap.
-class _DateField extends StatelessWidget {
-  const _DateField({
-    required this.value,
-    required this.label,
-    required this.onChanged,
-  });
-
-  final DateTime value;
-  final String label;
-  final void Function(DateTime) onChanged;
-
-  @override
-  Widget build(BuildContext context) {
-    final display =
-        '${value.year.toString().padLeft(4, '0')}-'
-        '${value.month.toString().padLeft(2, '0')}-'
-        '${value.day.toString().padLeft(2, '0')}';
-
-    return TextField(
-      controller: TextEditingController(text: display),
-      decoration: InputDecoration(
-        labelText: label,
-        suffixIcon: const Icon(Icons.calendar_today),
-      ),
-      readOnly: true,
-      onTap: () => _pickDate(context),
-    );
-  }
-
-  Future<void> _pickDate(BuildContext context) async {
-    final picked = await showDatePicker(
-      context: context,
-      initialDate: value,
-      firstDate: DateTime(1900),
-      lastDate: DateTime(2100),
-    );
-    if (picked != null) onChanged(picked);
-  }
-}
-
-// ---------------------------------------------------------------------------
-// Main photo section -- D-38
-// ---------------------------------------------------------------------------
-
-/// Real photo section using camera/gallery picker -- RQ-MED-001 / D-38.
-///
-/// Shows a placeholder card when no main photo is set, or a thumbnail
-/// of the actual image file with a change icon overlay when one exists.
-class _MainPhotoSection extends StatelessWidget {
-  static const double _brokenImageIconSize = 48;
-
-  const _MainPhotoSection({
-    required this.mainPhoto,
-    required this.itemId,
-    required this.onPhotoPicked,
-    required this.onPhotoReplaced,
-    required this.pickerService,
-    required this.importer,
-  });
-
-  final MediaAttachment? mainPhoto;
-  final String itemId;
-  final void Function(MediaAttachment) onPhotoPicked;
-  final void Function(String oldId, MediaAttachment newAttachment)
-  onPhotoReplaced;
-  final MediaPickerService pickerService;
-  final MediaImporter importer;
-
-  @override
-  Widget build(BuildContext context) {
-    if (mainPhoto != null) {
-      return _buildThumbnail(context);
-    }
-    return _buildPlaceholder(context);
-  }
-
-  Widget _buildPlaceholder(BuildContext context) {
-    return InkWell(
-      onTap: () => _pickMainPhoto(context),
-      borderRadius: BorderRadius.circular(AppConstants.cardBorderRadius),
-      child: Container(
-        height: AppConstants.photoPlaceholderHeight,
-        decoration: BoxDecoration(
-          border: Border.all(color: Colors.grey.shade400),
-          borderRadius: BorderRadius.circular(AppConstants.cardBorderRadius),
-        ),
-        child: Center(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const Icon(Icons.add_a_photo_outlined, size: 36),
-              const SizedBox(height: 8),
-              Text(context.l10n.itemFormMainPhotoHint),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildThumbnail(BuildContext context) {
-    return InkWell(
-      onTap: () => _replaceMainPhoto(context),
-      borderRadius: BorderRadius.circular(AppConstants.cardBorderRadius),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(AppConstants.cardBorderRadius),
-        child: SizedBox(
-          height: AppConstants.photoPlaceholderHeight,
-          width: double.infinity,
-          child: Stack(
-            fit: StackFit.expand,
-            children: [
-              MediaImage(
-                storageKey: mainPhoto!.storageKey,
-                fallbackIconSize: _brokenImageIconSize,
-              ),
-              Positioned(
-                right: 8,
-                bottom: 8,
-                child: CircleAvatar(
-                  radius: 18,
-                  backgroundColor: Theme.of(
-                    context,
-                  ).colorScheme.surface.withAlpha(200),
-                  child: Icon(
-                    Icons.edit,
-                    size: 20,
-                    color: Theme.of(context).colorScheme.onSurface,
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  Future<void> _pickMainPhoto(BuildContext context) async {
-    final picked = await showPhotoSourceSheet(context, pickerService);
-    if (picked == null) return;
-
-    onPhotoPicked(await importer(picked, MediaType.photo, isMainPhoto: true));
-  }
-
-  Future<void> _replaceMainPhoto(BuildContext context) async {
-    final picked = await showPhotoSourceSheet(context, pickerService);
-    if (picked == null) return;
-
-    onPhotoReplaced(
-      mainPhoto!.id,
-      await importer(picked, MediaType.photo, isMainPhoto: true),
-    );
-  }
-}
-
-// ---------------------------------------------------------------------------
-// Custom properties section
-// ---------------------------------------------------------------------------
-
-/// Editable key-value list for per-item custom properties -- RQ-OBJ-003.
-class _CustomPropertiesSection extends StatefulWidget {
-  const _CustomPropertiesSection({
-    required this.properties,
-    required this.onSet,
-    required this.onRemove,
-  });
-
-  final Map<String, String> properties;
-  final void Function(String key, String value) onSet;
-  final void Function(String key) onRemove;
-
-  @override
-  State<_CustomPropertiesSection> createState() =>
-      _CustomPropertiesSectionState();
-}
-
-class _CustomPropertiesSectionState extends State<_CustomPropertiesSection> {
-  final List<_PropertyDraft> _drafts = [];
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      children: [
-        ...widget.properties.entries.map(
-          (entry) => _PropertyRow(
-            propKey: entry.key,
-            propValue: entry.value,
-            isMandatory: false,
-            onChanged: (k, v) => widget.onSet(k, v),
-            onRemove: () => widget.onRemove(entry.key),
-          ),
-        ),
-        ..._drafts.asMap().entries.map(
-          (e) => _DraftPropertyRow(
-            draft: e.value,
-            onCommit: (k, v) {
-              widget.onSet(k, v);
-              setState(() => _drafts.removeAt(e.key));
-            },
-            onCancel: () => setState(() => _drafts.removeAt(e.key)),
-          ),
-        ),
-        TextButton.icon(
-          icon: const Icon(Icons.add),
-          label: Text(context.l10n.itemFormAddProperty),
-          onPressed: () => setState(() => _drafts.add(_PropertyDraft())),
-        ),
-      ],
-    );
-  }
-}
-
-class _PropertyDraft {
-  String key = '';
-  String value = '';
-}
-
-class _PropertyRow extends StatelessWidget {
-  const _PropertyRow({
-    required this.propKey,
-    required this.propValue,
-    required this.isMandatory,
-    required this.onChanged,
-    required this.onRemove,
-  });
-
-  final String propKey;
-  final String propValue;
-  final bool isMandatory;
-  final void Function(String key, String value) onChanged;
-  final VoidCallback onRemove;
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      children: [
-        Expanded(child: Text(propKey)),
-        const SizedBox(width: 8),
-        Expanded(
-          child: TextFormField(
-            initialValue: propValue,
-            onChanged: (v) => onChanged(propKey, v),
-          ),
-        ),
-        if (!isMandatory)
-          IconButton(
-            icon: const Icon(Icons.remove_circle_outline),
-            onPressed: onRemove,
-          ),
-      ],
-    );
-  }
-}
-
-class _DraftPropertyRow extends StatefulWidget {
-  const _DraftPropertyRow({
-    required this.draft,
-    required this.onCommit,
-    required this.onCancel,
-  });
-
-  final _PropertyDraft draft;
-  final void Function(String key, String value) onCommit;
-  final VoidCallback onCancel;
-
-  @override
-  State<_DraftPropertyRow> createState() => _DraftPropertyRowState();
-}
-
-class _DraftPropertyRowState extends State<_DraftPropertyRow> {
-  late final TextEditingController _keyController;
-  late final TextEditingController _valueController;
-
-  @override
-  void initState() {
-    super.initState();
-    _keyController = TextEditingController();
-    _valueController = TextEditingController();
-  }
-
-  @override
-  void dispose() {
-    _keyController.dispose();
-    _valueController.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      children: [
-        Expanded(
-          child: TextField(
-            controller: _keyController,
-            decoration: InputDecoration(
-              hintText: context.l10n.itemFormHintCustomKey,
-            ),
-            onChanged: (v) => widget.draft.key = v,
-          ),
-        ),
-        const SizedBox(width: 8),
-        Expanded(
-          child: TextField(
-            controller: _valueController,
-            decoration: InputDecoration(
-              hintText: context.l10n.itemFormHintCustomValue,
-            ),
-            onChanged: (v) => widget.draft.value = v,
-          ),
-        ),
-        IconButton(
-          icon: const Icon(Icons.check),
-          onPressed: () {
-            if (widget.draft.key.trim().isNotEmpty) {
-              widget.onCommit(
-                widget.draft.key.trim(),
-                widget.draft.value.trim(),
-              );
-            }
-          },
-        ),
-        IconButton(icon: const Icon(Icons.close), onPressed: widget.onCancel),
-      ],
-    );
   }
 }
