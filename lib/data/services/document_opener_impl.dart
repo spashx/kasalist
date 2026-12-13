@@ -24,7 +24,7 @@ class DocumentOpenerImpl implements DocumentOpener {
     AndroidFileOpener? openOnAndroid,
   }) : _isWindows = isWindows ?? Platform.isWindows,
        _startProcess = startProcess ?? Process.start,
-       _openOnAndroid = openOnAndroid ?? ((path) => OpenFilex.open(path));
+       _openOnAndroid = openOnAndroid ?? OpenFilex.open;
 
   /// Windows shell that opens a file with its associated application.
   static const String windowsExplorer = 'explorer.exe';

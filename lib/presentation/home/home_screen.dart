@@ -158,6 +158,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     final all = ref.watch(itemListNotifierProvider);
     final displayed = ref.watch(displayedItemsProvider);
     final currentId = wide ? ref.watch(selectedItemIdProvider) : null;
+    final inventoryEmpty = all.valueOrNull?.items.isEmpty ?? false;
 
     final Widget content = all.when(
       loading: () => const Center(child: CircularProgressIndicator()),
@@ -184,9 +185,13 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     return Column(
       children: [
         const BackupReminderCard(),
-        HomeSearchField(focusNode: _searchFocus),
-        const FilterChipsBar(),
-        const InventorySummaryHeader(),
+        // RQ-SCR-009: search, filters and totals are meaningless while the
+        // inventory is empty (UI review of the v2 captures).
+        if (!inventoryEmpty) ...[
+          HomeSearchField(focusNode: _searchFocus),
+          const FilterChipsBar(),
+          const InventorySummaryHeader(),
+        ],
         Expanded(child: content),
       ],
     );

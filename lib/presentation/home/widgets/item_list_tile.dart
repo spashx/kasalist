@@ -37,7 +37,6 @@ class ItemListTile extends StatelessWidget {
   final VoidCallback onSecondaryTap;
 
   static const double thumbnailSize = 56;
-  static const double _gap = 8;
 
   @override
   Widget build(BuildContext context) {
@@ -53,21 +52,21 @@ class ItemListTile extends StatelessWidget {
             ? Checkbox(value: isSelected, onChanged: (_) => onTap())
             : ItemThumbnail(item: item, size: thumbnailSize),
         title: Text(item.name, maxLines: 1, overflow: TextOverflow.ellipsis),
-        subtitle: Text(
-          itemSubtitle(item),
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-        ),
-        trailing: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          crossAxisAlignment: CrossAxisAlignment.end,
+        // The warranty badge sits under the subtitle so that it never
+        // truncates the item name (UI review of the v2 captures).
+        subtitle: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
           children: [
-            if (value != null) Text(value),
-            if (value != null) const SizedBox(height: _gap / 2),
+            Text(
+              itemSubtitle(item),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
             WarrantyBadge(endDate: item.warrantyEndDate),
           ],
         ),
+        trailing: value == null ? null : Text(value),
         onTap: onTap,
         onLongPress: onLongPress,
       ),

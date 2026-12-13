@@ -68,8 +68,12 @@ class _ItemFormScreenState extends ConsumerState<ItemFormScreen> {
       },
       child: Scaffold(
         appBar: AppBar(
+          // Left-aligned title: a centred title collides with the Save
+          // button on narrow phones (UI review of the v2 captures).
+          centerTitle: false,
           title: Text(
             _isEdit ? l10n.itemFormTitleEdit : l10n.itemFormTitleCreate,
+            overflow: TextOverflow.ellipsis,
           ),
           actions: [
             Padding(

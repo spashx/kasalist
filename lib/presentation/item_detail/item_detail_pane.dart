@@ -26,6 +26,9 @@ abstract final class _Layout {
   static const double gap = 12;
   static const double smallGap = 8;
   static const double mainPhotoAspect = 4 / 3;
+
+  /// Readable content width on large windows (UI review of v2 captures).
+  static const double maxContentWidth = 720;
   static const double thumbSize = 72;
   static const double labelWidth = 140;
   static const double photoRadius = 12;
@@ -124,60 +127,67 @@ class _ItemBody extends ConsumerWidget {
         .map((e) => _Field(e.key, e.value))
         .toList();
 
-    return ListView(
-      padding: const EdgeInsets.all(_Layout.padding),
-      children: [
-        if (showActions)
-          Align(
-            alignment: Alignment.centerRight,
-            child: ItemDetailActions(item: item, onDeleted: onDeleted),
-          ),
-        if (photos.isNotEmpty) _PhotoHeader(itemId: item.id, photos: photos),
-        _FieldsCard(
-          title: l10n.itemFormSectionIdentification,
-          fields: identification,
-        ),
-        _FieldsCard(title: l10n.itemFormSectionPurchase, fields: purchase),
-        _FieldsCard(
-          title: l10n.itemFormSectionLocation,
-          fields: location,
-          extra: tagNames.isEmpty
-              ? null
-              : Wrap(
-                  spacing: _Layout.smallGap,
-                  runSpacing: _Layout.smallGap,
+    return Align(
+      alignment: Alignment.topCenter,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: _Layout.maxContentWidth),
+        child: ListView(
+          padding: const EdgeInsets.all(_Layout.padding),
+          children: [
+            if (showActions)
+              Align(
+                alignment: Alignment.centerRight,
+                child: ItemDetailActions(item: item, onDeleted: onDeleted),
+              ),
+            if (photos.isNotEmpty)
+              _PhotoHeader(itemId: item.id, photos: photos),
+            _FieldsCard(
+              title: l10n.itemFormSectionIdentification,
+              fields: identification,
+            ),
+            _FieldsCard(title: l10n.itemFormSectionPurchase, fields: purchase),
+            _FieldsCard(
+              title: l10n.itemFormSectionLocation,
+              fields: location,
+              extra: tagNames.isEmpty
+                  ? null
+                  : Wrap(
+                      spacing: _Layout.smallGap,
+                      runSpacing: _Layout.smallGap,
+                      children: [
+                        for (final name in tagNames) Chip(label: Text(name)),
+                      ],
+                    ),
+            ),
+            if (documents.isNotEmpty)
+              _SectionCard(
+                title: l10n.itemFormSectionDocuments,
+                child: Column(
                   children: [
-                    for (final name in tagNames) Chip(label: Text(name)),
+                    for (final doc in documents)
+                      ListTile(
+                        contentPadding: EdgeInsets.zero,
+                        leading: const Icon(Icons.description_outlined),
+                        title: Text(doc.fileName),
+                        subtitle: Text(
+                          (doc.documentType ?? DocumentType.defaultType).label(
+                            l10n,
+                          ),
+                        ),
+                        onTap: () => openDocument(context, ref, doc),
+                      ),
                   ],
                 ),
+              ),
+            _FieldsCard(title: l10n.itemFormSectionCustom, fields: custom),
+            if (item.notes != null && item.notes!.trim().isNotEmpty)
+              _SectionCard(
+                title: l10n.itemFormSectionNotes,
+                child: Text(item.notes!),
+              ),
+          ],
         ),
-        if (documents.isNotEmpty)
-          _SectionCard(
-            title: l10n.itemFormSectionDocuments,
-            child: Column(
-              children: [
-                for (final doc in documents)
-                  ListTile(
-                    contentPadding: EdgeInsets.zero,
-                    leading: const Icon(Icons.description_outlined),
-                    title: Text(doc.fileName),
-                    subtitle: Text(
-                      (doc.documentType ?? DocumentType.defaultType).label(
-                        l10n,
-                      ),
-                    ),
-                    onTap: () => openDocument(context, ref, doc),
-                  ),
-              ],
-            ),
-          ),
-        _FieldsCard(title: l10n.itemFormSectionCustom, fields: custom),
-        if (item.notes != null && item.notes!.trim().isNotEmpty)
-          _SectionCard(
-            title: l10n.itemFormSectionNotes,
-            child: Text(item.notes!),
-          ),
-      ],
+      ),
     );
   }
 
