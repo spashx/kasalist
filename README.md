@@ -11,7 +11,7 @@ Built entirely by AI (Claude Opus 4.6) following a reproducible, human-defined e
 | **Architecture** | Domain-driven, 3-layer (Domain / Data / Presentation) |
 | **State Management** | Riverpod with code generation |
 | **Database** | Drift ORM + SQLCipher (AES-256 encryption) |
-| **Tests** | v1.0: 140 tests -- v2.0: see section 0 |
+| **Tests** | v1.0: 140 tests -- v2.0: 497 unit and widget tests, all green |
 | **ADRs** | v1.0: 15 ADRs / 65 decisions -- v2.0: 23 ADRs / 111 decisions |
 
 ---
