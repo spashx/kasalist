@@ -80,4 +80,20 @@ void main() {
       expect(const Money(_twelveFifty).toString(), 'Money(12.50)');
     });
   });
+
+  group('Money.tryParse limits -- RQ-OBJ-019 (D6)', () {
+    test('Given a 20-digit amount, When parsed, Then null (D6)', () {
+      expect(Money.tryParse('99999999999999999999'), isNull);
+    });
+
+    test('Given 13 integer digits, When parsed, Then null (D6)', () {
+      expect(Money.tryParse('1' * (Money.maxIntegerDigits + 1)), isNull);
+    });
+
+    test('Given 12 integer digits, When parsed, Then a valid amount (D6)', () {
+      final money = Money.tryParse('9' * Money.maxIntegerDigits);
+      expect(money, isNotNull);
+      expect(money!.minorUnits, 99999999999900);
+    });
+  });
 }

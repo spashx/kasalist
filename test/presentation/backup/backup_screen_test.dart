@@ -10,6 +10,12 @@ import 'package:flutins/domain/services/backup_service.dart';
 import 'package:flutins/presentation/backup/backup_screen.dart';
 
 import '../../helpers/pump_app.dart';
+import 'package:flutins/data/providers/backup_providers.dart';
+import 'package:flutins/data/providers/export_providers.dart';
+import 'package:flutins/data/providers/repository_providers.dart';
+import 'package:flutins/domain/entities/app_settings.dart';
+import 'package:flutins/domain/repositories/settings_repository.dart';
+import 'package:flutins/domain/services/share_service.dart';
 
 const String _shortPassword = 'short';
 const String _validPassword = 'long enough password';
@@ -87,4 +93,77 @@ void main() {
       },
     );
   });
+
+  group('BackupScreen lastBackupAt -- RQ-BCK-004 (D4)', () {
+    testWidgets('Given a created backup, When created then shared, Then '
+        'lastBackupAt is set only after the share (D4)', (tester) async {
+      final settings = _MemorySettings();
+      final share = _RecordingShare();
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            backupServiceProvider.overrideWithValue(_FakeBackup()),
+            shareServiceProvider.overrideWithValue(share),
+            settingsRepositoryProvider.overrideWithValue(settings),
+          ],
+          child: localizedApp(const BackupScreen()),
+        ),
+      );
+      await tester.enterText(
+        find.widgetWithText(TextFormField, 'Password'),
+        _validPassword,
+      );
+      await tester.enterText(
+        find.widgetWithText(TextFormField, 'Confirm password'),
+        _validPassword,
+      );
+      await _tapCreate(tester);
+      await tester.pumpAndSettle();
+
+      expect(find.text('Backup created'), findsOneWidget);
+      expect(settings.current.lastBackupAt, isNull);
+
+      final shareButton = find.text('Share');
+      await tester.ensureVisible(shareButton);
+      await tester.tap(shareButton);
+      await tester.pumpAndSettle();
+
+      expect(share.paths, ['/tmp/x.flutinsbackup']);
+      expect(settings.current.lastBackupAt, isNotNull);
+    });
+  });
+}
+
+class _FakeBackup implements BackupService {
+  @override
+  Future<String> createBackup(String password) async => '/tmp/x.flutinsbackup';
+
+  @override
+  Future<BackupManifest> readManifest(String path) =>
+      throw UnimplementedError();
+
+  @override
+  Future<void> restore(String path, String password) =>
+      throw UnimplementedError();
+}
+
+class _RecordingShare implements ShareService {
+  final List<String> paths = [];
+
+  @override
+  Future<void> shareFile(String filePath, {String subject = ''}) async =>
+      paths.add(filePath);
+}
+
+class _MemorySettings implements SettingsRepository {
+  AppSettings current = const AppSettings();
+
+  @override
+  Stream<AppSettings> watch() => Stream.value(current);
+
+  @override
+  Future<AppSettings> load() async => current;
+
+  @override
+  Future<void> save(AppSettings settings) async => current = settings;
 }

@@ -25,11 +25,11 @@ final appLockClockProvider = Provider<DateTime Function()>.internal(
 @Deprecated('Will be removed in 3.0. Use Ref instead')
 // ignore: unused_element
 typedef AppLockClockRef = ProviderRef<DateTime Function()>;
-String _$appLockControllerHash() => r'b08746bde5e8b9d5ab76a69e4c46d63f9e6ec347';
+String _$appLockControllerHash() => r'8f3823e10c636d55c1005bf9b0391c19a6ea1f5e';
 
 /// App lock state machine -- RQ-SEC-005 / D-97.
 ///
-/// Starts `locked` until the settings are known (safe default), then follows
+/// Starts `pending` (opaque, no prompt) until the settings are known (safe default), then follows
 /// `AppSettings.appLockEnabled`.
 ///
 /// Copied from [AppLockController].

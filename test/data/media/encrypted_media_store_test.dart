@@ -187,7 +187,7 @@ void main() {
     );
 
     test(
-      'Given a legacy file, When importLegacyFile, Then source removed',
+      'Given a legacy file, When importLegacyFile, Then source kept (D3)',
       () async {
         final src = source('legacy.pdf', _docBytes);
 
@@ -197,7 +197,7 @@ void main() {
           type: MediaType.document,
         );
 
-        expect(src.existsSync(), isFalse);
+        expect(src.existsSync(), isTrue);
         expect(await store.read(key), _docBytes);
       },
     );

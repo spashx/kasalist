@@ -18,6 +18,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'core/constants/app_constants.dart';
 import 'core/router/router.dart';
+import 'data/backup/restore_recovery.dart';
 import 'data/database/database_factory.dart';
 import 'data/keystore/keystore_service.dart';
 import 'data/media/encrypted_media_store.dart';
@@ -49,7 +50,16 @@ Future<void> main() async {
   );
 
   // RQ-SEC-002 / RQ-SEC-004 / D-78 / D-88: storage maintenance before UI.
-  await StartupMaintenance(database, mediaStore).run();
+  // D11: a maintenance failure must never prevent the app from starting.
+  try {
+    await StartupMaintenance(
+      database,
+      mediaStore,
+      recovery: RestoreRecovery(database: database, paths: mediaPaths),
+    ).run();
+  } on Object catch (error) {
+    debugPrint('Startup maintenance failed: $error');
+  }
 
   runApp(
     ProviderScope(

@@ -2,6 +2,8 @@
 // Widget tests for the v2 item form screen.
 // Generated with Claude Code
 
+import 'dart:io';
+
 import 'package:flutins/data/database/app_database.dart';
 import 'package:flutins/data/providers/database_providers.dart';
 import 'package:flutins/data/providers/media_providers.dart';
@@ -224,4 +226,45 @@ void main() {
       await unmount(tester);
     });
   });
+
+  group('RQ-MED-006 import failures (D8)', () {
+    testWidgets('Given an import that throws, When adding a document, Then '
+        'a SnackBar explains the failure (D8)', (tester) async {
+      db = createTestDatabase();
+      picker = FakeMediaPickerService()
+        ..documentsResult = [
+          const PickedFile(fileName: 'a.pdf', filePath: '/src/a.pdf'),
+        ];
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            appDatabaseProvider.overrideWithValue(db),
+            mediaStoreProvider.overrideWithValue(_ThrowingStore()),
+            mediaPickerServiceProvider.overrideWithValue(picker),
+            appSettingsProvider.overrideWith(
+              (ref) => Stream.value(AppSettings.defaults),
+            ),
+          ],
+          child: localizedApp(const ItemFormScreen()),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final add = find.text('Add document');
+      await tester.ensureVisible(add);
+      await tester.tap(add);
+      await tester.pumpAndSettle();
+
+      expect(find.textContaining('Could not add the file'), findsOneWidget);
+      await unmount(tester);
+    });
+  });
+}
+
+class _ThrowingStore extends FakeMediaStore {
+  @override
+  Future<String> importFile(
+    String sourcePath, {
+    required String itemId,
+    required MediaType type,
+  }) async => throw const FileSystemException('disk full');
 }

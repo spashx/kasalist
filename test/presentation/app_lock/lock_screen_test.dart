@@ -84,4 +84,72 @@ void main() {
       },
     );
   });
+
+  group('RQ-SEC-005 launch without prompt when disabled (D13)', () {
+    testWidgets('Given lock disabled, When launching, Then authenticate is '
+        'never called and content is shown (D13)', (tester) async {
+      final db = createTestDatabase();
+      addTearDown(db.close);
+      final auth = FakeDeviceAuthenticator();
+      final container = ProviderContainer(
+        overrides: [
+          appDatabaseProvider.overrideWithValue(db),
+          deviceAuthenticatorProvider.overrideWithValue(auth),
+        ],
+      );
+      addTearDown(container.dispose);
+      await tester.pumpWidget(
+        UncontrolledProviderScope(
+          container: container,
+          child: localizedApp(
+            const AppLockOverlay(child: Center(child: Text('SECRET'))),
+          ),
+        ),
+      );
+      // Settings not loaded yet: opaque pending screen, no prompt, no content.
+      expect(find.byKey(const Key('lockPendingScreen')), findsOneWidget);
+      expect(find.text('SECRET'), findsNothing);
+      await tester.runAsync(() => container.read(appSettingsProvider.future));
+      await tester.pump();
+      await tester.pump();
+
+      expect(auth.reasons, isEmpty);
+      expect(find.text('SECRET'), findsOneWidget);
+    });
+
+    testWidgets('Given lock enabled, When settings load, Then the prompt '
+        'appears exactly once (D13)', (tester) async {
+      final db = createTestDatabase();
+      addTearDown(db.close);
+      final auth = FakeDeviceAuthenticator(succeeds: false);
+      final container = ProviderContainer(
+        overrides: [
+          appDatabaseProvider.overrideWithValue(db),
+          deviceAuthenticatorProvider.overrideWithValue(auth),
+        ],
+      );
+      addTearDown(container.dispose);
+      await tester.runAsync(
+        () => container
+            .read(settingsRepositoryProvider)
+            .save(const AppSettings(appLockEnabled: true)),
+      );
+      await tester.pumpWidget(
+        UncontrolledProviderScope(
+          container: container,
+          child: localizedApp(
+            const AppLockOverlay(child: Center(child: Text('SECRET'))),
+          ),
+        ),
+      );
+      expect(auth.reasons, isEmpty);
+      await tester.runAsync(() => container.read(appSettingsProvider.future));
+      await tester.pump();
+      await tester.pump();
+      await tester.pump();
+
+      expect(auth.reasons, hasLength(1));
+      expect(find.text('SECRET'), findsNothing);
+    });
+  });
 }

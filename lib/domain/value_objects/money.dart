@@ -19,7 +19,13 @@ class Money implements Comparable<Money> {
 
   static const Money zero = Money(0);
 
-  static final RegExp _pattern = RegExp(r'^\d+([.,]\d{1,2})?$');
+  /// Maximum number of digits of the integer part accepted by [tryParse], so
+  /// the amount in cents always fits in 64 bits -- RQ-OBJ-019.
+  static const int maxIntegerDigits = 12;
+
+  static final RegExp _pattern = RegExp(
+    '^\\d{1,$maxIntegerDigits}([.,]\\d{1,$maxDecimals})?\$',
+  );
   static final RegExp _groupingSeparators = RegExp(r"[\s  ']");
 
   /// Amount in minor units (cents).
@@ -36,11 +42,11 @@ class Money implements Comparable<Money> {
     if (!_pattern.hasMatch(cleaned)) return null;
 
     final parts = cleaned.split(RegExp('[.,]'));
-    final units = int.parse(parts.first);
-    var cents = 0;
-    if (parts.length > 1) {
-      cents = int.parse(parts[1].padRight(maxDecimals, '0'));
-    }
+    final units = int.tryParse(parts.first);
+    final cents = parts.length > 1
+        ? int.tryParse(parts[1].padRight(maxDecimals, '0'))
+        : 0;
+    if (units == null || cents == null) return null;
     return Money(units * minorUnitsPerUnit + cents);
   }
 

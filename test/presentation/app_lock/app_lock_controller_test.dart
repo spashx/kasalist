@@ -115,13 +115,27 @@ void main() {
       'Given locked, When lock is disabled in settings, Then unlocked',
       () async {
         final c = await make(true);
-        await c
-            .read(settingsRepositoryProvider)
-            .save(const AppSettings());
+        await c.read(settingsRepositoryProvider).save(const AppSettings());
         await c.read(appSettingsProvider.future);
         await Future<void>.delayed(Duration.zero);
         expect(stateOf(c), AppLockState.unlocked);
       },
     );
+  });
+
+  group('RQ-SEC-005 settings emissions (D2)', () {
+    test('Given locked with lock enabled, When another setting changes, Then '
+        'stays locked (D2)', () async {
+      final c = await make(true);
+      expect(stateOf(c), AppLockState.locked);
+      await c
+          .read(settingsRepositoryProvider)
+          .save(
+            AppSettings(appLockEnabled: true, lastBackupAt: DateTime.utc(2026)),
+          );
+      await c.read(appSettingsProvider.future);
+      await Future<void>.delayed(Duration.zero);
+      expect(stateOf(c), AppLockState.locked);
+    });
   });
 }

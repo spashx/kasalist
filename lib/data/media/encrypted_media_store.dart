@@ -57,18 +57,17 @@ class EncryptedMediaStore implements MediaStore {
     required String itemId,
     required MediaType type,
   }) async {
-    final source = File(absolutePath);
-    final bytes = await source.readAsBytes();
-    // Legacy photos were already sized by the picker; keep their pixels but
-    // still normalise so that a thumbnail exists (RQ-MED-007).
-    final key = await _store(
+    // Legacy photos keep their pixels (no recompression, RQ-NFR-005); the
+    // thumbnail is still generated. The source is NOT deleted here: the
+    // caller deletes it once the database row points to the new key.
+    final bytes = await File(absolutePath).readAsBytes();
+    return _store(
       bytes,
       itemId: itemId,
       fileName: absolutePath,
       type: type,
+      recompress: false,
     );
-    await source.delete();
-    return key;
   }
 
   @override

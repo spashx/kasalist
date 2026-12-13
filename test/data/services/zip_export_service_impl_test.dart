@@ -120,4 +120,48 @@ void main() {
       expect(names.toSet(), hasLength(names.length));
     });
   });
+
+  group('ZipExportServiceImpl names -- RQ-EXP-002 (D12)', () {
+    test('Given item and file names "..", "." and empty, When zipped, Then '
+        'entries stay inside media/ (D12)', () async {
+      final dir = Directory.systemTemp.createTempSync('flutins_zip_d12');
+      addTearDown(() => dir.deleteSync(recursive: true));
+      final store = _TempMediaStore(p.join(dir.path, 'flutins_tmp'));
+      final pdf = File(p.join(dir.path, 'r.pdf'))..writeAsBytesSync([1]);
+      store.files['a/1.jpg'] = Uint8List.fromList([1]);
+      store.files['b/2.jpg'] = Uint8List.fromList([2]);
+      final items = [
+        makeItem(
+          id: 'a',
+          name: '..',
+          mediaAttachments: [
+            makeAttachment(id: '1', storageKey: 'a/1.jpg', fileName: '..'),
+          ],
+        ),
+        makeItem(
+          id: 'b',
+          name: '.',
+          mediaAttachments: [
+            makeAttachment(id: '2', storageKey: 'b/2.jpg', fileName: ''),
+          ],
+        ),
+      ];
+
+      final path = await ZipExportServiceImpl(
+        store,
+      ).exportToZip(pdf.path, items);
+
+      final names = ZipDecoder()
+          .decodeBytes(File(path).readAsBytesSync())
+          .files
+          .map((f) => f.name)
+          .toList();
+      for (final name in names) {
+        expect(name.split('/'), isNot(contains('..')));
+        expect(name.split('/'), isNot(contains('.')));
+        expect(name.split('/'), isNot(contains('')));
+      }
+      expect(names, contains('media/_/_'));
+    });
+  });
 }

@@ -19,8 +19,8 @@ class AppLockOverlay extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final locked =
-        ref.watch(appLockControllerProvider) != AppLockState.unlocked;
+    final state = ref.watch(appLockControllerProvider);
+    final locked = state != AppLockState.unlocked;
     return Stack(
       fit: StackFit.expand,
       children: <Widget>[
@@ -34,8 +34,22 @@ class AppLockOverlay extends ConsumerWidget {
             ),
           ),
         ),
-        if (locked) const LockScreen(),
+        if (state == AppLockState.pending)
+          const _PendingScreen()
+        else if (locked)
+          const LockScreen(),
       ],
     );
   }
+}
+
+/// Opaque neutral screen shown while the settings load -- never prompts (D13).
+class _PendingScreen extends StatelessWidget {
+  const _PendingScreen();
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    key: const Key('lockPendingScreen'),
+    backgroundColor: Theme.of(context).colorScheme.surface,
+  );
 }

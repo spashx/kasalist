@@ -25,6 +25,10 @@ abstract final class SettingsKeys {
   static const String appLockEnabled = 'app_lock_enabled';
   static const String lastBackupAt = 'last_backup_at';
 
+  /// Id of the last committed restore (RQ-BCK-003 / D-94); never decoded
+  /// into [AppSettings].
+  static const String restoreId = 'restore_id';
+
   static const String trueValue = 'true';
 }
 

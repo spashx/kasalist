@@ -831,4 +831,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pdfDocuments => 'Documents';
+
+  @override
+  String get exportNoItemsFound => 'No items found for the export.';
+
+  @override
+  String get exportNoFile => 'No file has been generated yet.';
+
+  @override
+  String itemFormImportFailed(String details) {
+    return 'Could not add the file: $details';
+  }
+
+  @override
+  String get itemFormReplaceMainPhoto => 'Replace main photo';
 }

@@ -15,7 +15,10 @@ import '../../data/providers/repository_providers.dart';
 part 'app_lock_controller.g.dart';
 
 /// Lock states -- RQ-SEC-005 / D-97.
-enum AppLockState { unlocked, locked, authenticating }
+///
+/// `pending` is the initial state until the settings are loaded: the overlay
+/// is opaque but never prompts (D13).
+enum AppLockState { pending, unlocked, locked, authenticating }
 
 /// Clock used to measure the time spent in background (injectable in tests).
 @Riverpod(keepAlive: true)
@@ -23,7 +26,7 @@ DateTime Function() appLockClock(Ref ref) => DateTime.now;
 
 /// App lock state machine -- RQ-SEC-005 / D-97.
 ///
-/// Starts `locked` until the settings are known (safe default), then follows
+/// Starts `pending` (opaque, no prompt) until the settings are known (safe default), then follows
 /// `AppSettings.appLockEnabled`.
 @Riverpod(keepAlive: true)
 class AppLockController extends _$AppLockController {
@@ -40,18 +43,18 @@ class AppLockController extends _$AppLockController {
     ref.listen(appSettingsProvider, (previous, next) {
       final settings = next.valueOrNull;
       if (settings == null) return;
-      final firstLoad = previous?.valueOrNull == null;
       _enabled = settings.appLockEnabled;
+      // D2: only disabling the lock unlocks; any other settings emission
+      // (e.g. lastBackupAt) must never unlock a locked app.
       if (!_enabled) {
         state = AppLockState.unlocked;
-      } else if (!firstLoad && state == AppLockState.locked) {
-        // Lock just switched on from settings (already authenticated, D-99).
-        state = AppLockState.unlocked;
+      } else if (state == AppLockState.pending) {
+        state = AppLockState.locked;
       }
     }, fireImmediately: false);
 
     final current = ref.read(appSettingsProvider).valueOrNull;
-    if (current == null) return AppLockState.locked;
+    if (current == null) return AppLockState.pending;
     _enabled = current.appLockEnabled;
     return _enabled ? AppLockState.locked : AppLockState.unlocked;
   }

@@ -15,12 +15,18 @@ import '../../domain/services/pdf_report_request.dart';
 
 part 'export_notifier.g.dart';
 
-/// Messages of internal export errors (not user-facing).
-abstract final class ExportErrors {
-  ExportErrors._();
+/// Error codes of the export flow, mapped to localized messages in the
+/// presentation layer (RQ-LNG-001 / RQ-EXP-004).
+enum ExportErrorCode { noItemsFound, noFile }
 
-  static const String noItemsFound = 'No items found for the given ids.';
-  static const String noFile = 'No file has been generated yet.';
+/// Internal export failure carrying a localizable [code].
+class ExportException implements Exception {
+  const ExportException(this.code);
+
+  final ExportErrorCode code;
+
+  @override
+  String toString() => 'ExportException(${code.name})';
 }
 
 /// Kind of generated file -- RQ-EXP-001 / RQ-EXP-002.
@@ -52,11 +58,13 @@ class ExportReady extends ExportState {
   String get fileName => p.basename(path);
 }
 
-/// Generation failed; [message] is the error text for the user.
+/// Generation failed: [code] is set for known failures (localized by the
+/// UI), otherwise [details] holds the technical error text.
 class ExportError extends ExportState {
-  const ExportError(this.message);
+  const ExportError({this.code, this.details = ''});
 
-  final String message;
+  final ExportErrorCode? code;
+  final String details;
 }
 
 /// Controller of the export flow -- RQ-EXP-004 / D-104.
@@ -100,7 +108,9 @@ class ExportNotifier extends _$ExportNotifier {
 
   ExportReady get _ready {
     final current = state;
-    if (current is! ExportReady) throw StateError(ExportErrors.noFile);
+    if (current is! ExportReady) {
+      throw const ExportException(ExportErrorCode.noFile);
+    }
     return current;
   }
 
@@ -132,8 +142,10 @@ class ExportNotifier extends _$ExportNotifier {
           .exportToZip(pdfPath, items);
       await _deleteQuietly(pdfPath);
       state = ExportReady(zipPath, format);
+    } on ExportException catch (e) {
+      state = ExportError(code: e.code);
     } on Object catch (e) {
-      state = ExportError('$e');
+      state = ExportError(details: '$e');
     }
   }
 
@@ -144,7 +156,9 @@ class ExportNotifier extends _$ExportNotifier {
       final item = await repo.getItemById(id);
       if (item != null) items.add(item);
     }
-    if (items.isEmpty) throw StateError(ExportErrors.noItemsFound);
+    if (items.isEmpty) {
+      throw const ExportException(ExportErrorCode.noItemsFound);
+    }
     return items;
   }
 

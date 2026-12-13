@@ -25,6 +25,11 @@ class MediaEditSession {
     required MediaType type,
   }) async {
     final key = await _store.importFile(sourcePath, itemId: itemId, type: type);
+    if (_closed) {
+      // Form discarded while the import was running: nobody will own it.
+      await _store.delete({key});
+      return key;
+    }
     _imported.add(key);
     return key;
   }

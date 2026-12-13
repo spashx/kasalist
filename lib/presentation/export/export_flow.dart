@@ -8,10 +8,20 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../l10n/generated/app_localizations.dart';
 import '../common/l10n_extension.dart';
 import '../home/selection_notifier.dart';
 import 'export_notifier.dart';
 import 'report_texts_builder.dart';
+
+/// Localized text of an export failure (error codes never reach the UI as
+/// English text) -- RQ-LNG-001.
+String _errorText(AppLocalizations l10n, ExportError error) =>
+    switch (error.code) {
+      ExportErrorCode.noItemsFound => l10n.exportNoItemsFound,
+      ExportErrorCode.noFile => l10n.exportNoFile,
+      null => l10n.exportFailed(error.details),
+    };
 
 /// Starts the export of [itemIds]: asks for the format, generates the file
 /// behind a progress dialog, then offers share / save / open -- RQ-EXP-004 /
@@ -52,7 +62,7 @@ Future<void> startExportFlow(
   if (state is ExportError) {
     ScaffoldMessenger.of(
       context,
-    ).showSnackBar(SnackBar(content: Text(l10n.exportFailed(state.message))));
+    ).showSnackBar(SnackBar(content: Text(_errorText(l10n, state))));
     notifier.reset();
     return;
   }

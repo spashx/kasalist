@@ -124,8 +124,10 @@ class ZipExportServiceImpl implements ZipExportService {
   }
 
   /// Replaces characters that are invalid in file/folder names with
-  /// underscores.
+  /// underscores; empty, `.` and `..` names become `_` (path traversal, D12).
   String _sanitizeFileName(String name) {
-    return name.replaceAll(RegExp(r'[<>:"/\\|?*]'), '_');
+    final cleaned = name.replaceAll(RegExp(r'[<>:"/\\|?*]'), '_');
+    final trimmed = cleaned.trim();
+    return trimmed.isEmpty || trimmed == '.' || trimmed == '..' ? '_' : cleaned;
   }
 }

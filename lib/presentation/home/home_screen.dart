@@ -55,6 +55,15 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     super.dispose();
   }
 
+  /// True while a text field has the focus: Delete / Escape then belong to
+  /// the field and must not act on the selection (RQ-NFR-004).
+  bool get _textFieldFocused {
+    final focused = FocusManager.instance.primaryFocus?.context;
+    return focused != null &&
+        (focused.widget is EditableText ||
+            focused.findAncestorWidgetOfExactType<EditableText>() != null);
+  }
+
   void _createItem() => context.push(AppRoutes.itemCreate);
 
   void _clearFiltersAndSearch() {
@@ -74,12 +83,14 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         AppShortcuts.newItem: _createItem,
         AppShortcuts.search: _searchFocus.requestFocus,
         AppShortcuts.cancelSelection: () {
-          if (selection.isActive) {
+          if (selection.isActive && !_textFieldFocused) {
             ref.read(selectionNotifierProvider.notifier).cancel();
           }
         },
         AppShortcuts.deleteSelection: () {
-          if (selection.isActive) deleteSelectedItems(context, ref);
+          if (selection.isActive && !_textFieldFocused) {
+            deleteSelectedItems(context, ref);
+          }
         },
       },
       child: Focus(

@@ -363,4 +363,22 @@ void main() {
       expect(find.text(_detailScreen), findsOneWidget);
     });
   });
+
+  group('RQ-NFR-004 shortcuts vs text fields (D7)', () {
+    testWidgets('Given a selection and the search field focused, When Delete '
+        'is typed, Then no delete dialog opens (D7)', (tester) async {
+      await pump(tester, [_laptop, _sofa]);
+      await tester.longPress(find.text('Laptop'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byType(TextField).first);
+      await tester.pumpAndSettle();
+
+      await tester.sendKeyEvent(LogicalKeyboardKey.delete);
+      await tester.pumpAndSettle();
+
+      expect(find.widgetWithText(TextButton, 'Delete'), findsNothing);
+      expect(repo.deleted, isEmpty);
+      expect(find.text('1 selected'), findsOneWidget);
+    });
+  });
 }

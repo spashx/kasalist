@@ -19,6 +19,7 @@ import '../media/encrypted_media_store.dart';
 import '../media/media_cipher.dart';
 import '../media/media_paths.dart';
 import '../repositories/settings_repository_impl.dart';
+import 'restore_recovery.dart';
 
 /// Format constants of the `.flutinsbackup` container -- D-91 / D-92.
 abstract final class BackupFormat {
@@ -46,8 +47,6 @@ abstract final class BackupFormat {
   /// Constant encrypted into the manifest to check the password (D-91).
   static const String verifierText = 'flutins-backup-v1';
 
-  static const String stagingFolderName = 'media_restore';
-  static const String oldFolderName = 'media_old';
   static const String filePrefix = 'flutins-backup-';
 }
 
@@ -207,7 +206,7 @@ class BackupServiceImpl implements BackupService {
       _add(
         encoder,
         BackupFormat.dataEntry,
-        await cipher.encrypt(utf8.encode(jsonEncode(_encodeData(data, media)))),
+        await cipher.encrypt(utf8.encode(jsonEncode(_encodeData(data)))),
       );
       for (final row in media) {
         final clear = await _deviceCipher.decrypt(
@@ -247,21 +246,21 @@ class BackupServiceImpl implements BackupService {
       media: await _db.select(_db.mediaAttachments).get(),
       settings: {
         for (final row in settings)
-          if (row.key != SettingsKeys.appLockEnabled) row.key: row.value,
+          if (row.key != SettingsKeys.appLockEnabled &&
+              row.key != SettingsKeys.restoreId)
+            row.key: row.value,
       },
     );
   }
 
-  Map<String, Object?> _encodeData(
-    _BackupData data,
-    List<MediaAttachmentRow> media,
-  ) => {
+  /// All media rows are kept, even those whose file is missing (RQ-BCK-001).
+  Map<String, Object?> _encodeData(_BackupData data) => {
     _Json.schemaVersion: AppDatabaseConstants.schemaVersion,
     _Json.items: [for (final r in data.items) r.toJson()],
     _Json.tags: [for (final r in data.tags) r.toJson()],
     _Json.itemTags: [for (final r in data.itemTags) r.toJson()],
     _Json.customProperties: [for (final r in data.properties) r.toJson()],
-    _Json.media: [for (final r in media) r.toJson()],
+    _Json.media: [for (final r in data.media) r.toJson()],
     _Json.settings: data.settings,
   };
 
@@ -320,24 +319,22 @@ class BackupServiceImpl implements BackupService {
   @override
   Future<void> restore(String path, String password) async {
     final container = await _Container.open(path);
-    final staging = Directory(
-      p.join(p.dirname(_paths.rootPath), BackupFormat.stagingFolderName),
-    );
+    final recovery = RestoreRecovery(database: _db, paths: _paths);
+    final staging = recovery.stagingDir;
     var stagingCreated = false;
+    var stagedMedia = const <MediaAttachmentRow>[];
+    _BackupData data;
     try {
       // Steps 1-3: nothing is touched until the password and data are valid.
       final (_, manifest) = _parseManifest(container);
       final cipher = await _openCipher(manifest, password);
-      final data = await _readData(container, cipher);
+      data = await _readData(container, cipher);
 
-      // Step 4: stage media with the device key.
+      // Step 1: stage media with the device key.
       if (await staging.exists()) await staging.delete(recursive: true);
       await staging.create(recursive: true);
       stagingCreated = true;
-      final stagedMedia = await _stageMedia(container, cipher, data, staging);
-
-      // Step 5: single transaction.
-      await _replaceDatabase(data, stagedMedia);
+      stagedMedia = await _stageMedia(container, cipher, data, staging);
     } on Object {
       if (stagingCreated && await staging.exists()) {
         await staging.delete(recursive: true);
@@ -346,8 +343,29 @@ class BackupServiceImpl implements BackupService {
     } finally {
       await container.close();
     }
-    // Step 6: directory swap.
-    await _swapMediaFolders(staging);
+
+    // Step 2: marker (random id), RQ-BCK-003.
+    final restoreId = RestoreRecovery.newRestoreId(_random);
+    await recovery.writeMarker(restoreId);
+    // Step 3: folder swap.
+    try {
+      await recovery.swapIn();
+    } on Object {
+      await recovery.deleteMarker();
+      if (await staging.exists()) await staging.delete(recursive: true);
+      rethrow;
+    }
+    // Step 4: single transaction; folders are rolled back when it fails.
+    try {
+      await _replaceDatabase(data, stagedMedia, restoreId);
+    } on Object {
+      await recovery.rollbackSwap();
+      await recovery.deleteMarker();
+      rethrow;
+    }
+    // Step 5: cleanup.
+    await recovery.deleteOld();
+    await recovery.deleteMarker();
   }
 
   Future<MediaCipher> _openCipher(
@@ -466,7 +484,10 @@ class BackupServiceImpl implements BackupService {
     for (final row in data.media) {
       final encrypted = container.read(_mediaEntryName(row.filePath));
       if (encrypted == null) {
-        throw BackupInvalidFileException('media missing: ${row.filePath}');
+        // File was missing at backup time (RQ-BCK-001): keep the row, its
+        // key resolves to no file (broken-image placeholder).
+        rewritten.add(row);
+        continue;
       }
       final Uint8List clear;
       try {
@@ -491,6 +512,7 @@ class BackupServiceImpl implements BackupService {
   Future<void> _replaceDatabase(
     _BackupData data,
     List<MediaAttachmentRow> media,
+    String restoreId,
   ) {
     return _db.transaction(() async {
       await _db.delete(_db.itemTags).go();
@@ -510,28 +532,16 @@ class BackupServiceImpl implements BackupService {
         b.insertAll(_db.mediaAttachments, media);
         b.insertAll(_db.appSettingsEntries, [
           for (final e in data.settings.entries)
-            AppSettingRow(key: e.key, value: e.value),
+            if (e.key != SettingsKeys.restoreId)
+              AppSettingRow(key: e.key, value: e.value),
         ]);
       });
+      await _db
+          .into(_db.appSettingsEntries)
+          .insertOnConflictUpdate(
+            AppSettingRow(key: SettingsKeys.restoreId, value: restoreId),
+          );
     });
-  }
-
-  /// `media` -> `media_old`, staging -> `media`, delete `media_old` (D-94).
-  Future<void> _swapMediaFolders(Directory staging) async {
-    final root = Directory(_paths.rootPath);
-    final old = Directory(
-      p.join(p.dirname(_paths.rootPath), BackupFormat.oldFolderName),
-    );
-    if (await old.exists()) await old.delete(recursive: true);
-    final hadRoot = await root.exists();
-    if (hadRoot) await root.rename(old.path);
-    try {
-      await staging.rename(root.path);
-    } on Object {
-      if (hadRoot) await old.rename(root.path);
-      rethrow;
-    }
-    if (hadRoot) await old.delete(recursive: true);
   }
 
   // -------------------------------------------------------------------------
