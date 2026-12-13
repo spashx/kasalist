@@ -41,6 +41,70 @@
 
 ---
 
+
+## v2.0 status (2026-12-13)
+
+> Corrections of v1.1 rows found during the v2.0 audit:
+> - RQ-SCR-002 was marked "Implemented and tested" but no sort control existed (ISS-005) -- fixed in v2.0.
+> - RQ-TAG-004 relied on FK cascades, but SQLite foreign keys were never enabled (ISS-007) -- fixed in v2.0.
+> - RQ-EXP-002 "Save as" always failed on Android (ISS-004) -- fixed in v2.0.
+> - RQ-OBJ-001..003 "data layer" status is superseded: UI complete since v1.1, extended in v2.0.
+
+| Requirement ID | Description | Status | ADR | Work package |
+|---|---|---|---|---|
+| RQ-OBJ-001 (amended) | Nine optional insurance properties | Implemented and tested | ADR-017 | WP-A1/A2, WP-4 |
+| RQ-OBJ-009 (amended) | Tap opens read-only detail, Edit from detail | Implemented and tested | ADR-022 | WP-5 |
+| RQ-SCR-002 (amended) | Sort control, sortable fields, missing last | Implemented and tested | ADR-016, ADR-022 | WP-A1, WP-3 |
+| RQ-SEC-001 (amended) | Launch authentication only through optional lock | Implemented and tested | ADR-021 | WP-8 |
+| RQ-NFR-005 | Automatic v1 -> v2 migration without data loss | Implemented and tested | ADR-017 | WP-A2, WP-A4 |
+| RQ-SEC-002 | Private storage location + relocation of v1 files | Implemented and tested | ADR-017 | WP-A4 |
+| RQ-SET-003 | Settings persisted in encrypted DB | Implemented and tested | ADR-017 | WP-A2 |
+| RQ-SET-001 | Settings screen | Implemented and tested | ADR-022 | WP-1 |
+| RQ-SET-002 | Language, currency, owner information | Implemented and tested | ADR-017, ADR-018 | WP-1 |
+| RQ-LNG-001 | French / English UI, OS fallback | Implemented and tested | ADR-018 | WP-A5 |
+| RQ-LNG-002 | Locale-aware dates and amounts | Implemented, tested indirectly | ADR-018 | WP-A5 |
+| RQ-SCR-005 | Sort kept across refresh and restart | Implemented and tested | ADR-022 | WP-A6, WP-3 |
+| RQ-SCR-006 | Count and total value of displayed items | Implemented and tested | ADR-016 | WP-3 |
+| RQ-SCR-007 | Filters by category, room, tag | Implemented and tested | ADR-022 | WP-3 |
+| RQ-SCR-008 | List / grid layout, persisted | Implemented and tested | ADR-022 | WP-3 |
+| RQ-SCR-009 | Empty state | Implemented and tested | ADR-022 | WP-3 |
+| RQ-SEL-004 | Selection on displayed items, additive | Implemented and tested | ADR-022 | WP-3 |
+| RQ-SEL-005 | Right-click enters selection (Windows) | Implemented and tested | ADR-022 | WP-3 |
+| RQ-OBJ-012 | Errors after touch / submit, Save always enabled | Implemented and tested | ADR-022 | WP-4 |
+| RQ-OBJ-013 | Discard confirmation | Implemented and tested | ADR-022 | WP-4 |
+| RQ-OBJ-014 | Custom property key validation and rename | Implemented and tested | ADR-022 | WP-4 |
+| RQ-OBJ-015 | Pending custom property committed on save | Implemented and tested | ADR-022 | WP-4 |
+| RQ-OBJ-016 | Delete from detail view | Implemented and tested | ADR-022 | WP-5 |
+| RQ-OBJ-017 | Duplicate item | Implemented and tested | ADR-016 | WP-5 |
+| RQ-OBJ-018 | Category / room suggestions | Implemented and tested | ADR-022 | WP-4 |
+| RQ-OBJ-019 | Money input validation | Implemented and tested | ADR-016 | WP-A1, WP-4 |
+| RQ-OBJ-020 | Warranty indicator | Implemented and tested | ADR-022 | WP-5, WP-3 |
+| RQ-DET-001 | Read-only detail view | Implemented and tested | ADR-022 | WP-5 |
+| RQ-DET-002 | Full-screen photo viewer | Implemented and tested (form entry point added in review fixes) | ADR-022 | WP-5, review fixes |
+| RQ-DET-003 | Open document with OS application | Implemented and tested (opener faked in tests) | ADR-016 | WP-5 |
+| RQ-MED-005 | Media files deleted with the item | Implemented and tested | ADR-019 | WP-A3 |
+| RQ-MED-006 | Unused files deleted on save / discard | Implemented and tested | ADR-019 | WP-A6, WP-4 |
+| RQ-MED-007 | Photo normalisation 2560 px / JPEG 85 | Implemented and tested | ADR-019 | WP-A3 |
+| RQ-MED-008 | Multi-selection of photos / documents | Implemented and tested | ADR-022 | WP-4 |
+| RQ-MED-009 | Set any photo as main | Implemented and tested | ADR-022 | WP-4 |
+| RQ-MED-010 | Document types | Implemented and tested | ADR-017 | WP-4 |
+| RQ-TAG-005 | Unique tag names | Implemented and tested | ADR-022 | WP-2 |
+| RQ-TAG-006 | Tag usage counts | Implemented and tested | ADR-022 | WP-2 |
+| RQ-EXP-004 | Format choice before export | Implemented and tested | ADR-022 | WP-6 |
+| RQ-EXP-005 | ZIP '/' separators, unique entries | Implemented and tested | ADR-022 | WP-A6, WP-6 |
+| RQ-EXP-006 | Share / Save as / Open after export | Implemented and tested (OS dialogs faked) | ADR-022 | WP-6 |
+| RQ-EXP-007 | Cover, owner, summary table, totals | Implemented and tested | ADR-023 | WP-6 |
+| RQ-EXP-008 | Localized PDF, embedded font, 1600 px photos | Implemented and tested | ADR-023 | WP-6 |
+| RQ-SEC-003 | AES-256-GCM media encryption | Implemented and tested | ADR-019 | WP-A3 |
+| RQ-SEC-004 | Decrypted copies only in purged temp dir | Implemented and tested | ADR-019 | WP-A3 |
+| RQ-SEC-005 | Optional app lock | Implemented and tested (real biometric prompt not exercised) | ADR-021 | WP-8 |
+| RQ-BCK-001 | Encrypted backup | Implemented and tested | ADR-020 | WP-7 |
+| RQ-BCK-002 | Restore with confirmation | Implemented and tested | ADR-020 | WP-7, review fixes |
+| RQ-BCK-003 | Wrong password / corrupted file leave data intact | Implemented and tested | ADR-020 | WP-7 |
+| RQ-BCK-004 | Backup reminder | Implemented and tested | ADR-020 | WP-7, WP-3 |
+| RQ-NFR-003 | Master-detail >= 840 px | Implemented and tested | ADR-022 | WP-3 |
+| RQ-NFR-004 | Windows keyboard shortcuts | Implemented and tested | ADR-022 | WP-3 |
+
 # APPENDIX C -- Issues
 
 | Issue ID | Related Req | Summary | Root Cause | Fix | Date |
@@ -48,4 +112,8 @@
 | ISS-001 | RQ-MED-001 | Main photo disappears after save and re-edit | `ItemRepositoryImpl.saveItem()` persisted item row, custom properties, and tag associations but never called `mediaDao` to persist media attachments. The load path read media correctly, but nothing was ever written. | Added `replaceAttachmentsForItem()` to `MediaDao` (delete-all + re-insert). Called it inside `saveItem()` transaction alongside properties and tags. Added 3 regression tests. | 2026-03-30 |
 | ISS-002 | RQ-MED-001 | Home screen thumbnail shows placeholder icon instead of actual main photo | `_ItemThumbnail` widget located the main photo `MediaAttachment` but rendered a static `Icons.photo` icon instead of loading the image from `filePath`. The TODO was left from the initial scaffold and never resolved. | Replaced the static icon with `Image.file(mainPhoto.filePath)` using `ClipRRect` for rounded corners, `BoxFit.cover` for proper scaling, and an `errorBuilder` fallback for missing files. Removed the TODO comment. | 2026-04-01 |
 | ISS-003 | RQ-DAT-002, RQ-NFR-001 | App crashes on Android at startup: `dlopen failed: library "libsqlcipher.so" not found` | `sqlcipher_flutter_libs: ^0.7.0` in `pubspec.yaml` resolved to `0.7.0+eol`, a tombstone package with an empty Dart file and **no native libraries**. `libsqlcipher.so` was never bundled in the APK. Secondary issue: `open.overrideFor()` must be called inside the background Dart isolate spawned by `NativeDatabase.createInBackground` (each isolate has independent global state) via `isolateSetup`. | Downgraded `sqlcipher_flutter_libs` to `^0.6.0` (resolves to `0.6.8`) which bundles `libsqlcipher.so` for `arm64-v8a`, `armeabi-v7a`, and `x86_64`. Added top-level `openSqlcipherLibrary()` (bare dlopen + full-path fallback via `/proc/self/cmdline`) passed via `_overrideSqliteLibraryForAndroid()` as `isolateSetup` to `NativeDatabase.createInBackground`. APK grew from ~25 MB to 69.6 MB confirming the `.so` is now bundled. Added warning comment in `pubspec.yaml` to prevent re-upgrade to v0.7. Two passing unit tests in `test/data/database/database_factory_test.dart`. See ADR-015. | 2026-04-01 |
-
+| ISS-004 | RQ-EXP-002 | ZIP "Save as" always failed on Android | `file_picker.saveFile` requires `bytes` on Android/iOS; v1 passed none | `SaveLocationService.saveCopy` passes bytes on mobile, copies on Windows (WP-6) | 2026-12-13 |
+| ISS-005 | RQ-SCR-002 | Sort control unreachable and reset on every DB emission | `setSort` had no caller; sort was a `const` in `build()` | Sort menu + sort persisted in settings (WP-A6, WP-3) | 2026-12-13 |
+| ISS-006 | RQ-OBJ-010 | Media files never deleted | No file deletion anywhere in v1 | Media lifecycle (ADR-019 D-88) | 2026-12-12 |
+| ISS-007 | RQ-TAG-004 | Tag cascade not effective, orphan association rows | SQLite foreign keys never enabled | `PRAGMA foreign_keys = ON` + orphan cleanup in migration v2 | 2026-12-12 |
+| REV-D1..D12 | RQ-BCK-002, RQ-SEC-005, RQ-NFR-005, RQ-BCK-004, RQ-OBJ-019, ... | Defects found by the v2.0 independent review (crash-safety of restore, lock released by settings writes, legacy migration ordering, money overflow, ...) | See review fix commit | `fix(review)` commit on main | 2026-12-13 |

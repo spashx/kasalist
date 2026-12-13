@@ -11,8 +11,52 @@ Built entirely by AI (Claude Opus 4.6) following a reproducible, human-defined e
 | **Architecture** | Domain-driven, 3-layer (Domain / Data / Presentation) |
 | **State Management** | Riverpod with code generation |
 | **Database** | Drift ORM + SQLCipher (AES-256 encryption) |
-| **Tests** | 138 unit and widget tests, all green |
-| **ADRs** | 14 Architecture Decision Records, 65 tracked decisions |
+| **Tests** | v1.0: 140 tests -- v2.0: see section 0 |
+| **ADRs** | v1.0: 15 ADRs / 65 decisions -- v2.0: 23 ADRs / 111 decisions |
+
+---
+
+## 0. Version 2.0 (December 2026)
+
+Version 2.0 was produced by AI from a functional audit of v1.0
+(`1_requirements/functional-analysis-v1.fr.md`), following the same process with an explicit
+feature and plan layer: **features** (`1_requirements/features-v2.md`) -> **requirements**
+(section 4 of `top-level-requirements-ai-reviewed.md`, 48 new EARS requirements) -> **ADRs**
+(ADR-016..023) -> **plan** (`3_plan/PLAN-v2.md`, work packages) -> **tasks** (one git branch per
+work package, implemented by parallel agents, merged and reviewed) -> implementation status
+(Appendix B v2.0 rows).
+
+### What changed for the user
+
+| Area | v2.0 |
+|---|---|
+| Insurance data | Brand, model, purchase price, replacement value, place of purchase, room, condition, warranty end date, notes; inventory-wide currency |
+| Main screen | Sort menu (persisted), filters by category / room / tag, item count and total value, list or grid, empty state, backup reminder |
+| Item | Read-only detail view, full-screen photo viewer, open documents with the OS application, duplicate, delete |
+| Form | Sections, Save always visible, errors shown after interaction, unsaved-changes guard, multi-selection of photos and documents, "set as main photo", document types, category / room suggestions |
+| Export | Choose PDF or ZIP, then Share / Save as / Open; insurance-grade PDF (owner, summary table, totals, French/English, embedded font) |
+| Security | Photos and documents encrypted at rest (AES-256-GCM), files moved out of the Documents folder, optional app lock (biometrics / device PIN) |
+| Durability | Password-encrypted backup file and all-or-nothing restore |
+| Language | Full French and English UI |
+| Windows | Two-pane layout from 840 px, keyboard shortcuts, right-click selection |
+
+### Defects of v1.0 fixed
+
+ISS-004 (ZIP "Save as" failed on Android), ISS-005 (sort unreachable), ISS-006 (media files never
+deleted), ISS-007 (SQLite foreign keys never enabled: tag cascade ineffective). See Appendix C of
+the implementation status.
+
+### Build
+
+```bash
+flutter pub get
+flutter test
+flutter build apk          # Android
+flutter build windows      # on a Windows machine with Visual Studio
+```
+
+Generated sources (`*.g.dart`, `lib/l10n/generated/`) are committed; regenerate with
+`dart run build_runner build --delete-conflicting-outputs` and `flutter gen-l10n`.
 
 ---
 

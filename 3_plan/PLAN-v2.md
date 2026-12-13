@@ -28,20 +28,20 @@ several lots touch it.
 
 | WP | Title | Tier | Lots / Features | Requirements | ADR | Depends on | Status |
 |---|---|---|---|---|---|---|---|
-| WP-A1 | Domain v2 (Money, enums, Item/MediaAttachment fields, AppSettings, validation codes) | L | A / FEAT-01, 09, 10 | RQ-OBJ-001, RQ-OBJ-019, RQ-MED-010, RQ-SET-003 | 016, 017, 018 | -- | Planned |
-| WP-A2 | Data v2 (schema v2 + migration, settings repository, mappers) | L | A / FEAT-01 | RQ-NFR-005, RQ-SET-003 | 017 | A1 | Planned |
-| WP-A3 | Media pipeline (paths, photo processor, cipher, encrypted store, image provider, delete use case) | L | A / FEAT-05, 11 | RQ-MED-005..007, RQ-SEC-003, RQ-SEC-004 | 019 | A1 | Planned |
-| WP-A4 | Startup sequence (legacy relocation, garbage collection, temp purge) | L | A / FEAT-01, 11 | RQ-SEC-002, RQ-SEC-003, RQ-NFR-005 | 017, 019 | A2, A3 | Planned |
-| WP-A5 | i18n infrastructure + extraction of all v1 strings (EN/FR) | L | A / FEAT-02 | RQ-LNG-001, RQ-LNG-002 | 018 | A1 | Planned |
-| WP-A6 | Rewire v1 screens on the new pipeline (form session, thumbnails, PDF/ZIP readers) | M | A / FEAT-05 | RQ-MED-005, RQ-MED-006 | 019 | A3, A5 | Planned |
-| WP-1 | Settings screen (language, currency, owner) | M | B / FEAT-03 | RQ-SET-001, RQ-SET-002 | 017, 018 | A | Planned |
-| WP-2 | Tags integrity and usage counts | M | B / FEAT-07 | RQ-TAG-005, RQ-TAG-006 | 022 | A | Planned |
-| WP-5 | Detail view, photo viewer, document opener, duplicate/delete, router v2 | L | E / FEAT-14 | RQ-OBJ-009, RQ-DET-001..003, RQ-OBJ-016, RQ-OBJ-017, RQ-OBJ-020 | 016, 022 | A | Planned |
-| WP-6 | Export flow v2 + PDF report v2 + ZIP fixes | L | E, F / FEAT-18, 19 | RQ-EXP-004..008 | 022, 023 | A | Planned |
-| WP-7 | Encrypted backup / restore + reminder state | L | D / FEAT-12 | RQ-BCK-001..004 | 020 | A, WP-1 | Planned |
-| WP-8 | Optional app lock | L | D / FEAT-13 | RQ-SEC-005, RQ-SEC-001 | 021 | A, WP-1 | Planned |
-| WP-3 | Main screen v2 (sort, filters, summary, grid, empty state, selection, master-detail, shortcuts, banner) | L | B, C, E / FEAT-04, 08, 16, 17 | RQ-SCR-002, RQ-SCR-005..009, RQ-SEL-004, RQ-SEL-005, RQ-NFR-003, RQ-NFR-004, RQ-BCK-004, RQ-OBJ-020 | 022 | WP-5, WP-7 | Planned |
-| WP-4 | Item form v2 (sections, new fields, validation UX, dirty guard, multi-pick, set main, doc types) | L | B, C, E / FEAT-06, 09, 10, 15 | RQ-OBJ-012..015, RQ-OBJ-018, RQ-OBJ-019, RQ-MED-008..010 | 022 | A | Planned |
+| WP-A1 | Domain v2 (Money, enums, Item/MediaAttachment fields, AppSettings, validation codes) | L | A / FEAT-01, 09, 10 | RQ-OBJ-001, RQ-OBJ-019, RQ-MED-010, RQ-SET-003 | 016, 017, 018 | -- | Done |
+| WP-A2 | Data v2 (schema v2 + migration, settings repository, mappers) | L | A / FEAT-01 | RQ-NFR-005, RQ-SET-003 | 017 | A1 | Done |
+| WP-A3 | Media pipeline (paths, photo processor, cipher, encrypted store, image provider, delete use case) | L | A / FEAT-05, 11 | RQ-MED-005..007, RQ-SEC-003, RQ-SEC-004 | 019 | A1 | Done |
+| WP-A4 | Startup sequence (legacy relocation, garbage collection, temp purge) | L | A / FEAT-01, 11 | RQ-SEC-002, RQ-SEC-003, RQ-NFR-005 | 017, 019 | A2, A3 | Done |
+| WP-A5 | i18n infrastructure + extraction of all v1 strings (EN/FR) | L | A / FEAT-02 | RQ-LNG-001, RQ-LNG-002 | 018 | A1 | Done |
+| WP-A6 | Rewire v1 screens on the new pipeline (form session, thumbnails, PDF/ZIP readers) | M | A / FEAT-05 | RQ-MED-005, RQ-MED-006 | 019 | A3, A5 | Done |
+| WP-1 | Settings screen (language, currency, owner) | M | B / FEAT-03 | RQ-SET-001, RQ-SET-002 | 017, 018 | A | Done |
+| WP-2 | Tags integrity and usage counts | M | B / FEAT-07 | RQ-TAG-005, RQ-TAG-006 | 022 | A | Done |
+| WP-5 | Detail view, photo viewer, document opener, duplicate/delete, router v2 | L | E / FEAT-14 | RQ-OBJ-009, RQ-DET-001..003, RQ-OBJ-016, RQ-OBJ-017, RQ-OBJ-020 | 016, 022 | A | Done |
+| WP-6 | Export flow v2 + PDF report v2 + ZIP fixes | L | E, F / FEAT-18, 19 | RQ-EXP-004..008 | 022, 023 | A | Done |
+| WP-7 | Encrypted backup / restore + reminder state | L | D / FEAT-12 | RQ-BCK-001..004 | 020 | A, WP-1 | Done |
+| WP-8 | Optional app lock | L | D / FEAT-13 | RQ-SEC-005, RQ-SEC-001 | 021 | A, WP-1 | Done |
+| WP-3 | Main screen v2 (sort, filters, summary, grid, empty state, selection, master-detail, shortcuts, banner) | L | B, C, E / FEAT-04, 08, 16, 17 | RQ-SCR-002, RQ-SCR-005..009, RQ-SEL-004, RQ-SEL-005, RQ-NFR-003, RQ-NFR-004, RQ-BCK-004, RQ-OBJ-020 | 022 | WP-5, WP-7 | Done |
+| WP-4 | Item form v2 (sections, new fields, validation UX, dirty guard, multi-pick, set main, doc types) | L | B, C, E / FEAT-06, 09, 10, 15 | RQ-OBJ-012..015, RQ-OBJ-018, RQ-OBJ-019, RQ-MED-008..010 | 022 | A | Done |
 | WP-F | Release: README, status, version 2.0.0, APK, integration smoke tests, delivery bundle | M | F | all | 016 | all | Planned |
 
 ---
@@ -73,12 +73,12 @@ gantt
     WP-F Release            :wf, after w3, 1
 ```
 
-| Role | Model | Responsibility |
+| Role | Model tier | Responsibility |
 |---|---|---|
-| Orchestrator | Opus | Requirements, ADRs, plan, Lot A (architecture-defining code), merges, final verification |
-| Implementer agents | Sonnet | One work package each, in an isolated git worktree; code + Gherkin tests + analyze + test |
-| Reviewer agent | Opus | Diff review of each work package against its requirements and ADR before merge |
-| Utility agents | Haiku | Mechanical tasks (string extraction inventory, translation consistency checks) |
+| Orchestrator | highest-capability model | Requirements, ADRs, plan, Lot A (architecture-defining code), merges, final verification |
+| Implementer agents | balanced model | One work package each, in an isolated git worktree; code + Gherkin tests + analyze + test |
+| Reviewer agent | highest-capability model | Diff review of each work package against its requirements and ADR before merge |
+| Utility agents | fast model | Mechanical tasks (string extraction inventory, translation consistency checks) |
 
 Merge rules: ARB files are merged by key union; generated files (`*.g.dart`,
 `lib/l10n/generated/*`) are regenerated after each merge, never hand-merged.
