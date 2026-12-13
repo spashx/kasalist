@@ -1,0 +1,83 @@
+// RQ-SEC-005 / D-97 / D-98
+// Opaque full-screen lock overlay shown while the app is locked.
+// Generated with Claude Code
+
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../core/constants/app_constants.dart';
+import '../common/l10n_extension.dart';
+import 'app_lock_controller.dart';
+
+/// Lock screen -- RQ-SEC-005 / D-98. Prompts once automatically when shown.
+class LockScreen extends ConsumerStatefulWidget {
+  const LockScreen({super.key});
+
+  @override
+  ConsumerState<LockScreen> createState() => _LockScreenState();
+}
+
+class _LockScreenState extends ConsumerState<LockScreen> {
+  static const double _iconSize = 72;
+
+  bool _failed = false;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) => _unlock());
+  }
+
+  Future<void> _unlock() async {
+    if (!mounted) return;
+    final ok = await ref
+        .read(appLockControllerProvider.notifier)
+        .authenticate(context.l10n.lockReason);
+    if (mounted) setState(() => _failed = !ok);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    final busy =
+        ref.watch(appLockControllerProvider) == AppLockState.authenticating;
+    return Scaffold(
+      key: const Key('lockScreen'),
+      backgroundColor: theme.colorScheme.surface,
+      body: Center(
+        child: Padding(
+          padding: const EdgeInsets.all(AppConstants.formSectionSpacing),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: <Widget>[
+              Icon(
+                Icons.lock_outline,
+                size: _iconSize,
+                color: theme.colorScheme.primary,
+              ),
+              const SizedBox(height: AppConstants.formSectionSpacing),
+              Text(AppConstants.appName, style: theme.textTheme.headlineSmall),
+              const SizedBox(height: AppConstants.formFieldSpacing),
+              Text(l10n.lockTitle, style: theme.textTheme.titleMedium),
+              if (_failed) ...<Widget>[
+                const SizedBox(height: AppConstants.formFieldSpacing),
+                Text(
+                  l10n.lockFailed,
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: theme.colorScheme.error,
+                  ),
+                ),
+              ],
+              const SizedBox(height: AppConstants.formSectionSpacing),
+              FilledButton(
+                onPressed: busy ? null : _unlock,
+                child: Text(l10n.lockUnlock),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

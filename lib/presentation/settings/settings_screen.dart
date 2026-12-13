@@ -1,4 +1,4 @@
-// RQ-SET-001 / RQ-SET-002 / RQ-LNG-001 / RQ-BCK-004 / D-79 / D-84 / D-100
+// RQ-SET-001 / RQ-SET-002 / RQ-LNG-001 / RQ-BCK-004 / RQ-SEC-005 / D-79 / D-84 / D-99 / D-100
 // Settings screen: language, currency, owner information, security, backup.
 // Generated with Claude Code
 
@@ -10,6 +10,7 @@ import 'package:intl/intl.dart';
 import '../../core/constants/app_constants.dart';
 import '../../core/formatting/app_formatters.dart';
 import '../../core/router/app_routes.dart';
+import '../../data/providers/device_auth_providers.dart';
 import '../../data/providers/repository_providers.dart';
 import '../../domain/entities/app_settings.dart';
 import '../common/l10n_extension.dart';
@@ -83,6 +84,19 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     }
   }
 
+  /// Enabling needs a successful authentication first (D-99); disabling
+  /// does not -- RQ-SEC-005.
+  Future<void> _toggleAppLock(bool enable) async {
+    final controller = ref.read(settingsControllerProvider.notifier);
+    if (enable) {
+      final ok = await ref
+          .read(deviceAuthenticatorProvider)
+          .authenticate(context.l10n.lockReason);
+      if (!ok) return;
+    }
+    await controller.setAppLockEnabled(enable);
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -101,6 +115,9 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             settings.currencyCode,
           );
           final lastBackup = settings.lastBackupAt;
+          // RQ-SEC-005 / D-99: the switch needs device authentication.
+          final authSupported =
+              ref.watch(deviceAuthSupportedProvider).valueOrNull ?? false;
           return ListView(
             children: <Widget>[
               _SectionHeader(l10n.settingsSectionGeneral),
@@ -175,7 +192,17 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                 onSubmitted: () => _persist(_OwnerField.policy),
               ),
               _SectionHeader(l10n.settingsSectionSecurity),
-              // WP-8: app lock tile goes here
+              SwitchListTile(
+                key: const Key('settingsAppLockSwitch'),
+                title: Text(l10n.settingsAppLock),
+                subtitle: Text(
+                  authSupported
+                      ? l10n.settingsAppLockDescription
+                      : l10n.settingsAppLockUnsupported,
+                ),
+                value: settings.appLockEnabled,
+                onChanged: authSupported ? _toggleAppLock : null,
+              ),
               _SectionHeader(l10n.settingsSectionBackup),
               ListTile(
                 key: const Key('settingsBackupTile'),
