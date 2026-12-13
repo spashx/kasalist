@@ -102,6 +102,9 @@
 | RQ-BCK-002 | Restore with confirmation | Implemented and tested | ADR-020 | WP-7, review fixes |
 | RQ-BCK-003 | Wrong password / corrupted file leave data intact | Implemented and tested | ADR-020 | WP-7 |
 | RQ-BCK-004 | Backup reminder | Implemented and tested | ADR-020 | WP-7, WP-3 |
+| RQ-DET-004 | Detail app bar: Edit + overflow menu below 600 px, two-line title (v2.1) | Implemented and tested | ADR-024 | WP-9 |
+| RQ-DET-005 | Detail photo capped at 40 % of window height, max 360 px (v2.1) | Implemented and tested | ADR-024 | WP-9 |
+| RQ-SCR-010 | Grid rows sized to their content (v2.1) | Implemented and tested | ADR-024 | WP-9 |
 | RQ-NFR-003 | Master-detail >= 840 px | Implemented and tested | ADR-022 | WP-3 |
 | RQ-NFR-004 | Windows keyboard shortcuts | Implemented and tested | ADR-022 | WP-3 |
 
@@ -117,3 +120,4 @@
 | ISS-006 | RQ-OBJ-010 | Media files never deleted | No file deletion anywhere in v1 | Media lifecycle (ADR-019 D-88) | 2026-12-12 |
 | ISS-007 | RQ-TAG-004 | Tag cascade not effective, orphan association rows | SQLite foreign keys never enabled | `PRAGMA foreign_keys = ON` + orphan cleanup in migration v2 | 2026-12-12 |
 | REV-D1..D12 | RQ-BCK-002, RQ-SEC-005, RQ-NFR-005, RQ-BCK-004, RQ-OBJ-019, ... | Defects found by the v2.0 independent review (crash-safety of restore, lock released by settings writes, legacy migration ordering, money overflow, ...) | See review fix commit | `fix(review)` commit on main | 2026-12-13 |
+| UI-1..3 | RQ-DET-004, RQ-DET-005, RQ-SCR-010 | Truncated detail title on phones, oversized detail photo on large windows, dead space in grid cards | Four app bar icons left ~150 px for the title; photo sized to the full pane width; grid rows had a fixed height sized for the tallest possible card | ADR-024 / WP-9 (first grid attempt with one set-wide height rejected after visual review: one badge reserved space for every card; replaced by per-row IntrinsicHeight) | 2026-12-13 |

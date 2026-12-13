@@ -1089,5 +1089,9 @@
   "itemFormReplaceMainPhoto": "Replace main photo",
   "@itemFormReplaceMainPhoto": {
     "description": "RQ-DET-002 / RQ-MED-001"
+  },
+  "commonMore": "More actions",
+  "@commonMore": {
+    "description": "RQ-DET-004 -- tooltip of the overflow menu button"
   }
 }

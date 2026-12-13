@@ -17,6 +17,7 @@ import 'package:flutins/domain/value_objects/money.dart';
 import 'package:flutins/l10n/generated/app_localizations.dart';
 import 'package:flutins/presentation/backup/backup_reminder_provider.dart';
 import 'package:flutins/presentation/home/home_screen.dart';
+import 'package:flutins/presentation/home/widgets/item_grid_card.dart';
 import 'package:flutins/presentation/home/tag_list_provider.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
@@ -172,11 +173,11 @@ void main() {
     testWidgets('Given the list, When the grid toggle is tapped, Then the '
         'grid is shown and the choice is persisted', (tester) async {
       await pump(tester, [_laptop, _sofa]);
-      expect(find.byType(GridView), findsNothing);
+      expect(find.byType(ItemGridCard), findsNothing);
       await tester.tap(find.byTooltip('Grid view'));
       await tester.pumpAndSettle();
       expect(settings.current.listLayout, ListLayout.grid);
-      expect(find.byType(GridView), findsOneWidget);
+      expect(find.byType(ItemGridCard), findsWidgets);
       expect(find.text('Laptop'), findsOneWidget);
     });
   });

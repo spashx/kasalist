@@ -1,8 +1,8 @@
 # Functional and Non-Functional Requirements
 ## Asset Inventory Application for Insurance Justification
 
-> **Version:** 2.0
-> **Date:** 2026-12-12 (v1.1: 2026-03-23)
+> **Version:** 2.1
+> **Date:** 2026-12-13 (v2.0: 2026-12-12, v1.1: 2026-03-23)
 > **Status:** v1.1 AI-reviewed and stakeholder validated -- v2.0 (section 4 and amendments marked *[v2.0]*) AI-authored under stakeholder-delegated autonomy -- Implementation in progress
 
 ---
@@ -241,6 +241,9 @@ The system shall allow the user to filter the displayed items by category, by ro
 ### RQ-SCR-008
 The system shall allow the user to switch the item list between a list layout and a grid layout, and shall keep the chosen layout across application restarts.
 
+### RQ-SCR-010
+*[v2.1]* The system shall size each card of the grid layout to its content (thumbnail, name, value and, when present, warranty badge), without reserving empty space below the last line.
+
 ### RQ-SCR-009
 While the inventory contains no item, the system shall display an empty state explaining the purpose of the application and offering a button to create the first item.
 
@@ -283,6 +286,12 @@ When the user taps a photo in the detail view or in the item form, the system sh
 
 ### RQ-DET-003
 When the user taps a document in the detail view, the system shall open it with the operating system default application for its file type.
+
+### RQ-DET-004
+*[v2.1]* While the width of the detail view app bar is below 600 logical pixels, the system shall show in it only the Edit action and group Duplicate, Export and Delete in an overflow menu, so that the item name remains readable on at most two lines.
+
+### RQ-DET-005
+*[v2.1]* The system shall limit the height of the main photo of the detail view to 40 % of the window height, with a maximum of 360 logical pixels, keeping the photo aspect ratio and centring it, so that the first property cards remain visible without scrolling on a 800 px high window.
 
 ### RQ-OBJ-016
 When the user selects Delete in the detail view and confirms, the system shall delete the item.
@@ -392,3 +401,4 @@ On Windows, the system shall support the keyboard shortcuts: Ctrl+N (new item), 
 | 16 | v2.0 Amended | RQ-SEC-001: launch authentication allowed only through the optional app lock (RQ-SEC-005). |
 | 17 | v2.0 Added | Section 4: 48 new requirements (foundation, settings, language, main screen, form, detail, media, tags, export, security, backup, desktop). See `features-v2.md`. |
 | 18 | v2.0 Note | Draft item "les propriétés énumérées sont des entrées prédéfinies de la collection des propriétés" is kept implemented as typed fields (ADR-004); custom properties remain a separate per-item collection. |
+| 19 | v2.1 Added | RQ-DET-004, RQ-DET-005, RQ-SCR-010: three defects found by the visual review of the v2.0 captures (truncated detail title, oversized detail photo on wide windows, empty space in grid cards). |

@@ -42,6 +42,7 @@ several lots touch it.
 | WP-8 | Optional app lock | L | D / FEAT-13 | RQ-SEC-005, RQ-SEC-001 | 021 | A, WP-1 | Done |
 | WP-3 | Main screen v2 (sort, filters, summary, grid, empty state, selection, master-detail, shortcuts, banner) | L | B, C, E / FEAT-04, 08, 16, 17 | RQ-SCR-002, RQ-SCR-005..009, RQ-SEL-004, RQ-SEL-005, RQ-NFR-003, RQ-NFR-004, RQ-BCK-004, RQ-OBJ-020 | 022 | WP-5, WP-7 | Done |
 | WP-4 | Item form v2 (sections, new fields, validation UX, dirty guard, multi-pick, set main, doc types) | L | B, C, E / FEAT-06, 09, 10, 15 | RQ-OBJ-012..015, RQ-OBJ-018, RQ-OBJ-019, RQ-MED-008..010 | 022 | A | Done |
+| WP-9 | UI review fixes: detail app bar overflow, wide-window photo cap, content-sized grid cards | M | F / FEAT-20 | RQ-DET-004, RQ-DET-005, RQ-SCR-010 | 024 | WP-3, WP-5 | Done |
 | WP-F | Release: README, status, version 2.0.0, APK, integration smoke tests, delivery bundle | M | F | all | 016 | all | Planned |
 
 ---

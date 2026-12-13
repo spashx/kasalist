@@ -50,6 +50,7 @@ The v1.0 audit identified three families of problems:
 | FEAT-16 | Main screen v2 (summary, filters, grid, empty state) | E | RQ-SCR-006, RQ-SCR-007, RQ-SCR-008, RQ-SCR-009 |
 | FEAT-17 | Desktop adaptation (master-detail, shortcuts, right-click) | E | RQ-NFR-003, RQ-NFR-004, RQ-SEL-005 |
 | FEAT-18 | Export flow v2 (format choice, save / share / open, Android fix) | E | RQ-EXP-004, RQ-EXP-005, RQ-EXP-006 |
+| FEAT-20 | UI review fixes (detail app bar, wide photo, grid card height) | F | RQ-DET-004, RQ-DET-005, RQ-SCR-010 |
 | FEAT-19 | Insurance-grade PDF report | F | RQ-EXP-007, RQ-EXP-008 |
 
 ---

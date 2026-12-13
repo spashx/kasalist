@@ -236,5 +236,6 @@
   "exportNoItemsFound": "Aucun objet à exporter.",
   "exportNoFile": "Aucun fichier n'a encore été généré.",
   "itemFormImportFailed": "Impossible d'ajouter le fichier : {details}",
-  "itemFormReplaceMainPhoto": "Remplacer la photo principale"
+  "itemFormReplaceMainPhoto": "Remplacer la photo principale",
+  "commonMore": "Plus d'actions"
 }

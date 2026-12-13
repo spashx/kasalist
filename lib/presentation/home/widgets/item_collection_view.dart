@@ -1,7 +1,9 @@
-// RQ-SCR-001 / RQ-SCR-008 / RQ-SEL-001 / RQ-SEL-005 / D-101 / D-103
+// RQ-SCR-001 / RQ-SCR-008 / RQ-SCR-010 / RQ-SEL-001 / RQ-SEL-005 / D-101 / D-103 / D-114
 // Scrollable list or grid of the displayed items, with the tap and
 // selection gestures.
 // Generated with Claude Code
+
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -39,8 +41,27 @@ class ItemCollectionView extends ConsumerWidget {
   static const double gridMaxExtent = 220;
   static const double _gridSpacing = 8;
   static const double _gridPadding = 8;
-  static const double _cardTextHeight = 96;
   static const double _fabClearance = 88;
+
+  Widget _card(
+    Item item,
+    AppFormatters formatters,
+    SelectionState selection,
+    SelectionNotifier notifier,
+    void Function(Item) tap,
+    void Function(Item) enterSelection,
+  ) {
+    return ItemGridCard(
+      item: item,
+      formatters: formatters,
+      isSelectionActive: selection.isActive,
+      isSelected: selection.selectedIds.contains(item.id),
+      isCurrent: item.id == currentId,
+      onTap: () => tap(item),
+      onLongPress: () => enterSelection(item),
+      onSecondaryTap: () => enterSelection(item),
+    );
+  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -59,32 +80,54 @@ class ItemCollectionView extends ConsumerWidget {
     }
 
     if (layout == ListLayout.grid) {
-      return GridView.builder(
-        padding: const EdgeInsets.fromLTRB(
-          _gridPadding,
-          _gridPadding,
-          _gridPadding,
-          _fabClearance,
-        ),
-        gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
-          maxCrossAxisExtent: gridMaxExtent,
-          mainAxisSpacing: _gridSpacing,
-          crossAxisSpacing: _gridSpacing,
-          mainAxisExtent:
-              gridMaxExtent / ItemGridCard.thumbnailAspect + _cardTextHeight,
-        ),
-        itemCount: items.length,
-        itemBuilder: (context, index) {
-          final item = items[index];
-          return ItemGridCard(
-            item: item,
-            formatters: formatters,
-            isSelectionActive: selection.isActive,
-            isSelected: selection.selectedIds.contains(item.id),
-            isCurrent: item.id == currentId,
-            onTap: () => tap(item),
-            onLongPress: () => enterSelection(item),
-            onSecondaryTap: () => enterSelection(item),
+      return LayoutBuilder(
+        builder: (context, constraints) {
+          // RQ-SCR-010 / D-114: one row per list item, as tall as its
+          // tallest card.
+          final usable = constraints.maxWidth - 2 * _gridPadding;
+          final columns = math.max(
+            1,
+            ((usable + _gridSpacing) / (gridMaxExtent + _gridSpacing)).ceil(),
+          );
+          final rowCount = (items.length / columns).ceil();
+          return ListView.builder(
+            padding: const EdgeInsets.fromLTRB(
+              _gridPadding,
+              _gridPadding,
+              _gridPadding,
+              _fabClearance,
+            ),
+            itemCount: rowCount,
+            itemBuilder: (context, row) {
+              final cells = <Widget>[];
+              for (var c = 0; c < columns; c++) {
+                final index = row * columns + c;
+                if (c > 0) cells.add(const SizedBox(width: _gridSpacing));
+                cells.add(
+                  Expanded(
+                    child: index < items.length
+                        ? _card(
+                            items[index],
+                            formatters,
+                            selection,
+                            notifier,
+                            tap,
+                            enterSelection,
+                          )
+                        : const SizedBox.shrink(),
+                  ),
+                );
+              }
+              return Padding(
+                padding: const EdgeInsets.only(bottom: _gridSpacing),
+                child: IntrinsicHeight(
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: cells,
+                  ),
+                ),
+              );
+            },
           );
         },
       );
