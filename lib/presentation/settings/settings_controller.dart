@@ -1,4 +1,4 @@
-// RQ-SET-001 / RQ-SET-002 / RQ-LNG-001 / D-79 / D-84
+// RQ-SET-001 / RQ-SET-002 / RQ-LNG-001 / RQ-SEC-005 / D-79 / D-84 / D-99
 // Intent methods that update and persist a single user setting.
 // Generated with Claude Code
 
@@ -55,4 +55,8 @@ class SettingsController extends _$SettingsController {
   /// Sets the policy number -- RQ-SET-002.
   Future<void> setPolicyNumber(String? text) =>
       _update((s) => s.copyWith(policyNumber: _clean(text)));
+
+  /// Persists the app lock switch -- RQ-SEC-005 / D-99.
+  Future<void> setAppLockEnabled(bool enabled) =>
+      _update((s) => s.copyWith(appLockEnabled: enabled));
 }

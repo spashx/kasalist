@@ -7,7 +7,7 @@ part of 'settings_controller.dart';
 // **************************************************************************
 
 String _$settingsControllerHash() =>
-    r'812a91635a1a966e94ca9cf3de9120441bb625b7';
+    r'645b539582fec5ab09ea46dc57d6de5459eb4874';
 
 /// Writes settings changes -- RQ-SET-001 / RQ-SET-002.
 ///

@@ -1,4 +1,4 @@
-// RQ-BCK-002 / RQ-NFR-001 / RQ-NFR-002 / RQ-LNG-001 / RQ-SEC-002 / RQ-SEC-003 / RQ-SEC-004 / D-07 / D-08 / D-09 / D-11 / D-15 / D-58 / D-59 / D-60 / D-61
+// RQ-BCK-002 / RQ-NFR-001 / RQ-NFR-002 / RQ-LNG-001 / RQ-SEC-002 / RQ-SEC-003 / RQ-SEC-004 / D-07 / D-08 / D-09 / D-11 / D-15 / D-58 / D-59 / D-60 / D-61 / D-98
 // Application entry point.
 //
 // Initialisation order (D-15):
@@ -11,7 +11,7 @@
 //   5. runApp -- first frame rendered only after DB is available.
 // v2.0 (ADR-017 / ADR-018 / ADR-019): media store creation, startup storage
 // maintenance (legacy relocation, temp purge, garbage collection) and
-// localization (RQ-LNG-001). Generated with Claude Code (v2.0 changes).
+// localization (RQ-LNG-001); app lock overlay (RQ-SEC-005 / D-98). Generated with Claude Code (v2.0 changes).
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -27,6 +27,7 @@ import 'data/migration/startup_maintenance.dart';
 import 'data/providers/database_providers.dart';
 import 'data/providers/media_providers.dart';
 import 'l10n/generated/app_localizations.dart';
+import 'presentation/app_lock/app_lock_overlay.dart';
 import 'presentation/common/locale_provider.dart';
 
 Future<void> main() async {
@@ -84,6 +85,8 @@ class FlutinsApp extends ConsumerWidget {
       darkTheme: _buildDarkTheme(),
       // D-08: go_router provides the routing delegate and information parser.
       routerConfig: appRouter,
+      // RQ-SEC-005 / D-98: lock overlay above the navigator.
+      builder: (context, child) => AppLockOverlay(child: child),
     );
   }
 }
