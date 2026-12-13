@@ -848,4 +848,95 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get commonMore => 'More actions';
+
+  @override
+  String dossierGreeting(String name) {
+    return 'Hello $name';
+  }
+
+  @override
+  String get dossierGreetingAnonymous => 'Your inventory';
+
+  @override
+  String get dossierTitleComplete => 'Your dossier is complete';
+
+  @override
+  String get dossierTitleInProgress => 'Your dossier is taking shape';
+
+  @override
+  String dossierJustified(int justified, int total) {
+    return '$justified of $total items justified';
+  }
+
+  @override
+  String dossierRingSemantics(int percent) {
+    return '$percent percent of the items are justified';
+  }
+
+  @override
+  String dossierRingPercent(int percent) {
+    return '$percent %';
+  }
+
+  @override
+  String dossierNextDocument(String name) {
+    return 'Add a proof for “$name”';
+  }
+
+  @override
+  String dossierNextValue(String name) {
+    return 'Enter the value of “$name”';
+  }
+
+  @override
+  String dossierNextBoth(String name) {
+    return 'Add a proof and the value of “$name”';
+  }
+
+  @override
+  String get dossierNextHint => 'Invoice or certificate, and a price';
+
+  @override
+  String get dossierAllJustified => 'Every item has its proof and value.';
+
+  @override
+  String dossierWarrantyEndsIn(String name, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: '1 day',
+      zero: 'less than a day',
+    );
+    return '$name: warranty ends in $_temp0';
+  }
+
+  @override
+  String dossierWarrantyEndedAgo(String name, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days ago',
+      one: '1 day ago',
+      zero: 'today',
+    );
+    return '$name: warranty ended $_temp0';
+  }
+
+  @override
+  String get dossierByRoom => 'By room';
+
+  @override
+  String dossierRoomCard(int count, String total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items',
+      one: '1 item',
+    );
+    return '$_temp0 · $total';
+  }
+
+  @override
+  String get dossierAllItems => 'All items';
 }

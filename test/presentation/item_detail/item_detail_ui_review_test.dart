@@ -207,14 +207,26 @@ void main() {
           .height;
     }
 
-    testWidgets('Given items without warranty badge, When shown in the grid, '
-        'Then cards are shorter than with a badge row', (tester) async {
+    // v3.0 (RQ-SCR-012 / D-117): the warranty badge is overlaid on the photo,
+    // so it no longer adds a line under it (replaces the v2.1 expectation).
+    testWidgets('Given an item with a warranty badge, When shown in the '
+        'grid, Then the badge sits on the photo and adds no height', (
+      tester,
+    ) async {
       final plain = await cardHeight(tester, [_item()]);
       await tester.pumpWidget(const SizedBox.shrink());
       final withBadge = await cardHeight(tester, [
         _item(warranty: DateTime.now().subtract(const Duration(days: 30))),
       ]);
-      expect(withBadge - plain, greaterThanOrEqualTo(24));
+      expect(withBadge, plain);
+      final photo = tester.getRect(
+        find.descendant(
+          of: find.byKey(const ValueKey('item-card-i1')),
+          matching: find.byType(AspectRatio),
+        ),
+      );
+      final badge = tester.getRect(find.text('Warranty expired'));
+      expect(photo.contains(badge.center), isTrue);
     });
 
     testWidgets('Given a grid of two columns, When shown, '

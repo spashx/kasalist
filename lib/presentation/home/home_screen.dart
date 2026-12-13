@@ -1,4 +1,4 @@
-// RQ-SCR-001 / RQ-SCR-002 / RQ-SCR-006 / RQ-SCR-007 / RQ-SCR-008 / RQ-SCR-009
+// RQ-DOS-002 / RQ-SCR-011 / RQ-SCR-001 / RQ-SCR-002 / RQ-SCR-006 / RQ-SCR-007 / RQ-SCR-008 / RQ-SCR-009
 // RQ-SEL-001 / RQ-SEL-004 / RQ-NFR-003 / RQ-NFR-004 / RQ-OBJ-005 / RQ-BCK-004
 // RQ-ABT-001 / D-101 / D-102 / D-103 / D-107
 // Home screen v2: adaptive master-detail, sort, filters, summary, list/grid,
@@ -28,6 +28,8 @@ import 'widgets/empty_inventory_view.dart';
 import 'widgets/filter_chips_bar.dart';
 import 'widgets/home_overflow_menu.dart';
 import 'widgets/home_search_field.dart';
+import 'dossier/dossier_header.dart';
+import 'dossier/dossier_providers.dart';
 import 'widgets/inventory_summary_header.dart';
 import 'widgets/item_collection_view.dart';
 import 'widgets/layout_toggle_button.dart';
@@ -159,6 +161,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     final displayed = ref.watch(displayedItemsProvider);
     final currentId = wide ? ref.watch(selectedItemIdProvider) : null;
     final inventoryEmpty = all.valueOrNull?.items.isEmpty ?? false;
+    final dashboardVisible = ref.watch(dashboardVisibleProvider);
 
     final Widget content = all.when(
       loading: () => const Center(child: CircularProgressIndicator()),
@@ -171,13 +174,16 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         if (items.isEmpty) {
           return NoResultsView(onClear: _clearFiltersAndSearch);
         }
+        void open(String id) => wide
+            ? ref.read(selectedItemIdProvider.notifier).select(id)
+            : context.push(AppRoutes.itemDetailOf(id));
         return ItemCollectionView(
           items: items,
           layout: layout,
           currentId: currentId,
-          onOpen: (id) => wide
-              ? ref.read(selectedItemIdProvider.notifier).select(id)
-              : context.push(AppRoutes.itemDetailOf(id)),
+          onOpen: open,
+          // RQ-DOS-002 / D-116: dossier dashboard above the collection.
+          header: dashboardVisible ? DossierHeader(onOpenItem: open) : null,
         );
       },
     );
@@ -190,7 +196,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         if (!inventoryEmpty) ...[
           HomeSearchField(focusNode: _searchFocus),
           const FilterChipsBar(),
-          const InventorySummaryHeader(),
+          // The dossier dashboard shows the totals while it is visible.
+          if (!dashboardVisible) const InventorySummaryHeader(),
         ],
         Expanded(child: content),
       ],

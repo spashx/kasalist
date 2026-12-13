@@ -540,7 +540,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String tagDeleteUnused(String name) {
-    return 'Supprimer le tag « $name » ? Cette action est irréversible.';
+    return 'Supprimer le tag « $name » ? Cette action est irréversible.';
   }
 
   @override
@@ -549,9 +549,9 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other:
-          'Supprimer « $name » le retirera de $count objets. Cette action est irréversible.',
+          'Supprimer « $name » le retirera de $count objets. Cette action est irréversible.',
       one:
-          'Supprimer « $name » le retirera de 1 objet. Cette action est irréversible.',
+          'Supprimer « $name » le retirera de 1 objet. Cette action est irréversible.',
     );
     return '$_temp0';
   }
@@ -855,4 +855,96 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get commonMore => 'Plus d\'actions';
+
+  @override
+  String dossierGreeting(String name) {
+    return 'Bonjour $name';
+  }
+
+  @override
+  String get dossierGreetingAnonymous => 'Votre inventaire';
+
+  @override
+  String get dossierTitleComplete => 'Votre dossier est complet';
+
+  @override
+  String get dossierTitleInProgress => 'Votre dossier se construit';
+
+  @override
+  String dossierJustified(int justified, int total) {
+    return '$justified sur $total biens justifiés';
+  }
+
+  @override
+  String dossierRingSemantics(int percent) {
+    return '$percent % des biens sont justifiés';
+  }
+
+  @override
+  String dossierRingPercent(int percent) {
+    return '$percent %';
+  }
+
+  @override
+  String dossierNextDocument(String name) {
+    return 'Ajoutez un justificatif pour « $name »';
+  }
+
+  @override
+  String dossierNextValue(String name) {
+    return 'Indiquez la valeur de « $name »';
+  }
+
+  @override
+  String dossierNextBoth(String name) {
+    return 'Ajoutez un justificatif et la valeur de « $name »';
+  }
+
+  @override
+  String get dossierNextHint => 'Facture ou certificat, et un prix';
+
+  @override
+  String get dossierAllJustified =>
+      'Chaque bien a son justificatif et sa valeur.';
+
+  @override
+  String dossierWarrantyEndsIn(String name, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days jours',
+      one: '1 jour',
+      zero: 'moins d\'un jour',
+    );
+    return '$name : garantie terminée dans $_temp0';
+  }
+
+  @override
+  String dossierWarrantyEndedAgo(String name, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'depuis $days jours',
+      one: 'depuis 1 jour',
+      zero: 'aujourd\'hui',
+    );
+    return '$name : garantie terminée $_temp0';
+  }
+
+  @override
+  String get dossierByRoom => 'Par pièce';
+
+  @override
+  String dossierRoomCard(int count, String total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count biens',
+      one: '1 bien',
+    );
+    return '$_temp0 · $total';
+  }
+
+  @override
+  String get dossierAllItems => 'Tous les biens';
 }

@@ -1525,6 +1525,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'More actions'**
   String get commonMore;
+
+  /// RQ-DOS-002 -- greeting with the owner's first name
+  ///
+  /// In en, this message translates to:
+  /// **'Hello {name}'**
+  String dossierGreeting(String name);
+
+  /// RQ-DOS-002 -- greeting when no owner name is set
+  ///
+  /// In en, this message translates to:
+  /// **'Your inventory'**
+  String get dossierGreetingAnonymous;
+
+  /// RQ-DOS-002 -- every item justified
+  ///
+  /// In en, this message translates to:
+  /// **'Your dossier is complete'**
+  String get dossierTitleComplete;
+
+  /// RQ-DOS-002 -- some items not justified
+  ///
+  /// In en, this message translates to:
+  /// **'Your dossier is taking shape'**
+  String get dossierTitleInProgress;
+
+  /// RQ-DOS-002 -- justified items count
+  ///
+  /// In en, this message translates to:
+  /// **'{justified} of {total} items justified'**
+  String dossierJustified(int justified, int total);
+
+  /// RQ-DOS-002 -- screen reader label of the ring
+  ///
+  /// In en, this message translates to:
+  /// **'{percent} percent of the items are justified'**
+  String dossierRingSemantics(int percent);
+
+  /// RQ-DOS-002 -- percentage inside the ring
+  ///
+  /// In en, this message translates to:
+  /// **'{percent} %'**
+  String dossierRingPercent(int percent);
+
+  /// RQ-DOS-003 -- missing invoice or certificate
+  ///
+  /// In en, this message translates to:
+  /// **'Add a proof for “{name}”'**
+  String dossierNextDocument(String name);
+
+  /// RQ-DOS-003 -- missing value
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the value of “{name}”'**
+  String dossierNextValue(String name);
+
+  /// RQ-DOS-003 -- both missing
+  ///
+  /// In en, this message translates to:
+  /// **'Add a proof and the value of “{name}”'**
+  String dossierNextBoth(String name);
+
+  /// RQ-DOS-001 -- what counts as justified
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice or certificate, and a price'**
+  String get dossierNextHint;
+
+  /// RQ-DOS-003 -- nothing left to do
+  ///
+  /// In en, this message translates to:
+  /// **'Every item has its proof and value.'**
+  String get dossierAllJustified;
+
+  /// RQ-DOS-004 -- upcoming end
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: warranty ends in {days, plural, =0{less than a day} =1{1 day} other{{days} days}}'**
+  String dossierWarrantyEndsIn(String name, int days);
+
+  /// RQ-DOS-004 -- recent end
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: warranty ended {days, plural, =0{today} =1{1 day ago} other{{days} days ago}}'**
+  String dossierWarrantyEndedAgo(String name, int days);
+
+  /// RQ-SCR-011 -- section title
+  ///
+  /// In en, this message translates to:
+  /// **'By room'**
+  String get dossierByRoom;
+
+  /// RQ-SCR-011 -- room card figures
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 item} other{{count} items}} · {total}'**
+  String dossierRoomCard(int count, String total);
+
+  /// RQ-DOS-002 -- title above the collection
+  ///
+  /// In en, this message translates to:
+  /// **'All items'**
+  String get dossierAllItems;
 }
 
 class _AppLocalizationsDelegate

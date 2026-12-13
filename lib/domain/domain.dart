@@ -3,6 +3,7 @@
 //
 // IMPORTANT: This file must NEVER import from lib/presentation/ or lib/data/.
 
+export 'dossier/dossier.dart';
 export 'entities/app_settings.dart';
 export 'entities/item.dart';
 export 'entities/item_condition.dart';
