@@ -46,3 +46,4 @@ app.*.map.json
 
 # Claude Code agent worktrees (local only)
 .claude/
+agnos-process/_sessionstate/session.yaml
