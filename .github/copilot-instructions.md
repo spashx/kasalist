@@ -89,7 +89,7 @@ Tag every task with a tier before starting. The tier determines which steps are 
   ```
 - Every ADR MUST include at least one Mermaid diagram.
 - **Traceability is mandatory in every ADR.** The ADR filename, title, and body MUST reference the requirement ID(s) (`RQ-<FTR>-<NNN>`) that motivated the decision. An ADR with no requirement reference is incomplete and must not be committed.
-- Store ADRs in `architecture/decisions/`.
+- Store ADRs in `agnos-process/2.architecture/`.
 - Name ADR files: `ADR-<NNN>-<short-title>.md` (e.g., `ADR-001-state-management.md`).
 - **LLM Model Identifier** - include the exact model name and version used in the geerated ADR in a comment at the top of the file.
 
