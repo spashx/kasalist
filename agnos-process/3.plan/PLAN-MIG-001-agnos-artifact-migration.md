@@ -31,7 +31,7 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-MIG-002: Build legacy identifier mapping
 - **Tier**: M
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Write `agnos-process/MIGRATION-MAP.md` mapping FEAT-NN, ADR-NNN, D-NN and WP-* to FTR, ADR, DEC and PLAN identifiers.
 - **Requirement refs**: RQ-MIG-001
 - **ADR refs**: None
@@ -41,8 +41,8 @@ This plan implements the tasks in the format specified below.
   - Then exactly one DEC-<TRI>-<NNN> is found
 - **Dependencies**: TASK-MIG-001
 - **Assignee**: AI
-- **Verification**:
-- **Assumptions**:
+- **Verification**: MIGRATION-MAP.md: 25 ADR, 119 D (118 + D-15-1, 0 duplicate), 20 FEAT, 31 PLAN rows; loop over the 91 distinct D-NN of lib/ and test/: 0 BAD (each matches exactly one row)
+- **Assumptions**: ADR trigram = dominant RQ trigram of the ADR; DEC trigram = its ADR trigram; one PLAN per implemented v1 ADR (v1 had no plan file)
 
 ### TASK-MIG-003: Consolidate legacy requirement baseline
 - **Tier**: M

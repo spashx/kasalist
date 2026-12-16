@@ -136,7 +136,7 @@ RQ-NFR-006|412-416||
 @agnos-process/3.plan/PLAN-MIG-001-agnos-artifact-migration.md
 PLAN-MIG-001|1-165||AGNOS artifact migration
 TASK-MIG-001|17-31|Done|Write migration feature file
-TASK-MIG-002|32-46|Not Started|Build legacy identifier mapping
+TASK-MIG-002|32-46|Done|Build legacy identifier mapping
 TASK-MIG-003|47-61|Not Started|Consolidate legacy requirement baseline
 TASK-MIG-004|62-76|Not Started|Write item-centric feature files
 TASK-MIG-005|77-91|Not Started|Write storage-centric feature files
