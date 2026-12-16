@@ -1,0 +1,155 @@
+# FTR-MED-001: Item media handling
+
+## Overview
+Acquisition, storage and lifecycle of the photos and documents attached to an inventory item: photo and
+document picking (camera or file system, single or multiple files), gallery edition, main photo choice,
+typed proof documents, photo normalisation on import and deletion of the stored files that are no longer
+referenced. Requirements RQ-MED-001 to RQ-MED-010. Encryption of the stored files is covered by FTR-SEC-001.
+Legacy: top-level-requirements-ai-reviewed.md v3.0 §2.4, §4.6; top-level-requirements.draft.md §2.4; features-v2.md FEAT-05, FEAT-10, FEAT-15; top-level-requirements-ai-reviewed-implementation-status.md Appendix B, Appendix C ISS-001, ISS-002, ISS-006; functional-analysis-v1.fr.md §1.5, B3, B12
+
+## Stakeholders
+- **Owner**: Project stakeholder (product owner)
+- **Consumers**: Application user (item owner), item form, item detail view, export pipeline (FTR-EXP-001), backup (FTR-BCK-001)
+
+---
+
+## Functional Requirements
+
+### RQ-MED-001: Photo source selection
+- **Category**: Functional
+- **EARS Type**: Event-driven
+- **Statement**: WHEN the user adds a photo to an item, the application SHALL offer the choice between taking a photo with the device camera and selecting an image from the device file system, the file picker opening by default on the OS-defined user image directory.
+- **Rationale**: Lets the user document an item either by capturing it on the spot or by reusing an existing image.
+- **Priority**: Must
+- **Acceptance Criteria**:
+  - Given an open item form on a device with a camera
+  - When the user adds a photo
+  - Then the application offers the options "take a photo" and "select an image from the file system"
+  - And the file-system option opens the picker on the OS-defined user image directory
+- **Dependencies**: RQ-NFR-002, RQ-NFR-006, ADR-NFR-001, ADR-MED-001, ADR-NFR-003, DEC-DOS-004
+
+### RQ-MED-002: Camera option removal without camera
+- **Category**: Functional
+- **EARS Type**: State-driven
+- **Statement**: WHILE no camera is detected on the device, the application SHALL hide the "take a photo" option.
+- **Rationale**: Windows devices may have no camera, and an option that cannot work must not be offered.
+- **Priority**: Must
+- **Acceptance Criteria**:
+  - Given a device on which no camera is detected
+  - When the user adds a photo to an item
+  - Then the "take a photo" option is not displayed
+  - And the file-system option is displayed
+- **Dependencies**: RQ-MED-001, RQ-NFR-002, RQ-NFR-006, ADR-NFR-001, ADR-MED-001, ADR-NFR-003, DEC-DOS-004
+
+### RQ-MED-003: Document selection from file system
+- **Category**: Functional
+- **EARS Type**: Event-driven
+- **Statement**: WHEN the user adds a document to an item, the application SHALL let the user select a file from the device file system, the file picker opening by default on the OS-defined user documents directory, and SHALL NOT present a camera option.
+- **Rationale**: Proof documents such as invoices are files the user already holds, not pictures to capture.
+- **Priority**: Must
+- **Acceptance Criteria**:
+  - Given an open item form on a device with a camera
+  - When the user adds a document
+  - Then the file picker opens on the OS-defined user documents directory
+  - And no camera option is presented
+- **Dependencies**: RQ-NFR-002, RQ-NFR-006, ADR-NFR-001, ADR-MED-001, ADR-NFR-003, DEC-DOS-004
+
+### RQ-MED-004: Media selection for deletion
+- **Category**: Functional
+- **EARS Type**: Event-driven
+- **Statement**: WHEN the user activates edit mode on the media gallery of an item, the application SHALL display a checkbox on each photo and document thumbnail, allowing the user to select media for deletion.
+- **Rationale**: Gives the user a way to remove attached media, which the draft requirements did not provide.
+- **Priority**: Must
+- **Acceptance Criteria**:
+  - Given an item whose gallery holds at least one photo and one document
+  - When the user activates the gallery edit mode
+  - Then a checkbox is displayed on each photo thumbnail and on each document thumbnail
+  - And the checked media can be deleted from the item
+- **Dependencies**: RQ-NFR-002, RQ-NFR-006, ADR-NFR-001, ADR-MED-001, ADR-NFR-003, DEC-DOS-004
+
+### RQ-MED-005: Media file deletion with item
+- **Category**: Functional
+- **EARS Type**: Event-driven
+- **Statement**: WHEN an item is deleted, the application SHALL delete all media files stored for that item.
+- **Rationale**: The first version left the media files of deleted items on disk, accumulating orphan files.
+- **Priority**: Must
+- **Acceptance Criteria**:
+  - Given an item with stored photos and documents
+  - When the item is deleted
+  - Then no media file stored for that item remains on disk
+- **Dependencies**: ADR-MED-002
+
+### RQ-MED-006: Unreferenced media file cleanup
+- **Category**: Functional
+- **EARS Type**: Complex
+- **Statement**: WHEN the user saves an item from which media attachments were removed or replaced, the application SHALL delete the corresponding stored files; WHEN the user discards the item form, the application SHALL delete the files imported during that editing session.
+- **Rationale**: Removed, replaced or abandoned media files must not remain on disk once no item references them.
+- **Priority**: Must
+- **Acceptance Criteria**:
+  - Given an item with a stored photo
+  - When the user removes that photo and saves the item
+  - Then the stored file of that photo is deleted
+  - Given an item form in which the user imported a new document
+  - When the user discards the form
+  - Then the stored file of that document is deleted
+- **Dependencies**: RQ-MED-004, ADR-MED-002
+
+### RQ-MED-007: Imported photo normalisation
+- **Category**: Functional
+- **EARS Type**: Event-driven
+- **Statement**: WHEN the user imports a photo, the application SHALL store it as a JPEG image whose longest edge does not exceed 2560 pixels, encoded with JPEG quality 85, with its orientation corrected.
+- **Rationale**: Unresized camera images made stored files heavy, PDF reports large and the item list slow.
+- **Priority**: Must
+- **Acceptance Criteria**:
+  - Given a 4000 x 3000 pixel photo whose orientation tag requests a rotation
+  - When the user imports it
+  - Then the stored image is a JPEG encoded with quality 85
+  - And its longest edge is 2560 pixels
+  - And its pixels are stored in the corrected orientation
+- **Dependencies**: RQ-MED-001, ADR-MED-002
+
+### RQ-MED-008: Multi-file picker selection
+- **Category**: Functional
+- **EARS Type**: Ubiquitous
+- **Statement**: The application SHALL allow the user to select several photos, or several documents, in a single file-system picker operation.
+- **Rationale**: The first version imported one file at a time, which made documenting an item slow.
+- **Priority**: Must
+- **Acceptance Criteria**:
+  - Given an open item form
+  - When the user selects three images in one file-system picker operation
+  - Then the three photos are added to the item
+  - And the same applies to several documents selected in one operation
+- **Dependencies**: RQ-MED-001, RQ-MED-003, RQ-NFR-002, RQ-NFR-006, ADR-SCR-002, ADR-NFR-003, DEC-DOS-004
+
+### RQ-MED-009: Main photo designation
+- **Category**: Functional
+- **EARS Type**: Complex
+- **Statement**: The application SHALL allow the user to set any additional photo of an item as its main photo; WHEN the user does so, the application SHALL turn the previous main photo into an additional photo.
+- **Rationale**: The first version offered no way to choose which photo represents the item.
+- **Priority**: Must
+- **Acceptance Criteria**:
+  - Given an item with a main photo A and an additional photo B
+  - When the user sets B as the main photo
+  - Then B is the main photo of the item
+  - And A is an additional photo of the item
+- **Dependencies**: RQ-NFR-002, RQ-NFR-006, ADR-SCR-002, ADR-NFR-003, DEC-DOS-004
+
+### RQ-MED-010: Document type assignment
+- **Category**: Functional
+- **EARS Type**: Ubiquitous
+- **Statement**: The application SHALL allow the user to assign to each document one type among invoice, warranty, user manual, certificate / appraisal and other, with other as the default, and SHALL display the type next to the document.
+- **Rationale**: An insurer expects typed proofs, and the purchase invoice could not be identified among generic documents.
+- **Priority**: Must
+- **Acceptance Criteria**:
+  - Given an item to which the user adds a document
+  - When the document is added
+  - Then its type is "other"
+  - When the user sets its type to "invoice"
+  - Then the type "invoice" is displayed next to the document
+- **Dependencies**: RQ-NFR-002, RQ-NFR-006, ADR-DAT-004, ADR-SCR-002, ADR-EXP-003, ADR-NFR-003, DEC-DOS-004
+
+---
+
+## Non-Functional Requirements
+
+None
