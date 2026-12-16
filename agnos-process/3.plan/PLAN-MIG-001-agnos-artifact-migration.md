@@ -91,7 +91,7 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-MIG-006: Write cross-cutting feature files
 - **Tier**: M
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Write the FTR files of trigrams SET, LNG, ABT and NFR.
 - **Requirement refs**: RQ-MIG-002
 - **ADR refs**: None
@@ -101,8 +101,8 @@ This plan implements the tasks in the format specified below.
   - Then every RQ of these trigrams follows the AGNOS template with EARS and Gherkin
 - **Dependencies**: TASK-MIG-003
 - **Assignee**: AI
-- **Verification**:
-- **Assumptions**:
+- **Verification**: 4 FTR files (SET 3 RQ, LNG 2, ABT 1, NFR 6); each RQ has EARS Type, Priority, Dependencies, Given/When/Then; loop over RQ-SET/LNG/ABT/NFR cited in lib/ and test/: 0 MISSING; index duplicates only legacy-vs-FTR (removed by TASK-MIG-010); 0 test generated (documentation only)
+- **Assumptions**: Priority Must where legacy gives none (12 RQ); Gherkin derived from statements (no legacy criteria); RQ-NFR-001/002 have no legacy threshold, stated as such; review in TASK-MIG-003 report
 
 ### TASK-MIG-007: Convert first legacy decision records
 - **Tier**: M
