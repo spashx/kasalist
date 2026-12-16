@@ -198,7 +198,7 @@ dialogTheme: DialogTheme(
 | 1 | `lib/main.dart` | Update `FlutinsApp.build()` with full `ThemeData` configuration (D-58, D-59, D-60, D-61) |
 | 2 | Preview | Run `flutter run -d windows` and visually verify all screens (home, item form, tag management, export) render correctly with the new theme |
 | 3 | Verify | `flutter analyze` -- 0 issues; existing tests still pass (no logic changes) |
-| 4 | Document | Update implementation status in `1_requirements/top-level-requirements-ai-reviewed-implementation-status.md` |
+| 4 | Document | Update implementation status in `agnos-process/1.requirements/top-level-requirements-ai-reviewed-implementation-status.md` |
 
 ---
 

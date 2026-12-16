@@ -10,8 +10,8 @@ At the start of every session, run these steps in order before any task:
 
 1. Read this file fully if it has not been loaded in context yet.
 2. Read any domain- or stack-specific instruction files present in the project.
-3. Scan `1_requirements/` for open or unimplemented requirement IDs.
-4. Scan `2_architecture/decisions/` for existing ADRs to avoid creating duplicates.
+3. Scan `agnos-process/1.requirements/` for open or unimplemented requirement IDs.
+4. Scan `agnos-process/2.architecture/decisions/` for existing ADRs to avoid creating duplicates.
 5. Determine the tier (S / M / L -- see Task Tiers section) of the incoming task.
 
 ---

@@ -2,7 +2,7 @@
 
 # Implementation Plan -- Version 2.0
 
-> Inputs: `1_requirements/features-v2.md`, requirements v2.0 (section 4), ADR-016..ADR-023.
+> Inputs: `agnos-process/1.requirements/features-v2.md`, requirements v2.0 (section 4), ADR-016..ADR-023.
 > Process per task: read -> plan -> implement -> Gherkin tests -> `flutter analyze` (0 error) ->
 > `flutter test` (all green) -> review -> commit referencing requirement IDs -> status update.
 

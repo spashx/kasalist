@@ -28,10 +28,10 @@ and the Manrope typeface bundled with the app (SIL OFL).
 ## 0.1 Version 2.0 (December 2026)
 
 Version 2.0 was produced by AI from a functional audit of v1.0
-(`1_requirements/functional-analysis-v1.fr.md`), following the same process with an explicit
-feature and plan layer: **features** (`1_requirements/features-v2.md`) -> **requirements**
+(`agnos-process/1.requirements/functional-analysis-v1.fr.md`), following the same process with an explicit
+feature and plan layer: **features** (`agnos-process/1.requirements/features-v2.md`) -> **requirements**
 (section 4 of `top-level-requirements-ai-reviewed.md`, 48 new EARS requirements) -> **ADRs**
-(ADR-016..023) -> **plan** (`3_plan/PLAN-v2.md`, work packages) -> **tasks** (one git branch per
+(ADR-016..023) -> **plan** (`agnos-process/3.plan/PLAN-v2.md`, work packages) -> **tasks** (one git branch per
 work package, implemented by parallel agents, merged and reviewed) -> implementation status
 (Appendix B v2.0 rows).
 
@@ -95,7 +95,7 @@ flowchart LR
 
 3. **ADR-001: Baseline** -- The AI produced the first Architecture Decision Record resolving five ambiguities (encryption strategy, custom property scope, export capability, camera detection, tag cascade). The human reviewed and accepted it.
 
-4. **Iterative implementation loop** -- This cycle was applied to all 35 requirements, following a logical implementation order: infrastructure first (scaffold, database, encryption), then domain entities and repositories, then UI screens (create, edit, list), then cross-cutting features (multi-selection, search, media, tags), and finally export/share and polish (theme, about dialog). The full implementation order with dates is tracked in `1_requirements/top-level-requirements-ai-reviewed-implementation-status.md`. For each feature:
+4. **Iterative implementation loop** -- This cycle was applied to all 35 requirements, following a logical implementation order: infrastructure first (scaffold, database, encryption), then domain entities and repositories, then UI screens (create, edit, list), then cross-cutting features (multi-selection, search, media, tags), and finally export/share and polish (theme, about dialog). The full implementation order with dates is tracked in `agnos-process/1.requirements/top-level-requirements-ai-reviewed-implementation-status.md`. For each feature:
    - The AI generated an ADR with numbered decisions (`D-01` through `D-65`) and Mermaid diagrams.
    - The human reviewed the ADR.
    - The AI implemented: domain interfaces, data layer, providers, presentation widgets, and tests -- all referencing requirement IDs in file headers, doc comments, and test names.

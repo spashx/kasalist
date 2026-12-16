@@ -10,9 +10,9 @@ Accepted (2026-12-12 -- stakeholder delegated full autonomy for v2.0)
 
 ## Context
 
-Version 2.0 of the requirements (`1_requirements/top-level-requirements-ai-reviewed.md`, section 4,
-and the feature layer `1_requirements/features-v2.md`) was derived from a functional audit of
-v1.0 (`1_requirements/functional-analysis-v1.fr.md`). Like ADR-001 for v1.0, several
+Version 2.0 of the requirements (`agnos-process/1.requirements/top-level-requirements-ai-reviewed.md`, section 4,
+and the feature layer `agnos-process/1.requirements/features-v2.md`) was derived from a functional audit of
+v1.0 (`agnos-process/1.requirements/functional-analysis-v1.fr.md`). Like ADR-001 for v1.0, several
 requirements leave room for interpretation that must be closed before design:
 
 1. What "value" of an item is totalled (RQ-SCR-006) and how money is represented (RQ-OBJ-019).
@@ -47,7 +47,7 @@ that later ADRs can reference them:
 | D-72 | **Model identifier header.** The project rule "include the exact model name and version in every generated file" is replaced, for v2.0 artifacts, by the neutral header `Generated with Claude Code`. The exact model used is reported in the delivery report outside the repository. | The AI tool used for v2.0 is not allowed to write model identifiers into repository artifacts. Pre-existing headers are left untouched. |
 | D-73 | **Error-recovery protocol.** The rules file contains two thresholds ("one attempt then stop" and "after 3 failures stop"). v2.0 applies: one targeted fix per failure; a second, different root-cause analysis is allowed; after the third failure on the same check the work stops and is reported. | The two rules conflict; the stricter wording is kept for guessing, the explicit "3 failures" threshold for stopping. |
 | D-74 | **Out-of-scope list** of `features-v2.md` section 4 is part of this baseline (no cloud sync, no undo, no custom-property sort, no notifications, no multi-currency). | Keeps v2.0 finite and testable. |
-| D-75 | **Version and traceability.** App version becomes `2.0.0+2`. Requirement status is tracked in `1_requirements/top-level-requirements-ai-reviewed-implementation-status.md` (Appendix B, v2.0 rows). Task planning lives in `3_plan/`. | Mirrors the v1.0 process and adds the explicit plan layer requested by the stakeholder. |
+| D-75 | **Version and traceability.** App version becomes `2.0.0+2`. Requirement status is tracked in `agnos-process/1.requirements/top-level-requirements-ai-reviewed-implementation-status.md` (Appendix B, v2.0 rows). Task planning lives in `agnos-process/3.plan/`. | Mirrors the v1.0 process and adds the explicit plan layer requested by the stakeholder. |
 
 ---
 
@@ -70,7 +70,7 @@ flowchart LR
     B --> C["Requirements v2.0<br/>section 4 + amendments"]
     C --> D["ADR-016 baseline<br/>D-66..D-75"]
     D --> E["ADR-017..023<br/>design per feature"]
-    E --> F["3_plan/<br/>lots A..F, tasks S/M/L"]
+    E --> F["agnos-process/3.plan/<br/>lots A..F, tasks S/M/L"]
     F --> G["Code + Gherkin tests"]
     G --> H["Implementation status<br/>Appendix B"]
     H -->|"next task"| F
