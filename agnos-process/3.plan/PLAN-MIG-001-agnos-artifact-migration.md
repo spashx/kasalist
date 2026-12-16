@@ -46,7 +46,7 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-MIG-003: Consolidate legacy requirement baseline
 - **Tier**: M
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Merge the five legacy requirement documents into one requirement inventory per trigram and list their contradictions.
 - **Requirement refs**: RQ-MIG-002
 - **ADR refs**: None
@@ -56,12 +56,12 @@ This plan implements the tasks in the format specified below.
   - Then every RQ ID cited in code appears once with its latest wording and every contradiction is listed
 - **Dependencies**: TASK-MIG-002
 - **Assignee**: AI
-- **Verification**:
-- **Assumptions**:
+- **Verification**: MIGRATION-REQUIREMENTS-REVIEW.md: 93 RQ rows (1 per legacy RQ of top-level-requirements-ai-reviewed.md); loop over the 93 legacy RQ headings: 0 MISSING in FTR files; contradictions and gaps listed per RQ, none resolved
+- **Assumptions**: Latest wording = top-level-requirements-ai-reviewed.md v3.0 with [v2.0]/[v3.0] amendments merged; review produced per trigram group by 3 analysts then merged
 
 ### TASK-MIG-004: Write item-centric feature files
 - **Tier**: M
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Write the FTR files of trigrams OBJ, SCR, SEL, TAG, DET and DOS.
 - **Requirement refs**: RQ-MIG-002
 - **ADR refs**: None
@@ -71,12 +71,12 @@ This plan implements the tasks in the format specified below.
   - Then every RQ of these trigrams follows the AGNOS template with EARS and Gherkin
 - **Dependencies**: TASK-MIG-003
 - **Assignee**: AI
-- **Verification**:
-- **Assumptions**:
+- **Verification**: 6 FTR files: OBJ 20 RQ, SCR 12, SEL 5, TAG 6, DET 5, DOS 4; each RQ has EARS Type, Priority, Dependencies, Given/When/Then; RQ of these trigrams cited in lib/ and test/: 0 MISSING; 0 duplicate between FTR files
+- **Assumptions**: Priority Must (no legacy priority); Gherkin derived from statements; UI RQ depend on RQ-NFR-002, RQ-NFR-006, ADR-NFR-003, DEC-DOS-004 (no dedicated design-system RQ/ADR yet)
 
 ### TASK-MIG-005: Write storage-centric feature files
 - **Tier**: M
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Write the FTR files of trigrams MED, EXP, BCK, SEC and DAT.
 - **Requirement refs**: RQ-MIG-002
 - **ADR refs**: None
@@ -86,8 +86,8 @@ This plan implements the tasks in the format specified below.
   - Then every RQ of these trigrams follows the AGNOS template with EARS and Gherkin
 - **Dependencies**: TASK-MIG-003
 - **Assignee**: AI
-- **Verification**:
-- **Assumptions**:
+- **Verification**: 5 FTR files: MED 10 RQ, EXP 8, BCK 4, SEC 5, DAT 2; each RQ has EARS Type, Priority, Dependencies, Given/When/Then; RQ of these trigrams cited in lib/ and test/: 0 MISSING
+- **Assumptions**: Priority Must (no legacy priority); Gherkin derived from statements; RQ-DAT-001 NFR Type Portability chosen; combined legacy behaviors kept as Complex EARS to preserve IDs
 
 ### TASK-MIG-006: Write cross-cutting feature files
 - **Tier**: M
