@@ -1,0 +1,165 @@
+# PLAN-MIG-001: AGNOS artifact migration
+
+## Overview
+First migration plan of FTR-MIG-001: conversion of the legacy requirement documents, ADRs and plan of
+`agnos-process/` to AGNOS artifacts. Source-code traceability (RQ-MIG-005, RQ-MIG-007) is delivered by a
+following plan, to respect the 10-task batch limit.
+
+## References
+- **Requirements**: RQ-MIG-001, RQ-MIG-002, RQ-MIG-003, RQ-MIG-004, RQ-MIG-006
+- **ADRs**: None
+
+This plan implements the tasks in the format specified below.
+---
+
+## Tasks
+
+### TASK-MIG-001: Write migration feature file
+- **Tier**: M
+- **Status**: Done
+- **Description**: Write FTR-MIG-001 with the migration requirements and this plan file.
+- **Requirement refs**: RQ-MIG-001, RQ-MIG-002, RQ-MIG-003, RQ-MIG-004, RQ-MIG-005, RQ-MIG-006, RQ-MIG-007
+- **ADR refs**: None
+- **Acceptance Criteria**:
+  - Given the approved migration scope
+  - When the files are written and the index regenerated
+  - Then FTR-MIG-001, RQ-MIG-001..007, PLAN-MIG-001 and TASK-MIG-001..010 are indexed without duplicate
+- **Dependencies**: None
+- **Assignee**: AI
+- **Verification**: `agnos-index`: 112 entries, 33 documents, exit 0 (no duplicate); FTR-MIG-001, RQ-MIG-001..007, PLAN-MIG-001, TASK-MIG-001..010 indexed
+- **Assumptions**: Requirement IDs RQ-<TRI>-<NNN> already conform and are kept; one FTR per functional trigram (user answer 1)
+
+### TASK-MIG-002: Build legacy identifier mapping
+- **Tier**: M
+- **Status**: Not Started
+- **Description**: Write `agnos-process/MIGRATION-MAP.md` mapping FEAT-NN, ADR-NNN, D-NN and WP-* to FTR, ADR, DEC and PLAN identifiers.
+- **Requirement refs**: RQ-MIG-001
+- **ADR refs**: None
+- **Acceptance Criteria**:
+  - Given the D-NN references found in `lib/` and `test/`
+  - When each one is looked up in the mapping
+  - Then exactly one DEC-<TRI>-<NNN> is found
+- **Dependencies**: TASK-MIG-001
+- **Assignee**: AI
+- **Verification**:
+- **Assumptions**:
+
+### TASK-MIG-003: Consolidate legacy requirement baseline
+- **Tier**: M
+- **Status**: Not Started
+- **Description**: Merge the five legacy requirement documents into one requirement inventory per trigram and list their contradictions.
+- **Requirement refs**: RQ-MIG-002
+- **ADR refs**: None
+- **Acceptance Criteria**:
+  - Given the five legacy requirement documents
+  - When the inventory is produced
+  - Then every RQ ID cited in code appears once with its latest wording and every contradiction is listed
+- **Dependencies**: TASK-MIG-002
+- **Assignee**: AI
+- **Verification**:
+- **Assumptions**:
+
+### TASK-MIG-004: Write item-centric feature files
+- **Tier**: M
+- **Status**: Not Started
+- **Description**: Write the FTR files of trigrams OBJ, SCR, SEL, TAG, DET and DOS.
+- **Requirement refs**: RQ-MIG-002
+- **ADR refs**: None
+- **Acceptance Criteria**:
+  - Given the consolidated inventory
+  - When the FTR files are written
+  - Then every RQ of these trigrams follows the AGNOS template with EARS and Gherkin
+- **Dependencies**: TASK-MIG-003
+- **Assignee**: AI
+- **Verification**:
+- **Assumptions**:
+
+### TASK-MIG-005: Write storage-centric feature files
+- **Tier**: M
+- **Status**: Not Started
+- **Description**: Write the FTR files of trigrams MED, EXP, BCK, SEC and DAT.
+- **Requirement refs**: RQ-MIG-002
+- **ADR refs**: None
+- **Acceptance Criteria**:
+  - Given the consolidated inventory
+  - When the FTR files are written
+  - Then every RQ of these trigrams follows the AGNOS template with EARS and Gherkin
+- **Dependencies**: TASK-MIG-003
+- **Assignee**: AI
+- **Verification**:
+- **Assumptions**:
+
+### TASK-MIG-006: Write cross-cutting feature files
+- **Tier**: M
+- **Status**: Not Started
+- **Description**: Write the FTR files of trigrams SET, LNG, ABT and NFR.
+- **Requirement refs**: RQ-MIG-002
+- **ADR refs**: None
+- **Acceptance Criteria**:
+  - Given the consolidated inventory
+  - When the FTR files are written
+  - Then every RQ of these trigrams follows the AGNOS template with EARS and Gherkin
+- **Dependencies**: TASK-MIG-003
+- **Assignee**: AI
+- **Verification**:
+- **Assumptions**:
+
+### TASK-MIG-007: Convert first legacy decision records
+- **Tier**: M
+- **Status**: Not Started
+- **Description**: Convert ADR-001..ADR-013 to AGNOS ADR files with DEC headings, as given by the mapping.
+- **Requirement refs**: RQ-MIG-003
+- **ADR refs**: None
+- **Acceptance Criteria**:
+  - Given the mapping of ADR-001..ADR-013
+  - When the ADR files are converted
+  - Then each follows the AGNOS ADR template with its DEC headings and two Mermaid diagrams
+- **Dependencies**: TASK-MIG-002
+- **Assignee**: AI
+- **Verification**:
+- **Assumptions**:
+
+### TASK-MIG-008: Convert second legacy decision records
+- **Tier**: M
+- **Status**: Not Started
+- **Description**: Convert ADR-014..ADR-025 to AGNOS ADR files with DEC headings, as given by the mapping.
+- **Requirement refs**: RQ-MIG-003
+- **ADR refs**: None
+- **Acceptance Criteria**:
+  - Given the mapping of ADR-014..ADR-025
+  - When the ADR files are converted
+  - Then each follows the AGNOS ADR template with its DEC headings and two Mermaid diagrams
+- **Dependencies**: TASK-MIG-002
+- **Assignee**: AI
+- **Verification**:
+- **Assumptions**:
+
+### TASK-MIG-009: Rebuild delivered work plans
+- **Tier**: M
+- **Status**: Not Started
+- **Description**: Rebuild PLAN and TASK files from PLAN-v2 work packages, legacy ADR phases and git history.
+- **Requirement refs**: RQ-MIG-004
+- **ADR refs**: None
+- **Acceptance Criteria**:
+  - Given PLAN-v2 and the git log
+  - When the plan files are written
+  - Then every legacy work package maps to one PLAN and each Done task cites its commit
+- **Dependencies**: TASK-MIG-002
+- **Assignee**: AI
+- **Verification**:
+- **Assumptions**:
+
+### TASK-MIG-010: Archive legacy process documents
+- **Tier**: S
+- **Status**: Not Started
+- **Description**: Move the converted legacy documents to `agnos-process/_legacy/` and regenerate the index.
+- **Requirement refs**: RQ-MIG-006
+- **ADR refs**: None
+- **Acceptance Criteria**:
+  - Given the converted legacy documents
+  - When they are moved
+  - Then they are only under `agnos-process/_legacy/` and the index has no duplicate
+- **Dependencies**: TASK-MIG-004, TASK-MIG-005, TASK-MIG-006, TASK-MIG-007, TASK-MIG-008, TASK-MIG-009
+- **Assignee**: AI
+- **Verification**: N/A (Tier S)
+- **Assumptions**:
