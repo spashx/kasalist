@@ -12,6 +12,7 @@ import 'package:flutins/data/media/encrypted_media_store.dart';
 import 'package:flutins/data/media/media_cipher.dart';
 import 'package:flutins/data/media/media_paths.dart';
 import 'package:flutins/domain/entities/media_attachment.dart';
+import 'package:flutins/domain/services/media_store.dart';
 
 import '../../helpers/image_factory.dart';
 
@@ -21,6 +22,8 @@ const String _missingKey = '$_itemId/missing.jpg';
 const String _docName = 'invoice.PDF';
 const String _docExtension = '.pdf';
 const String _jpgExtension = '.jpg';
+const String _brokenPhotoName = 'broken.png';
+const String _brokenPhotoExtension = '.png';
 const String _unsafeName = 'a<b>:c/d.pdf';
 const String _sanitizedName = 'a_b__c_d.pdf';
 const int _keyFill = 5;
@@ -170,19 +173,68 @@ void main() {
       expect(await store.read(key), _docBytes);
     });
 
+    // RQ-MED-007 / DEC-MED-007: a user photo that cannot be decoded is
+    // rejected instead of being stored as is.
     test(
-      'Given undecodable photo bytes, When imported, Then kept as is',
+      'Given undecodable photo bytes, When imported, Then rejected and nothing stored',
       () async {
-        final key = await store.importBytes(
+        await expectLater(
+          store.importBytes(
+            Uint8List.fromList(_docBytes),
+            itemId: _itemId,
+            fileName: _brokenPhotoName,
+            type: MediaType.photo,
+          ),
+          throwsA(isA<UnsupportedPhotoException>()),
+        );
+
+        expect(paths.itemFolder(_itemId).existsSync(), isFalse);
+      },
+    );
+
+    // RQ-MED-007 / DEC-MED-007
+    test(
+      'Given an undecodable photo file, When importFile, Then rejected',
+      () async {
+        final src = source(_brokenPhotoName, _docBytes);
+
+        await expectLater(
+          store.importFile(src.path, itemId: _itemId, type: MediaType.photo),
+          throwsA(isA<UnsupportedPhotoException>()),
+        );
+      },
+    );
+
+    // RQ-MED-007 / RQ-BCK-002: restored photos stay byte-identical.
+    test(
+      'Given undecodable photo bytes, When importVerbatim, Then kept as is',
+      () async {
+        final key = await store.importVerbatim(
           Uint8List.fromList(_docBytes),
           itemId: _itemId,
-          fileName: 'broken.png',
+          fileName: _brokenPhotoName,
           type: MediaType.photo,
         );
 
-        expect(p.extension(key), '.png');
+        expect(p.extension(key), _brokenPhotoExtension);
         expect(await store.read(key), _docBytes);
         expect(paths.thumbnailOf(key).existsSync(), isFalse);
+      },
+    );
+
+    // RQ-MED-007 / RQ-NFR-005: legacy photos keep their bytes.
+    test(
+      'Given an undecodable legacy photo, When importLegacyFile, Then kept as is',
+      () async {
+        final src = source(_brokenPhotoName, _docBytes);
+
+        final key = await store.importLegacyFile(
+          src.path,
+          itemId: _itemId,
+          type: MediaType.photo,
+        );
+
+        expect(await store.read(key), _docBytes);
       },
     );
 

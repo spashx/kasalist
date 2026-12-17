@@ -34,7 +34,7 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-MIG-021: Reject undecodable photo imports
 - **Tier**: L
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Make the media store reject a user photo import whose bytes cannot be decoded, instead of storing the original bytes, and amend RQ-MED-007 and the rationale of DEC-MED-007 accordingly.
 - **Requirement refs**: RQ-MED-007, RQ-MED-001
 - **ADR refs**: ADR-MED-002 (DEC-MED-007)
@@ -51,8 +51,8 @@ This plan implements the tasks in the format specified below.
   - Then its bytes are kept unchanged, as before
 - **Dependencies**: None
 - **Assignee**: AI
-- **Verification**: [to fill at closure]
-- **Assumptions**: [to fill at closure]
+- **Verification**: Tests written first, red: `UnsupportedPhotoException` not found (compile error). Then green: `encrypted_media_store_test.dart` rejects undecodable photo via importBytes and importFile, item folder absent; importVerbatim and importLegacyFile keep bytes; `import_guard_test.dart` shows "Could not add the file"; decodable-photo JPEG tests unchanged and passing. `flutter analyze`: No issues found. `flutter test`: 546 passed, 0 skipped, 0 failed (Flutter 3.41.9 in scratchpad). RQ-MED-007 criteria and DEC-MED-007 rationale amended.
+- **Assumptions**: Rejection reuses the generic `itemFormImportFailed` snackbar (no new localized text); in a multi-photo add, photos after a rejected one are not imported; the old test "undecodable photo kept as is" was replaced because the expected behavior changed (stakeholder answer).
 
 ### TASK-MIG-022: Rename photo tile radius constant
 - **Tier**: S

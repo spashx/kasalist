@@ -8,6 +8,15 @@ import 'dart:typed_data';
 
 import '../entities/media_attachment.dart';
 
+/// A user photo import whose bytes cannot be decoded as an image is rejected
+/// -- RQ-MED-007 / DEC-MED-007.
+class UnsupportedPhotoException implements Exception {
+  const UnsupportedPhotoException();
+
+  @override
+  String toString() => 'UnsupportedPhotoException';
+}
+
 /// Stores, reads and deletes media files -- ADR-019 D-85.
 ///
 /// A file is identified by its storage key (`<itemId>/<file>`, D-77).
@@ -15,6 +24,7 @@ import '../entities/media_attachment.dart';
 /// rest (RQ-SEC-003).
 abstract interface class MediaStore {
   /// Imports the file at [sourcePath] for [itemId] and returns its key.
+  /// Throws [UnsupportedPhotoException] for an undecodable photo (RQ-MED-007).
   Future<String> importFile(
     String sourcePath, {
     required String itemId,

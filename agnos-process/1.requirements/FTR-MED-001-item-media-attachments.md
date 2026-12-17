@@ -106,6 +106,10 @@ Legacy: top-level-requirements-ai-reviewed.md v3.0 §2.4, §4.6; top-level-requi
   - Then the stored image is a JPEG encoded with quality 85
   - And its longest edge is 2560 pixels
   - And its pixels are stored in the corrected orientation
+  - Given a file picked as a photo that cannot be decoded as an image
+  - When the user imports it
+  - Then no media file is stored
+  - And the import failure message is shown
 - **Dependencies**: RQ-MED-001, ADR-MED-002
 
 ### RQ-MED-008: Multi-file picker selection

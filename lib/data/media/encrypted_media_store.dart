@@ -107,6 +107,10 @@ class EncryptedMediaStore implements MediaStore {
 
     if (type == MediaType.photo) {
       final processed = await _processor.normalize(bytes);
+      // RQ-MED-007 / DEC-MED-007: a user photo must be stored as JPEG.
+      if (recompress && !processed.isJpeg) {
+        throw const UnsupportedPhotoException();
+      }
       thumbnail = processed.thumbnail;
       if (recompress) {
         content = processed.bytes;
