@@ -46,9 +46,9 @@ RQ-EXP-006|82-96||Post-export action offer
 RQ-EXP-007|97-110||Insurance report content
 RQ-EXP-008|111-126||Localised self-contained report rendering
 @agnos-process/1.requirements/FTR-LNG-001-interface-localisation.md
-FTR-LNG-001|1-57||Interface localisation
+FTR-LNG-001|1-61||Interface localisation
 RQ-LNG-001|17-37||User interface translation
-RQ-LNG-002|38-54||Locale-aware value formatting
+RQ-LNG-002|38-58||Locale-aware value formatting
 @agnos-process/1.requirements/FTR-MED-001-item-media-attachments.md
 FTR-MED-001|1-184||Item media attachments
 RQ-MED-001|18-30||Photo source selection
@@ -465,7 +465,7 @@ TASK-MIG-038|34-53|Done|Localise rejected photo message
 @agnos-process/3.plan/PLAN-MIG-008-unspecified-detail-specification.md
 PLAN-MIG-008|1-91||Unspecified detail specification
 TASK-MIG-039|18-32|Done|Specify warranty alert tie-break
-TASK-MIG-040|33-47|Not Started|Specify locale value formats
+TASK-MIG-040|33-47|Done|Specify locale value formats
 TASK-MIG-041|48-62|Not Started|Specify owner field lengths
 TASK-MIG-042|63-77|Not Started|Specify accepted document types
 TASK-MIG-043|78-91|Not Started|Record detail specification outcome

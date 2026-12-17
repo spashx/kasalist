@@ -32,7 +32,7 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-MIG-040: Specify locale value formats
 - **Tier**: M
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: State in RQ-LNG-002 the coded formats (medium date, date with 24-hour time, amount with the locale currency symbol and 2 decimals, input amount with the locale decimal separator) and add the direct test the review found missing.
 - **Requirement refs**: RQ-LNG-002, RQ-MIG-008
 - **ADR refs**: ADR-LNG-001 (DEC-LNG-004)
@@ -42,8 +42,8 @@ This plan implements the tasks in the format specified below.
   - Then the date is "12 déc. 2026" / "Dec 12, 2026", the date-time adds "14:05", the amount uses the French or English separators and symbol position with 2 decimals
 - **Dependencies**: None
 - **Assignee**: AI
-- **Verification**: [to fill at closure]
-- **Assumptions**: [to fill at closure]
+- **Verification**: Formats read in `app_formatters.dart` (`DateFormat.yMMMd`, `.add_Hm()`, `NumberFormat.currency` with `simpleCurrency` symbol and 2 decimals, `moneyInput` decimal separator); actual intl output probed in a throw-away test (fr uses U+202F grouping and U+00A0 before the symbol). New `test/core/formatting/app_formatters_test.dart`: 2 passed. RQ-LNG-002 statement and one Gherkin scenario added. `flutter analyze`: No issues found. `flutter test`: 575 passed, 0 skipped, 0 failed.
+- **Assumptions**: The statement names CLDR patterns rather than literal strings so that other languages added later stay covered; the scenario gives the fr/en literals.
 
 ### TASK-MIG-041: Specify owner field lengths
 - **Tier**: S
