@@ -1,4 +1,4 @@
-# Checkpoint — session MIG (end of PLAN-MIG-003, PLAN-MIG-004 and PLAN-MIG-005)
+# Checkpoint — session MIG (end of PLAN-MIG-003 to PLAN-MIG-008)
 
 Date: 2026-12-17. Branch: feature/MIG (pushed). Tools: tree-sitter (`tree-sitter`, `tree-sitter-language-pack`,
 grammar `dart`) and Flutter 3.41.9, both in a scratch folder outside the project.
@@ -11,7 +11,17 @@ grammar `dart`) and Flutter 3.41.9, both in a scratch folder outside the project
 - PLAN-MIG-004 Source code traceability: TASK-MIG-024..027 Done (RQ-MIG-005, RQ-MIG-007).
 - PLAN-MIG-005 Design system foundation: TASK-MIG-028..029 Done. FTR-DSN-001 (RQ-DSN-001..003) and
   ADR-DSN-001 (DEC-DSN-001..004); DEC-NFR-012..014 superseded by DEC-DOS-004, DEC-NFR-015 kept.
-  Session task budget reached (10 tasks: TASK-MIG-020..029).
+  Task budget lifted by the stakeholder after TASK-MIG-029.
+- PLAN-MIG-006 Design system code migration: TASK-MIG-030..036 Done. Tiers coded in
+  `lib/core/theme/design_tokens.dart`; every visual constant of `lib/core/`, `lib/main.dart`, `lib/presentation/`
+  aliases a token (values unchanged, checked by script); check test `design_system_check_test.dart` green;
+  FTR-DSN-001 aligned; 62 UI RQs and 18 UI ADRs cite RQ-DSN-001 / ADR-DSN-001.
+- PLAN-MIG-007 Residual migration fixes: TASK-MIG-037..038 Done. Legacy IDs removed from pubspec.yaml,
+  analysis_options.yaml, l10n.yaml, build.gradle.kts, app_en.arb; localised rejected-photo message (en, fr).
+- PLAN-MIG-008 Unspecified detail specification: TASK-MIG-039..043 Done (RQ-DOS-004, RQ-LNG-002, RQ-SET-002,
+  RQ-MED-003 specified from the code; RQ-LNG-002 direct test added).
+- Final figures: `flutter analyze` 0 issue; `flutter test` 575 passed, 0 skipped, 0 failed; tree-sitter audit
+  0 declaration without RQ, 0 legacy ID in Dart comments.
 
 ## Traceability audit (tree-sitter, `lib/` and `test/`, generated files excluded)
 
@@ -30,14 +40,11 @@ grammar `dart`) and Flutter 3.41.9, both in a scratch folder outside the project
 - 31 string literals (test descriptions) still hold legacy IDs: left unchanged (RQ-MIG-007).
 - Inherited references are coarse: a member inherits all RQs of its class or file header (stakeholder choice);
   a finer per-declaration pass remains possible.
-- Design system code migration (PLAN-MIG-005 Handoff, next session, new plan): restructure `lib/core/theme/`
-  into GlobalTokens / SemanticTokens / ComponentTokens (DEC-DSN-001..002); migrate about 91 local visual
-  constants and 19 raw visual literals of `lib/`; add the check test (RQ-DSN-002, DEC-DSN-003); add
-  RQ-DSN / ADR-DSN IDs to the dependencies of UI requirements and ADRs; settle off-scale 10 and icon scale.
-- `pubspec.yaml` comment still cites legacy `D-118` (outside RQ-MIG-005 scope: Dart files only).
-- Unspecified points: RQ-DOS-004 tie-break, RQ-LNG-002 formats, RQ-SET-002 field lengths, RQ-MED-003 file types.
+- Off-scale spacing steps `spaceCompact` (6) and `spaceSnug` (10) kept to preserve rendering: stakeholder may
+  round them.
+- `README.md` still quotes legacy IDs (history narrative): to rewrite with TASK-NFR-003.
+- RQ-MED-003 initial directory of the document picker not verifiable in the container (no initialDirectory passed).
 - Audit "needs judgment" kept: RQ-SEC-005 WHERE keyword, 38 compound RQ statements.
-- Rejected photo message shows the raw exception name inside the localized import failure text.
 - PLAN-NFR-003 tasks TASK-NFR-003..008 Not Started.
 
 ## Blockers
