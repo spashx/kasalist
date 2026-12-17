@@ -24,13 +24,13 @@ Legacy titles are quoted as found; AGNOS titles of DEC are set in the converted 
 | ADR-014 | `ADR-014-about-dialog.md` | ADR-ABT-001 | Application information dialog |
 | ADR-015 | `ADR-015-android-sqlcipher-library-workaround.md` | ADR-DAT-003 | Android SQLCipher library loading |
 | ADR-016 | `ADR-016-requirements-baseline-v2.md` | ADR-NFR-004 | Product scope baseline revision |
-| ADR-017 | `ADR-017-data-foundation-v2-schema-settings-storage.md` | ADR-DAT-004 | Persistent schema evolution |
+| ADR-017 | `ADR-017-data-foundation-v2-schema-settings-storage.md` | ADR-DAT-004 | Persistent data foundation |
 | ADR-018 | `ADR-018-internationalisation-fr-en.md` | ADR-LNG-001 | Interface localisation |
 | ADR-019 | `ADR-019-media-storage-pipeline-encryption-lifecycle.md` | ADR-MED-002 | Media storage pipeline |
-| ADR-020 | `ADR-020-encrypted-backup-restore.md` | ADR-BCK-001 | Encrypted backup format |
+| ADR-020 | `ADR-020-encrypted-backup-restore.md` | ADR-BCK-001 | Portable inventory backup |
 | ADR-021 | `ADR-021-optional-app-lock.md` | ADR-SEC-001 | Application access lock |
-| ADR-022 | `ADR-022-ux-v2-navigation-detail-home-form-export.md` | ADR-SCR-002 | Application navigation layout |
-| ADR-023 | `ADR-023-insurance-pdf-report-v2.md` | ADR-EXP-003 | Insurance report layout |
+| ADR-022 | `ADR-022-ux-v2-navigation-detail-home-form-export.md` | ADR-SCR-002 | Application screen structure |
+| ADR-023 | `ADR-023-insurance-pdf-report-v2.md` | ADR-EXP-003 | Insurance report generation |
 | ADR-024 | `ADR-024-ui-review-fixes.md` | ADR-DET-001 | Responsive layout corrections |
 | ADR-025 | `ADR-025-design-v3-dossier-dashboard.md` | ADR-DOS-001 | Insurance dossier dashboard |
 
