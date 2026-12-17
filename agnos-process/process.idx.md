@@ -468,7 +468,7 @@ TASK-MIG-039|18-32|Done|Specify warranty alert tie-break
 TASK-MIG-040|33-47|Done|Specify locale value formats
 TASK-MIG-041|48-62|Done|Specify owner field lengths
 TASK-MIG-042|63-77|Done|Specify accepted document types
-TASK-MIG-043|78-91|Not Started|Record detail specification outcome
+TASK-MIG-043|78-91|Done|Record detail specification outcome
 @agnos-process/3.plan/PLAN-NFR-001-application-scaffold.md
 PLAN-NFR-001|1-29||Cross-platform application scaffold
 TASK-NFR-001|16-29|Done|Implement application scaffold

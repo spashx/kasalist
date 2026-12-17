@@ -77,7 +77,7 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-MIG-043: Record detail specification outcome
 - **Tier**: S
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Record in MIGRATION-REQUIREMENTS-REVIEW.md that the four details are specified, and note the unverified initial directory of the document picker.
 - **Requirement refs**: RQ-MIG-008
 - **ADR refs**: None

@@ -209,5 +209,9 @@ Precedence applied: v3 requirements > v2 requirements > current code > v1 requir
 
 New RQs written from the code (RQ-MIG-008 rule 3): RQ-MED-011, RQ-MED-012, RQ-BCK-005, RQ-BCK-006, RQ-SEC-006,
 RQ-SEC-007, RQ-SET-004, RQ-DET-006 (TASK-MIG-014). Parameters made explicit: RQ-SCR-011, RQ-OBJ-018, RQ-OBJ-019,
-RQ-EXP-005, RQ-DOS-002 (TASK-MIG-015). Still open: RQ-DOS-004 tie-break, RQ-LNG-002 exact formats, RQ-SET-002
-field lengths, RQ-MED-003 accepted file types.
+RQ-EXP-005, RQ-DOS-002 (TASK-MIG-015). Specified from the code in PLAN-MIG-008 (RQ-MIG-008 rule 3): RQ-DOS-004
+tie-break = first item of the active sort order (TASK-MIG-039), RQ-LNG-002 exact formats with a direct test
+(TASK-MIG-040), RQ-SET-002 owner fields without length limit, blank = not provided (TASK-MIG-041), RQ-MED-003 any
+file type, several files (TASK-MIG-042). Open, not verifiable in the container: `pickDocuments` passes no initial
+directory to the file picker, so the "user documents directory" of RQ-MED-003 relies on the OS default dialog
+location; to check on Windows and Android.
