@@ -72,7 +72,7 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-MIG-027: Record source traceability audit
 - **Tier**: S
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Record the final audit figures and the open points of PLAN-MIG-004 in a session checkpoint.
 - **Requirement refs**: RQ-MIG-005
 - **ADR refs**: None

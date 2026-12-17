@@ -313,6 +313,7 @@ DEC-TAG-005|46-49||Modal tag name dialog
 DEC-TAG-006|50-53||Count-aware tag deletion dialog
 @agnos-process/3.plan/CHECKPOINT-MIG-001.md
 @agnos-process/3.plan/CHECKPOINT-MIG-002.md
+@agnos-process/3.plan/CHECKPOINT-MIG-003.md
 @agnos-process/3.plan/PLAN-ABT-001-application-information-dialog.md
 PLAN-ABT-001|1-29||Application information dialog
 TASK-ABT-001|16-29|Done|Implement application information dialog
@@ -432,7 +433,7 @@ PLAN-MIG-004|1-86||Source code traceability
 TASK-MIG-024|22-38|Done|Replace legacy references in comments
 TASK-MIG-025|39-55|Done|Add inherited references in lib
 TASK-MIG-026|56-72|Done|Add inherited references in test
-TASK-MIG-027|73-86|Not Started|Record source traceability audit
+TASK-MIG-027|73-86|Done|Record source traceability audit
 @agnos-process/3.plan/PLAN-NFR-001-application-scaffold.md
 PLAN-NFR-001|1-29||Cross-platform application scaffold
 TASK-NFR-001|16-29|Done|Implement application scaffold
