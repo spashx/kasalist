@@ -23,7 +23,7 @@ abstract final class AppConstants {
   static const double formSectionSpacing = 24.0;
 
   /// Border radius of the form photo tiles and main-photo placeholder, which
-  /// are not cards under RQ-NFR-006 (card radius 20-24 is AppShape.cardRadius).
+  /// are not cards under RQ-NFR-006 (card radius 20-24 is ComponentTokens.cardCorner).
   static const double photoTileRadius = 8.0;
 
   /// Height of the main-photo placeholder card in the item form.

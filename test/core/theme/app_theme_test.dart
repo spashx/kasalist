@@ -1,10 +1,11 @@
-// RQ-NFR-006 / DEC-DOS-004
+// RQ-NFR-006 / RQ-DSN-003 / DEC-DOS-004 / DEC-DSN-001
 // Contrast ratios of the "Sérénité" palette and theme wiring.
 // Generated with Claude Code
 
 import 'dart:math' as math;
 
 import 'package:flutins/core/theme/app_theme.dart';
+import 'package:flutins/core/theme/design_tokens.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -22,30 +23,45 @@ double _contrast(Color a, Color b) {
 void main() {
   group('Palette contrast -- RQ-NFR-006', () {
     final pairs = <String, (Color, Color)>{
-      'ink on sand': (AppPalette.ink, AppPalette.sand),
-      'muted ink on sand': (AppPalette.inkMuted, AppPalette.sand),
-      'muted ink on card': (AppPalette.inkMuted, AppPalette.card),
-      'white on sage': (AppPalette.card, AppPalette.sage),
-      'sage on sand': (AppPalette.sage, AppPalette.sand),
+      'ink on sand': (
+        SemanticColors.light.textPrimary,
+        SemanticColors.light.surfaceBase,
+      ),
+      'muted ink on sand': (
+        SemanticColors.light.textSecondary,
+        SemanticColors.light.surfaceBase,
+      ),
+      'muted ink on card': (
+        SemanticColors.light.textSecondary,
+        SemanticColors.light.surfaceElevated,
+      ),
+      'white on sage': (
+        SemanticColors.light.surfaceElevated,
+        SemanticColors.light.accentDefault,
+      ),
+      'sage on sand': (
+        SemanticColors.light.accentDefault,
+        SemanticColors.light.surfaceBase,
+      ),
       'warm text on warm container': (
-        AppPalette.onWarmContainer,
-        AppPalette.warmContainer,
+        SemanticColors.light.attentionOnContainer,
+        SemanticColors.light.attentionContainer,
       ),
       'night ink on night ground': (
-        AppPalette.nightInk,
-        AppPalette.nightGround,
+        SemanticColors.dark.textPrimary,
+        SemanticColors.dark.surfaceBase,
       ),
       'night muted on night card': (
-        AppPalette.nightInkMuted,
-        AppPalette.nightCard,
+        SemanticColors.dark.textSecondary,
+        SemanticColors.dark.surfaceElevated,
       ),
       'night ground on night sage': (
-        AppPalette.nightGround,
-        AppPalette.nightSage,
+        SemanticColors.dark.surfaceBase,
+        SemanticColors.dark.accentDefault,
       ),
       'night warm text on container': (
-        AppPalette.nightOnWarmContainer,
-        AppPalette.nightWarmContainer,
+        SemanticColors.dark.attentionOnContainer,
+        SemanticColors.dark.attentionContainer,
       ),
     };
     for (final entry in pairs.entries) {
@@ -60,20 +76,20 @@ void main() {
     test('Given the light theme, When built, Then Manrope, sand ground, sage '
         'primary and warm colours are set', () {
       final theme = buildLightTheme();
-      expect(theme.textTheme.bodyMedium!.fontFamily, AppShape.fontFamily);
-      expect(theme.scaffoldBackgroundColor, AppPalette.sand);
-      expect(theme.colorScheme.primary, AppPalette.sage);
+      expect(theme.textTheme.bodyMedium!.fontFamily, SemanticTokens.fontFamily);
+      expect(theme.scaffoldBackgroundColor, SemanticColors.light.surfaceBase);
+      expect(theme.colorScheme.primary, SemanticColors.light.accentDefault);
       expect(
         theme.extension<WarmColors>()!.container,
-        AppPalette.warmContainer,
+        SemanticColors.light.attentionContainer,
       );
     });
 
     test('Given the dark theme, When built, Then night colours are used', () {
       final theme = buildDarkTheme();
       expect(theme.brightness, Brightness.dark);
-      expect(theme.colorScheme.primary, AppPalette.nightSage);
-      expect(theme.scaffoldBackgroundColor, AppPalette.nightGround);
+      expect(theme.colorScheme.primary, SemanticColors.dark.accentDefault);
+      expect(theme.scaffoldBackgroundColor, SemanticColors.dark.surfaceBase);
     });
   });
 }

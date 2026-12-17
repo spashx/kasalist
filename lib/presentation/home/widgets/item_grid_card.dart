@@ -5,7 +5,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/formatting/app_formatters.dart';
-import '../../../core/theme/app_theme.dart';
+import '../../../core/theme/design_tokens.dart';
 import '../../../domain/entities/item.dart';
 import '../../common/warranty_badge.dart';
 import 'item_display.dart';
@@ -57,7 +57,7 @@ class ItemGridCard extends StatelessWidget {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final highlighted = isSelected || isCurrent;
-    final radius = BorderRadius.circular(AppShape.cardRadius);
+    final radius = BorderRadius.circular(ComponentTokens.cardCorner);
     return Padding(
       key: ValueKey('item-card-${item.id}'),
       padding: const EdgeInsets.all(cardMargin),

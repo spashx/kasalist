@@ -1,47 +1,12 @@
-// RQ-NFR-002 / RQ-NFR-006 / DEC-NFR-012..DEC-NFR-015 / DEC-DOS-004
+// RQ-NFR-002 / RQ-NFR-006 / RQ-DSN-001 / DEC-NFR-015 / DEC-DOS-004 / DEC-DSN-002
 // "Sérénité" visual identity: sand ground, sage accent, bundled Manrope,
-// soft rounded components, light and dark themes.
+// soft rounded components, light and dark themes, built from the
+// design-system tokens of design_tokens.dart (FTR-DSN-001).
 // Generated with Claude Code
 
 import 'package:flutter/material.dart';
 
-/// Palette of the "Sérénité" identity -- RQ-NFR-006 / DEC-DOS-004.
-///
-/// Contrast ratios (WCAG) checked in `test/core/theme/app_theme_test.dart`.
-abstract final class AppPalette {
-  AppPalette._();
-
-  static const Color sand = Color(0xFFF3EFE8);
-  static const Color sage = Color(0xFF3E6B57);
-  static const Color ink = Color(0xFF26302B);
-  static const Color inkMuted = Color(0xFF5F6B64);
-  static const Color card = Color(0xFFFFFFFF);
-  static const Color outline = Color(0xFFE3DDD2);
-  static const Color warmContainer = Color(0xFFFBEBDD);
-  static const Color onWarmContainer = Color(0xFF6B3A16);
-
-  static const Color nightGround = Color(0xFF151A17);
-  static const Color nightCard = Color(0xFF1E2520);
-  static const Color nightSage = Color(0xFF8FC2A8);
-  static const Color nightInk = Color(0xFFE7ECE9);
-  static const Color nightInkMuted = Color(0xFFAEB8B2);
-  static const Color nightOutline = Color(0xFF2F3833);
-  static const Color nightWarmContainer = Color(0xFF3A2A1E);
-  static const Color nightOnWarmContainer = Color(0xFFF6D3B6);
-}
-
-/// Shape and typography tokens -- DEC-DOS-004.
-/// RQ-NFR-002 / RQ-NFR-006
-abstract final class AppShape {
-  AppShape._();
-
-  static const String fontFamily = 'Manrope';
-  static const double cardRadius = 20;
-  static const double controlRadius = 16;
-  static const double softShadowBlur = 12;
-  static const double softShadowOffset = 2;
-  static const int softShadowAlpha = 18;
-}
+import 'design_tokens.dart';
 
 /// Warm "attention" colours not covered by ColorScheme (alerts, next action).
 /// RQ-NFR-002 / RQ-NFR-006
@@ -69,51 +34,37 @@ class WarmColors extends ThemeExtension<WarmColors> {
         );
 }
 
-/// Light theme -- RQ-NFR-006.
-ThemeData buildLightTheme() {
-  final scheme = ColorScheme.fromSeed(seedColor: AppPalette.sage).copyWith(
-    primary: AppPalette.sage,
-    onPrimary: AppPalette.card,
-    surface: AppPalette.sand,
-    onSurface: AppPalette.ink,
-    onSurfaceVariant: AppPalette.inkMuted,
-    surfaceContainerLowest: AppPalette.card,
-    surfaceContainerLow: AppPalette.card,
-    outlineVariant: AppPalette.outline,
-  );
-  return _build(
-    scheme,
-    const WarmColors(
-      container: AppPalette.warmContainer,
-      onContainer: AppPalette.onWarmContainer,
-    ),
-    cardColor: AppPalette.card,
-  );
-}
+/// Light theme -- RQ-NFR-006 / RQ-DSN-003.
+ThemeData buildLightTheme() =>
+    _fromTokens(SemanticColors.light, Brightness.light);
 
-/// Dark theme -- RQ-NFR-006.
-ThemeData buildDarkTheme() {
+/// Dark theme -- RQ-NFR-006 / RQ-DSN-003.
+ThemeData buildDarkTheme() => _fromTokens(SemanticColors.dark, Brightness.dark);
+
+/// Maps a semantic colour set onto a Material 3 scheme -- DEC-DSN-002.
+/// RQ-NFR-006 / RQ-DSN-001
+ThemeData _fromTokens(SemanticColors c, Brightness brightness) {
   final scheme =
       ColorScheme.fromSeed(
-        seedColor: AppPalette.sage,
-        brightness: Brightness.dark,
+        seedColor: SemanticTokens.colourSeed,
+        brightness: brightness,
       ).copyWith(
-        primary: AppPalette.nightSage,
-        onPrimary: AppPalette.nightGround,
-        surface: AppPalette.nightGround,
-        onSurface: AppPalette.nightInk,
-        onSurfaceVariant: AppPalette.nightInkMuted,
-        surfaceContainerLowest: AppPalette.nightCard,
-        surfaceContainerLow: AppPalette.nightCard,
-        outlineVariant: AppPalette.nightOutline,
+        primary: c.accentDefault,
+        onPrimary: c.textOnAccent,
+        surface: c.surfaceBase,
+        onSurface: c.textPrimary,
+        onSurfaceVariant: c.textSecondary,
+        surfaceContainerLowest: c.surfaceElevated,
+        surfaceContainerLow: c.surfaceElevated,
+        outlineVariant: c.borderDefault,
       );
   return _build(
     scheme,
-    const WarmColors(
-      container: AppPalette.nightWarmContainer,
-      onContainer: AppPalette.nightOnWarmContainer,
+    WarmColors(
+      container: c.attentionContainer,
+      onContainer: c.attentionOnContainer,
     ),
-    cardColor: AppPalette.nightCard,
+    cardColor: c.surfaceElevated,
   );
 }
 
@@ -124,35 +75,37 @@ ThemeData _build(
   required Color cardColor,
 }) {
   final control = RoundedRectangleBorder(
-    borderRadius: BorderRadius.circular(AppShape.controlRadius),
+    borderRadius: BorderRadius.circular(ComponentTokens.controlCorner),
   );
   final isDark = scheme.brightness == Brightness.dark;
   return ThemeData(
     colorScheme: scheme,
-    fontFamily: AppShape.fontFamily,
+    fontFamily: SemanticTokens.fontFamily,
     scaffoldBackgroundColor: scheme.surface,
     extensions: [warm],
     appBarTheme: AppBarTheme(
       backgroundColor: scheme.surface,
       foregroundColor: scheme.onSurface,
       surfaceTintColor: Colors.transparent,
-      elevation: 0,
-      scrolledUnderElevation: 0,
+      elevation: SemanticTokens.elevationFlat,
+      scrolledUnderElevation: SemanticTokens.elevationFlat,
       centerTitle: false,
       titleTextStyle: TextStyle(
-        fontFamily: AppShape.fontFamily,
-        fontSize: 22,
-        fontWeight: FontWeight.w800,
+        fontFamily: SemanticTokens.fontFamily,
+        fontSize: SemanticTokens.textAppBarTitleSize,
+        fontWeight: SemanticTokens.textAppBarTitleWeight,
         color: scheme.onSurface,
       ),
     ),
     cardTheme: CardThemeData(
       color: cardColor,
       surfaceTintColor: Colors.transparent,
-      elevation: isDark ? 0 : 1,
-      shadowColor: scheme.onSurface.withAlpha(AppShape.softShadowAlpha),
+      elevation: isDark
+          ? SemanticTokens.elevationFlat
+          : SemanticTokens.elevationSoft,
+      shadowColor: scheme.onSurface.withAlpha(SemanticTokens.shadowAlpha),
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(AppShape.cardRadius),
+        borderRadius: BorderRadius.circular(ComponentTokens.cardCorner),
         side: isDark
             ? BorderSide(color: scheme.outlineVariant)
             : BorderSide.none,
@@ -174,11 +127,11 @@ ThemeData _build(
       filled: true,
       fillColor: cardColor,
       border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(AppShape.controlRadius),
+        borderRadius: BorderRadius.circular(ComponentTokens.controlCorner),
         borderSide: BorderSide(color: scheme.outlineVariant),
       ),
       enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(AppShape.controlRadius),
+        borderRadius: BorderRadius.circular(ComponentTokens.controlCorner),
         borderSide: BorderSide(color: scheme.outlineVariant),
       ),
     ),
@@ -195,13 +148,13 @@ ThemeData _build(
     dialogTheme: DialogThemeData(
       backgroundColor: cardColor,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(AppShape.cardRadius),
+        borderRadius: BorderRadius.circular(ComponentTokens.cardCorner),
       ),
     ),
     snackBarTheme: SnackBarThemeData(
       behavior: SnackBarBehavior.floating,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(AppShape.controlRadius),
+        borderRadius: BorderRadius.circular(ComponentTokens.controlCorner),
       ),
     ),
   );
