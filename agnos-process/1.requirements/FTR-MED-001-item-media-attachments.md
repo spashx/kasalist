@@ -44,7 +44,7 @@ Legacy: top-level-requirements-ai-reviewed.md v3.0 §2.4, §4.6; top-level-requi
 ### RQ-MED-003: Document selection from file system
 - **Category**: Functional
 - **EARS Type**: Event-driven
-- **Statement**: WHEN the user adds a document to an item, the application SHALL let the user select a file from the device file system, the file picker opening by default on the OS-defined user documents directory, and SHALL NOT present a camera option.
+- **Statement**: WHEN the user adds a document to an item, the application SHALL let the user select a file from the device file system, the file picker opening by default on the OS-defined user documents directory, accepting any file type and several files at once, and SHALL NOT present a camera option.
 - **Rationale**: Proof documents such as invoices are files the user already holds, not pictures to capture.
 - **Priority**: Must
 - **Acceptance Criteria**:
@@ -52,6 +52,7 @@ Legacy: top-level-requirements-ai-reviewed.md v3.0 §2.4, §4.6; top-level-requi
   - When the user adds a document
   - Then the file picker opens on the OS-defined user documents directory
   - And no camera option is presented
+  - And files of any type can be selected, several at once
 - **Dependencies**: RQ-NFR-002, RQ-NFR-006, ADR-NFR-001, ADR-MED-001, ADR-NFR-003, DEC-DOS-004, RQ-DSN-001, ADR-DSN-001
 
 ### RQ-MED-004: Media selection for deletion
