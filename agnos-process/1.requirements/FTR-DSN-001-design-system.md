@@ -6,9 +6,9 @@ spacing, radii, strokes, elevation, icon sizes, durations), consumed by code as 
 MANDATORY DESIGN SYSTEM. It formalises the "Sérénité" identity of RQ-NFR-006 and DEC-DOS-004 (sand ground,
 sage accent, bundled Manrope, soft rounded components, light and dark themes) into three token tiers.
 Instantiated from the `agnos-design-system` template (TASK-MIG-028, PLAN-MIG-005). Decisions: ADR-DSN-001.
-State on 2026-12-17: global colour and shape values already live in `lib/core/theme/app_theme.dart`
-(`AppPalette`, `AppShape`); the semantic and component tiers and the migration of the local visual constants
-of `lib/` are handed off to the next session (PLAN-MIG-005, Handoff).
+State on 2026-12-17 (PLAN-MIG-006): the three tiers are coded in `lib/core/theme/design_tokens.dart`;
+every visual constant of `lib/core/`, `lib/main.dart` and `lib/presentation/` aliases a token, and the check test
+`test/core/theme/design_system_check_test.dart` (RQ-DSN-002) passes on that scope.
 
 ## Stakeholders
 - **Owner**: Project stakeholder
@@ -116,10 +116,11 @@ Three tiers in `lib/core/theme/` (§7.1): global (raw values) <- semantic (roles
 | Tier | Pattern | Example | Dart identifier |
 |---|---|---|---|
 | Global | `<category>.<family>.<step>` | `colour.sage.500`, `size.space.4` | `GlobalTokens.colourSage500`, `GlobalTokens.space4` |
-| Semantic | `<category>.<role>.<variant?>` | `colour.text.secondary` | `SemanticTokens.textSecondary` |
+| Semantic | `<category>.<role>.<variant?>` | `colour.text.secondary`, `space.small` | `SemanticColors.light.textSecondary`, `SemanticTokens.spaceSmall` |
 | Component | `<component>.<part>.<state?>` | `photoTile.corner` | `ComponentTokens.photoTileCorner` |
 
-Transliteration: dots removed, lowerCamelCase, class per tier (DEC-DSN-001).
+Transliteration: dots removed, lowerCamelCase, class per tier (DEC-DSN-001); theme-dependent semantic colours
+are fields of `SemanticColors.light` / `SemanticColors.dark`, every other semantic token is a static of `SemanticTokens`.
 
 ### 2.1 Colour
 
@@ -143,7 +144,7 @@ Transliteration: dots removed, lowerCamelCase, class per tier (DEC-DSN-001).
 | `colour.peach.900` | `#6B3A16` | `AppPalette.onWarmContainer` |
 | `colour.peach.800` | `#3A2A1E` | `AppPalette.nightWarmContainer` |
 | `colour.peach.200` | `#F6D3B6` | `AppPalette.nightOnWarmContainer` |
-| `colour.black` | `#000000` | `Colors.black` (photo viewer, to migrate) |
+| `colour.black` | `#000000` | `GlobalTokens.colourBlack` (photo viewer) |
 
 **Semantic roles** (light / dark):
 
@@ -151,60 +152,72 @@ Transliteration: dots removed, lowerCamelCase, class per tier (DEC-DSN-001).
 |---|---|---|---|
 | `colour.surface.base` | `colour.sand.100` | `colour.night.950` | `ColorScheme.surface` |
 | `colour.surface.elevated` | `colour.white` | `colour.night.900` | cards, dialogs, inputs, chips |
-| `colour.surface.immersive` | `colour.black` | `colour.black` | photo viewer ground |
+| `colour.surface.immersive` | `colour.black` | `colour.black` | `SemanticTokens.surfaceImmersive` (photo viewer ground) |
 | `colour.border.default` | `colour.sand.300` | `colour.night.800` | `ColorScheme.outlineVariant` |
 | `colour.text.primary` | `colour.ink.900` | `colour.ink.100` | `ColorScheme.onSurface` |
 | `colour.text.secondary` | `colour.ink.600` | `colour.ink.300` | `ColorScheme.onSurfaceVariant` |
 | `colour.text.onAccent` | `colour.white` | `colour.night.950` | `ColorScheme.onPrimary` |
-| `colour.text.onImmersive` | `colour.white` | `colour.white` | photo viewer text and icons |
+| `colour.text.onImmersive` | `colour.white` | `colour.white` | `SemanticTokens.textOnImmersive` (photo viewer text and icons) |
 | `colour.accent.default` | `colour.sage.600` | `colour.sage.300` | `ColorScheme.primary` |
 | `colour.attention.container` | `colour.peach.100` | `colour.peach.800` | `WarmColors.container` |
 | `colour.attention.onContainer` | `colour.peach.900` | `colour.peach.200` | `WarmColors.onContainer` |
 
 - **Theming**: light and dark; each semantic token has one global value per theme (RQ-DSN-003); component
   tokens are theme-independent and always alias the semantic tier. Other `ColorScheme` roles come from
-  `ColorScheme.fromSeed(seedColor: colour.sage.600)`.
+  `ColorScheme.fromSeed(seedColor: SemanticTokens.colourSeed)` (= `colour.sage.600`). The Dart field of each role
+  drops the category: `colour.surface.base` -> `surfaceBase`, `colour.attention.onContainer` -> `attentionOnContainer`.
 - **User-overridable colours**: none; the theme follows the operating system mode (DEC-NFR-015), with no user setting.
 
 ### 2.2 Typography
 
 - **Font family**: Manrope (weights 400 to 800, bundled under `assets/fonts/`, SIL OFL 1.1); fallback: the
-  platform default sans-serif.
+  platform default sans-serif. Token: `SemanticTokens.fontFamily` -> `GlobalTokens.fontManrope`.
 - **Type scale**: Material 3 text theme roles (`displayLarge` .. `labelSmall`) with the Manrope family;
-  `text.appBarTitle` = 22 / weight 800 (today a literal in `_build`, to tokenise).
-- **Dynamic-fit bounds**: no text is programmatically shrunk; long text is ellipsised by max-lines tokens.
+  app bar title: `SemanticTokens.textAppBarTitleSize` (22) and `textAppBarTitleWeight` (w800).
+- **Dynamic-fit bounds**: no text is programmatically shrunk; long text is ellipsised by max-lines constants.
 
 ### 2.3 Spacing & Layout Grid
 
 - **Base unit**: 4 logical pixels.
-- **Spacing scale**: `space.hairline` = 2, `space.tight` = 4, `space.small` = 8, `space.medium` = 12,
-  `space.default` = 16, `space.loose` = 24. Values found in `lib/` (2, 4, 8, 10, 12, 16, 24): 10
-  (`_chipPaddingH`) is off-scale and SHALL be moved to 8 or 12 or recorded as a component token with rationale.
-- **Canvas/DPI scaling model**: Flutter logical pixels; no custom canvas scaling. Layout breakpoints:
-  `layout.compactActions` = 600, `layout.masterDetail` = 840, `layout.maxContentWidth` = 720.
+- **Spacing scale** (`SemanticTokens`): `spaceNone` 0, `spaceHairline` 2, `spaceTight` 4, `spaceCompact` 6,
+  `spaceSmall` 8, `spaceSnug` 10, `spaceMedium` 12, `spaceDefault` 16, `spaceLoose` 24 (globals `space0` ..
+  `space24`). `spaceCompact` (6, settings fields) and `spaceSnug` (10, grid chip padding and dossier thumbnail
+  overlap) are off-scale steps kept to preserve the rendering in place before PLAN-MIG-006; the stakeholder
+  may round them to the 4 grid later.
+- **Canvas/DPI scaling model**: Flutter logical pixels; no custom canvas scaling.
+- **Layout tokens** (`SemanticTokens`): `layoutBreakpointCompact` 600, `layoutBreakpointMasterDetail` 840,
+  `layoutContentMaxWidth` 720, `layoutTextMaxWidth` 420, `layoutGridMaxExtent` 220, `layoutFabClearance` 88,
+  `layoutPopupMaxHeight` 240, `layoutLabelWidth` 140, `layoutStripCardWidth` 156, `layoutStripHeight` 124,
+  `layoutRowCompact` 40.
+- **Media and indicator boxes** (`SemanticTokens`): `indicatorSmall` 20, `iconBox` 36, `thumbnailSmall` 40,
+  `thumbnailMedium` 56, `thumbnailLarge` 72, `indicatorRing` 76, `mediaPlaceholderHeight` 160,
+  `mediaPreviewMaxHeight` 360.
 
 ### 2.4 Geometry
 
-- **Corner radius scale**: `radius.small` = 8 (form photo tiles, RQ-NFR-006 non-card), `radius.medium` = 12
-  (chips, thumbnails, icon boxes, photos), `radius.control` = 16 (buttons, inputs, snack bars),
-  `radius.card` = 20 (cards, dialogs; RQ-NFR-006 range 20 to 24), `radius.pill` = stadium (chips, FAB).
-- **Stroke/border width scale**: `stroke.hairline` = 1 (Flutter default border), `stroke.emphasis` = 2
-  (selected border, thumbnail border, progress), `stroke.ring` = 8 (dossier completeness ring).
-- **Elevation/shadow model**: `elevation.flat` = 0 (dark cards, app bar), `elevation.soft` = 1 (light cards);
-  soft shadow colour = `colour.text.primary` at alpha 18/255; dark cards use a `colour.border.default` outline
-  instead of a shadow.
+- **Corner radius scale** (`SemanticTokens`): `radiusSmall` 8 (form photo tiles, item thumbnails; non-card under
+  RQ-NFR-006), `radiusMedium` 12 (chips, thumbnails, icon boxes, detail photos), `radiusControl` 16 (buttons,
+  inputs, snack bars), `radiusCard` 20 (cards, dialogs; RQ-NFR-006 range 20 to 24); stadium shapes for chips and
+  the FAB come from Material `StadiumBorder`.
+- **Stroke/border width scale**: `strokeHairline` 1 (dividers), `strokeEmphasis` 2 (selected border, thumbnail
+  border, progress indicators), `strokeRing` 8 (dossier completeness ring).
+- **Elevation/shadow model**: `elevationFlat` 0 (dark cards, app bar), `elevationSoft` 1 (light cards),
+  `elevationRaised` 4 (autocomplete options popup); `shadowAlpha` 18/255 on `textPrimary` for the card shadow;
+  dark cards use a `borderDefault` outline instead of a shadow. `attentionTintAlpha` 30/255 tints with the
+  attention text colour.
 
 ### 2.5 Iconography & Imagery
 
 - **Style**: Material Icons, outlined variants where available.
-- **Format & sizing**: vector icon font; icon size scale `icon.small` = 16, `icon.default` = 18 to 24
-  (to settle at migration), `icon.large` = 32 to 36, `icon.hero` = 48 to 96 (empty and broken states).
+- **Format & sizing**: vector icon font; icon scale (`SemanticTokens`): `iconSmall` 16, `iconMedium` 18,
+  `iconLarge` 32, `iconXLarge` 36, `iconHeroSmall` 48, `iconHero` 72, `iconHeroLarge` 96; other icons keep the
+  Material default size (24).
 - **Sourcing policy**: no illustration assets; user photos are raster, displayed through decrypted
   thumbnails and kept at their stored resolution (RQ-MED-007).
 
 ### 2.6 Motion & Timing
 
-- **Duration scale**: `motion.page` = 250 ms (photo viewer page change); Material defaults elsewhere.
+- **Duration scale**: `SemanticTokens.motionPage` 250 ms (photo viewer page change); Material defaults elsewhere.
 - **Easing**: Material default curves.
 - **When not to animate**: list filtering and search results update without animation.
 
@@ -222,12 +235,16 @@ Transliteration: dots removed, lowerCamelCase, class per tier (DEC-DSN-001).
 
 ## 4. Component Catalogue
 
+Component tokens coded in `ComponentTokens`: `cardCorner` -> `radiusCard`, `controlCorner` -> `radiusControl`,
+`photoTileCorner` -> `radiusSmall`. Other components reference semantic tokens directly (FTR-DSN-001 §2, tier
+rule) through local alias constants.
+
 ### Card
 | Field | Value |
 |---|---|
 | Anatomy | container, outline (dark) |
 | States implemented | Idle, Pressed, Selected |
-| Tokens used | `card.surface` -> `colour.surface.elevated`, `card.corner` -> `radius.card`, `card.elevation` -> `elevation.soft` / `elevation.flat` |
+| Tokens used | `ComponentTokens.cardCorner`, `surfaceElevated`, `elevationSoft` / `elevationFlat`, `shadowAlpha`, `borderDefault` (dark) |
 | Behaviour owner | RQ-SCR-012, RQ-DOS-002 |
 
 ### Control (buttons, inputs, snack bar)
@@ -235,7 +252,7 @@ Transliteration: dots removed, lowerCamelCase, class per tier (DEC-DSN-001).
 |---|---|
 | Anatomy | container, border |
 | States implemented | Idle, Hover, Pressed, Focused, Disabled, Error (inputs) |
-| Tokens used | `control.corner` -> `radius.control`, `input.fill` -> `colour.surface.elevated`, `input.border` -> `colour.border.default` |
+| Tokens used | `ComponentTokens.controlCorner`, `surfaceElevated` (input fill), `borderDefault` (input border) |
 | Behaviour owner | RQ-OBJ-001, RQ-SET-002 |
 
 ### Photo tile (item form)
@@ -243,7 +260,7 @@ Transliteration: dots removed, lowerCamelCase, class per tier (DEC-DSN-001).
 |---|---|
 | Anatomy | image, overlay actions, placeholder |
 | States implemented | Idle, Pressed |
-| Tokens used | `photoTile.corner` -> `radius.small` (not a card, RQ-NFR-006) |
+| Tokens used | `ComponentTokens.photoTileCorner` (via `AppConstants.photoTileRadius`), `mediaPlaceholderHeight`, `iconHeroSmall` / `iconLarge` (broken image) |
 | Behaviour owner | RQ-MED-001, RQ-MED-009 |
 
 ### Photo viewer
@@ -251,7 +268,7 @@ Transliteration: dots removed, lowerCamelCase, class per tier (DEC-DSN-001).
 |---|---|
 | Anatomy | immersive ground, app bar, page indicator |
 | States implemented | Idle |
-| Tokens used | `viewer.ground` -> `colour.surface.immersive`, `viewer.foreground` -> `colour.text.onImmersive`, `viewer.pageDuration` -> `motion.page` |
+| Tokens used | `surfaceImmersive`, `textOnImmersive`, `motionPage` |
 | Behaviour owner | RQ-DET-002 |
 
 ### Completeness ring (dossier)
@@ -259,10 +276,16 @@ Transliteration: dots removed, lowerCamelCase, class per tier (DEC-DSN-001).
 |---|---|
 | Anatomy | track, value arc, label |
 | States implemented | Idle |
-| Tokens used | `ring.stroke` -> `stroke.ring`, `ring.value` -> `colour.accent.default` |
+| Tokens used | `indicatorRing` (box), `strokeRing` (arc), `accentDefault` (value) |
 | Behaviour owner | RQ-DOS-002 |
 
-Other components are added to this catalogue when their constants are migrated (PLAN-MIG-005, Handoff).
+### Grid card chip (home)
+| Field | Value |
+|---|---|
+| Anatomy | chip container, label |
+| States implemented | Idle |
+| Tokens used | `radiusMedium`, `spaceSnug` (horizontal padding), `spaceTight` (vertical padding) |
+| Behaviour owner | RQ-SCR-012 |
 
 ## 5. Layout Patterns
 
@@ -282,9 +305,10 @@ Other components are added to this catalogue when their constants are migrated (
 ## 7. Framework Binding
 
 ### 7.1 Token module
-`lib/core/theme/`, no dependency on a `BuildContext`, testable headlessly. Classes `GlobalTokens`,
-`SemanticTokens` (light and dark instances) and `ComponentTokens` (DEC-DSN-001); `AppPalette` and `AppShape`
-are renamed into them at migration. Spec name -> identifier: drop dots, lowerCamelCase.
+`lib/core/theme/design_tokens.dart`, no dependency on a `BuildContext`, testable headlessly. Classes
+`GlobalTokens` (raw values), `SemanticColors` (`light` and `dark` instances), `SemanticTokens`
+(theme-independent roles) and `ComponentTokens` (DEC-DSN-001); the former `AppPalette` and `AppShape` were
+removed in TASK-MIG-030. Spec name -> identifier: drop dots, lowerCamelCase.
 
 ### 7.2 Rendering integration
 `buildLightTheme()` / `buildDarkTheme()` map semantic tokens onto `ThemeData`, `ColorScheme` and component

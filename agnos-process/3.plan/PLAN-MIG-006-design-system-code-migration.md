@@ -100,8 +100,8 @@ This plan implements the tasks in the format specified below.
 - **Assumptions**: Off-scale 6 kept as a global step (`space6`) rather than rounded, to preserve rendering; to be reviewed by the stakeholder together with 10.
 
 ### TASK-MIG-035: Align design system document
-- **Tier**: S
-- **Status**: Not Started
+- **Tier**: M
+- **Status**: Done
 - **Description**: Update FTR-DSN-001 sections 2, 4 and 7 to the token names and values actually coded.
 - **Requirement refs**: RQ-DSN-001
 - **ADR refs**: ADR-DSN-001
@@ -111,8 +111,8 @@ This plan implements the tasks in the format specified below.
   - Then every token row matches a coded token name and value
 - **Dependencies**: TASK-MIG-034
 - **Assignee**: AI
-- **Verification**: N/A (Tier S)
-- **Assumptions**: None
+- **Verification**: Re-tiered S -> M (edits over 5 lines). FTR-DSN-001 overview, naming grammar, §2.1 notes, §2.2-2.6, §4 and §7.1 rewritten. Script cross-check: every token name cited in the document exists in `design_tokens.dart` (0 unknown); every coded semantic/component/colour token appears in the document, except `attentionContainer` and `textOnAccent`, covered by the stated colour-role transliteration rule. `agnos-index` exit 0. Tests: N/A, documentation only (0 run, 0 skipped).
+- **Assumptions**: Grid card chip added to the catalogue as the user of the off-scale `spaceSnug`.
 
 ### TASK-MIG-036: Reference design system in UI artifacts
 - **Tier**: M
