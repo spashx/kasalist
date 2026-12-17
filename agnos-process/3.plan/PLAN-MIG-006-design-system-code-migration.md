@@ -71,7 +71,7 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-MIG-033: Migrate item screens visual constants
 - **Tier**: M
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Extend the check scope to `lib/presentation/item_detail/` and `lib/presentation/item_form/` and alias their visual constants and literals to tokens.
 - **Requirement refs**: RQ-DSN-001, RQ-DSN-002
 - **ADR refs**: ADR-DSN-001 (DEC-DSN-002)
@@ -81,8 +81,8 @@ This plan implements the tasks in the format specified below.
   - Then it passes and every migrated constant keeps its former value
 - **Dependencies**: TASK-MIG-031
 - **Assignee**: AI
-- **Verification**: [to fill at closure]
-- **Assumptions**: [to fill at closure]
+- **Verification**: Test-first: scope extended to `item_detail` and `item_form`, check test red with 32 hits in 9 files. After aliasing 8 files (tokens `elevationRaised`, `layoutRowCompact` added; `maxPhotoSide` listed as non-visual with reason): green. Value check: 18 constants, 0 changed; inline literals mapped to equal tokens (`Colors.black` = colourBlack 0xFF000000, `Colors.white` = colourWhite, 40, 2, 8, 4, 16, 36, 12). `flutter analyze`: No issues found. `flutter test`: 570 passed, 0 skipped, 0 failed.
+- **Assumptions**: Every black/white colour of the photo viewer is the immersive ground/foreground; the image picker resolution (2560) is not a visual value.
 
 ### TASK-MIG-034: Migrate remaining presentation constants
 - **Tier**: M

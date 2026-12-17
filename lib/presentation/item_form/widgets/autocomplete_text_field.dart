@@ -1,11 +1,12 @@
-// RQ-OBJ-012 / RQ-OBJ-018 / DEC-SCR-010
+// RQ-OBJ-012 / RQ-OBJ-018 / DEC-SCR-010 / RQ-DSN-001
 // Text field proposing suggestions (categories, rooms) while staying free text.
 // Generated with Claude Code
 
+import '../../../core/theme/design_tokens.dart';
 import 'package:flutter/material.dart';
 
 /// Maximum height of the suggestions list.
-const double _optionsMaxHeight = 240;
+const double _optionsMaxHeight = SemanticTokens.layoutPopupMaxHeight;
 
 /// Free-text field with an autocomplete suggestion list -- RQ-OBJ-018.
 ///
@@ -96,7 +97,7 @@ class _AutocompleteTextFieldState extends State<AutocompleteTextField> {
         return Align(
           alignment: Alignment.topLeft,
           child: Material(
-            elevation: 4,
+            elevation: SemanticTokens.elevationRaised,
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxHeight: _optionsMaxHeight),
               child: ListView.builder(

@@ -1,9 +1,10 @@
-// RQ-MED-006 / RQ-MED-003 / RQ-MED-004 / RQ-MED-010 / DEC-DAT-014 / DEC-SCR-010
+// RQ-MED-006 / RQ-MED-003 / RQ-MED-004 / RQ-MED-010 / DEC-DAT-014 / DEC-SCR-010 / RQ-DSN-001
 // Documents card of the item form: typed document list, multi-add, delete.
 // Generated with Claude Code (v2.0 changes)
 
 import 'package:flutter/material.dart';
 
+import '../../../core/theme/design_tokens.dart';
 import '../../../domain/entities/media_attachment.dart';
 import '../../common/enum_labels.dart';
 import '../../common/l10n_extension.dart';
@@ -102,7 +103,7 @@ class _DocumentRow extends StatelessWidget {
     return Row(
       children: [
         const Icon(Icons.insert_drive_file_outlined),
-        const SizedBox(width: 8),
+        const SizedBox(width: SemanticTokens.spaceSmall),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,

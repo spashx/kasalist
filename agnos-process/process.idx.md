@@ -454,7 +454,7 @@ PLAN-MIG-006|1-130||Design system code migration
 TASK-MIG-030|22-38|Done|Restructure theme token tiers
 TASK-MIG-031|39-56|Done|Write design system check test
 TASK-MIG-032|57-71|Done|Migrate home visual constants
-TASK-MIG-033|72-86|Not Started|Migrate item screens visual constants
+TASK-MIG-033|72-86|Done|Migrate item screens visual constants
 TASK-MIG-034|87-101|Not Started|Migrate remaining presentation constants
 TASK-MIG-035|102-116|Not Started|Align design system document
 TASK-MIG-036|117-130|Not Started|Reference design system in UI artifacts

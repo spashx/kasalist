@@ -1,4 +1,4 @@
-// RQ-DET-002 / DEC-SCR-004
+// RQ-DET-002 / DEC-SCR-004 / RQ-DSN-001
 // Full-screen photo viewer: swipe, pinch zoom, previous/next, arrow keys.
 // Generated with Claude Code
 
@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/theme/design_tokens.dart';
 import '../../domain/entities/media_attachment.dart';
 import '../common/encrypted_media_image.dart';
 import '../common/l10n_extension.dart';
@@ -15,7 +16,7 @@ import 'item_photos.dart';
 // RQ-DET-002
 abstract final class _Layout {
   static const double maxScale = 5;
-  static const Duration pageDuration = Duration(milliseconds: 250);
+  static const Duration pageDuration = SemanticTokens.motionPage;
   static const Curve pageCurve = Curves.easeInOut;
 }
 
@@ -110,10 +111,10 @@ class _PhotoViewerState extends State<PhotoViewer> {
       child: Focus(
         autofocus: true,
         child: Scaffold(
-          backgroundColor: Colors.black,
+          backgroundColor: SemanticTokens.surfaceImmersive,
           appBar: AppBar(
-            backgroundColor: Colors.black,
-            foregroundColor: Colors.white,
+            backgroundColor: SemanticTokens.surfaceImmersive,
+            foregroundColor: SemanticTokens.textOnImmersive,
             title: total == 0
                 ? null
                 : Text(l10n.viewerCounter(index + 1, total)),
@@ -122,7 +123,9 @@ class _PhotoViewerState extends State<PhotoViewer> {
               ? Center(
                   child: Text(
                     l10n.detailNotFound,
-                    style: const TextStyle(color: Colors.white),
+                    style: const TextStyle(
+                      color: SemanticTokens.textOnImmersive,
+                    ),
                   ),
                 )
               : Stack(
@@ -144,7 +147,7 @@ class _PhotoViewerState extends State<PhotoViewer> {
                     Align(
                       alignment: Alignment.centerLeft,
                       child: IconButton(
-                        color: Colors.white,
+                        color: SemanticTokens.textOnImmersive,
                         icon: const Icon(Icons.chevron_left),
                         tooltip: l10n.viewerPrevious,
                         onPressed: index > 0 ? () => _go(-1, total) : null,
@@ -153,7 +156,7 @@ class _PhotoViewerState extends State<PhotoViewer> {
                     Align(
                       alignment: Alignment.centerRight,
                       child: IconButton(
-                        color: Colors.white,
+                        color: SemanticTokens.textOnImmersive,
                         icon: const Icon(Icons.chevron_right),
                         tooltip: l10n.viewerNext,
                         onPressed: index < total - 1

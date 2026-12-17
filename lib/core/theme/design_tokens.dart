@@ -45,6 +45,7 @@ abstract final class GlobalTokens {
   // Elevation and shadow (FTR-DSN-001 §2.4).
   static const double elevation0 = 0;
   static const double elevation1 = 1;
+  static const double elevation4 = 4;
   static const int alpha18 = 18;
   static const int alpha30 = 30;
 
@@ -186,6 +187,9 @@ abstract final class SemanticTokens {
   static const double radiusCard = GlobalTokens.radius20;
   static const double elevationFlat = GlobalTokens.elevation0;
   static const double elevationSoft = GlobalTokens.elevation1;
+
+  /// Floating popups (autocomplete options).
+  static const double elevationRaised = GlobalTokens.elevation4;
   static const int shadowAlpha = GlobalTokens.alpha18;
   static const double strokeHairline = GlobalTokens.stroke1;
   static const double strokeEmphasis = GlobalTokens.stroke2;
@@ -223,6 +227,9 @@ abstract final class SemanticTokens {
   static const double indicatorSmall = GlobalTokens.size20;
   static const double iconBox = GlobalTokens.size36;
   static const double thumbnailSmall = GlobalTokens.size40;
+
+  /// Height of a compact row such as an inline loading row.
+  static const double layoutRowCompact = GlobalTokens.size40;
   static const double thumbnailMedium = GlobalTokens.size56;
   static const double thumbnailLarge = GlobalTokens.size72;
   static const double indicatorRing = GlobalTokens.size76;

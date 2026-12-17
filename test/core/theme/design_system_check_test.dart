@@ -12,6 +12,8 @@ const List<String> _scopes = [
   'lib/core',
   'lib/main.dart',
   'lib/presentation/home',
+  'lib/presentation/item_detail',
+  'lib/presentation/item_form',
 ];
 
 /// Token module: the only place allowed to hold raw visual values.
@@ -30,6 +32,14 @@ final RegExp _nonVisualName = RegExp(
   r'(aspect|factor|fraction|scale)$',
   caseSensitive: false,
 );
+
+/// Numeric constants that are not visual values, with the reason.
+const Map<String, Set<String>> _nonVisualConstants = {
+  // Image picker resolution hint (DEC-MED-012, RQ-MED-007), not a layout size.
+  'lib/presentation/item_form/services/media_picker_service.dart': {
+    'maxPhotoSide',
+  },
+};
 
 /// Raw colour literals (hard rule 1).
 final List<RegExp> _colourPatterns = [
@@ -87,6 +97,7 @@ List<String> findRawVisualLiterals(String path, String source) {
   for (final m in _rawDoubleConstant.allMatches(code)) {
     final name = m.group(1)!;
     if (!_nonVisualName.hasMatch(name) &&
+        !(_nonVisualConstants[path]?.contains(name) ?? false) &&
         _numericLiteral.hasMatch(m.group(2)!)) {
       add(m.start + m.group(0)!.indexOf(name));
     }

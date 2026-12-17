@@ -1,9 +1,10 @@
-// RQ-DET-002 / RQ-OBJ-001 / RQ-MED-001 / RQ-MED-002 / RQ-MED-004 / RQ-MED-008 / RQ-MED-009 / DEC-MED-004 / DEC-MED-012
+// RQ-DET-002 / RQ-OBJ-001 / RQ-MED-001 / RQ-MED-002 / RQ-MED-004 / RQ-MED-008 / RQ-MED-009 / DEC-MED-004 / DEC-MED-012 / RQ-DSN-001
 // Photos card of the item form: main photo, additional photo grid, multi-add.
 // Generated with Claude Code (v2.0 changes)
 
 import 'package:flutter/material.dart';
 
+import '../../../core/theme/design_tokens.dart';
 import '../../../core/constants/app_constants.dart';
 import '../../../domain/entities/media_attachment.dart';
 import '../../common/encrypted_media_image.dart';
@@ -17,9 +18,9 @@ import 'import_guard.dart';
 import 'photo_source_sheet.dart';
 
 const int _gridColumns = 3;
-const double _gridSpacing = 4;
-const double _brokenIconLarge = 48;
-const double _brokenIconSmall = 32;
+const double _gridSpacing = SemanticTokens.spaceTight;
+const double _brokenIconLarge = SemanticTokens.iconHeroSmall;
+const double _brokenIconSmall = SemanticTokens.iconLarge;
 
 /// Photos section -- RQ-MED-001 / RQ-MED-008 / RQ-MED-009.
 class PhotosSection extends StatelessWidget {
@@ -200,8 +201,11 @@ class _MainPhoto extends StatelessWidget {
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      const Icon(Icons.add_a_photo_outlined, size: 36),
-                      const SizedBox(height: 8),
+                      const Icon(
+                        Icons.add_a_photo_outlined,
+                        size: SemanticTokens.iconXLarge,
+                      ),
+                      const SizedBox(height: SemanticTokens.spaceSmall),
                       Text(
                         '${context.l10n.fieldMainPhoto} *',
                         style: Theme.of(context).textTheme.titleSmall,

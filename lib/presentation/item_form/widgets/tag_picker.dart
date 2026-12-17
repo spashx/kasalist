@@ -1,4 +1,4 @@
-// RQ-OBJ-008 / RQ-TAG-005 / DEC-OBJ-004 / DEC-SCR-012
+// RQ-OBJ-008 / RQ-TAG-005 / DEC-OBJ-004 / DEC-SCR-012 / RQ-DSN-001
 // Tag picker widget: displays all existing tags as selectable chips.
 // Allows inline creation of a new tag via an AlertDialog.
 // Generated with Claude Code (v2.0 changes)
@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:uuid/uuid.dart';
 
+import '../../../core/theme/design_tokens.dart';
 import '../../../domain/entities/tag.dart';
 import '../../../domain/validation/tag_validation.dart';
 import '../../../data/providers/repository_providers.dart';
@@ -58,13 +59,17 @@ class TagPicker extends ConsumerWidget {
 
     return tagsAsync.when(
       loading: () => const SizedBox(
-        height: 40,
-        child: Center(child: CircularProgressIndicator(strokeWidth: 2)),
+        height: SemanticTokens.layoutRowCompact,
+        child: Center(
+          child: CircularProgressIndicator(
+            strokeWidth: SemanticTokens.strokeEmphasis,
+          ),
+        ),
       ),
       error: (_, stack) => const SizedBox.shrink(),
       data: (tags) => Wrap(
-        spacing: 8,
-        runSpacing: 4,
+        spacing: SemanticTokens.spaceSmall,
+        runSpacing: SemanticTokens.spaceTight,
         children: [
           ...sortTagsByName(tags).map(
             (tag) => FilterChip(
@@ -74,7 +79,7 @@ class TagPicker extends ConsumerWidget {
             ),
           ),
           ActionChip(
-            avatar: const Icon(Icons.add, size: 16),
+            avatar: const Icon(Icons.add, size: SemanticTokens.iconSmall),
             label: Text(context.l10n.tagPickerNew),
             onPressed: () => _showCreateTagDialog(context, ref, tags),
           ),

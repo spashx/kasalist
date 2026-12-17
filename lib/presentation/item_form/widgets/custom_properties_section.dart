@@ -1,10 +1,11 @@
-// RQ-OBJ-003 / RQ-OBJ-014 / RQ-OBJ-015 / DEC-LNG-003 / DEC-SCR-010
+// RQ-OBJ-003 / RQ-OBJ-014 / RQ-OBJ-015 / DEC-LNG-003 / DEC-SCR-010 / RQ-DSN-001
 // Custom properties card: editable key/value rows, rename, inline key errors,
 // pending rows committed on save.
 // Generated with Claude Code
 
 import 'package:flutter/material.dart';
 
+import '../../../core/theme/design_tokens.dart';
 import '../../../domain/validation/item_validation.dart';
 import '../../common/l10n_extension.dart';
 import '../../common/validation_messages.dart';
@@ -153,7 +154,7 @@ class CustomPropertiesSectionState extends State<CustomPropertiesSection> {
                   onChanged: (v) => _onKeyChanged(row, v),
                 ),
               ),
-              const SizedBox(width: 8),
+              const SizedBox(width: SemanticTokens.spaceSmall),
               Expanded(
                 child: TextField(
                   controller: row.valueController,

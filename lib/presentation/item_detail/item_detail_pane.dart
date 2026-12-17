@@ -1,4 +1,4 @@
-// RQ-OBJ-009 / RQ-DET-001 / RQ-DET-002 / RQ-DET-003 / RQ-DET-005 / RQ-OBJ-020 / DEC-SCR-004 / DEC-SCR-009 / DEC-DET-002
+// RQ-OBJ-009 / RQ-DET-001 / RQ-DET-002 / RQ-DET-003 / RQ-DET-005 / RQ-OBJ-020 / DEC-SCR-004 / DEC-SCR-009 / DEC-DET-002 / RQ-DSN-001
 // Reusable read-only body of the item detail view (screen and master-detail).
 // Generated with Claude Code
 
@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/theme/design_tokens.dart';
 import '../../core/formatting/app_formatters.dart';
 import '../../core/router/app_routes.dart';
 import '../../data/providers/repository_providers.dart';
@@ -25,22 +26,22 @@ import 'item_photos.dart';
 
 // RQ-OBJ-009 / RQ-DET-001 / RQ-DET-002 / RQ-DET-003 / RQ-DET-005 / RQ-OBJ-020
 abstract final class _Layout {
-  static const double padding = 16;
-  static const double gap = 12;
-  static const double smallGap = 8;
+  static const double padding = SemanticTokens.spaceDefault;
+  static const double gap = SemanticTokens.spaceMedium;
+  static const double smallGap = SemanticTokens.spaceSmall;
   static const double mainPhotoAspect = 4 / 3;
 
   /// Photo height cap: 40 % of the window height, at most 360 (RQ-DET-005 /
   /// DEC-DET-002).
   static const double maxPhotoHeightFraction = 0.4;
-  static const double maxPhotoHeight = 360;
+  static const double maxPhotoHeight = SemanticTokens.mediaPreviewMaxHeight;
 
   /// Readable content width on large windows (UI review of v2 captures).
-  static const double maxContentWidth = 720;
-  static const double thumbSize = 72;
-  static const double labelWidth = 140;
-  static const double photoRadius = 12;
-  static const double rowPadding = 2;
+  static const double maxContentWidth = SemanticTokens.layoutContentMaxWidth;
+  static const double thumbSize = SemanticTokens.thumbnailLarge;
+  static const double labelWidth = SemanticTokens.layoutLabelWidth;
+  static const double photoRadius = SemanticTokens.radiusMedium;
+  static const double rowPadding = SemanticTokens.spaceHairline;
 }
 
 /// Read-only detail of the item [itemId] -- RQ-DET-001.

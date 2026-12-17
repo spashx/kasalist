@@ -1,4 +1,4 @@
-// RQ-MED-001 / RQ-MED-002 / RQ-MED-008 / DEC-MED-003
+// RQ-MED-001 / RQ-MED-002 / RQ-MED-008 / DEC-MED-003 / RQ-DSN-001
 // Bottom sheet for choosing a photo source (camera or gallery).
 // Conditionally hides the camera option when no camera is detected (RQ-MED-002).
 // When only one option is available, skips the sheet entirely (DEC-MED-003).
@@ -6,6 +6,7 @@
 
 import 'package:flutter/material.dart';
 
+import '../../../core/theme/design_tokens.dart';
 import '../services/media_picker_service.dart';
 import '../../common/l10n_extension.dart';
 
@@ -54,7 +55,9 @@ Future<List<PickedFile>> showPhotoSourceSheet(
           mainAxisSize: MainAxisSize.min,
           children: [
             Padding(
-              padding: const EdgeInsets.symmetric(vertical: 12),
+              padding: const EdgeInsets.symmetric(
+                vertical: SemanticTokens.spaceMedium,
+              ),
               child: Text(
                 context.l10n.photoSourceTitle,
                 style: Theme.of(sheetContext).textTheme.titleMedium,
