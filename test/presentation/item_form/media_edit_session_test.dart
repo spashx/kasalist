@@ -19,7 +19,7 @@ const String _sourceTwo = '/src/two.jpg';
 
 // RQ-MED-006
 void main() {
-  group('MediaEditSession -- RQ-MED-006 / D-88', () {
+  group('MediaEditSession -- RQ-MED-006 / DEC-MED-010', () {
     late FakeMediaStore store;
     late MediaEditSession session;
 

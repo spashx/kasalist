@@ -343,7 +343,7 @@ void main() {
     );
   });
 
-  group('BackupServiceImpl failures -- RQ-BCK-003 / D-94', () {
+  group('BackupServiceImpl failures -- RQ-BCK-003 / DEC-BCK-004', () {
     test(
       'Given a wrong password, When restoring, Then BackupWrongPasswordException '
       'and nothing changes',

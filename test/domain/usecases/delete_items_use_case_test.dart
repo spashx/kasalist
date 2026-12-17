@@ -48,7 +48,7 @@ class _FakeItemRepository implements ItemRepository {
 
 // RQ-OBJ-010 / RQ-MED-005
 void main() {
-  group('DeleteItemsUseCase -- RQ-OBJ-010 / RQ-MED-005 / D-88', () {
+  group('DeleteItemsUseCase -- RQ-OBJ-010 / RQ-MED-005 / DEC-MED-010', () {
     late _FakeItemRepository repo;
     late FakeMediaStore media;
     late DeleteItemsUseCase useCase;

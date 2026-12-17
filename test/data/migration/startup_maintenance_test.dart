@@ -24,7 +24,7 @@ const String _orphanKey = '$_itemId/orphan.jpg';
 
 // RQ-SEC-002 / RQ-SEC-004 / RQ-MED-005 / RQ-MED-006
 void main() {
-  group('StartupMaintenance.run -- D-88', () {
+  group('StartupMaintenance.run -- DEC-MED-010', () {
     late AppDatabase db;
     late FakeMediaStore store;
 

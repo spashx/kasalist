@@ -29,7 +29,7 @@ SearchNotifier _readNotifier(ProviderContainer container) =>
 
 // RQ-SCR-004
 void main() {
-  group('SearchNotifier -- D-32 / RQ-SCR-004', () {
+  group('SearchNotifier -- DEC-SCR-001 / RQ-SCR-004', () {
     late ProviderContainer container;
     late SearchNotifier notifier;
 

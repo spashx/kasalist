@@ -121,7 +121,7 @@ void main() {
     );
   });
 
-  group('PdfExportServiceImpl -- RQ-EXP-007 / RQ-EXP-008 / D-109', () {
+  group('PdfExportServiceImpl -- RQ-EXP-007 / RQ-EXP-008 / DEC-EXP-012', () {
     test(
       'Given owner settings and values, When exported, Then owner, '
       'localized labels and the formatted totals appear in the PDF',
@@ -177,7 +177,7 @@ void main() {
     });
   });
 
-  group('PdfExportServiceImpl -- RQ-EXP-008 / D-110 (embedded fonts)', () {
+  group('PdfExportServiceImpl -- RQ-EXP-008 / DEC-EXP-013 (embedded fonts)', () {
     test(
       'Given the Roboto assets, When exported, Then the PDF embeds '
       'a TrueType font and keeps non-Latin-1 characters renderable',

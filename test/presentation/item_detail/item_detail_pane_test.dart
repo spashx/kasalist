@@ -197,7 +197,7 @@ void main() {
     });
   });
 
-  group('ItemDetailPane documents -- RQ-DET-003 / D-71', () {
+  group('ItemDetailPane documents -- RQ-DET-003 / DEC-NFR-021', () {
     testWidgets('Given a document, When tapped, Then the exported temp path '
         'is opened', (tester) async {
       await pump(tester, _fullItem());

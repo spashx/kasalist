@@ -33,7 +33,7 @@ void main() {
   List<String> ids(InventoryFilters f, [String q = '']) =>
       applyInventoryFilters(items, q, f, tagNames).map((i) => i.id).toList();
 
-  group('applyInventoryFilters -- RQ-SCR-007 / D-102', () {
+  group('applyInventoryFilters -- RQ-SCR-007 / DEC-SCR-006', () {
     test('Given no filter and no query, When applied, Then all items are '
         'kept in order', () {
       expect(ids(InventoryFilters.none), ['a', 'b', 'c']);
@@ -86,7 +86,7 @@ void main() {
     );
   });
 
-  group('inventoryTotal -- RQ-SCR-006 / D-68', () {
+  group('inventoryTotal -- RQ-SCR-006 / DEC-NFR-018', () {
     test('Given items, When totalled, Then replacement beats purchase and '
         'missing counts zero', () {
       expect(inventoryTotal(items), const Money(150000));

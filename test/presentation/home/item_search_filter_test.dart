@@ -50,7 +50,7 @@ Item _makeItem({
 
 // RQ-SCR-004
 void main() {
-  group('itemMatchesQuery -- D-34 / RQ-SCR-004', () {
+  group('itemMatchesQuery -- DEC-SCR-003 / RQ-SCR-004', () {
     // -----------------------------------------------------------------------
     // Empty query
     // -----------------------------------------------------------------------

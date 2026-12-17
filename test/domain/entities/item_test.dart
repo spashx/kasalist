@@ -141,7 +141,7 @@ const _roomName = 'Office';
 void _v2Tests() {
   final base = makeItem();
 
-  group('Item v2 value rule -- RQ-SCR-006 / D-68', () {
+  group('Item v2 value rule -- RQ-SCR-006 / DEC-NFR-018', () {
     test(
       'Given replacement and purchase, When value read, Then replacement',
       () {

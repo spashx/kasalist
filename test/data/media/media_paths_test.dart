@@ -15,7 +15,7 @@ const String _validKey = '$_itemId/$_fileName';
 
 // RQ-SEC-002 / RQ-SEC-004
 void main() {
-  group('MediaPaths key validation -- RQ-SEC-002 / D-77', () {
+  group('MediaPaths key validation -- RQ-SEC-002 / DEC-DAT-011', () {
     test('Given item id and file, When buildKey, Then item/file', () {
       expect(MediaPaths.buildKey(_itemId, _fileName), _validKey);
     });
@@ -71,7 +71,7 @@ void main() {
     });
   });
 
-  group('MediaPaths.isLegacyAbsolutePath -- D-78', () {
+  group('MediaPaths.isLegacyAbsolutePath -- DEC-DAT-012', () {
     test('Given a posix absolute path, Then true', () {
       expect(MediaPaths.isLegacyAbsolutePath('/data/app/a.jpg'), isTrue);
     });
@@ -85,7 +85,7 @@ void main() {
     });
   });
 
-  group('MediaPaths file resolution -- RQ-SEC-002 / D-85', () {
+  group('MediaPaths file resolution -- RQ-SEC-002 / DEC-MED-007', () {
     late Directory tmp;
     late MediaPaths paths;
 

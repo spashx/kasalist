@@ -215,7 +215,7 @@ void main() {
     );
   });
 
-  group('ItemValidator error codes -- RQ-OBJ-006 / D-83', () {
+  group('ItemValidator error codes -- RQ-OBJ-006 / DEC-LNG-003', () {
     test('Given a blank item, When validate, Then codes are reported', () {
       final bad = _validItem.copyWith(
         name: ' ',

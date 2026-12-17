@@ -83,7 +83,7 @@ void main() {
     // DEC-SEL-001: toggleItem
     // -----------------------------------------------------------------------
 
-    group('D-28 -- toggleItem', () {
+    group('DEC-SEL-001 -- toggleItem', () {
       test('Given selection mode active with item-1 selected, '
           'When toggleItem is called with item-2, '
           'Then both item-1 and item-2 are selected', () {
@@ -139,7 +139,7 @@ void main() {
     group('RQ-SEL-003 -- selectAll', () {
       test('Given selection mode active with item-1 selected, '
           'When selectAll is called with [item-2, item-3], '
-          'Then {item-2, item-3} are ADDED to the selection (D-103)', () {
+          'Then {item-2, item-3} are ADDED to the selection (DEC-SCR-007)', () {
         // Given
         notifier.enterSelectionMode('item-1');
 
@@ -167,7 +167,7 @@ void main() {
       });
     });
 
-    group('RQ-SEL-003 / D-103 -- selectAll adds', () {
+    group('RQ-SEL-003 / DEC-SCR-007 -- selectAll adds', () {
       test('Given inactive selection, When selectAll is called, '
           'Then selection mode is active with those ids', () {
         notifier.selectAll(['x', 'y']);
@@ -205,7 +205,7 @@ void main() {
     // DEC-SEL-001: count getter
     // -----------------------------------------------------------------------
 
-    group('D-28 -- count getter', () {
+    group('DEC-SEL-001 -- count getter', () {
       test('Given 3 items selected, '
           'When count is read, '
           'Then it returns 3', () {

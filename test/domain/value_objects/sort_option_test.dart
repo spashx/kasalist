@@ -78,7 +78,7 @@ void main() {
     });
   });
 
-  group('SortOption missing values -- D-69', () {
+  group('SortOption missing values -- DEC-NFR-019', () {
     final noPrice = makeItem(id: 'n', name: 'zzz');
     final blankRoom = makeItem(id: 'r', name: 'zzz', room: '   ');
 
@@ -102,7 +102,7 @@ void main() {
     }
   });
 
-  group('SortOption tie-breaking -- D-69', () {
+  group('SortOption tie-breaking -- DEC-NFR-019', () {
     test('Given equal categories, When sorted, Then ordered by name', () {
       final x = makeItem(id: 'x', name: 'Zed', category: 'same');
       final y = makeItem(id: 'y', name: 'abe', category: 'same');

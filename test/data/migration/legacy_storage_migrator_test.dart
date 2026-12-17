@@ -52,7 +52,7 @@ void main() {
 
   tearDown(() => tmp.deleteSync(recursive: true));
 
-  group('LegacyStorageMigrator.relocateDatabaseFile -- D-78', () {
+  group('LegacyStorageMigrator.relocateDatabaseFile -- DEC-DAT-012', () {
     File legacyDb() => File(p.join(legacyDir, _dbName));
     File targetDb() => File(p.join(targetDir, _dbName));
 
@@ -116,7 +116,7 @@ void main() {
     });
   });
 
-  group('LegacyStorageMigrator.migrateMedia -- D-78 / RQ-NFR-005', () {
+  group('LegacyStorageMigrator.migrateMedia -- DEC-DAT-012 / RQ-NFR-005', () {
     late AppDatabase db;
     late EncryptedMediaStore store;
     late MediaPaths paths;

@@ -89,7 +89,7 @@ Future<void> _openAbout(WidgetTester tester) async {
 
 // RQ-ABT-001
 void main() {
-  group('About dialog -- D-62 / D-64 / RQ-ABT-001', () {
+  group('About dialog -- DEC-ABT-001 / DEC-ABT-003 / RQ-ABT-001', () {
     // -----------------------------------------------------------------------
     // Info button presence
     // -----------------------------------------------------------------------

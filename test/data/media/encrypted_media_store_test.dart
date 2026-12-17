@@ -328,7 +328,7 @@ void main() {
     },
   );
 
-  group('EncryptedMediaStore deletion -- RQ-MED-005 / RQ-MED-006 / D-88', () {
+  group('EncryptedMediaStore deletion -- RQ-MED-005 / RQ-MED-006 / DEC-MED-010', () {
     Future<String> addPhoto(String itemId) async {
       final src = source('p-$itemId.jpg', makeJpeg(_bigWidth, _bigHeight));
       return store.importFile(src.path, itemId: itemId, type: MediaType.photo);
@@ -382,7 +382,7 @@ void main() {
     });
   });
 
-  group('EncryptedMediaStore.collectGarbage -- D-88', () {
+  group('EncryptedMediaStore.collectGarbage -- DEC-MED-010', () {
     test('Given no root, When collected, Then zero', () async {
       expect(await store.collectGarbage({}), 0);
     });

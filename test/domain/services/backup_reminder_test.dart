@@ -11,7 +11,7 @@ const int _someItems = 3;
 
 // RQ-BCK-004
 void main() {
-  group('isBackupReminderDue -- RQ-BCK-004 / D-95', () {
+  group('isBackupReminderDue -- RQ-BCK-004 / DEC-BCK-005', () {
     test('Given an empty inventory, When checked, Then no reminder', () {
       expect(
         isBackupReminderDue(itemCount: 0, lastBackupAt: null, now: _now),

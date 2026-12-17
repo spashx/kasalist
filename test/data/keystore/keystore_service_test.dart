@@ -93,7 +93,7 @@ void main() {
     );
   });
 
-  group('KeystoreService media key -- RQ-SEC-003 / D-86', () {
+  group('KeystoreService media key -- RQ-SEC-003 / DEC-MED-008', () {
     late MockFlutterSecureStorage mockStorage;
     late KeystoreService service;
 

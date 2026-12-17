@@ -382,7 +382,7 @@ void main() {
     });
   });
 
-  group('RQ-NFR-003 / D-101 adaptive layout', () {
+  group('RQ-NFR-003 / DEC-SCR-005 adaptive layout', () {
     testWidgets('Given a wide window, When an item is tapped, Then the '
         'detail pane shows it instead of navigating', (tester) async {
       await pump(tester, [_laptop, _sofa], size: const Size(1280, 800));
