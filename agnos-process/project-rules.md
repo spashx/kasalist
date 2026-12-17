@@ -12,3 +12,11 @@ Project-specific rules added to the AGNOS process. This file is the improvement 
   name the title's own artifact type (TASK-MIG-018).
 - **Technology in RQ titles**: a technology name (SQLite, PDF, ZIP) MAY appear in a RQ title only when the RQ
   statement makes it a stated constraint (TASK-MIG-018).
+
+## Code reading
+
+- **Tree-sitter for structural code reading**: to locate the files, classes, functions and their doc comments
+  in `lib/` and `test/` (traceability audits, code reviews), the agent SHALL parse the Dart sources with
+  tree-sitter (Python packages `tree-sitter` and `tree-sitter-language-pack`, grammar `dart`, installed in a
+  scratch virtual environment, never in the project) rather than infer the structure from text search
+  (user decision of 2026-12-17, session MIG). Text search stays allowed for locating an ID or a literal.
