@@ -46,6 +46,53 @@ abstract final class GlobalTokens {
   static const double elevation0 = 0;
   static const double elevation1 = 1;
   static const int alpha18 = 18;
+  static const int alpha30 = 30;
+
+  // Spacing scale, base unit 4 (FTR-DSN-001 §2.3).
+  static const double space0 = 0;
+  static const double space2 = 2;
+  static const double space4 = 4;
+  static const double space8 = 8;
+  static const double space10 = 10;
+  static const double space12 = 12;
+  static const double space16 = 16;
+  static const double space24 = 24;
+
+  // Stroke widths (FTR-DSN-001 §2.4).
+  static const double stroke2 = 2;
+  static const double stroke8 = 8;
+
+  // Icon sizes (FTR-DSN-001 §2.5).
+  static const double icon16 = 16;
+  static const double icon18 = 18;
+  static const double icon32 = 32;
+  static const double icon36 = 36;
+  static const double icon48 = 48;
+  static const double icon72 = 72;
+  static const double icon96 = 96;
+
+  // Box and layout dimensions (FTR-DSN-001 §2.3).
+  static const double size20 = 20;
+  static const double size36 = 36;
+  static const double size40 = 40;
+  static const double size56 = 56;
+  static const double size72 = 72;
+  static const double size76 = 76;
+  static const double size88 = 88;
+  static const double size124 = 124;
+  static const double size140 = 140;
+  static const double size156 = 156;
+  static const double size160 = 160;
+  static const double size220 = 220;
+  static const double size240 = 240;
+  static const double size360 = 360;
+  static const double size420 = 420;
+  static const double size600 = 600;
+  static const double size720 = 720;
+  static const double size840 = 840;
+
+  // Motion (FTR-DSN-001 §2.6).
+  static const Duration duration250 = Duration(milliseconds: 250);
 }
 
 /// Semantic colour roles, one instance per theme (FTR-DSN-001 §2.1).
@@ -139,6 +186,61 @@ abstract final class SemanticTokens {
   static const double elevationFlat = GlobalTokens.elevation0;
   static const double elevationSoft = GlobalTokens.elevation1;
   static const int shadowAlpha = GlobalTokens.alpha18;
+  static const double strokeEmphasis = GlobalTokens.stroke2;
+  static const double strokeRing = GlobalTokens.stroke8;
+
+  /// Alpha of a tint drawn with the attention text colour.
+  static const int attentionTintAlpha = GlobalTokens.alpha30;
+
+  /// Immersive (photo viewer) ground and foreground, theme-independent.
+  static const Color surfaceImmersive = GlobalTokens.colourBlack;
+  static const Color textOnImmersive = GlobalTokens.colourWhite;
+
+  // Spacing.
+  static const double spaceNone = GlobalTokens.space0;
+  static const double spaceHairline = GlobalTokens.space2;
+  static const double spaceTight = GlobalTokens.space4;
+  static const double spaceSmall = GlobalTokens.space8;
+
+  /// Off-scale step kept to preserve the current chip and overlap rendering.
+  static const double spaceSnug = GlobalTokens.space10;
+  static const double spaceMedium = GlobalTokens.space12;
+  static const double spaceDefault = GlobalTokens.space16;
+  static const double spaceLoose = GlobalTokens.space24;
+
+  // Icons.
+  static const double iconSmall = GlobalTokens.icon16;
+  static const double iconMedium = GlobalTokens.icon18;
+  static const double iconLarge = GlobalTokens.icon32;
+  static const double iconXLarge = GlobalTokens.icon36;
+  static const double iconHeroSmall = GlobalTokens.icon48;
+  static const double iconHero = GlobalTokens.icon72;
+  static const double iconHeroLarge = GlobalTokens.icon96;
+
+  // Media and indicator boxes.
+  static const double indicatorSmall = GlobalTokens.size20;
+  static const double iconBox = GlobalTokens.size36;
+  static const double thumbnailSmall = GlobalTokens.size40;
+  static const double thumbnailMedium = GlobalTokens.size56;
+  static const double thumbnailLarge = GlobalTokens.size72;
+  static const double indicatorRing = GlobalTokens.size76;
+  static const double mediaPlaceholderHeight = GlobalTokens.size160;
+  static const double mediaPreviewMaxHeight = GlobalTokens.size360;
+
+  // Layout.
+  static const double layoutFabClearance = GlobalTokens.size88;
+  static const double layoutStripHeight = GlobalTokens.size124;
+  static const double layoutLabelWidth = GlobalTokens.size140;
+  static const double layoutStripCardWidth = GlobalTokens.size156;
+  static const double layoutGridMaxExtent = GlobalTokens.size220;
+  static const double layoutPopupMaxHeight = GlobalTokens.size240;
+  static const double layoutTextMaxWidth = GlobalTokens.size420;
+  static const double layoutBreakpointCompact = GlobalTokens.size600;
+  static const double layoutContentMaxWidth = GlobalTokens.size720;
+  static const double layoutBreakpointMasterDetail = GlobalTokens.size840;
+
+  // Motion.
+  static const Duration motionPage = GlobalTokens.duration250;
 }
 
 /// Component tier: usages inside one component's anatomy (FTR-DSN-001 §4).
@@ -148,4 +250,7 @@ abstract final class ComponentTokens {
 
   static const double cardCorner = SemanticTokens.radiusCard;
   static const double controlCorner = SemanticTokens.radiusControl;
+
+  /// Form photo tiles are not cards (RQ-NFR-006, TASK-MIG-022).
+  static const double photoTileCorner = SemanticTokens.radiusSmall;
 }

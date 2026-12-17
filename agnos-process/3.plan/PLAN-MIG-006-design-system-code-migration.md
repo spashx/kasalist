@@ -38,7 +38,7 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-MIG-031: Write design system check test
 - **Tier**: M
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Write the raw visual literal check test of DEC-DSN-003 with a scope list, first covering `lib/core/` and `lib/main.dart`, and migrate the visual constants found there.
 - **Requirement refs**: RQ-DSN-002, RQ-DSN-001
 - **ADR refs**: ADR-DSN-001 (DEC-DSN-003)
@@ -51,8 +51,8 @@ This plan implements the tasks in the format specified below.
   - Then it passes
 - **Dependencies**: TASK-MIG-030
 - **Assignee**: AI
-- **Verification**: [to fill at closure]
-- **Assumptions**: [to fill at closure]
+- **Verification**: Test-first: scope test red with exactly 8 hits (6 in app_constants.dart, 2 in app_breakpoints.dart), 6 detector unit tests green. After aliasing: green. Value check script (aliases resolved through design_tokens.dart, HEAD vs working tree): 10 constants checked, 0 changed. `flutter analyze`: No issues found. `flutter test`: 570 passed, 0 skipped, 0 failed.
+- **Assumptions**: Full global/semantic scales added at once for the next tasks; off-scale 10 kept as `spaceSnug` (rendering preserved); dimensions without a design role get layout/media semantic names; Durations count as visual only under `lib/presentation/`; names ending in aspect, factor, fraction or scale are ratios, not visual values.
 
 ### TASK-MIG-032: Migrate home visual constants
 - **Tier**: M

@@ -452,7 +452,7 @@ TASK-MIG-029|36-51|Done|Write design system decision record
 @agnos-process/3.plan/PLAN-MIG-006-design-system-code-migration.md
 PLAN-MIG-006|1-130||Design system code migration
 TASK-MIG-030|22-38|Done|Restructure theme token tiers
-TASK-MIG-031|39-56|Not Started|Write design system check test
+TASK-MIG-031|39-56|Done|Write design system check test
 TASK-MIG-032|57-71|Not Started|Migrate home visual constants
 TASK-MIG-033|72-86|Not Started|Migrate item screens visual constants
 TASK-MIG-034|87-101|Not Started|Migrate remaining presentation constants
