@@ -1086,6 +1086,10 @@
       }
     }
   },
+  "itemFormPhotoUnsupported": "This file is not a readable image.",
+  "@itemFormPhotoUnsupported": {
+    "description": "RQ-MED-007"
+  },
   "itemFormReplaceMainPhoto": "Replace main photo",
   "@itemFormReplaceMainPhoto": {
     "description": "RQ-DET-002 / RQ-MED-001"

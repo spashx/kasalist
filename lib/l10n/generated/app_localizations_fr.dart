@@ -851,6 +851,10 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get itemFormPhotoUnsupported =>
+      'Ce fichier n\'est pas une image lisible.';
+
+  @override
   String get itemFormReplaceMainPhoto => 'Remplacer la photo principale';
 
   @override

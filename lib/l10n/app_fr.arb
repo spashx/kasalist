@@ -236,6 +236,7 @@
   "exportNoItemsFound": "Aucun objet à exporter.",
   "exportNoFile": "Aucun fichier n'a encore été généré.",
   "itemFormImportFailed": "Impossible d'ajouter le fichier : {details}",
+  "itemFormPhotoUnsupported": "Ce fichier n'est pas une image lisible.",
   "itemFormReplaceMainPhoto": "Remplacer la photo principale",
   "commonMore": "Plus d'actions",
   "dossierGreeting": "Bonjour {name}",

@@ -33,7 +33,7 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-MIG-038: Localise rejected photo message
 - **Tier**: M
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Show a localised "not a readable image" message, in English and French, when a photo import is rejected with `UnsupportedPhotoException`, instead of the exception name.
 - **Requirement refs**: RQ-MED-007, RQ-MED-006, RQ-LNG-001
 - **ADR refs**: ADR-MED-002 (DEC-MED-007), ADR-LNG-001
@@ -49,5 +49,5 @@ This plan implements the tasks in the format specified below.
   - Then the former generic failure message is kept
 - **Dependencies**: None
 - **Assignee**: AI
-- **Verification**: [to fill at closure]
-- **Assumptions**: [to fill at closure]
+- **Verification**: Test-first: `import_guard_test.dart` red (2 failed: English and French unsupported-photo messages; generic case already green). After the `itemFormPhotoUnsupported` key (en, fr), `flutter gen-l10n` and the `on UnsupportedPhotoException` branch: 3/3 green, exception name absent. `flutter analyze`: No issues found. `flutter test`: 572 passed (570 + 2), 0 skipped, 0 failed. Tree-sitter audit: 1146 declarations, 0 without RQ, 0 legacy.
+- **Assumptions**: Wording chosen by the agent: "This file is not a readable image." / "Ce fichier n'est pas une image lisible."; in a multi-photo add, the remaining photos are still not imported after a rejection (unchanged).

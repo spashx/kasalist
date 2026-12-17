@@ -461,7 +461,7 @@ TASK-MIG-036|117-130|Done|Reference design system in UI artifacts
 @agnos-process/3.plan/PLAN-MIG-007-residual-migration-fixes.md
 PLAN-MIG-007|1-53||Residual migration fixes
 TASK-MIG-037|18-33|Done|Replace legacy references outside sources
-TASK-MIG-038|34-53|Not Started|Localise rejected photo message
+TASK-MIG-038|34-53|Done|Localise rejected photo message
 @agnos-process/3.plan/PLAN-NFR-001-application-scaffold.md
 PLAN-NFR-001|1-29||Cross-platform application scaffold
 TASK-NFR-001|16-29|Done|Implement application scaffold

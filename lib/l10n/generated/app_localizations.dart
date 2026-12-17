@@ -1514,6 +1514,12 @@ abstract class AppLocalizations {
   /// **'Could not add the file: {details}'**
   String itemFormImportFailed(String details);
 
+  /// RQ-MED-007
+  ///
+  /// In en, this message translates to:
+  /// **'This file is not a readable image.'**
+  String get itemFormPhotoUnsupported;
+
   /// RQ-DET-002 / RQ-MED-001
   ///
   /// In en, this message translates to:

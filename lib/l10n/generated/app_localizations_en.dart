@@ -844,6 +844,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get itemFormPhotoUnsupported => 'This file is not a readable image.';
+
+  @override
   String get itemFormReplaceMainPhoto => 'Replace main photo';
 
   @override
