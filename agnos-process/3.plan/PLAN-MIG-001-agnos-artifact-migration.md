@@ -106,7 +106,7 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-MIG-007: Convert first legacy decision records
 - **Tier**: M
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Convert ADR-001..ADR-013 to AGNOS ADR files with DEC headings, as given by the mapping.
 - **Requirement refs**: RQ-MIG-003
 - **ADR refs**: None
@@ -116,8 +116,8 @@ This plan implements the tasks in the format specified below.
   - Then each follows the AGNOS ADR template with its DEC headings and two Mermaid diagrams
 - **Dependencies**: TASK-MIG-002
 - **Assignee**: AI
-- **Verification**:
-- **Assumptions**:
+- **Verification**: 13 ADR files; each has the 6 template sections, 1 Statement per DEC, 1 classDiagram + 1 sequence/state diagram; all 119 MIGRATION-MAP DEC defined exactly once across the 25 ADR files (0 mismatch)
+- **Assumptions**: ADR-EXP-002 Superseded by ADR-SCR-002 (code evidence); ADR-NFR-003 kept Accepted, DEC-NFR-012..014 superseded by DEC-DOS-004 in Consequences; Proposed legacy status set Accepted when implemented
 
 ### TASK-MIG-008: Convert second legacy decision records
 - **Tier**: M
