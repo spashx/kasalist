@@ -21,3 +21,23 @@ None. Stakeholder decisions pending: contradictions listed in MIGRATION-REQUIREM
 
 ## Key decisions
 RQ IDs unchanged; ADR/DEC trigram = dominant RQ domain; one FTR per trigram; legacy archived not deleted; English artifacts.
+
+## Stakeholder decisions (2026-12-17) — reference order for the next plans
+1. Precedence: **v3 requirements > v2 requirements > current code > v1 requirements.**
+   - v2/v3 requirement vs code: the CODE is aligned (code defect, tested fix). Known cases: RQ-BCK-001 (back up all
+     settings incl. app lock), RQ-MED-007 (always store JPEG).
+   - code vs v1 requirement: the REQUIREMENT is amended to the code. Known cases: RQ-SCR-004 (searched fields as coded),
+     RQ-ABT-001 (no package identifier), RQ-DAT-001 (media files outside SQLite, per v2 RQ-SEC-002).
+   - v1 vs v2/v3: v2/v3 wording wins (RQ-SCR-001 list+grid, RQ-SEL-003 vs SEL-004, RQ-SEC-001, RQ-EXP-002 vs EXP-006,
+     RQ-OBJ-009 detail view; v3 RQ-DOS-003, RQ-SCR-012, RQ-DOS-004, RQ-NFR-006 override v2).
+2. Exception: RQ-NFR-004 is widened to any physical keyboard (code kept).
+3. Behaviors coded without requirement and unspecified parameters: new RQs written from the code.
+4. Audit title decisions: "tag" accepted as domain noun (record in project-rules.md); other flagged titles renamed as recommended.
+5. Work continues in a NEW session (10-task limit reached).
+
+## Proposed next plans (present for approval at next session start)
+- PLAN-MIG-002 Specification alignment: RQ-MIG-008; align item-centric RQs; align storage/cross-cutting RQs; new RQs for
+  coded behaviors; RQs for code-fixed parameters; align ADR/DEC; mechanical audit fixes + titles; record resolutions.
+- PLAN-MIG-003 Code conformity (tests=true): fix RQ-BCK-001, RQ-MED-007 and any other v2/v3 defect found.
+- PLAN-MIG-004 Source traceability (RQ-MIG-005/007): D-NN/ADR-0NN -> DEC; RQ in every file, class and function.
+- Design system (user request): dedicated RQ + ADR + token source via agnos-design-system.
