@@ -1,4 +1,4 @@
-// RQ-NFR-006 / RQ-DSN-003 / DEC-DOS-004 / DEC-DSN-001
+// RQ-NFR-006 / RQ-DSN-003 / DEC-DOS-004 / DEC-DSN-001 / RQ-NFR-002
 // Contrast ratios of the "Sérénité" palette and theme wiring.
 // Generated with Claude Code
 

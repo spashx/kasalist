@@ -1,4 +1,4 @@
-// RQ-SCR-002 / RQ-SCR-005 / RQ-SCR-006 / RQ-SCR-007 / RQ-SCR-008 / RQ-SCR-009 / RQ-DET-006
+// RQ-SCR-002 / RQ-SCR-005 / RQ-SCR-006 / RQ-SCR-007 / RQ-SCR-008 / RQ-SCR-009 / RQ-DET-006 / RQ-SEL-005 / RQ-OBJ-011
 // RQ-SEL-001 / RQ-SEL-003 / RQ-SEL-004 / RQ-NFR-003 / RQ-NFR-004 / RQ-BCK-004
 // RQ-OBJ-020 / DEC-SCR-005 / DEC-SCR-007 / DEC-SCR-011
 // Widget tests of the v2 home screen.
@@ -306,6 +306,7 @@ void main() {
       expect(find.text('2 selected'), findsOneWidget);
     });
 
+    // RQ-SEL-005: right-click enters selection mode.
     testWidgets('Given the list, When secondary-tapping an item, Then '
         'selection mode starts', (tester) async {
       await pump(tester, [_laptop, _sofa]);
@@ -343,6 +344,7 @@ void main() {
       expect(find.text('Flutins'), findsOneWidget);
     });
 
+    // RQ-OBJ-011: deletion runs only after the confirmation dialog.
     testWidgets('Given a selection, When Delete is pressed and confirmed, '
         'Then the items are deleted', (tester) async {
       await pump(tester, [_laptop, _sofa]);

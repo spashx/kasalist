@@ -481,13 +481,13 @@ TASK-NFR-001|16-29|Done|Implement application scaffold
 PLAN-NFR-002|1-29||Material 3 visual theme
 TASK-NFR-002|16-29|Done|Configure Material 3 theme
 @agnos-process/3.plan/PLAN-NFR-003-version-2-release.md
-PLAN-NFR-003|1-104||Version 2 release
-TASK-NFR-003|16-30|Not Started|Update release README
-TASK-NFR-004|31-45|Not Started|Update requirement status table
-TASK-NFR-005|46-60|Not Started|Set release application version
-TASK-NFR-006|61-75|Not Started|Build release Android APK
-TASK-NFR-007|76-90|Not Started|Write integration smoke tests
-TASK-NFR-008|91-104|Not Started|Assemble delivery bundle
+PLAN-NFR-003|1-110||Version 2 release
+TASK-NFR-003|22-36|Not Started|Update release README
+TASK-NFR-004|37-51|Done|Update requirement status table
+TASK-NFR-005|52-66|Not Started|Set release application version
+TASK-NFR-006|67-81|Not Started|Build release Android APK
+TASK-NFR-007|82-96|Not Started|Write integration smoke tests
+TASK-NFR-008|97-110|Not Started|Assemble delivery bundle
 @agnos-process/3.plan/PLAN-OBJ-001-item-creation-screen.md
 PLAN-OBJ-001|1-29||Item creation screen
 TASK-OBJ-001|16-29|Done|Implement item creation interface

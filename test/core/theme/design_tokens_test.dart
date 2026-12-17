@@ -1,4 +1,4 @@
-// RQ-DSN-001 / RQ-DSN-003 / RQ-NFR-006 / DEC-DSN-001 / DEC-DSN-002 / DEC-DOS-004
+// RQ-DSN-001 / RQ-DSN-003 / RQ-NFR-006 / DEC-DSN-001 / DEC-DSN-002 / DEC-DOS-004 / RQ-NFR-002
 // Token tiers of the design system: value preservation, light/dark parity,
 // contrast and theme wiring.
 // Generated with Claude Code

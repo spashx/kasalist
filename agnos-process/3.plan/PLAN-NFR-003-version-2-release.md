@@ -2,7 +2,13 @@
 
 ## Overview
 Planned release of the product: README, requirement status, application version, Android APK, integration smoke tests and delivery bundle (DEC-NFR-025). Legacy scope covers all requirements.
-Legacy: WP-F
+Legacy: work package WP-F of the v2 plan (MIGRATION-MAP.md: PLAN-NFR-003).
+Retargeted in session MIG (2026-12-17): version 3.0.0+3 was already released (APK and git bundle outside the
+repository, in `livraison/`), so this plan delivers the corrective release 3.0.1+4 that carries the migration
+work of PLAN-MIG-003 to PLAN-MIG-009 (rejected undecodable photos, localised message, design-system tokens,
+traceability). Requirement status is kept in `agnos-process/REQUIREMENT-STATUS.md` (DEC-NFR-025 replaced by the
+AGNOS rules, ADR-NFR-004). Integration smoke tests run as full-application widget tests with `flutter test`
+(no device in the container).
 
 ## References
 - **Requirements**: RQ-ABT-001, RQ-BCK-001, RQ-BCK-002, RQ-BCK-003, RQ-BCK-004, RQ-DAT-001, RQ-DAT-002, RQ-DET-001, RQ-DET-002, RQ-DET-003, RQ-DET-004, RQ-DET-005, RQ-DOS-001, RQ-DOS-002, RQ-DOS-003, RQ-DOS-004, RQ-EXP-001, RQ-EXP-002, RQ-EXP-003, RQ-EXP-004, RQ-EXP-005, RQ-EXP-006, RQ-EXP-007, RQ-EXP-008, RQ-LNG-001, RQ-LNG-002, RQ-MED-001, RQ-MED-002, RQ-MED-003, RQ-MED-004, RQ-MED-005, RQ-MED-006, RQ-MED-007, RQ-MED-008, RQ-MED-009, RQ-MED-010, RQ-NFR-001, RQ-NFR-002, RQ-NFR-003, RQ-NFR-004, RQ-NFR-005, RQ-NFR-006, RQ-OBJ-001, RQ-OBJ-002, RQ-OBJ-003, RQ-OBJ-004, RQ-OBJ-005, RQ-OBJ-006, RQ-OBJ-007, RQ-OBJ-008, RQ-OBJ-009, RQ-OBJ-010, RQ-OBJ-011, RQ-OBJ-012, RQ-OBJ-013, RQ-OBJ-014, RQ-OBJ-015, RQ-OBJ-016, RQ-OBJ-017, RQ-OBJ-018, RQ-OBJ-019, RQ-OBJ-020, RQ-SCR-001, RQ-SCR-002, RQ-SCR-003, RQ-SCR-004, RQ-SCR-005, RQ-SCR-006, RQ-SCR-007, RQ-SCR-008, RQ-SCR-009, RQ-SCR-010, RQ-SCR-011, RQ-SCR-012, RQ-SEC-001, RQ-SEC-002, RQ-SEC-003, RQ-SEC-004, RQ-SEC-005, RQ-SEL-001, RQ-SEL-002, RQ-SEL-003, RQ-SEL-004, RQ-SEL-005, RQ-SET-001, RQ-SET-002, RQ-SET-003, RQ-TAG-001, RQ-TAG-002, RQ-TAG-003, RQ-TAG-004, RQ-TAG-005, RQ-TAG-006
@@ -30,7 +36,7 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-NFR-004: Update requirement status table
 - **Tier**: M
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Update the requirement implementation status for the release (DEC-NFR-025).
 - **Requirement refs**: RQ-ABT-001, RQ-BCK-001, RQ-BCK-002, RQ-BCK-003, RQ-BCK-004, RQ-DAT-001, RQ-DAT-002, RQ-DET-001, RQ-DET-002, RQ-DET-003, RQ-DET-004, RQ-DET-005, RQ-DOS-001, RQ-DOS-002, RQ-DOS-003, RQ-DOS-004, RQ-EXP-001, RQ-EXP-002, RQ-EXP-003, RQ-EXP-004, RQ-EXP-005, RQ-EXP-006, RQ-EXP-007, RQ-EXP-008, RQ-LNG-001, RQ-LNG-002, RQ-MED-001, RQ-MED-002, RQ-MED-003, RQ-MED-004, RQ-MED-005, RQ-MED-006, RQ-MED-007, RQ-MED-008, RQ-MED-009, RQ-MED-010, RQ-NFR-001, RQ-NFR-002, RQ-NFR-003, RQ-NFR-004, RQ-NFR-005, RQ-NFR-006, RQ-OBJ-001, RQ-OBJ-002, RQ-OBJ-003, RQ-OBJ-004, RQ-OBJ-005, RQ-OBJ-006, RQ-OBJ-007, RQ-OBJ-008, RQ-OBJ-009, RQ-OBJ-010, RQ-OBJ-011, RQ-OBJ-012, RQ-OBJ-013, RQ-OBJ-014, RQ-OBJ-015, RQ-OBJ-016, RQ-OBJ-017, RQ-OBJ-018, RQ-OBJ-019, RQ-OBJ-020, RQ-SCR-001, RQ-SCR-002, RQ-SCR-003, RQ-SCR-004, RQ-SCR-005, RQ-SCR-006, RQ-SCR-007, RQ-SCR-008, RQ-SCR-009, RQ-SCR-010, RQ-SCR-011, RQ-SCR-012, RQ-SEC-001, RQ-SEC-002, RQ-SEC-003, RQ-SEC-004, RQ-SEC-005, RQ-SEL-001, RQ-SEL-002, RQ-SEL-003, RQ-SEL-004, RQ-SEL-005, RQ-SET-001, RQ-SET-002, RQ-SET-003, RQ-TAG-001, RQ-TAG-002, RQ-TAG-003, RQ-TAG-004, RQ-TAG-005, RQ-TAG-006
 - **ADR refs**: ADR-NFR-004
@@ -40,8 +46,8 @@ This plan implements the tasks in the format specified below.
   - Then each requirement shows its delivered status
 - **Dependencies**: TASK-DOS-006
 - **Assignee**: AI
-- **Verification**:
-- **Assumptions**: Tier inherited from the legacy work package (M); task split from the legacy scope 'README, status, version 2.0.0, APK, integration smoke tests, delivery bundle'
+- **Verification**: `agnos-process/REQUIREMENT-STATUS.md` generated from the index and the RQ citations of `lib/` and `test/` (112 RQs): 101 implemented and tested, 1 implemented as the design-system check test (RQ-DSN-002), 2 implemented with no citing test (RQ-MED-004, RQ-TAG-003), 8 process requirements (MIG). The first run found 8 RQs cited nowhere (fixed by TASK-MIG-046) and 3 RQs covered by tests that did not cite them (RQ-SEL-005, RQ-OBJ-011, RQ-NFR-002: citations added, `home_screen_test.dart` and theme tests 54 passed).
+- **Assumptions**: Status file replaces the legacy Appendix B (DEC-NFR-025 superseded by AGNOS rules); a citation proves traceability, not full coverage (inherited references). Tier inherited from the legacy work package (M); task split from the legacy scope 'README, status, version 2.0.0, APK, integration smoke tests, delivery bundle'
 
 ### TASK-NFR-005: Set release application version
 - **Tier**: M
