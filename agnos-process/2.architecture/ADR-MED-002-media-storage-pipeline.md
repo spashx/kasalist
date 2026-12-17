@@ -24,7 +24,7 @@ RQ-MED-011 (orphan media removal at startup) and RQ-MED-012 (photo thumbnail gen
 ## Decision
 
 ### DEC-MED-007: Single encrypted media store
-- **Statement**: The application SHALL expose a domain interface `MediaStore` (import, duplicate, read, readThumbnail, exportToTemp, delete, deleteItemFolder, purgeTemp, collectGarbage), implemented by `EncryptedMediaStore` composed of `MediaPaths`, `PhotoProcessor` and `MediaCipher`, as the only owner of media bytes.
+- **Statement**: The application SHALL expose a domain interface `MediaStore` (import, duplicate, read, readThumbnail, exportToTemp, delete, deleteItemFolder, purgeTemp, collectGarbage), implemented by `EncryptedMediaStore` composed of `MediaPaths`, `PhotoProcessor` and `MediaCipher`, for exclusive ownership of media bytes.
 - **Rationale**: One place to change storage, encryption or layout. `PhotoProcessor` (pure Dart `image` package in `Isolate.run`) bakes orientation, resizes the longest edge to 2560 px at JPEG quality 85 and builds a 320 px thumbnail at quality 80, keeping the original bytes when decoding fails. `MediaCipher` writes AES-256-GCM files: `FLM1` magic (4 bytes) + random nonce (12 bytes) + ciphertext + MAC (16 bytes). Layout `media/<itemId>/<uuid>.<ext>` plus `<uuid>.thumb` for photos; the extension is kept so the opener (DEC-NFR-021) and the ZIP export restore meaningful names.
 
 ### DEC-MED-008: Dedicated keystore media key

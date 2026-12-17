@@ -40,7 +40,7 @@ Requirements motivating the decisions: RQ-NFR-001. The layered structure mirrors
 - **Rationale**: API 26 covers about 95 % of active Android devices as of 2026-Q1; Android Keystore symmetric key generation needed by DEC-NFR-001 is supported from API 23, and API 26 gives headroom; Windows 10 is the minimum supported by Flutter desktop.
 
 ### DEC-NFR-011: com.spashx.flutins application identifier
-- **Statement**: The application SHALL use the name "Flutins" and the identifier `com.spashx.flutins` (Android application ID, package identifier; Windows app name `flutins`) as its OS-level identity (RQ-NFR-001).
+- **Statement**: The application SHALL use the name "Flutins" and the identifier `com.spashx.flutins` (Android application ID, package identifier; Windows app name `flutins`) for its OS-level identity (RQ-NFR-001).
 - **Rationale**: The identifier was confirmed by the stakeholder on 2026-03-23 (corrected from `com.spash.flutins`); one identifier across platforms avoids OS-level collisions.
 
 ## Consequences

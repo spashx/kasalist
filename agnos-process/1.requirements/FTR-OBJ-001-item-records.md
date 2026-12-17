@@ -119,7 +119,7 @@ Legacy: top-level-requirements-ai-reviewed.md v3.0 sections 2.1, 2.3, 2.4, 2.5, 
 
 ### RQ-OBJ-009: Item edit access through detail view
 - **Category**: Functional
-- **EARS Type**: Event-driven
+- **EARS Type**: Complex
 - **Statement**: WHEN the user taps an item in the list, the system SHALL display its read-only detail view (RQ-DET-001), and WHEN the user selects the Edit action of the detail view, the system SHALL display the edit screen allowing the user to modify all item properties.
 - **Rationale**: Consulting an item is more frequent than editing it and must not risk accidental changes.
 - **Priority**: Must

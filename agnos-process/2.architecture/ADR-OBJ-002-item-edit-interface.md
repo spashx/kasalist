@@ -34,7 +34,7 @@ Design system: the visual values of the form follow the design-system ADR ADR-NF
 - **Rationale**: Fields, layout, validation and save flow are identical in both modes; a separate edit screen would duplicate them; the nullable id determines the mode without flags or enums.
 
 ### DEC-OBJ-008: Path-parameter edit route
-- **Statement**: The router SHALL register a `GoRoute` for `AppRoutes.itemEdit` that extracts the `id` path parameter and builds `ItemFormScreen(itemId: id)`, declared after the literal `/item/new` route, for edit navigation and deep links (RQ-OBJ-009).
+- **Statement**: The router SHALL apply a `GoRoute` for `AppRoutes.itemEdit` that extracts the `id` path parameter and builds `ItemFormScreen(itemId: id)`, declared after the literal `/item/new` route, for edit navigation and deep links (RQ-OBJ-009).
 - **Rationale**: The route constant and the tap navigation already existed; only the registration was missing; keeping `/item/new` separate and first prevents the literal `new` from being captured as an id.
 
 ## Consequences

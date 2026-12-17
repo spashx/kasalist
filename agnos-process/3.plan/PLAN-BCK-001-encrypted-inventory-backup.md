@@ -26,7 +26,7 @@ This plan implements the tasks in the format specified below.
 - **Dependencies**: TASK-SET-004
 - **Assignee**: AI
 - **Verification**: Retro-documented: commit 1a0d775 (feat(WP-7): encrypted backup and restore, reminder state)
-- **Assumptions**: Tier inherited from the legacy work package (L); task split from the work package title; dependency on WP-1 represented by its last task
+- **Assumptions**: Tier inherited from the legacy work package (L); task split from the work package title; dependency on legacy WP-1 (PLAN-SET-001) represented by its last task TASK-SET-004
 
 ### TASK-BCK-002: Implement atomic backup restore
 - **Tier**: L

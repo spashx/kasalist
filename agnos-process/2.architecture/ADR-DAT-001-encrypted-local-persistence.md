@@ -25,7 +25,7 @@ The data layer was implemented and verified on 2026-03-25 (Drift, SQLCipher and 
 - **Rationale**: On Android it uses the Android Keystore (secret bound to device hardware, protected against off-device extraction); on Windows it uses DPAPI (secret bound to the user account); neither needs a user password; the key is generated with `Random.secure()` and reused at every launch.
 
 ### DEC-DAT-004: Database opening before first frame
-- **Statement**: The `main()` function SHALL open the encrypted database before `runApp()` and inject it into the Riverpod `ProviderScope` with `appDatabaseProvider.overrideWithValue(...)` for availability of the database from the first frame (RQ-DAT-001, RQ-SEC-001).
+- **Statement**: The `main()` function SHALL apply an opening of the encrypted database before `runApp()`, injected into the Riverpod `ProviderScope` with `appDatabaseProvider.overrideWithValue(...)`, for availability of the database from the first frame (RQ-DAT-001, RQ-SEC-001).
 - **Rationale**: No frame is rendered while the database is unavailable, avoiding async loading states for a fundamental dependency; a `ProviderScope` override is the idiomatic Riverpod way to inject a pre-built singleton (DEC-NFR-007) and lets tests supply an in-memory instance.
 
 ## Consequences

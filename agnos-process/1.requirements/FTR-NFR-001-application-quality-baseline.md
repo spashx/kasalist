@@ -95,8 +95,8 @@ None
 ### RQ-NFR-005: Schema upgrade data preservation
 - **Category**: Non-Functional
 - **NFR Type**: Reliability
-- **EARS Type**: Event-driven
-- **Statement**: WHEN the application starts on a database created by a previous schema version, the application SHALL migrate it to the current schema automatically, without loss of any item, tag, custom property, media attachment or tag association.
+- **EARS Type**: Complex
+- **Statement**: WHILE the database was created by a previous schema version, WHEN the application starts, the application SHALL migrate it to the current schema automatically, without loss of any item, tag, custom property, media attachment or tag association.
 - **Metric**: Records lost by the migration = 0 for items, tags, custom properties, media attachments and tag associations; user actions required = 0.
 - **Measurement Method**: Migration test that creates a v1 schema in an in-memory database with raw SQL, inserts rows, opens it with the current schema and asserts columns and data (`test/data/database/app_database_migration_test.dart`), and media relocation tests (`test/data/migration/legacy_storage_migrator_test.dart`).
 - **Priority**: Must

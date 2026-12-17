@@ -417,7 +417,7 @@ TASK-MIG-013|48-62|Done|Align cross-cutting requirements
 TASK-MIG-014|63-77|Done|Write requirements for uncovered behaviors
 TASK-MIG-015|78-92|Done|Write requirements for coded parameters
 TASK-MIG-016|93-107|Done|Align decision records
-TASK-MIG-017|108-122|Not Started|Apply mechanical audit fixes
+TASK-MIG-017|108-122|Done|Apply mechanical audit fixes
 TASK-MIG-018|123-137|Not Started|Rename flagged artifact titles
 TASK-MIG-019|138-151|Not Started|Record contradiction resolutions
 @agnos-process/3.plan/PLAN-NFR-001-application-scaffold.md

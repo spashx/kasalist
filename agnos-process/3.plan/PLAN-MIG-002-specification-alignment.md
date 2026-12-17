@@ -106,8 +106,8 @@ This plan implements the tasks in the format specified below.
 - **Assumptions**: ADR-SEL-001 "tap opened the edit screen" is v1 history in Context, kept; its DEC-SEL-001 ("navigates otherwise") is consistent with RQ-OBJ-009. ADR-NFR-003 vs ADR-DOS-001 theme conflict left to TASK-MIG-017/018 (audit item)
 
 ### TASK-MIG-017: Apply mechanical audit fixes
-- **Tier**: M
-- **Status**: Not Started
+- **Tier**: L
+- **Status**: Done
 - **Description**: Apply the "Mechanical" fixes of MIGRATION-AUDIT.md section 9.
 - **Requirement refs**: RQ-MIG-002, RQ-MIG-003
 - **ADR refs**: None
@@ -117,8 +117,8 @@ This plan implements the tasks in the format specified below.
   - Then each listed finding is resolved and the index has no duplicate
 - **Dependencies**: TASK-MIG-016
 - **Assignee**: AI
-- **Verification**:
-- **Assumptions**:
+- **Verification**: Re-tiered M -> L (7 DEC statements amended), approved under the user's autonomy grant. Audit §9 Mechanical: 1 RQ-NFR-005 Complex (WHILE+WHEN); 2 RQ-OBJ-009 Complex; 3 PLAN-MIG-001 refs + RQ-MIG-005/007; 4 PLAN-BCK-001/PLAN-SEC-002 WP-1 -> PLAN-SET-001/TASK-SET-004; 5 "legacy" prefix in FTR-MIG-001 and PLAN-MIG-001 (grep of unprefixed ADR-0nn/D-nn in PLAN-MIG-001: 0 hit); 6 RQ-MIG-002..005 Ubiquitous "The AGNOS process artifacts / The source code SHALL"; 7 DEC-DAT-004, DEC-EXP-005, DEC-MED-007, DEC-NFR-011, DEC-OBJ-008, DEC-TAG-002, DEC-TAG-003 rewritten to use/apply/expose ... for <purpose>; 8 `agnos-index` exit 0. Tests: N/A, documentation only (0 run, 0 skipped).
+- **Assumptions**: Statement meaning of each DEC kept unchanged, only the verb and purpose form changed
 
 ### TASK-MIG-018: Rename flagged artifact titles
 - **Tier**: M

@@ -26,7 +26,7 @@ This plan implements the tasks in the format specified below.
 - **Dependencies**: TASK-SET-004
 - **Assignee**: AI
 - **Verification**: Retro-documented: commit 191402f (feat(WP-8): optional app lock with device authentication)
-- **Assumptions**: Tier inherited from the legacy work package (L); task split from the commit body; dependency on WP-1 represented by its last task
+- **Assumptions**: Tier inherited from the legacy work package (L); task split from the commit body; dependency on legacy WP-1 (PLAN-SET-001) represented by its last task TASK-SET-004
 
 ### TASK-SEC-006: Implement lock state machine
 - **Tier**: L

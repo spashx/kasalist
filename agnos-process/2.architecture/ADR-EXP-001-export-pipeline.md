@@ -53,7 +53,7 @@ Design system: the visual values of the export UI follow the design-system ADR A
 - **Rationale**: Owning the state lets the UI show progress and react to success or error without polling; loading items in the notifier keeps the widget thin and testable.
 
 ### DEC-EXP-005: Selection app bar export action
-- **Statement**: The selection app bar SHALL expose a PDF export icon (`Icons.picture_as_pdf_outlined`), visible while items are selected, that starts `exportPdf` on the selected ids, reports the result and exits selection mode on success, as the export entry point (RQ-EXP-001).
+- **Statement**: The selection app bar SHALL expose a PDF export icon (`Icons.picture_as_pdf_outlined`), visible while items are selected, that starts `exportPdf` on the selected ids, reports the result and exits selection mode on success, for starting the export (RQ-EXP-001).
 - **Rationale**: Consistent with the Delete action of DEC-SEL-002; the trigger stays next to the selection state, with no extra navigation.
 
 ### DEC-EXP-006: Dedicated export result screen

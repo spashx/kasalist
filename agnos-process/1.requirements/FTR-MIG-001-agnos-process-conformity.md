@@ -1,8 +1,8 @@
 # FTR-MIG-001: AGNOS process conformity
 
 ## Overview
-Migration of the legacy engineering artifacts of `agnos-process/` (requirement documents, ADR-001..ADR-025
-with decisions D-01..D-118, PLAN-v2 work packages) and of the source-code traceability comments to the AGNOS
+Migration of the legacy engineering artifacts of `agnos-process/` (requirement documents, legacy ADR-001..ADR-025
+with legacy decisions D-01..D-118, PLAN-v2 work packages) and of the source-code traceability comments to the AGNOS
 standard: FTR, RQ, ADR, DEC, PLAN and TASK identifiers in the `<TYPE>-<TRI>-<NNN>` format, AGNOS templates,
 and function-level traceability in `lib/` and `test/`. Requirement IDs `RQ-<TRI>-<NNN>` already conform and
 are kept unchanged. The functional behavior of the application is out of scope.
@@ -30,7 +30,7 @@ are kept unchanged. The functional behavior of the application is out of scope.
 ### RQ-MIG-002: Feature file conformity
 - **Category**: Functional
 - **EARS Type**: Ubiquitous
-- **Statement**: Every feature and requirement of `agnos-process/1.requirements/` SHALL be written in a `FTR-<TRI>-<NNN>` file that follows the AGNOS requirement file template, with EARS statements and Gherkin acceptance criteria.
+- **Statement**: The AGNOS process artifacts SHALL hold every feature and requirement of `agnos-process/1.requirements/` in a `FTR-<TRI>-<NNN>` file that follows the AGNOS requirement file template, with EARS statements and Gherkin acceptance criteria.
 - **Rationale**: Gives one consolidated, testable and indexable requirement baseline in place of five overlapping documents.
 - **Priority**: Must
 - **Acceptance Criteria**:
@@ -42,7 +42,7 @@ are kept unchanged. The functional behavior of the application is out of scope.
 ### RQ-MIG-003: Decision record conformity
 - **Category**: Functional
 - **EARS Type**: Ubiquitous
-- **Statement**: Every architecture decision record SHALL be a `ADR-<TRI>-<NNN>` file that follows the AGNOS ADR template, declares each decision as a `### DEC-<TRI>-<NNN>` heading and holds at least one static and one dynamic Mermaid diagram.
+- **Statement**: The AGNOS process artifacts SHALL hold every architecture decision record in a `ADR-<TRI>-<NNN>` file that follows the AGNOS ADR template, declares each decision as a `### DEC-<TRI>-<NNN>` heading and holds at least one static and one dynamic Mermaid diagram.
 - **Rationale**: Makes each decision individually referenceable from plans, tasks and code.
 - **Priority**: Must
 - **Acceptance Criteria**:
@@ -54,7 +54,7 @@ are kept unchanged. The functional behavior of the application is out of scope.
 ### RQ-MIG-004: Plan file conformity
 - **Category**: Functional
 - **EARS Type**: Ubiquitous
-- **Statement**: Every delivered or planned work package SHALL be recorded in a `PLAN-<TRI>-<NNN>` file whose tasks are `TASK-<TRI>-<NNN>` entries that follow the AGNOS plan template.
+- **Statement**: The AGNOS process artifacts SHALL record every delivered or planned work package in a `PLAN-<TRI>-<NNN>` file whose tasks are `TASK-<TRI>-<NNN>` entries that follow the AGNOS plan template.
 - **Rationale**: Restores the RQ -> ADR -> PLAN -> TASK chain for the existing code base.
 - **Priority**: Must
 - **Acceptance Criteria**:
@@ -66,7 +66,7 @@ are kept unchanged. The functional behavior of the application is out of scope.
 ### RQ-MIG-005: Source code traceability
 - **Category**: Functional
 - **EARS Type**: Ubiquitous
-- **Statement**: Every hand-written Dart file of `lib/` and `test/` SHALL cite in comments the RQ IDs and DEC IDs it implements in its header, and every class and function SHALL cite its RQ IDs in its doc comment.
+- **Statement**: The source code SHALL cite in comments, for every hand-written Dart file of `lib/` and `test/`, the RQ IDs and DEC IDs the file implements in its header and the RQ IDs of each of its classes and functions in their doc comments.
 - **Rationale**: Lets a user grep any requirement ID and find all related code, as required by MANDATORY TRACEABILITY.
 - **Priority**: Must
 - **Acceptance Criteria**:

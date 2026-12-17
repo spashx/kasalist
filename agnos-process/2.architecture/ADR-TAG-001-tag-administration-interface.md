@@ -32,11 +32,11 @@ Design system: the visual values of the screen and dialogs follow the design-sys
 - **Rationale**: An async notifier of `void` maps to operations whose only result is success or error; keeping mutations separate means `tagListProvider` does not rebuild on loading or error states; consistent with the list and selection notifier split; UUID generation stays at the call site so the notifier depends only on the repository abstraction.
 
 ### DEC-TAG-002: Dedicated tags route registration
-- **Statement**: The router SHALL register a `GoRoute` for `AppRoutes.tagManagement` building `TagManagementScreen`, with no path parameter, for reaching the tag screen (RQ-TAG-001).
+- **Statement**: The router SHALL apply a `GoRoute` for `AppRoutes.tagManagement` building `TagManagementScreen`, with no path parameter, for reaching the tag screen (RQ-TAG-001).
 - **Rationale**: The constant already existed; registering the route is the minimum change to make the screen reachable and enables deep links to `/tags`.
 
 ### DEC-TAG-003: Home app bar tag icon
-- **Statement**: The home screen SHALL expose a tag icon button (`Icons.label_outline`) in its default app bar, hidden in selection mode, navigating to the tag screen, as the entry point of tag administration (RQ-TAG-001).
+- **Statement**: The home screen SHALL expose a tag icon button (`Icons.label_outline`) in its default app bar, hidden in selection mode, navigating to the tag screen, for entry into tag administration (RQ-TAG-001).
 - **Rationale**: Tag administration is a global concern, so the home app bar is its natural entry point; consistent with the existing `AppBar.actions` pattern; one constant and one button is the smallest change.
 
 ### DEC-TAG-004: Reactive tag list screen
