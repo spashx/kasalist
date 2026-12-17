@@ -148,6 +148,16 @@ void main() {
       ], _now);
       expect(alert, isNull);
     });
+
+    // RQ-DOS-004 tie-break: the first item of the active sort order wins.
+    test('Given two warranties equally distant from today, When checked, '
+        'Then the item listed first is returned', () {
+      const tie = Duration(days: 5);
+      final before = withWarranty('before', _now.subtract(tie));
+      final after = withWarranty('after', _now.add(tie));
+      expect(nextWarrantyAlert([after, before], _now)!.id, 'after');
+      expect(nextWarrantyAlert([before, after], _now)!.id, 'before');
+    });
   });
 
   group('roomSummaries -- RQ-SCR-011', () {

@@ -61,7 +61,7 @@ Legacy: top-level-requirements-ai-reviewed.md v3.0 section 5.1 (source: design e
 ### RQ-DOS-004: Warranty deadline alert
 - **Category**: Functional
 - **EARS Type**: Complex
-- **Statement**: WHILE at least one item has a warranty that ends within the next 30 days or has ended within the last 30 days, the system SHALL display on the main screen an alert naming the item whose warranty end is the closest to today, and WHEN the user selects the alert, the system SHALL open that item's detail view.
+- **Statement**: WHILE at least one item has a warranty that ends within the next 30 days or has ended within the last 30 days, the system SHALL display on the main screen an alert naming the item whose warranty end is the closest to today (between items equally close, the one listed first in the active sort order of RQ-SCR-005), and WHEN the user selects the alert, the system SHALL open that item's detail view.
 - **Rationale**: Warns the user before a warranty is lost, in place of push notifications that were ruled out of scope.
 - **Priority**: Must
 - **Acceptance Criteria**:
@@ -70,7 +70,10 @@ Legacy: top-level-requirements-ai-reviewed.md v3.0 section 5.1 (source: design e
   - Then an alert names item B
   - And when the user selects the alert, the detail view of item B is displayed
   - And given only item C, no warranty alert is displayed
-- **Dependencies**: RQ-OBJ-001, RQ-OBJ-020, RQ-DET-001, RQ-NFR-002, RQ-NFR-006, ADR-DOS-001, ADR-NFR-003, DEC-DOS-004, RQ-DSN-001, ADR-DSN-001
+  - Given item D with a warranty end on 2026-05-27 and item E on 2026-06-06, E listed before D in the active sort order
+  - When the main screen is displayed
+  - Then the alert names item E
+- **Dependencies**: RQ-OBJ-001, RQ-OBJ-020, RQ-DET-001, RQ-SCR-005, RQ-NFR-002, RQ-NFR-006, ADR-DOS-001, ADR-NFR-003, DEC-DOS-004, RQ-DSN-001, ADR-DSN-001
 
 ---
 
