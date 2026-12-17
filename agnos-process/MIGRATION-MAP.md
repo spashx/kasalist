@@ -3,6 +3,7 @@
 Legacy identifier -> AGNOS identifier (RQ-MIG-001, TASK-MIG-002).
 Requirement IDs `RQ-<TRI>-<NNN>` already conform and are kept unchanged.
 Legacy titles are quoted as found; AGNOS titles of DEC are set in the converted ADR files.
+Legacy documents are archived unchanged under `agnos-process/_legacy/` (RQ-MIG-006).
 
 ## Decision records
 

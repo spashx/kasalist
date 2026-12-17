@@ -151,7 +151,7 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-MIG-010: Archive legacy process documents
 - **Tier**: S
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Move the converted legacy documents to `agnos-process/_legacy/` and regenerate the index.
 - **Requirement refs**: RQ-MIG-006
 - **ADR refs**: None
@@ -162,4 +162,4 @@ This plan implements the tasks in the format specified below.
 - **Dependencies**: TASK-MIG-004, TASK-MIG-005, TASK-MIG-006, TASK-MIG-007, TASK-MIG-008, TASK-MIG-009
 - **Assignee**: AI
 - **Verification**: N/A (Tier S)
-- **Assumptions**:
+- **Assumptions**: Folder readme files kept in place; _legacy/ mirrors the 1/2/3 sub-folders
