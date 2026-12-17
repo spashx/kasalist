@@ -4,9 +4,9 @@
 Accepted
 
 ## Context
-The home screen displayed a sorted item list (RQ-SCR-001, RQ-SCR-003) and supported multi-selection (ADR-SEL-001), but offered no way to filter items by text. RQ-SCR-004 requires a text search bar on the main screen filtering items by searching across all item properties or tags.
+The home screen displayed a sorted item list (RQ-SCR-001, RQ-SCR-003) and supported multi-selection (ADR-SEL-001), but offered no way to filter items by text. RQ-SCR-004 requires a text search bar on the main screen filtering items by the searched fields below (list made explicit in RQ-SCR-004 by RQ-MIG-008).
 
-"All item properties" covers:
+The searched fields are:
 
 | Field | Type | Source |
 |---|---|---|

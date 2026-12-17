@@ -19,6 +19,8 @@ In v1.0 media handling was spread across the presentation layer:
 - Files were plaintext while the database is SQLCipher-encrypted (RQ-DAT-002): invoices, serial numbers and photos
   of the home were readable by any process, and on Windows they sat in the user's Documents folder.
 
+RQ-MED-011 (orphan media removal at startup) and RQ-MED-012 (photo thumbnail generation), written from the code by PLAN-MIG-002 (RQ-MIG-008), state the requirements behind the startup garbage collection and the thumbnail encoding decided here.
+
 ## Decision
 
 ### DEC-MED-007: Single encrypted media store

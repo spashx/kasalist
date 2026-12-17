@@ -26,6 +26,8 @@ them:
 | Sort control unreachable | `ItemListNotifier.setSort()` had no caller; the sort was reset on every stream emission. Fixed by DEC-SCR-006. |
 | Media files never deleted | No `File.delete` call existed in `lib/`. Fixed by DEC-MED-010. |
 
+RQ-SET-004 (currency change without conversion), written from the code by PLAN-MIG-002 (RQ-MIG-008), states the requirement behind the single inventory currency decided here.
+
 ## Decision
 
 ### DEC-NFR-016: Integer minor-unit money value object

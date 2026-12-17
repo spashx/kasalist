@@ -13,6 +13,8 @@ had no launch authentication (RQ-SEC-001, ADR-NFR-001). RQ-SEC-005 adds an optio
 relies on the device's own authentication (fingerprint, face, Windows Hello, device PIN or pattern), so the
 application never stores a secret of its own.
 
+RQ-SEC-006 (app lock activation authentication) and RQ-SEC-007 (lock persistence after failed authentication), written from the code by PLAN-MIG-002 (RQ-MIG-008), state the requirements behind the enable-time authentication and the stay-locked rule decided here.
+
 ## Decision
 
 ### DEC-SEC-001: local_auth device authenticator interface

@@ -91,8 +91,8 @@ This plan implements the tasks in the format specified below.
 - **Assumptions**: Left open (no deterministic code value): RQ-DOS-004 tie-break (first item in iteration order), RQ-LNG-002 exact formats (intl defaults), RQ-SET-002 field lengths (none coded), RQ-MED-003 file types (any); PBKDF2 parameters kept in ADR-BCK-001 only
 
 ### TASK-MIG-016: Align decision records
-- **Tier**: M
-- **Status**: Not Started
+- **Tier**: L
+- **Status**: Done
 - **Description**: Update the ADR and DEC entries whose cited requirements were amended or created by TASK-MIG-012..015.
 - **Requirement refs**: RQ-MIG-003, RQ-MIG-008
 - **ADR refs**: None
@@ -102,8 +102,8 @@ This plan implements the tasks in the format specified below.
   - Then no DEC contradicts it and the index has no duplicate
 - **Dependencies**: TASK-MIG-015
 - **Assignee**: AI
-- **Verification**:
-- **Assumptions**:
+- **Verification**: Re-tiered M -> L (DEC amendment rule), approved under the user's autonomy grant. Amended: DEC-ABT-002 (version only) and ADR-ABT-001 context (RQ-ABT-001); DEC-SCR-011 any physical keyboard (RQ-NFR-004); ADR-SCR-001 context (RQ-SCR-004 fields). RQ citations added to ADR-MED-002 (RQ-MED-011/012), ADR-BCK-001 (RQ-BCK-005/006), ADR-SEC-001 (RQ-SEC-006/007), ADR-NFR-004 (RQ-SET-004), ADR-SCR-002 (RQ-DET-006). grep of ADRs for "package identifier", "on Windows", "documents folder", "all item properties": remaining hits are historical context or superseded ADR-EXP-002. `agnos-index` exit 0, no duplicate. Tests: N/A, documentation only (0 run, 0 skipped).
+- **Assumptions**: ADR-SEL-001 "tap opened the edit screen" is v1 history in Context, kept; its DEC-SEL-001 ("navigates otherwise") is consistent with RQ-OBJ-009. ADR-NFR-003 vs ADR-DOS-001 theme conflict left to TASK-MIG-017/018 (audit item)
 
 ### TASK-MIG-017: Apply mechanical audit fixes
 - **Tier**: M

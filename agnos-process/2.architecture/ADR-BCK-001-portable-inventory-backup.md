@@ -18,6 +18,8 @@ Constraints:
 - A wrong password must be detected before any data is touched (RQ-BCK-003).
 - A failure during restore must leave the current data unchanged (RQ-BCK-003).
 
+RQ-BCK-005 (backup reminder dismissal) and RQ-BCK-006 (interrupted restoration recovery), written from the code by PLAN-MIG-002 (RQ-MIG-008), state the requirements behind the session dismissal of the reminder and the crash-safe restore protocol decided here.
+
 ## Decision
 
 ### DEC-BCK-001: Encrypted ZIP backup container

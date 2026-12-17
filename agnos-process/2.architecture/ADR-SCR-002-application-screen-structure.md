@@ -19,6 +19,8 @@ bottom, the main screen showed only name and category, sorting was unreachable, 
 selection, and the export flow ended on a screen showing a raw file path. Windows users got a phone layout and
 long-press as the only way to select.
 
+RQ-DET-006 (detail screen on narrow width), written from the code by PLAN-MIG-002 (RQ-MIG-008), states the requirement behind the narrow-width detail route decided here.
+
 ## Decision
 
 ### DEC-SCR-004: go_router v2 route map
@@ -50,7 +52,7 @@ long-press as the only way to select.
 - **Rationale**: Errors show for touched fields or after a submit attempt; category and room use `Autocomplete` (RQ-OBJ-018); amounts use `MoneyFormField` (RQ-OBJ-019); duplicate custom keys are rejected and a pending row is committed on save (RQ-OBJ-014, RQ-OBJ-015); the name is autofocused only on creation; a new item on a device with a camera immediately proposes the photo source sheet.
 
 ### DEC-SCR-011: Home keyboard shortcut bindings
-- **Statement**: The home screen SHALL apply `CallbackShortcuts` (Ctrl+N new item, Ctrl+F focus search, Escape cancel selection, Delete delete selection with confirmation), with activators named in `lib/core/constants/app_shortcuts.dart`, for desktop keyboard use (RQ-NFR-004).
+- **Statement**: The home screen SHALL apply `CallbackShortcuts` (Ctrl+N new item, Ctrl+F focus search, Escape cancel selection, Delete delete selection with confirmation), with activators named in `lib/core/constants/app_shortcuts.dart`, for any physical keyboard, on every platform (RQ-NFR-004).
 - **Rationale**: Common desktop conventions; named constants avoid duplicated literals.
 
 ### DEC-SCR-012: Usage-count tag list

@@ -143,18 +143,18 @@ RQ-TAG-004|55-66||Silent tag unlinking on deletion
 RQ-TAG-005|67-78||Tag name uniqueness enforcement
 RQ-TAG-006|79-92||Tag usage count display
 @agnos-process/2.architecture/ADR-ABT-001-application-information-dialog.md
-ADR-ABT-001|1-107|Accepted|Application information dialog
-DEC-ABT-001|25-28||Built-in Flutter about dialog
-DEC-ABT-002|29-32||package_info_plus runtime metadata provider
-DEC-ABT-003|33-36||Home app bar info button
-DEC-ABT-004|37-40||Screen-local string constant class
+ADR-ABT-001|1-108|Accepted|Application information dialog
+DEC-ABT-001|26-29||Built-in Flutter about dialog
+DEC-ABT-002|30-33||package_info_plus runtime metadata provider
+DEC-ABT-003|34-37||Home app bar info button
+DEC-ABT-004|38-41||Screen-local string constant class
 @agnos-process/2.architecture/ADR-BCK-001-portable-inventory-backup.md
-ADR-BCK-001|1-133|Accepted|Portable inventory backup
-DEC-BCK-001|23-26||Encrypted ZIP backup container
-DEC-BCK-002|27-30||PBKDF2 password key derivation
-DEC-BCK-003|31-34||Temporary-file backup export
-DEC-BCK-004|35-38||Staged all-or-nothing restore
-DEC-BCK-005|39-42||30-day backup reminder banner
+ADR-BCK-001|1-135|Accepted|Portable inventory backup
+DEC-BCK-001|25-28||Encrypted ZIP backup container
+DEC-BCK-002|29-32||PBKDF2 password key derivation
+DEC-BCK-003|33-36||Temporary-file backup export
+DEC-BCK-004|37-40||Staged all-or-nothing restore
+DEC-BCK-005|41-44||30-day backup reminder banner
 @agnos-process/2.architecture/ADR-DAT-001-encrypted-local-persistence.md
 ADR-DAT-001|1-107|Accepted|Encrypted local persistence
 DEC-DAT-001|15-18||Drift ORM over SQLite
@@ -223,13 +223,13 @@ DEC-MED-004|47-50||App-storage copy of picked photo
 DEC-MED-005|51-54||Inline media gallery grid
 DEC-MED-006|55-58||Checkbox edit mode for gallery deletion
 @agnos-process/2.architecture/ADR-MED-002-media-storage-pipeline.md
-ADR-MED-002|1-158|Accepted|Media storage pipeline
-DEC-MED-007|24-27||Single encrypted media store
-DEC-MED-008|28-31||Dedicated keystore media key
-DEC-MED-009|32-35||Decrypting image provider
-DEC-MED-010|36-39||Event-driven media file lifecycle
-DEC-MED-011|40-43||Temporary decrypted media copies
-DEC-MED-012|44-47||Image picker resolution hints
+ADR-MED-002|1-160|Accepted|Media storage pipeline
+DEC-MED-007|26-29||Single encrypted media store
+DEC-MED-008|30-33||Dedicated keystore media key
+DEC-MED-009|34-37||Decrypting image provider
+DEC-MED-010|38-41||Event-driven media file lifecycle
+DEC-MED-011|42-45||Temporary decrypted media copies
+DEC-MED-012|46-49||Image picker resolution hints
 @agnos-process/2.architecture/ADR-NFR-001-product-scope-baseline.md
 ADR-NFR-001|1-137|Accepted|Product scope baseline
 DEC-NFR-001|20-23||Device keystore key for data encryption
@@ -252,17 +252,17 @@ DEC-NFR-013|29-32||Default Material 3 Roboto type scale
 DEC-NFR-014|33-36||12 dp rounded component shapes
 DEC-NFR-015|37-40||System-driven theme mode
 @agnos-process/2.architecture/ADR-NFR-004-product-scope-baseline-revision.md
-ADR-NFR-004|1-150|Accepted|Product scope baseline revision
-DEC-NFR-016|31-34||Integer minor-unit money value object
-DEC-NFR-017|35-38||Single inventory-wide currency setting
-DEC-NFR-018|39-42||Replacement-first item value fallback
-DEC-NFR-019|43-46||Missing-values-last sort ordering
-DEC-NFR-020|47-50||Full media copy for duplicates
-DEC-NFR-021|51-54||Platform-specific document opener
-DEC-NFR-022|55-58||Neutral generator file header
-DEC-NFR-023|59-62||Three-failure error recovery threshold
-DEC-NFR-024|63-66||Explicit out-of-scope feature list
-DEC-NFR-025|67-70||Status file traceability baseline
+ADR-NFR-004|1-152|Accepted|Product scope baseline revision
+DEC-NFR-016|33-36||Integer minor-unit money value object
+DEC-NFR-017|37-40||Single inventory-wide currency setting
+DEC-NFR-018|41-44||Replacement-first item value fallback
+DEC-NFR-019|45-48||Missing-values-last sort ordering
+DEC-NFR-020|49-52||Full media copy for duplicates
+DEC-NFR-021|53-56||Platform-specific document opener
+DEC-NFR-022|57-60||Neutral generator file header
+DEC-NFR-023|61-64||Three-failure error recovery threshold
+DEC-NFR-024|65-68||Explicit out-of-scope feature list
+DEC-NFR-025|69-72||Status file traceability baseline
 @agnos-process/2.architecture/ADR-OBJ-001-item-creation-interface.md
 ADR-OBJ-001|1-137|Accepted|Item creation interface
 DEC-OBJ-001|22-25||SortOption domain value object
@@ -281,22 +281,22 @@ DEC-SCR-001|29-32||Dedicated search query notifier
 DEC-SCR-002|33-36||Always-visible search field
 DEC-SCR-003|37-40||Pure client-side match function
 @agnos-process/2.architecture/ADR-SCR-002-application-screen-structure.md
-ADR-SCR-002|1-164|Accepted|Application screen structure
-DEC-SCR-004|24-27||go_router v2 route map
-DEC-SCR-005|28-31||Width-based master-detail layout
-DEC-SCR-006|32-35||Layered main screen composition
-DEC-SCR-007|36-39||Additive multi-trigger selection
-DEC-SCR-008|40-43||Sheet-based export flow
-DEC-SCR-009|44-47||Card-sectioned detail pane
-DEC-SCR-010|48-51||Sectioned capture-first item form
-DEC-SCR-011|52-55||Home keyboard shortcut bindings
-DEC-SCR-012|56-59||Usage-count tag list
+ADR-SCR-002|1-166|Accepted|Application screen structure
+DEC-SCR-004|26-29||go_router v2 route map
+DEC-SCR-005|30-33||Width-based master-detail layout
+DEC-SCR-006|34-37||Layered main screen composition
+DEC-SCR-007|38-41||Additive multi-trigger selection
+DEC-SCR-008|42-45||Sheet-based export flow
+DEC-SCR-009|46-49||Card-sectioned detail pane
+DEC-SCR-010|50-53||Sectioned capture-first item form
+DEC-SCR-011|54-57||Home keyboard shortcut bindings
+DEC-SCR-012|58-61||Usage-count tag list
 @agnos-process/2.architecture/ADR-SEC-001-application-access-lock.md
-ADR-SEC-001|1-105|Accepted|Application access lock
-DEC-SEC-001|18-21||local_auth device authenticator interface
-DEC-SEC-002|22-25||Lifecycle-driven lock state machine
-DEC-SEC-003|26-29||Opaque lock screen overlay
-DEC-SEC-004|30-33||Authentication-gated lock activation
+ADR-SEC-001|1-107|Accepted|Application access lock
+DEC-SEC-001|20-23||local_auth device authenticator interface
+DEC-SEC-002|24-27||Lifecycle-driven lock state machine
+DEC-SEC-003|28-31||Opaque lock screen overlay
+DEC-SEC-004|32-35||Authentication-gated lock activation
 @agnos-process/2.architecture/ADR-SEL-001-multi-selection-interface.md
 ADR-SEL-001|1-111|Accepted|Multi-selection interface
 DEC-SEL-001|26-29||Dedicated selection notifier
@@ -416,7 +416,7 @@ TASK-MIG-012|33-47|Done|Align item-centric requirements
 TASK-MIG-013|48-62|Done|Align cross-cutting requirements
 TASK-MIG-014|63-77|Done|Write requirements for uncovered behaviors
 TASK-MIG-015|78-92|Done|Write requirements for coded parameters
-TASK-MIG-016|93-107|Not Started|Align decision records
+TASK-MIG-016|93-107|Done|Align decision records
 TASK-MIG-017|108-122|Not Started|Apply mechanical audit fixes
 TASK-MIG-018|123-137|Not Started|Rename flagged artifact titles
 TASK-MIG-019|138-151|Not Started|Record contradiction resolutions
