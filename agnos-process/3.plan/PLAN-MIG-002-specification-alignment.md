@@ -136,8 +136,8 @@ This plan implements the tasks in the format specified below.
 - **Assumptions**: MIG type-word and SQLite/PDF/ZIP findings accepted as rules (audit notes "likely acceptable") rather than renamed; RQ-DAT-001 renamed anyway as an NFR title; PLAN-DET-002 and PLAN-DOS-001 titles kept (not flagged); TASK-MIG-016 renamed nothing
 
 ### TASK-MIG-019: Record contradiction resolutions
-- **Tier**: S
-- **Status**: Not Started
+- **Tier**: M
+- **Status**: Done
 - **Description**: Mark each contradiction of MIGRATION-REQUIREMENTS-REVIEW.md with its resolution and the task that applied it.
 - **Requirement refs**: RQ-MIG-008
 - **ADR refs**: None
@@ -147,5 +147,5 @@ This plan implements the tasks in the format specified below.
   - Then each contradiction cites its resolution and its TASK ID
 - **Dependencies**: TASK-MIG-012, TASK-MIG-013
 - **Assignee**: AI
-- **Verification**: N/A (Tier S)
-- **Assumptions**:
+- **Verification**: Re-tiered S -> M (table > 5 lines). MIGRATION-REQUIREMENTS-REVIEW.md "Resolutions" section: 20 contradiction rows, each with its resolution and TASK ID; open points listed. Tests: N/A, documentation only (0 run, 0 skipped).
+- **Assumptions**: Resolutions appended as one section rather than editing each legacy row, to keep the TASK-MIG-003 record intact

@@ -179,3 +179,35 @@ No legacy document gives a MoSCoW priority or Gherkin criteria for these 12 RQs:
 - DRAFT has no SET, LNG, ABT or theme requirement; only RQ-NFR-001 has a draft origin.
 - MAIN Appendix A row 17 "48 new requirements" in section 4 -- not recounted here (outside my trigrams).
 
+
+## Resolutions (PLAN-MIG-002, RQ-MIG-008)
+
+Precedence applied: v3 requirements > v2 requirements > current code > v1 requirements (RQ-MIG-008).
+
+| RQ | Contradiction | Resolution | Task |
+|---|---|---|---|
+| RQ-OBJ-001, RQ-OBJ-003 | DRAFT collection model vs typed fields / separate custom collection | TLR wording kept (later version) | TASK-MIG-012 |
+| RQ-OBJ-009 | v1 "tap -> edit" vs v2 "tap -> detail" | v2 wording already retained; EARS type Complex | TASK-MIG-012, TASK-MIG-017 |
+| RQ-OBJ-020 / RQ-DOS-004 | Different warranty windows | No conflict (different purposes); both kept | TASK-MIG-012 |
+| RQ-SCR-001 | v1 list only vs v2 grid (RQ-SCR-008, RQ-SCR-012) | Amended: list or grid, list row content as coded | TASK-MIG-012 |
+| RQ-SCR-002 | v1 "any property" vs v2 "custom properties not sortable" | v2 wording already retained | TASK-MIG-012 |
+| RQ-SCR-004 | v1 "all properties" vs code fields | Amended to the coded fields (code > v1) | TASK-MIG-012 |
+| RQ-SCR-010 / RQ-SCR-012 | v2.1 card content vs v3 photo-first card | Amended: content as defined by RQ-SCR-012 (v3) | TASK-MIG-012 |
+| RQ-SEL-003 / RQ-SEL-004 | v1 "all matching items" vs v2 "displayed items, added" | Amended: all, tag, category or room among displayed items | TASK-MIG-012 |
+| RQ-DOS-003 / RQ-OBJ-009 | Edit screen vs detail view entry point | v3 edit screen kept | TASK-MIG-012 |
+| RQ-DOS-002 / RQ-SET-002 | First name vs full name | First name = first word of the full name (code) | TASK-MIG-015 |
+| RQ-EXP-002 / RQ-EXP-006 | v1 location dialog and fallback vs v2 Save as | Amended: location through Save as; fallback removed (not coded) | TASK-MIG-013 |
+| RQ-EXP-001 / RQ-EXP-004 | v1 immediate PDF vs v2 format choice | v2 RQ-EXP-004 applies; no change | TASK-MIG-013 |
+| RQ-DAT-001 / RQ-SEC-002 | All data in SQLite vs media files outside | Amended: records in SQLite, media files outside (code > v1) | TASK-MIG-013 |
+| RQ-ABT-001 | Package identifier required vs not displayed | Amended: package identifier removed (code > v1) | TASK-MIG-013 |
+| RQ-NFR-004 | "On Windows" vs any hardware keyboard | Amended: any physical keyboard (stakeholder exception) | TASK-MIG-013 |
+| RQ-SEC-001 / RQ-SEC-005 | v1 no launch authentication vs v2 app lock | v2 amended wording already retained | TASK-MIG-013 |
+| RQ-BCK-001 | Backup of all settings vs code excluding the app lock setting | v2 RQ kept; code defect for PLAN-MIG-003 | TASK-MIG-013 |
+| RQ-MED-007 | Always JPEG vs code keeping undecodable originals | v2 RQ kept; code defect for PLAN-MIG-003 | TASK-MIG-013 |
+| RQ-NFR-006 | Card radius 20-24 vs `cardBorderRadius = 8` on form photo tiles | v3 RQ kept; tiles read as non-card, to confirm in PLAN-MIG-003 | TASK-MIG-013 |
+| RQ-NFR-002 / RQ-NFR-006 | ADR-NFR-003 theme decisions vs ADR-DOS-001 | Requirements compatible; decision-level conflict still open (design-system work) | TASK-MIG-016 |
+
+New RQs written from the code (RQ-MIG-008 rule 3): RQ-MED-011, RQ-MED-012, RQ-BCK-005, RQ-BCK-006, RQ-SEC-006,
+RQ-SEC-007, RQ-SET-004, RQ-DET-006 (TASK-MIG-014). Parameters made explicit: RQ-SCR-011, RQ-OBJ-018, RQ-OBJ-019,
+RQ-EXP-005, RQ-DOS-002 (TASK-MIG-015). Still open: RQ-DOS-004 tie-break, RQ-LNG-002 exact formats, RQ-SET-002
+field lengths, RQ-MED-003 accepted file types.

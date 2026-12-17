@@ -419,7 +419,7 @@ TASK-MIG-015|78-92|Done|Write requirements for coded parameters
 TASK-MIG-016|93-107|Done|Align decision records
 TASK-MIG-017|108-122|Done|Apply mechanical audit fixes
 TASK-MIG-018|123-137|Done|Rename flagged artifact titles
-TASK-MIG-019|138-151|Not Started|Record contradiction resolutions
+TASK-MIG-019|138-151|Done|Record contradiction resolutions
 @agnos-process/3.plan/PLAN-NFR-001-application-scaffold.md
 PLAN-NFR-001|1-29||Cross-platform application scaffold
 TASK-NFR-001|16-29|Done|Implement application scaffold
