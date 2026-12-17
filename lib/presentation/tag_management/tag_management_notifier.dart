@@ -21,6 +21,7 @@ part 'tag_management_notifier.g.dart';
 /// - `AsyncError` -- last operation failed.
 @riverpod
 class TagManagementNotifier extends _$TagManagementNotifier {
+  // RQ-TAG-002
   @override
   FutureOr<void> build() {}
 

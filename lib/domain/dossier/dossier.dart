@@ -93,6 +93,7 @@ class DossierSummary {
   final NextDossierAction? nextAction;
 
   /// Share of justified items in [0, 1]; 0 for an empty inventory.
+  /// RQ-DOS-002 / RQ-DOS-003
   double get ratio => itemCount == 0 ? 0 : justifiedCount / itemCount;
 
   /// Highest value first, then name (case-insensitive) -- RQ-DOS-003.

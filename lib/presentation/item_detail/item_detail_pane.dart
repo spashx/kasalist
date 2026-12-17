@@ -23,6 +23,7 @@ import 'item_detail_actions.dart';
 import 'item_detail_provider.dart';
 import 'item_photos.dart';
 
+// RQ-OBJ-009 / RQ-DET-001 / RQ-DET-002 / RQ-DET-003 / RQ-DET-005 / RQ-OBJ-020
 abstract final class _Layout {
   static const double padding = 16;
   static const double gap = 12;
@@ -60,6 +61,7 @@ class ItemDetailPane extends ConsumerWidget {
   final VoidCallback? onDeleted;
   final bool showActions;
 
+  // RQ-OBJ-016 / RQ-DET-001
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
@@ -80,6 +82,7 @@ class ItemDetailPane extends ConsumerWidget {
   }
 }
 
+// RQ-OBJ-009 / RQ-DET-001 / RQ-DET-002 / RQ-DET-003 / RQ-DET-005 / RQ-OBJ-020
 class _ItemBody extends ConsumerWidget {
   const _ItemBody({
     required this.item,
@@ -91,6 +94,7 @@ class _ItemBody extends ConsumerWidget {
   final bool showActions;
   final VoidCallback? onDeleted;
 
+  // RQ-OBJ-009 / RQ-DET-001 / RQ-DET-002 / RQ-DET-003 / RQ-DET-005 / RQ-OBJ-020
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
@@ -198,6 +202,7 @@ class _ItemBody extends ConsumerWidget {
     );
   }
 
+  // RQ-OBJ-009 / RQ-DET-001 / RQ-DET-002 / RQ-DET-003 / RQ-DET-005 / RQ-OBJ-020
   List<String> _tagNames(WidgetRef ref) {
     final tags = ref.watch(tagListProvider).value ?? const [];
     final byId = {for (final t in tags) t.id: t.name};
@@ -208,12 +213,14 @@ class _ItemBody extends ConsumerWidget {
   }
 }
 
+// RQ-OBJ-009 / RQ-DET-001 / RQ-DET-002 / RQ-DET-003 / RQ-DET-005 / RQ-OBJ-020
 class _PhotoHeader extends StatelessWidget {
   const _PhotoHeader({required this.itemId, required this.photos});
 
   final String itemId;
   final List<MediaAttachment> photos;
 
+  // RQ-OBJ-009 / RQ-DET-001 / RQ-DET-002 / RQ-DET-003 / RQ-DET-005 / RQ-OBJ-020
   @override
   Widget build(BuildContext context) {
     void openViewer(int index) =>
@@ -274,6 +281,7 @@ class _PhotoHeader extends StatelessWidget {
   }
 }
 
+// RQ-OBJ-009 / RQ-DET-001 / RQ-DET-002 / RQ-DET-003 / RQ-DET-005 / RQ-OBJ-020
 class _Field {
   const _Field(this.label, this.value, {this.trailing});
 
@@ -281,15 +289,18 @@ class _Field {
   final String? value;
   final Widget? trailing;
 
+  // RQ-OBJ-009 / RQ-DET-001 / RQ-DET-002 / RQ-DET-003 / RQ-DET-005 / RQ-OBJ-020
   bool get isEmpty => value == null || value!.trim().isEmpty;
 }
 
+// RQ-OBJ-009 / RQ-DET-001 / RQ-DET-002 / RQ-DET-003 / RQ-DET-005 / RQ-OBJ-020
 class _SectionCard extends StatelessWidget {
   const _SectionCard({required this.title, required this.child});
 
   final String title;
   final Widget child;
 
+  // RQ-OBJ-009 / RQ-DET-001 / RQ-DET-002 / RQ-DET-003 / RQ-DET-005 / RQ-OBJ-020
   @override
   Widget build(BuildContext context) {
     return Card(
@@ -310,6 +321,7 @@ class _SectionCard extends StatelessWidget {
 }
 
 /// Card listing the non-empty [fields]; hidden when there is nothing to show.
+/// RQ-OBJ-009 / RQ-DET-001 / RQ-DET-002 / RQ-DET-003 / RQ-DET-005 / RQ-OBJ-020
 class _FieldsCard extends StatelessWidget {
   const _FieldsCard({required this.title, required this.fields, this.extra});
 
@@ -317,6 +329,7 @@ class _FieldsCard extends StatelessWidget {
   final List<_Field> fields;
   final Widget? extra;
 
+  // RQ-OBJ-009 / RQ-DET-001 / RQ-DET-002 / RQ-DET-003 / RQ-DET-005 / RQ-OBJ-020
   @override
   Widget build(BuildContext context) {
     final shown = fields.where((f) => !f.isEmpty).toList();

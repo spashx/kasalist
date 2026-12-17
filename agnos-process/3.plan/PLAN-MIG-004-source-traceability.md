@@ -38,7 +38,7 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-MIG-025: Add inherited references in lib
 - **Tier**: M
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Give every class, function and method of `lib/` lacking a RQ in the comment just above it the RQs of its enclosing class comment, else of its file header.
 - **Requirement refs**: RQ-MIG-005, RQ-MIG-007
 - **ADR refs**: None
@@ -50,8 +50,8 @@ This plan implements the tasks in the format specified below.
   - And `flutter analyze` reports 0 issue and `flutter test` the same passing count
 - **Dependencies**: TASK-MIG-024
 - **Assignee**: AI
-- **Verification**: [to fill at closure]
-- **Assumptions**: [to fill at closure]
+- **Verification**: Tree-sitter insertion: 575 comment lines in 126 files of `lib/`, 0 skipped (matches the 575 missing of the audit). Audit after: `lib/` missing=0 in core, data, domain, main.dart, presentation. Fingerprint (comments excluded) on 227 files: 0 differing. `flutter analyze`: No issues found. `flutter test`: 546 passed, 0 skipped, 0 failed. Placement checked by diff on photos_section.dart (above `@override`).
+- **Assumptions**: Inserted line is `///` when a doc comment precedes, `//` otherwise; header RQ lists are wrapped at 80 columns; a top-level class without RQ takes all header RQs, so a grep may return members unrelated to the RQ (accepted trade-off of the inheritance rule).
 
 ### TASK-MIG-026: Add inherited references in test
 - **Tier**: M

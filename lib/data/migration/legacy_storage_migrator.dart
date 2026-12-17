@@ -13,6 +13,7 @@ import '../database/app_database.dart';
 import '../media/media_paths.dart';
 
 /// Outcome of [LegacyStorageMigrator.migrateMedia].
+/// RQ-SEC-002 / RQ-SEC-003 / RQ-NFR-005
 class LegacyMediaReport {
   const LegacyMediaReport({required this.migrated, required this.missing});
 
@@ -24,6 +25,7 @@ class LegacyMediaReport {
 }
 
 /// One-shot, idempotent relocation of v1.0 storage -- ADR-DAT-004 DEC-DAT-012.
+/// RQ-SEC-002 / RQ-SEC-003 / RQ-NFR-005
 class LegacyStorageMigrator {
   const LegacyStorageMigrator();
 
@@ -34,6 +36,7 @@ class LegacyStorageMigrator {
 
   /// Moves `<legacyDir>/flutins.db` (and its companions) to [targetDir]
   /// when the target does not exist yet. Returns true when a move happened.
+  /// RQ-SEC-002 / RQ-SEC-003 / RQ-NFR-005
   Future<bool> relocateDatabaseFile({
     required String legacyDir,
     required String targetDir,
@@ -59,6 +62,7 @@ class LegacyStorageMigrator {
   /// into [store] and rewrites its row with the new storage key.
   ///
   /// Only files referenced by the database are touched (never a folder).
+  /// RQ-SEC-002 / RQ-SEC-003 / RQ-NFR-005
   Future<LegacyMediaReport> migrateMedia(
     AppDatabase db,
     MediaStore store,
@@ -101,6 +105,7 @@ class LegacyStorageMigrator {
 
   /// Renames [source] to [targetPath], copying then deleting when the two
   /// paths are on different volumes.
+  /// RQ-SEC-002 / RQ-SEC-003 / RQ-NFR-005
   static Future<void> _move(File source, String targetPath) async {
     try {
       await source.rename(targetPath);

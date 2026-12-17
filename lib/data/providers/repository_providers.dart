@@ -22,6 +22,7 @@ part 'repository_providers.g.dart';
 ///
 /// Depends on [appDatabaseProvider] which must be overridden in ProviderScope
 /// at app startup (DEC-DAT-004).
+/// RQ-OBJ-001 / RQ-TAG-001 / RQ-MED-001 / RQ-SET-003
 @Riverpod(keepAlive: true)
 ItemRepository itemRepository(ItemRepositoryRef ref) {
   final db = ref.watch(appDatabaseProvider);
@@ -29,6 +30,7 @@ ItemRepository itemRepository(ItemRepositoryRef ref) {
 }
 
 /// Provides the singleton [TagRepository] backed by [TagRepositoryImpl].
+/// RQ-OBJ-001 / RQ-TAG-001 / RQ-MED-001 / RQ-SET-003
 @Riverpod(keepAlive: true)
 TagRepository tagRepository(TagRepositoryRef ref) {
   final db = ref.watch(appDatabaseProvider);
@@ -36,6 +38,7 @@ TagRepository tagRepository(TagRepositoryRef ref) {
 }
 
 /// Provides the singleton [MediaRepository] backed by [MediaRepositoryImpl].
+/// RQ-OBJ-001 / RQ-TAG-001 / RQ-MED-001 / RQ-SET-003
 @Riverpod(keepAlive: true)
 MediaRepository mediaRepository(MediaRepositoryRef ref) {
   final db = ref.watch(appDatabaseProvider);

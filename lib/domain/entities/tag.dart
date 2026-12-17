@@ -13,6 +13,7 @@ class Tag {
   final String name;
 
   /// Returns a copy of this tag with the given fields replaced.
+  /// RQ-TAG-001 / RQ-OBJ-002
   Tag copyWith({String? id, String? name}) {
     return Tag(id: id ?? this.id, name: name ?? this.name);
   }
@@ -23,6 +24,7 @@ class Tag {
       identical(this, other) ||
       other is Tag && runtimeType == other.runtimeType && id == other.id;
 
+  // RQ-TAG-001 / RQ-OBJ-002
   @override
   int get hashCode => id.hashCode;
 }

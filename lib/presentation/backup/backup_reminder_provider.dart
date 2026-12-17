@@ -35,8 +35,10 @@ bool backupReminderDue(Ref ref) {
 /// persisted) -- RQ-BCK-004 / DEC-BCK-005.
 @Riverpod(keepAlive: true)
 class BackupReminderDismissed extends _$BackupReminderDismissed {
+  // RQ-BCK-004
   @override
   bool build() => false;
 
+  // RQ-BCK-004
   void dismiss() => state = true;
 }

@@ -20,6 +20,7 @@ class ItemThumbnail extends StatelessWidget {
 
   static const double _radius = 8;
 
+  // RQ-SCR-001 / RQ-SCR-008
   @override
   Widget build(BuildContext context) {
     final mainPhoto = item.mainPhoto;

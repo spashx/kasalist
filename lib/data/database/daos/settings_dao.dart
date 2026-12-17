@@ -16,13 +16,16 @@ class SettingsDao extends DatabaseAccessor<AppDatabase>
   SettingsDao(super.db);
 
   /// Emits all setting rows whenever any of them changes.
+  /// RQ-SET-003
   Stream<List<AppSettingRow>> watchAll() => select(appSettingsEntries).watch();
 
   /// Returns all setting rows.
+  /// RQ-SET-003
   Future<List<AppSettingRow>> getAll() => select(appSettingsEntries).get();
 
   /// Replaces the whole settings set in one transaction: [values] are
   /// upserted and keys absent from [values] are deleted (cleared settings).
+  /// RQ-SET-003
   Future<void> replaceAll(Map<String, String> values) {
     return transaction(() async {
       await (delete(

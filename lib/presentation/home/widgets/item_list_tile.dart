@@ -38,6 +38,7 @@ class ItemListTile extends StatelessWidget {
 
   static const double thumbnailSize = 56;
 
+  // RQ-SEL-005 / RQ-SCR-001 / RQ-SCR-008
   @override
   Widget build(BuildContext context) {
     final value = itemValueText(item, formatters);

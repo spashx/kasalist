@@ -9,5 +9,6 @@
 abstract interface class ShareService {
   /// Shares the file at [filePath] via the native OS share sheet/dialog.
   /// [subject] is used as the share subject (e.g. email subject line).
+  /// RQ-EXP-003
   Future<void> shareFile(String filePath, {String subject});
 }

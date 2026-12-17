@@ -15,6 +15,7 @@ enum ItemCondition {
 
   /// Returns the condition whose [name] equals [value], or `null` when
   /// [value] is null or unknown (forward compatibility with newer backups).
+  /// RQ-OBJ-001
   static ItemCondition? fromName(String? value) {
     if (value == null) return null;
     for (final condition in values) {

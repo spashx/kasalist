@@ -13,12 +13,15 @@ part 'search_notifier.g.dart';
 /// - [clear]: resets query to empty string; full unfiltered list is shown.
 @riverpod
 class SearchNotifier extends _$SearchNotifier {
+  // RQ-SCR-004
   @override
   String build() => '';
 
   /// Replaces the search query -- DEC-SCR-001.
+  /// RQ-SCR-004
   void setQuery(String query) => state = query;
 
   /// Resets the search query to empty -- DEC-SCR-001.
+  /// RQ-SCR-004
   void clear() => state = '';
 }

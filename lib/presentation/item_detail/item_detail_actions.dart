@@ -36,6 +36,7 @@ class ItemDetailActions extends ConsumerWidget {
   /// into an overflow menu (RQ-DET-004 / DEC-DET-001).
   final bool compact;
 
+  // RQ-OBJ-016 / RQ-DET-001
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;

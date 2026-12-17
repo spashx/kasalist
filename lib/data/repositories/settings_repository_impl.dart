@@ -10,6 +10,7 @@ import '../database/app_database.dart';
 /// Storage keys of the `app_settings` table -- DEC-DAT-013.
 ///
 /// Never rename a key: stored databases and backups reference them.
+/// RQ-SET-003 / RQ-SCR-005 / RQ-SCR-008
 abstract final class SettingsKeys {
   SettingsKeys._();
 
@@ -38,24 +39,29 @@ class SettingsRepositoryImpl implements SettingsRepository {
 
   final AppDatabase _db;
 
+  // RQ-SET-003
   @override
   Stream<AppSettings> watch() =>
       _db.settingsDao.watchAll().map((rows) => decode(_toMap(rows)));
 
+  // RQ-SET-003
   @override
   Future<AppSettings> load() async =>
       decode(_toMap(await _db.settingsDao.getAll()));
 
+  // RQ-SET-003
   @override
   Future<void> save(AppSettings settings) =>
       _db.settingsDao.replaceAll(encode(settings));
 
+  // RQ-SET-003
   static Map<String, String> _toMap(List<AppSettingRow> rows) => {
     for (final row in rows) row.key: row.value,
   };
 
   /// Converts settings to string values; null / blank values are omitted so
   /// that the corresponding rows are deleted.
+  /// RQ-SET-003
   static Map<String, String> encode(AppSettings s) {
     final values = <String, String>{
       SettingsKeys.currencyCode: s.currencyCode,
@@ -85,6 +91,7 @@ class SettingsRepositoryImpl implements SettingsRepository {
 
   /// Builds settings from stored values; unknown keys are ignored and
   /// missing or invalid values fall back to [AppSettings.defaults].
+  /// RQ-SET-003
   static AppSettings decode(Map<String, String> values) {
     const d = AppSettings.defaults;
     final language = values[SettingsKeys.languageCode];

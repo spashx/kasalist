@@ -19,12 +19,15 @@ abstract final class _AboutInfo {
   static const String licence = 'GPL-3.0';
 }
 
+// RQ-ABT-001 / RQ-SET-001 / RQ-TAG-001
 enum _Entry { tags, settings, about }
 
 /// Overflow menu with Tags, Settings and About entries.
+/// RQ-ABT-001 / RQ-SET-001 / RQ-TAG-001
 class HomeOverflowMenu extends ConsumerWidget {
   const HomeOverflowMenu({super.key});
 
+  // RQ-ABT-001 / RQ-SET-001 / RQ-TAG-001
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;

@@ -7,11 +7,13 @@ import 'dart:typed_data';
 import 'package:cryptography/cryptography.dart';
 
 /// Thrown when encrypted data is malformed or fails authentication.
+/// RQ-SEC-003 / RQ-BCK-001
 class MediaCipherException implements Exception {
   const MediaCipherException(this.message);
 
   final String message;
 
+  // RQ-SEC-003 / RQ-BCK-001
   @override
   String toString() => 'MediaCipherException: $message';
 }
@@ -40,6 +42,7 @@ class MediaCipher {
   final SecretKey _key;
 
   /// Encrypts [clear] with a fresh random nonce.
+  /// RQ-SEC-003
   Future<Uint8List> encrypt(List<int> clear) async {
     final box = await _algorithm.encrypt(clear, secretKey: _key);
     final out = BytesBuilder(copy: false)
@@ -52,6 +55,7 @@ class MediaCipher {
 
   /// Decrypts data produced by [encrypt]; throws [MediaCipherException] on a
   /// bad header or a failed authentication (wrong key or tampered data).
+  /// RQ-SEC-003
   Future<Uint8List> decrypt(List<int> data) async {
     if (data.length < minimumLength || !_hasMagic(data)) {
       throw const MediaCipherException('not an encrypted media file');
@@ -71,9 +75,11 @@ class MediaCipher {
   }
 
   /// Returns true when [data] starts with the format signature.
+  /// RQ-SEC-003
   static bool isEncrypted(List<int> data) =>
       data.length >= minimumLength && _hasMagic(data);
 
+  // RQ-SEC-003
   static bool _hasMagic(List<int> data) {
     for (var i = 0; i < magic.length; i++) {
       if (data[i] != magic[i]) return false;

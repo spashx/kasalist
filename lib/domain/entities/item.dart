@@ -103,6 +103,7 @@ class Item {
   ///
   /// Nullable fields (`serialNumber`, `brand`, ..., `notes`) can be cleared by
   /// passing `null` explicitly; omitting them keeps the current value.
+  /// RQ-OBJ-003 / RQ-OBJ-002 / RQ-OBJ-001
   Item copyWith({
     String? id,
     String? name,
@@ -156,6 +157,7 @@ class Item {
       identical(this, other) ||
       other is Item && runtimeType == other.runtimeType && id == other.id;
 
+  // RQ-OBJ-003 / RQ-OBJ-002 / RQ-OBJ-001
   @override
   int get hashCode => id.hashCode;
 }

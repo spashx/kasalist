@@ -18,6 +18,7 @@ part 'media_providers.g.dart';
 ///
 /// Created asynchronously in `main()` (the media key comes from the OS
 /// keystore) and injected with `overrideWithValue`, like the database.
+/// RQ-BCK-001 / RQ-MED-005 / RQ-SEC-003 / RQ-OBJ-017
 @Riverpod(keepAlive: true)
 MediaStore mediaStore(Ref ref) {
   throw UnimplementedError(

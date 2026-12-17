@@ -12,6 +12,7 @@ class TagRepositoryImpl implements TagRepository {
 
   final AppDatabase _db;
 
+  // RQ-TAG-002
   @override
   Stream<List<Tag>> watchTags() {
     return _db.tagsDao.watchTagRows().map(
@@ -28,6 +29,7 @@ class TagRepositoryImpl implements TagRepository {
   Future<int> getItemCountForTag(String tagId) =>
       _db.tagsDao.getItemCountForTag(tagId);
 
+  // RQ-TAG-002
   @override
   Future<void> saveTag(Tag tag) =>
       _db.tagsDao.upsertTag(TagMapper.toCompanion(tag));

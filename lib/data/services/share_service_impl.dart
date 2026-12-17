@@ -11,6 +11,7 @@ import '../../domain/services/share_service.dart';
 // Constants
 // ---------------------------------------------------------------------------
 
+// RQ-EXP-003
 abstract final class _ShareStrings {
   _ShareStrings._();
 
@@ -23,6 +24,7 @@ abstract final class _ShareStrings {
 
 /// Shares files via the native OS share sheet using `share_plus` -- RQ-EXP-003.
 class ShareServiceImpl implements ShareService {
+  // RQ-EXP-003
   @override
   Future<void> shareFile(
     String filePath, {

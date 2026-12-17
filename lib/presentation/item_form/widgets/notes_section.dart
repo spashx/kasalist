@@ -12,27 +12,32 @@ import 'form_section_card.dart';
 const int _notesMinLines = 3;
 
 /// Notes section.
+/// RQ-OBJ-001
 class NotesSection extends StatefulWidget {
   const NotesSection({super.key, required this.state, required this.notifier});
 
   final ItemFormState state;
   final ItemFormController notifier;
 
+  // RQ-OBJ-001
   @override
   State<NotesSection> createState() => _NotesSectionState();
 }
 
+// RQ-OBJ-001
 class _NotesSectionState extends State<NotesSection> {
   late final _controller = TextEditingController(
     text: widget.state.notes ?? '',
   );
 
+  // RQ-OBJ-001
   @override
   void dispose() {
     _controller.dispose();
     super.dispose();
   }
 
+  // RQ-OBJ-001
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;

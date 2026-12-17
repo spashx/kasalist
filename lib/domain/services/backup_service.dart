@@ -37,6 +37,7 @@ class BackupManifest {
 class BackupWrongPasswordException implements Exception {
   const BackupWrongPasswordException();
 
+  // RQ-BCK-003
   @override
   String toString() => 'BackupWrongPasswordException';
 }
@@ -48,6 +49,7 @@ class BackupInvalidFileException implements Exception {
 
   final String reason;
 
+  // RQ-BCK-003
   @override
   String toString() => 'BackupInvalidFileException: $reason';
 }
@@ -60,6 +62,7 @@ abstract interface class BackupService {
 
   /// Reads the plaintext manifest of the backup at [path]; throws
   /// [BackupInvalidFileException] for anything that is not a backup.
+  /// RQ-BCK-001 / RQ-BCK-002 / RQ-BCK-003
   Future<BackupManifest> readManifest(String path);
 
   /// Replaces all current data with the backup at [path] -- all or nothing

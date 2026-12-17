@@ -8,11 +8,13 @@ import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
 /// Thrown when a storage key is malformed or escapes the media root.
+/// RQ-SEC-002 / RQ-SEC-004
 class InvalidStorageKeyException implements Exception {
   const InvalidStorageKeyException(this.key);
 
   final String key;
 
+  // RQ-SEC-002 / RQ-SEC-004
   @override
   String toString() => 'InvalidStorageKeyException: "$key"';
 }
@@ -52,6 +54,7 @@ class MediaPaths {
   }
 
   /// Builds a storage key from an item id and a file name.
+  /// RQ-SEC-004 / RQ-SEC-002
   static String buildKey(String itemId, String fileName) {
     final key = '$itemId$keySeparator$fileName';
     validateKey(key);
@@ -61,6 +64,7 @@ class MediaPaths {
   /// Throws [InvalidStorageKeyException] unless [key] is exactly
   /// `<segment>/<segment>` with no empty, `.` or `..` segment and no
   /// platform separator inside a segment (prevents path traversal).
+  /// RQ-SEC-004 / RQ-SEC-002
   static void validateKey(String key) {
     final segments = key.split(keySeparator);
     final valid =
@@ -77,6 +81,7 @@ class MediaPaths {
   }
 
   /// Returns the item id part of a valid [key].
+  /// RQ-SEC-004 / RQ-SEC-002
   static String itemIdOf(String key) {
     validateKey(key);
     return key.split(keySeparator).first;
@@ -84,21 +89,25 @@ class MediaPaths {
 
   /// Returns true when [value] looks like an absolute path written by v1.0
   /// rather than a storage key (DEC-DAT-012).
+  /// RQ-SEC-004 / RQ-SEC-002
   static bool isLegacyAbsolutePath(String value) =>
       p.isAbsolute(value) ||
       p.windows.isAbsolute(value) ||
       p.posix.isAbsolute(value);
 
   /// Absolute file of [key].
+  /// RQ-SEC-004 / RQ-SEC-002
   File fileOf(String key) {
     validateKey(key);
     return File(p.joinAll([rootPath, ...key.split(keySeparator)]));
   }
 
   /// Absolute thumbnail file of [key].
+  /// RQ-SEC-004 / RQ-SEC-002
   File thumbnailOf(String key) => File('${fileOf(key).path}$thumbnailSuffix');
 
   /// Folder holding every file of [itemId].
+  /// RQ-SEC-004 / RQ-SEC-002
   Directory itemFolder(String itemId) {
     validateKey(buildKey(itemId, 'x'));
     return Directory(p.join(rootPath, itemId));
@@ -106,6 +115,7 @@ class MediaPaths {
 
   /// Converts an absolute file under the root back to its storage key, or
   /// returns null when [file] is not exactly two levels below the root.
+  /// RQ-SEC-004 / RQ-SEC-002
   String? keyOf(File file) {
     final relative = p.relative(file.path, from: rootPath);
     final segments = p.split(relative);

@@ -25,6 +25,7 @@ void showFilterSelectSheet({
   );
 }
 
+// RQ-SEL-003 / RQ-SEL-004
 class _SelectSheet extends StatelessWidget {
   const _SelectSheet({required this.items, required this.ref});
 
@@ -33,11 +34,13 @@ class _SelectSheet extends StatelessWidget {
 
   static const double _padding = 16;
 
+  // RQ-SEL-003 / RQ-SEL-004
   void _select(Iterable<Item> matching) => ref
       .read(selectionNotifierProvider.notifier)
       .selectAll(matching.map((item) => item.id));
 
   /// Opens a sub-list of [options] (label by id); [emptyText] when none.
+  /// RQ-SEL-003 / RQ-SEL-004
   void _showSubList(
     BuildContext context, {
     required IconData icon,
@@ -72,6 +75,7 @@ class _SelectSheet extends StatelessWidget {
     );
   }
 
+  // RQ-SEL-003 / RQ-SEL-004
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;

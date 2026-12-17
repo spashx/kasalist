@@ -16,12 +16,14 @@ part 'item_list_provider.g.dart';
 // ---------------------------------------------------------------------------
 
 /// State held by [ItemListNotifier]: the sorted item list and active sort.
+/// RQ-OBJ-007 / RQ-SCR-002 / RQ-SCR-003 / RQ-SCR-005
 class ItemListState {
   const ItemListState({required this.items, required this.sort});
 
   final List<Item> items;
   final SortOption sort;
 
+  // RQ-OBJ-007 / RQ-SCR-002 / RQ-SCR-003 / RQ-SCR-005
   ItemListState copyWith({List<Item>? items, SortOption? sort}) {
     return ItemListState(items: items ?? this.items, sort: sort ?? this.sort);
   }
@@ -37,6 +39,7 @@ class ItemListNotifier extends _$ItemListNotifier {
   /// Active sort; loaded from settings on first emission (RQ-SCR-005).
   SortOption? _sort;
 
+  // RQ-SCR-002 / RQ-SCR-005 / RQ-OBJ-007
   @override
   Stream<ItemListState> build() {
     final repo = ref.watch(itemRepositoryProvider);

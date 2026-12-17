@@ -51,6 +51,7 @@ class TagPicker extends ConsumerWidget {
   final void Function(String tagId, bool selected) onToggle;
   final void Function(Tag tag) onTagCreated;
 
+  // RQ-OBJ-008
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final tagsAsync = ref.watch(_tagListProvider);
@@ -82,6 +83,7 @@ class TagPicker extends ConsumerWidget {
     );
   }
 
+  // RQ-OBJ-008
   Future<void> _showCreateTagDialog(
     BuildContext context,
     WidgetRef ref,
@@ -95,6 +97,7 @@ class TagPicker extends ConsumerWidget {
     }
   }
 
+  // RQ-OBJ-008
   Future<void> _showDialog(
     BuildContext context,
     WidgetRef ref,

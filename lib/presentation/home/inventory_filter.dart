@@ -24,9 +24,11 @@ class InventoryFilters {
   final Set<String> tagIds;
 
   /// True when at least one criterion restricts the list.
+  /// RQ-SCR-007
   bool get isActive =>
       categories.isNotEmpty || rooms.isNotEmpty || tagIds.isNotEmpty;
 
+  // RQ-SCR-007
   InventoryFilters copyWith({
     Set<String>? categories,
     Set<String>? rooms,

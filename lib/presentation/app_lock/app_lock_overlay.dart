@@ -12,11 +12,13 @@ import 'lock_screen.dart';
 ///
 /// The child stays mounted so the navigation stack is preserved, but it is
 /// not rendered, focusable or reachable while locked.
+/// RQ-SEC-005
 class AppLockOverlay extends ConsumerWidget {
   const AppLockOverlay({super.key, required this.child});
 
   final Widget? child;
 
+  // RQ-SEC-005
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final state = ref.watch(appLockControllerProvider);
@@ -44,9 +46,11 @@ class AppLockOverlay extends ConsumerWidget {
 }
 
 /// Opaque neutral screen shown while the settings load -- never prompts (D13).
+/// RQ-SEC-005
 class _PendingScreen extends StatelessWidget {
   const _PendingScreen();
 
+  // RQ-SEC-005
   @override
   Widget build(BuildContext context) => Scaffold(
     key: const Key('lockPendingScreen'),

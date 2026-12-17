@@ -18,6 +18,7 @@ part 'dossier_providers.g.dart';
 @riverpod
 DateTime Function() dossierClock(Ref ref) => DateTime.now;
 
+// RQ-DOS-002 / RQ-DOS-003 / RQ-DOS-004 / RQ-SCR-011
 List<Item> _allItems(Ref ref) =>
     ref.watch(itemListNotifierProvider).valueOrNull?.items ?? const [];
 

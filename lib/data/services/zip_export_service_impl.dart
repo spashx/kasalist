@@ -18,6 +18,7 @@ import '../../domain/services/zip_export_service.dart';
 // Constants
 // ---------------------------------------------------------------------------
 
+// RQ-EXP-002 / RQ-EXP-005 / RQ-SEC-004
 abstract final class _ZipStrings {
   _ZipStrings._();
 
@@ -60,6 +61,7 @@ class ZipExportServiceImpl implements ZipExportService {
     return candidate;
   }
 
+  // RQ-EXP-002
   @override
   Future<String> exportToZip(String pdfPath, List<Item> items) async {
     final archive = Archive();
@@ -117,6 +119,7 @@ class ZipExportServiceImpl implements ZipExportService {
   // Helpers
   // -----------------------------------------------------------------------
 
+  // RQ-EXP-002
   static String _timestamp(DateTime now) {
     String two(int n) => n.toString().padLeft(2, '0');
     return '${now.year}-${two(now.month)}-${two(now.day)}'
@@ -125,6 +128,7 @@ class ZipExportServiceImpl implements ZipExportService {
 
   /// Replaces characters that are invalid in file/folder names with
   /// underscores; empty, `.` and `..` names become `_` (path traversal, D12).
+  /// RQ-EXP-002
   String _sanitizeFileName(String name) {
     final cleaned = name.replaceAll(RegExp(r'[<>:"/\\|?*]'), '_');
     final trimmed = cleaned.trim();

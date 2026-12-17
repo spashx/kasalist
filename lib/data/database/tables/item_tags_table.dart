@@ -12,11 +12,14 @@ import 'tags_table.dart';
 ///  - Deleting an item removes all its tag associations automatically.
 ///  - Deleting a tag removes it from all items automatically (RQ-TAG-004).
 class ItemTags extends Table {
+  // RQ-TAG-004 / RQ-OBJ-002
   TextColumn get itemId =>
       text().references(Items, #id, onDelete: KeyAction.cascade)();
+  // RQ-TAG-004 / RQ-OBJ-002
   TextColumn get tagId =>
       text().references(Tags, #id, onDelete: KeyAction.cascade)();
 
+  // RQ-TAG-004 / RQ-OBJ-002
   @override
   Set<Column> get primaryKey => {itemId, tagId};
 }

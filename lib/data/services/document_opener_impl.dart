@@ -10,13 +10,16 @@ import 'package:open_filex/open_filex.dart';
 import '../../domain/services/document_opener.dart';
 
 /// Signature of a process launcher, injectable for tests.
+/// RQ-DET-003 / RQ-EXP-006
 typedef ProcessStarter =
     Future<Process> Function(String executable, List<String> arguments);
 
 /// Signature of the Android opener, injectable for tests.
+/// RQ-DET-003 / RQ-EXP-006
 typedef AndroidFileOpener = Future<OpenResult> Function(String filePath);
 
 /// Opens documents with the OS default application -- DEC-NFR-021.
+/// RQ-DET-003 / RQ-EXP-006
 class DocumentOpenerImpl implements DocumentOpener {
   DocumentOpenerImpl({
     bool? isWindows,
@@ -33,6 +36,7 @@ class DocumentOpenerImpl implements DocumentOpener {
   final ProcessStarter _startProcess;
   final AndroidFileOpener _openOnAndroid;
 
+  // RQ-DET-003 / RQ-EXP-006
   @override
   Future<void> open(String filePath) async {
     if (_isWindows) {

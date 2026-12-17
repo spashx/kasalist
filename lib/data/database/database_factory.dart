@@ -32,6 +32,7 @@ import 'app_database.dart';
 ///
 /// Non-private so that `database_factory_test.dart` can call it directly.
 // ignore: library_private_types_in_public_api
+// RQ-DAT-001 / RQ-DAT-002 / RQ-SEC-001 / RQ-SEC-002
 DynamicLibrary openSqlcipherLibrary() {
   try {
     return DynamicLibrary.open('libsqlcipher.so');
@@ -55,6 +56,7 @@ DynamicLibrary openSqlcipherLibrary() {
 ///
 /// Must be a top-level function (not a closure) so that Dart can serialise it
 /// for transfer to the isolate spawned by [NativeDatabase.createInBackground].
+/// RQ-DAT-001 / RQ-DAT-002 / RQ-SEC-001 / RQ-SEC-002
 void _overrideSqliteLibraryForAndroid() {
   open.overrideFor(OperatingSystem.android, openSqlcipherLibrary);
 }

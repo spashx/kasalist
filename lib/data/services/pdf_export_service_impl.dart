@@ -23,6 +23,7 @@ import '../media/photo_processor.dart';
 // Constants
 // ---------------------------------------------------------------------------
 
+// RQ-EXP-001 / RQ-EXP-007 / RQ-EXP-008 / RQ-SEC-004
 abstract final class _PdfNames {
   _PdfNames._();
 
@@ -30,6 +31,7 @@ abstract final class _PdfNames {
   static const String fileExtension = '.pdf';
 }
 
+// RQ-EXP-001 / RQ-EXP-007 / RQ-EXP-008 / RQ-SEC-004
 abstract final class _PdfLayout {
   _PdfLayout._();
 
@@ -53,6 +55,7 @@ abstract final class _PdfLayout {
 }
 
 /// Roboto font files embedded in the report -- DEC-EXP-013.
+/// RQ-EXP-001 / RQ-EXP-007 / RQ-EXP-008 / RQ-SEC-004
 class PdfFontData {
   const PdfFontData({required this.regular, required this.bold});
 
@@ -82,6 +85,7 @@ class PdfExportServiceImpl implements PdfExportService {
   final bool compress;
   final DateTime Function() _clock;
 
+  // RQ-EXP-001 / RQ-EXP-007
   @override
   Future<String> exportToPdf(PdfReportRequest request) async {
     final now = _clock();
@@ -137,6 +141,7 @@ class PdfExportServiceImpl implements PdfExportService {
   // Pages
   // -----------------------------------------------------------------------
 
+  // RQ-EXP-001 / RQ-EXP-007
   pw.MultiPage _page(
     _ReportContext c,
     List<pw.Widget> Function(pw.Context) build,
@@ -147,6 +152,7 @@ class PdfExportServiceImpl implements PdfExportService {
     build: build,
   );
 
+  // RQ-EXP-001 / RQ-EXP-007
   pw.Widget _footer(_ReportContext c, pw.Context context) => pw.Row(
     mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
     children: [
@@ -161,6 +167,7 @@ class PdfExportServiceImpl implements PdfExportService {
     ],
   );
 
+  // RQ-EXP-001 / RQ-EXP-007
   pw.MultiPage _coverPage(_ReportContext c) {
     final s = c.request.settings;
     final owner = <(String, String?)>[
@@ -203,6 +210,7 @@ class PdfExportServiceImpl implements PdfExportService {
     );
   }
 
+  // RQ-EXP-001 / RQ-EXP-007
   pw.MultiPage _summaryPage(_ReportContext c) {
     final t = c.texts;
     final items = c.request.items;
@@ -269,6 +277,7 @@ class PdfExportServiceImpl implements PdfExportService {
     );
   }
 
+  // RQ-EXP-001 / RQ-EXP-007
   pw.MultiPage _itemPage(_ReportContext c, Item item) {
     final t = c.texts;
     final rows = <(String, String?)>[
@@ -367,6 +376,7 @@ class PdfExportServiceImpl implements PdfExportService {
   // Helpers
   // -----------------------------------------------------------------------
 
+  // RQ-EXP-001 / RQ-EXP-007
   pw.Widget _subtitle(String text) => pw.Padding(
     padding: const pw.EdgeInsets.only(bottom: _PdfLayout.fieldSpacing),
     child: pw.Text(
@@ -378,6 +388,7 @@ class PdfExportServiceImpl implements PdfExportService {
     ),
   );
 
+  // RQ-EXP-001 / RQ-EXP-007
   pw.Widget _propertyRow(String label, String value) => pw.Padding(
     padding: const pw.EdgeInsets.only(bottom: _PdfLayout.fieldSpacing),
     child: pw.Row(
@@ -403,6 +414,7 @@ class PdfExportServiceImpl implements PdfExportService {
     ),
   );
 
+  // RQ-EXP-001 / RQ-EXP-007
   List<pw.Widget> _photoGrid(List<pw.MemoryImage> images) => [
     for (var i = 0; i < images.length; i += _PdfLayout.gridColumns)
       pw.Padding(
@@ -423,6 +435,7 @@ class PdfExportServiceImpl implements PdfExportService {
       ),
   ];
 
+  // RQ-EXP-001 / RQ-EXP-007
   Future<String> _writeFile(Uint8List bytes, DateTime now) async {
     final dir = Directory(await _media.tempDirectoryPath());
     await dir.create(recursive: true);
@@ -440,6 +453,7 @@ class PdfExportServiceImpl implements PdfExportService {
 }
 
 /// Values shared by the page builders of one report.
+/// RQ-EXP-001 / RQ-EXP-007 / RQ-EXP-008 / RQ-SEC-004
 class _ReportContext {
   _ReportContext(this.request, this.fmt, DateTime now, this.photos)
     : generated = fmt.date(now);
@@ -451,5 +465,6 @@ class _ReportContext {
   /// Formatted generation date.
   final String generated;
 
+  // RQ-EXP-001 / RQ-EXP-007 / RQ-EXP-008 / RQ-SEC-004
   ReportTexts get texts => request.texts;
 }

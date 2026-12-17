@@ -40,17 +40,23 @@ class RestoreRecovery {
   final AppDatabase _db;
   final MediaPaths _paths;
 
+  // RQ-BCK-003 / RQ-BCK-002
   String get _supportPath => p.dirname(_paths.rootPath);
 
+  // RQ-BCK-003 / RQ-BCK-002
   Directory get stagingDir =>
       Directory(p.join(_supportPath, RestoreFiles.stagingFolderName));
+  // RQ-BCK-003 / RQ-BCK-002
   Directory get oldDir =>
       Directory(p.join(_supportPath, RestoreFiles.oldFolderName));
+  // RQ-BCK-003 / RQ-BCK-002
   Directory get mediaDir => Directory(_paths.rootPath);
+  // RQ-BCK-003 / RQ-BCK-002
   File get markerFile =>
       File(p.join(_supportPath, RestoreFiles.markerFileName));
 
   /// Generates a random restore id.
+  /// RQ-BCK-003 / RQ-BCK-002
   static String newRestoreId(Random random) => base64UrlEncode(
     List<int>.generate(
       RestoreFiles.idBytes,
@@ -68,6 +74,7 @@ class RestoreRecovery {
   }
 
   /// Deletes the marker file when present.
+  /// RQ-BCK-003 / RQ-BCK-002
   Future<void> deleteMarker() async {
     if (await markerFile.exists()) await markerFile.delete();
   }
@@ -78,6 +85,7 @@ class RestoreRecovery {
       await markerFile.exists() || await stagingDir.exists();
 
   /// Moves `media` aside and promotes the staging folder.
+  /// RQ-BCK-003 / RQ-BCK-002
   Future<void> swapIn() async {
     final old = oldDir;
     if (await old.exists()) await old.delete(recursive: true);
@@ -92,12 +100,14 @@ class RestoreRecovery {
   }
 
   /// Undoes [swapIn] after a failed database transaction.
+  /// RQ-BCK-003 / RQ-BCK-002
   Future<void> rollbackSwap() async {
     if (await mediaDir.exists()) await mediaDir.delete(recursive: true);
     if (await oldDir.exists()) await oldDir.rename(mediaDir.path);
   }
 
   /// Deletes the previous media folder once the restore is committed.
+  /// RQ-BCK-003 / RQ-BCK-002
   Future<void> deleteOld() async {
     if (await oldDir.exists()) await oldDir.delete(recursive: true);
   }
@@ -124,6 +134,7 @@ class RestoreRecovery {
     await deleteMarker();
   }
 
+  // RQ-BCK-003 / RQ-BCK-002
   Future<String?> _readMarkerId() async {
     try {
       final json = jsonDecode(await markerFile.readAsString());
@@ -134,6 +145,7 @@ class RestoreRecovery {
     }
   }
 
+  // RQ-BCK-003 / RQ-BCK-002
   Future<String?> _storedRestoreId() async {
     final row = await (_db.select(
       _db.appSettingsEntries,

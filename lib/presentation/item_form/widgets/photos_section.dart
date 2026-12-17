@@ -38,14 +38,17 @@ class PhotosSection extends StatelessWidget {
   /// Visible error of the mandatory main photo (RQ-OBJ-012).
   final String? errorText;
 
+  // RQ-MED-001 / RQ-MED-008 / RQ-MED-009
   MediaAttachment? get _main => attachments
       .where((a) => a.isMainPhoto && a.type == MediaType.photo)
       .firstOrNull;
 
+  // RQ-MED-001 / RQ-MED-008 / RQ-MED-009
   List<MediaAttachment> get _extras => attachments
       .where((a) => a.type == MediaType.photo && !a.isMainPhoto)
       .toList();
 
+  // RQ-MED-001 / RQ-MED-008 / RQ-MED-009
   void _openViewer(BuildContext context, int index) {
     final keys = [
       for (final p in [?_main, ..._extras]) p.storageKey,
@@ -57,6 +60,7 @@ class PhotosSection extends StatelessWidget {
     );
   }
 
+  // RQ-MED-001 / RQ-MED-008 / RQ-MED-009
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -108,6 +112,7 @@ class PhotosSection extends StatelessWidget {
     );
   }
 
+  // RQ-MED-001 / RQ-MED-008 / RQ-MED-009
   Future<void> _pickMain(BuildContext context) async {
     final picked = await showPhotoSourceSheet(context, pickerService);
     if (picked.isEmpty || !context.mounted) return;
@@ -121,6 +126,7 @@ class PhotosSection extends StatelessWidget {
     });
   }
 
+  // RQ-MED-001 / RQ-MED-008 / RQ-MED-009
   Future<void> _addPhotos(BuildContext context) async {
     final picked = await showPhotoSourceSheet(
       context,
@@ -141,6 +147,7 @@ class PhotosSection extends StatelessWidget {
     });
   }
 
+  // RQ-MED-001 / RQ-MED-008 / RQ-MED-009
   Future<void> _delete(BuildContext context, MediaAttachment photo) async {
     if (await confirmMediaDeletion(context)) {
       notifier.removeMediaAttachment(photo.id);
@@ -148,6 +155,8 @@ class PhotosSection extends StatelessWidget {
   }
 }
 
+// RQ-DET-002 / RQ-OBJ-001 / RQ-MED-001 / RQ-MED-002 / RQ-MED-004 / RQ-MED-008
+// RQ-MED-009
 class _MainPhoto extends StatelessWidget {
   const _MainPhoto({
     required this.photo,
@@ -165,6 +174,8 @@ class _MainPhoto extends StatelessWidget {
   final VoidCallback onReplace;
   final bool hasError;
 
+  // RQ-DET-002 / RQ-OBJ-001 / RQ-MED-001 / RQ-MED-002 / RQ-MED-004 / RQ-MED-008
+  // RQ-MED-009
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
@@ -223,6 +234,8 @@ class _MainPhoto extends StatelessWidget {
   }
 }
 
+// RQ-DET-002 / RQ-OBJ-001 / RQ-MED-001 / RQ-MED-002 / RQ-MED-004 / RQ-MED-008
+// RQ-MED-009
 class _PhotoTile extends StatelessWidget {
   const _PhotoTile({
     required this.photo,
@@ -236,6 +249,8 @@ class _PhotoTile extends StatelessWidget {
   final VoidCallback onSetMain;
   final VoidCallback onDelete;
 
+  // RQ-DET-002 / RQ-OBJ-001 / RQ-MED-001 / RQ-MED-002 / RQ-MED-004 / RQ-MED-008
+  // RQ-MED-009
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;

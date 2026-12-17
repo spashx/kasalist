@@ -10,14 +10,17 @@ import '../tables/tags_table.dart';
 
 part 'tags_dao.g.dart';
 
+// RQ-TAG-001 / RQ-TAG-002 / RQ-TAG-003 / RQ-TAG-006
 @DriftAccessor(tables: [Tags, ItemTags])
 class TagsDao extends DatabaseAccessor<AppDatabase> with _$TagsDaoMixin {
   TagsDao(super.db);
 
   /// Emits the full tag list whenever the tags table changes.
+  /// RQ-TAG-001 / RQ-TAG-002 / RQ-TAG-003 / RQ-TAG-006
   Stream<List<TagRow>> watchTagRows() => select(tags).watch();
 
   /// Inserts or replaces [companion] in the tags table.
+  /// RQ-TAG-001 / RQ-TAG-002 / RQ-TAG-003 / RQ-TAG-006
   Future<void> upsertTag(TagsCompanion companion) =>
       into(tags).insertOnConflictUpdate(companion);
 

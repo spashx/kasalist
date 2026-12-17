@@ -10,6 +10,7 @@ import '../entities/tag.dart';
 /// The concrete implementation is in lib/data/repositories/.
 abstract interface class TagRepository {
   /// Emits the full, up-to-date list of tags whenever any tag changes.
+  /// RQ-DAT-001 / RQ-TAG-002
   Stream<List<Tag>> watchTags();
 
   /// Emits a map tagId -> number of items using the tag -- RQ-TAG-006.
@@ -23,6 +24,7 @@ abstract interface class TagRepository {
   Future<int> getItemCountForTag(String tagId);
 
   /// Persists [tag]; performs an insert if the id is new, update otherwise.
+  /// RQ-DAT-001 / RQ-TAG-002
   Future<void> saveTag(Tag tag);
 
   /// Deletes the tag and silently removes it from all referencing items.

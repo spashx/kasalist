@@ -22,6 +22,7 @@ enum DocumentType {
   static const DocumentType defaultType = DocumentType.other;
 
   /// Returns the type whose [name] equals [value], or `null` when unknown.
+  /// RQ-MED-010
   static DocumentType? fromName(String? value) {
     if (value == null) return null;
     for (final type in values) {
@@ -77,6 +78,7 @@ class MediaAttachment {
   /// Returns a copy of this attachment with the given fields replaced.
   ///
   /// [documentType] may be set to `null` explicitly.
+  /// RQ-OBJ-001
   MediaAttachment copyWith({
     String? id,
     String? itemId,
@@ -111,6 +113,7 @@ class MediaAttachment {
           runtimeType == other.runtimeType &&
           id == other.id;
 
+  // RQ-OBJ-001
   @override
   int get hashCode => id.hashCode;
 }

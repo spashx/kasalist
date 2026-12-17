@@ -11,16 +11,21 @@ import 'items_table.dart';
 /// ON DELETE CASCADE ensures properties are removed when their parent item
 /// is deleted (RQ-OBJ-010).
 class ItemCustomProperties extends Table {
+  // RQ-OBJ-010 / RQ-OBJ-003
   TextColumn get id => text()();
+  // RQ-OBJ-010 / RQ-OBJ-003
   TextColumn get itemId =>
       text().references(Items, #id, onDelete: KeyAction.cascade)();
 
   /// Arbitrary property name chosen by the user for this specific item.
+  /// RQ-OBJ-010 / RQ-OBJ-003
   TextColumn get key => text()();
 
   /// Value for this property.
+  /// RQ-OBJ-010 / RQ-OBJ-003
   TextColumn get value => text()();
 
+  // RQ-OBJ-010 / RQ-OBJ-003
   @override
   Set<Column> get primaryKey => {id};
 }

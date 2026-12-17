@@ -52,6 +52,7 @@ class Money implements Comparable<Money> {
 
   /// Plain decimal representation with a `.` separator (e.g. `1234.50`),
   /// used to pre-fill input fields and in data exports.
+  /// RQ-OBJ-019 / RQ-SCR-006
   String toDecimalString() {
     final units = minorUnits ~/ minorUnitsPerUnit;
     final cents = (minorUnits % minorUnitsPerUnit).toString().padLeft(
@@ -62,10 +63,12 @@ class Money implements Comparable<Money> {
   }
 
   /// Amount as a double in major units, for display formatting only.
+  /// RQ-OBJ-019 / RQ-SCR-006
   double get asMajorUnits => minorUnits / minorUnitsPerUnit;
 
   Money operator +(Money other) => Money(minorUnits + other.minorUnits);
 
+  // RQ-OBJ-019 / RQ-SCR-006
   @override
   int compareTo(Money other) => minorUnits.compareTo(other.minorUnits);
 
@@ -74,9 +77,11 @@ class Money implements Comparable<Money> {
       identical(this, other) ||
       other is Money && minorUnits == other.minorUnits;
 
+  // RQ-OBJ-019 / RQ-SCR-006
   @override
   int get hashCode => minorUnits.hashCode;
 
+  // RQ-OBJ-019 / RQ-SCR-006
   @override
   String toString() => 'Money(${toDecimalString()})';
 }

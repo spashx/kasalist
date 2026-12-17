@@ -32,15 +32,18 @@ class PurchaseSection extends StatefulWidget {
   final Map<String, ItemValidationError> errors;
   final AppFormatters formatters;
 
+  // RQ-OBJ-019
   @override
   State<PurchaseSection> createState() => _PurchaseSectionState();
 }
 
+// RQ-OBJ-001 / RQ-OBJ-012 / RQ-OBJ-019 / RQ-OBJ-020
 class _PurchaseSectionState extends State<PurchaseSection> {
   late final _place = TextEditingController(
     text: widget.state.purchasePlace ?? '',
   );
 
+  // RQ-OBJ-001 / RQ-OBJ-012 / RQ-OBJ-019 / RQ-OBJ-020
   @override
   void dispose() {
     _place.dispose();
@@ -48,11 +51,13 @@ class _PurchaseSectionState extends State<PurchaseSection> {
   }
 
   /// Initial field text in the locale decimal separator when parseable.
+  /// RQ-OBJ-001 / RQ-OBJ-012 / RQ-OBJ-019 / RQ-OBJ-020
   String _initialAmount(String raw) {
     final parsed = Money.tryParse(raw);
     return parsed == null ? raw : widget.formatters.moneyInput(parsed);
   }
 
+  // RQ-OBJ-001 / RQ-OBJ-012 / RQ-OBJ-019 / RQ-OBJ-020
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;

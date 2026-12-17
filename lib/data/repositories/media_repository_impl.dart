@@ -12,12 +12,14 @@ class MediaRepositoryImpl implements MediaRepository {
 
   final AppDatabase _db;
 
+  // RQ-MED-001
   @override
   Future<List<MediaAttachment>> getAttachmentsForItem(String itemId) async {
     final rows = await _db.mediaDao.getAttachmentsForItem(itemId);
     return rows.map(MediaAttachmentMapper.fromRow).toList();
   }
 
+  // RQ-MED-001
   @override
   Future<void> saveAttachment(MediaAttachment attachment) => _db.mediaDao
       .upsertAttachment(MediaAttachmentMapper.toCompanion(attachment));

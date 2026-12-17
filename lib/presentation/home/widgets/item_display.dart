@@ -5,6 +5,7 @@
 import '../../../core/formatting/app_formatters.dart';
 import '../../../domain/entities/item.dart';
 
+// RQ-SCR-001 / RQ-SCR-008 / RQ-OBJ-020
 abstract final class _Text {
   static const String subtitleSeparator = ' · ';
 }

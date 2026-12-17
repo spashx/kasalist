@@ -10,12 +10,16 @@ import 'package:drift/drift.dart';
 /// ignored, so adding a setting never requires a schema migration.
 @DataClassName('AppSettingRow')
 class AppSettingsEntries extends Table {
+  // RQ-SET-003
   @override
   String get tableName => 'app_settings';
 
+  // RQ-SET-003
   TextColumn get key => text()();
+  // RQ-SET-003
   TextColumn get value => text()();
 
+  // RQ-SET-003
   @override
   Set<Column> get primaryKey => {key};
 }

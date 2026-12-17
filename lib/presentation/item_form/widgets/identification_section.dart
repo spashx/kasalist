@@ -34,10 +34,12 @@ class IdentificationSection extends StatefulWidget {
   /// True in create mode only.
   final bool autofocusName;
 
+  // RQ-OBJ-005
   @override
   State<IdentificationSection> createState() => _IdentificationSectionState();
 }
 
+// RQ-OBJ-001 / RQ-OBJ-005 / RQ-OBJ-012 / RQ-OBJ-018
 class _IdentificationSectionState extends State<IdentificationSection> {
   late final _name = TextEditingController(text: widget.state.name);
   late final _brand = TextEditingController(text: widget.state.brand ?? '');
@@ -46,6 +48,7 @@ class _IdentificationSectionState extends State<IdentificationSection> {
     text: widget.state.serialNumber ?? '',
   );
 
+  // RQ-OBJ-001 / RQ-OBJ-005 / RQ-OBJ-012 / RQ-OBJ-018
   @override
   void dispose() {
     _name.dispose();
@@ -55,8 +58,10 @@ class _IdentificationSectionState extends State<IdentificationSection> {
     super.dispose();
   }
 
+  // RQ-OBJ-001 / RQ-OBJ-005 / RQ-OBJ-012 / RQ-OBJ-018
   String? _nullIfBlank(String v) => v.trim().isEmpty ? null : v.trim();
 
+  // RQ-OBJ-001 / RQ-OBJ-005 / RQ-OBJ-012 / RQ-OBJ-018
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;

@@ -20,6 +20,7 @@ enum ItemSortField {
   createdAt;
 
   /// Returns the field whose [name] equals [value], or `null` when unknown.
+  /// RQ-SCR-005 / RQ-SCR-002
   static ItemSortField? fromName(String? value) {
     for (final field in values) {
       if (field.name == value) return field;
@@ -29,11 +30,13 @@ enum ItemSortField {
 }
 
 /// Sort direction.
+/// RQ-OBJ-007 / RQ-SCR-002 / RQ-SCR-003 / RQ-SCR-005
 enum SortDirection {
   ascending,
   descending;
 
   /// Returns the direction whose [name] equals [value], or `null` when unknown.
+  /// RQ-OBJ-007 / RQ-SCR-002 / RQ-SCR-003 / RQ-SCR-005
   static SortDirection? fromName(String? value) {
     for (final direction in values) {
       if (direction.name == value) return direction;
@@ -44,6 +47,7 @@ enum SortDirection {
 
 /// Returns the comparable sort key of [item] for [field], or `null` when the
 /// item has no value for that field (DEC-NFR-019).
+/// RQ-OBJ-007 / RQ-SCR-002 / RQ-SCR-003 / RQ-SCR-005
 Comparable<Object>? _sortKey(Item item, ItemSortField field) {
   String? text(String? value) {
     final trimmed = value?.trim();
@@ -78,6 +82,7 @@ class SortOption {
   final SortDirection direction;
 
   /// Returns a copy with [direction] toggled between ascending and descending.
+  /// RQ-SCR-003
   SortOption toggleDirection() => SortOption(
     field: field,
     direction: direction == SortDirection.ascending
@@ -86,6 +91,7 @@ class SortOption {
   );
 
   /// Returns a copy with [field] changed; direction resets to ascending.
+  /// RQ-SCR-003
   SortOption withField(ItemSortField field) =>
       SortOption(field: field, direction: SortDirection.ascending);
 
@@ -116,6 +122,7 @@ class SortOption {
   }
 
   /// Sorts a copy of [items] with [compare].
+  /// RQ-SCR-003
   List<Item> sorted(Iterable<Item> items) =>
       List<Item>.of(items)..sort(compare);
 
@@ -126,6 +133,7 @@ class SortOption {
           field == other.field &&
           direction == other.direction;
 
+  // RQ-SCR-003
   @override
   int get hashCode => Object.hash(field, direction);
 }

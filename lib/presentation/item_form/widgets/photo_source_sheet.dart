@@ -85,4 +85,5 @@ Future<List<PickedFile>> showPhotoSourceSheet(
 }
 
 /// Internal enum for the two photo source options.
+/// RQ-MED-001 / RQ-MED-002 / RQ-MED-008
 enum _PhotoSource { camera, gallery }

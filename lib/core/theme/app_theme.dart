@@ -31,6 +31,7 @@ abstract final class AppPalette {
 }
 
 /// Shape and typography tokens -- DEC-DOS-004.
+/// RQ-NFR-002 / RQ-NFR-006
 abstract final class AppShape {
   AppShape._();
 
@@ -43,6 +44,7 @@ abstract final class AppShape {
 }
 
 /// Warm "attention" colours not covered by ColorScheme (alerts, next action).
+/// RQ-NFR-002 / RQ-NFR-006
 @immutable
 class WarmColors extends ThemeExtension<WarmColors> {
   const WarmColors({required this.container, required this.onContainer});
@@ -50,12 +52,14 @@ class WarmColors extends ThemeExtension<WarmColors> {
   final Color container;
   final Color onContainer;
 
+  // RQ-NFR-002 / RQ-NFR-006
   @override
   WarmColors copyWith({Color? container, Color? onContainer}) => WarmColors(
     container: container ?? this.container,
     onContainer: onContainer ?? this.onContainer,
   );
 
+  // RQ-NFR-002 / RQ-NFR-006
   @override
   WarmColors lerp(WarmColors? other, double t) => other == null
       ? this
@@ -113,6 +117,7 @@ ThemeData buildDarkTheme() {
   );
 }
 
+// RQ-NFR-002 / RQ-NFR-006
 ThemeData _build(
   ColorScheme scheme,
   WarmColors warm, {

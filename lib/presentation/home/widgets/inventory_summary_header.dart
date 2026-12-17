@@ -19,6 +19,7 @@ class InventorySummaryHeader extends ConsumerWidget {
   static const double _horizontal = 16;
   static const double _vertical = 4;
 
+  // RQ-SCR-006
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final items = ref.watch(displayedItemsProvider).valueOrNull;

@@ -20,6 +20,7 @@ import 'tables/tags_table.dart';
 part 'app_database.g.dart';
 
 /// Database-scoped constants -- no inline literals anywhere in the data layer.
+/// RQ-DAT-001 / RQ-DAT-002 / RQ-SEC-001 / RQ-NFR-005 / RQ-SET-003
 abstract final class AppDatabaseConstants {
   AppDatabaseConstants._();
 
@@ -33,6 +34,7 @@ abstract final class AppDatabaseConstants {
   static const String databaseFileName = 'flutins.db';
 }
 
+// RQ-DAT-001 / RQ-DAT-002 / RQ-SEC-001 / RQ-NFR-005 / RQ-SET-003
 @DriftDatabase(
   tables: [
     Items,
@@ -47,6 +49,7 @@ abstract final class AppDatabaseConstants {
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
 
+  // RQ-DAT-001 / RQ-DAT-002 / RQ-SEC-001 / RQ-NFR-005 / RQ-SET-003
   @override
   int get schemaVersion => AppDatabaseConstants.schemaVersion;
 

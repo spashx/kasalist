@@ -29,6 +29,7 @@ abstract final class ItemMandatoryFields {
   static const List<String> all = [name, category, acquisitionDate, mainPhoto];
 
   /// Returns true when [fieldKey] identifies a mandatory property.
+  /// RQ-OBJ-004
   static bool isMandatory(String fieldKey) => all.contains(fieldKey);
 }
 
@@ -78,6 +79,7 @@ abstract final class ItemValidator {
   ///
   /// Returns an empty map when [item] satisfies all constraints.
   /// Field identifier keys match the constants defined in [ItemMandatoryFields].
+  /// RQ-OBJ-004
   static Map<String, ItemValidationError> validate(Item item) {
     final errors = <String, ItemValidationError>{};
 
@@ -101,6 +103,7 @@ abstract final class ItemValidator {
   }
 
   /// Convenience helper; returns true when [item] has no validation errors.
+  /// RQ-OBJ-004
   static bool isValid(Item item) => validate(item).isEmpty;
 
   /// Validates a custom property key -- RQ-OBJ-014.

@@ -15,6 +15,7 @@ class LayoutToggleButton extends ConsumerWidget {
 
   final ListLayout layout;
 
+  // RQ-SCR-008
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;

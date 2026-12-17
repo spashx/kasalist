@@ -12,6 +12,7 @@ enum ListLayout {
   list,
   grid;
 
+  // RQ-SCR-008
   static ListLayout? fromName(String? value) {
     for (final layout in values) {
       if (layout.name == value) return layout;
@@ -85,6 +86,7 @@ class AppSettings {
 
   /// Returns a copy with the given fields replaced; nullable fields can be
   /// cleared by passing `null` explicitly.
+  /// RQ-SET-003
   AppSettings copyWith({
     Object? languageCode = _keep,
     String? currencyCode,
@@ -129,6 +131,7 @@ class AppSettings {
           appLockEnabled == other.appLockEnabled &&
           lastBackupAt == other.lastBackupAt;
 
+  // RQ-SET-003
   @override
   int get hashCode => Object.hash(
     languageCode,

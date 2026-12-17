@@ -17,6 +17,7 @@ class ItemDetailScreen extends ConsumerWidget {
 
   final String itemId;
 
+  // RQ-DET-001
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final item = ref.watch(itemDetailProvider(itemId)).value;
@@ -45,6 +46,7 @@ class ItemDetailScreen extends ConsumerWidget {
     );
   }
 
+  // RQ-DET-001
   void _close(BuildContext context) {
     if (context.canPop()) context.pop();
   }

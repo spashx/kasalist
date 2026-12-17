@@ -27,15 +27,24 @@ part 'item_form_controller.g.dart';
 // ---------------------------------------------------------------------------
 
 /// Returned by [ItemFormController.save] -- avoids coupling UI to exceptions.
+/// RQ-OBJ-005 / RQ-OBJ-006 / RQ-OBJ-008 / RQ-OBJ-009 / RQ-OBJ-012 / RQ-OBJ-013
+/// RQ-OBJ-014 / RQ-OBJ-015 / RQ-OBJ-018 / RQ-OBJ-019 / RQ-MED-006 / RQ-MED-009
+/// RQ-MED-010
 sealed class ItemSaveResult {}
 
 /// The draft was valid and successfully persisted.
+/// RQ-OBJ-005 / RQ-OBJ-006 / RQ-OBJ-008 / RQ-OBJ-009 / RQ-OBJ-012 / RQ-OBJ-013
+/// RQ-OBJ-014 / RQ-OBJ-015 / RQ-OBJ-018 / RQ-OBJ-019 / RQ-MED-006 / RQ-MED-009
+/// RQ-MED-010
 class ItemSaveSuccess extends ItemSaveResult {
   ItemSaveSuccess(this.savedItem);
   final Item savedItem;
 }
 
 /// Validation or persistence failed.
+/// RQ-OBJ-005 / RQ-OBJ-006 / RQ-OBJ-008 / RQ-OBJ-009 / RQ-OBJ-012 / RQ-OBJ-013
+/// RQ-OBJ-014 / RQ-OBJ-015 / RQ-OBJ-018 / RQ-OBJ-019 / RQ-MED-006 / RQ-MED-009
+/// RQ-MED-010
 class ItemSaveFailure extends ItemSaveResult {
   ItemSaveFailure(this.errors);
 
@@ -171,6 +180,7 @@ class ItemFormState {
   /// Parsed replacement value, or null when empty or invalid (RQ-OBJ-019).
   Money? get replacementValue => Money.tryParse(replacementValueText);
 
+  // RQ-OBJ-019 / RQ-OBJ-005
   ItemFormState copyWith({
     String? name,
     String? category,
@@ -241,11 +251,13 @@ class ItemFormState {
         _sameList(_mediaSignature(this), _mediaSignature(other));
   }
 
+  // RQ-OBJ-019 / RQ-OBJ-005
   static List<String> _mediaSignature(ItemFormState s) => [
     for (final a in s.mediaAttachments)
       '${a.id}|${a.isMainPhoto}|${a.documentType?.name}|${a.sortOrder}',
   ];
 
+  // RQ-OBJ-019 / RQ-OBJ-005
   static bool _sameList(List<String> a, List<String> b) {
     if (a.length != b.length) return false;
     for (var i = 0; i < a.length; i++) {
@@ -254,6 +266,7 @@ class ItemFormState {
     return true;
   }
 
+  // RQ-OBJ-019 / RQ-OBJ-005
   static bool _sameMap(Map<String, String> a, Map<String, String> b) {
     if (a.length != b.length) return false;
     final aKeys = a.keys.toList();
@@ -265,6 +278,7 @@ class ItemFormState {
   ///
   /// In edit mode [createdAt] is preserved (DEC-OBJ-006); in create mode a fresh
   /// UTC timestamp is used for both createdAt and updatedAt.
+  /// RQ-OBJ-019 / RQ-OBJ-005
   Item toItem() {
     final now = DateTime.now().toUtc();
     return Item(
@@ -324,6 +338,7 @@ class ItemFormController extends _$ItemFormController {
   /// Distinct, sorted rooms already used by items -- RQ-OBJ-018.
   List<String> get existingRooms => _rooms;
 
+  // RQ-OBJ-009
   @override
   Future<ItemFormState> build({String? itemId}) async {
     final session = MediaEditSession(ref.read(mediaStoreProvider));
@@ -350,6 +365,7 @@ class ItemFormController extends _$ItemFormController {
     return loaded;
   }
 
+  // RQ-OBJ-009
   Future<void> _loadSuggestions(ItemRepository repo) async {
     try {
       final items = await repo.watchItems().first;
@@ -360,6 +376,7 @@ class ItemFormController extends _$ItemFormController {
     }
   }
 
+  // RQ-OBJ-009
   static List<String> _distinctSorted(Iterable<String> values) {
     final byLower = <String, String>{};
     for (final v in values) {
@@ -397,6 +414,7 @@ class ItemFormController extends _$ItemFormController {
     );
   }
 
+  // RQ-OBJ-009
   void _update(ItemFormState Function(ItemFormState current) change) {
     state = AsyncData(change(state.requireValue));
   }
@@ -407,16 +425,21 @@ class ItemFormController extends _$ItemFormController {
 
   void setName(String value) => _update((s) => s.copyWith(name: value));
 
+  // RQ-OBJ-009
   void setCategory(String value) => _update((s) => s.copyWith(category: value));
 
+  // RQ-OBJ-009
   void setAcquisitionDate(DateTime value) =>
       _update((s) => s.copyWith(acquisitionDate: value));
 
+  // RQ-OBJ-009
   void setSerialNumber(String? value) =>
       _update((s) => s.copyWith(serialNumber: value));
 
+  // RQ-OBJ-009
   void setBrand(String? value) => _update((s) => s.copyWith(brand: value));
 
+  // RQ-OBJ-009
   void setModel(String? value) => _update((s) => s.copyWith(model: value));
 
   /// Sets the raw purchase price text -- RQ-OBJ-019.
@@ -427,11 +450,14 @@ class ItemFormController extends _$ItemFormController {
   void setReplacementValue(String text) =>
       _update((s) => s.copyWith(replacementValueText: text));
 
+  // RQ-OBJ-009
   void setPurchasePlace(String? value) =>
       _update((s) => s.copyWith(purchasePlace: value));
 
+  // RQ-OBJ-009
   void setRoom(String? value) => _update((s) => s.copyWith(room: value));
 
+  // RQ-OBJ-009
   void setCondition(ItemCondition? value) =>
       _update((s) => s.copyWith(condition: value));
 
@@ -439,6 +465,7 @@ class ItemFormController extends _$ItemFormController {
   void setWarrantyEndDate(DateTime? value) =>
       _update((s) => s.copyWith(warrantyEndDate: value));
 
+  // RQ-OBJ-009
   void setNotes(String? value) => _update((s) => s.copyWith(notes: value));
 
   // -------------------------------------------------------------------------
@@ -451,6 +478,7 @@ class ItemFormController extends _$ItemFormController {
     state = AsyncData(current.copyWith(tagIds: [...current.tagIds, tagId]));
   }
 
+  // RQ-OBJ-009
   void removeTag(String tagId) {
     final current = state.requireValue;
     state = AsyncData(
@@ -471,6 +499,7 @@ class ItemFormController extends _$ItemFormController {
     state = AsyncData(current.copyWith(customProperties: updated));
   }
 
+  // RQ-OBJ-009
   void removeCustomProperty(String key) {
     final current = state.requireValue;
     final updated = Map<String, String>.from(current.customProperties)
@@ -516,6 +545,7 @@ class ItemFormController extends _$ItemFormController {
   }
 
   /// Tells the draft whether a custom-property row is typed but uncommitted.
+  /// RQ-OBJ-009
   void setHasPendingProperty(bool value) {
     final current = state.requireValue;
     if (current.hasPendingProperty == value) return;
@@ -535,6 +565,7 @@ class ItemFormController extends _$ItemFormController {
     );
   }
 
+  // RQ-OBJ-009
   void removeMediaAttachment(String attachmentId) {
     final current = state.requireValue;
     state = AsyncData(
@@ -647,6 +678,7 @@ class ItemFormController extends _$ItemFormController {
     return result;
   }
 
+  // RQ-OBJ-009
   static bool _isInvalidAmount(String text) =>
       text.trim().isNotEmpty && Money.tryParse(text) == null;
 

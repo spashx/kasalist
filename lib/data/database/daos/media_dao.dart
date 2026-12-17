@@ -9,15 +9,18 @@ import '../tables/media_attachments_table.dart';
 
 part 'media_dao.g.dart';
 
+// RQ-MED-001 / RQ-MED-003 / RQ-MED-004
 @DriftAccessor(tables: [MediaAttachments])
 class MediaDao extends DatabaseAccessor<AppDatabase> with _$MediaDaoMixin {
   MediaDao(super.db);
 
   /// Returns all attachment rows belonging to the item with [itemId].
+  /// RQ-MED-001 / RQ-MED-003 / RQ-MED-004
   Future<List<MediaAttachmentRow>> getAttachmentsForItem(String itemId) =>
       (select(mediaAttachments)..where((t) => t.itemId.equals(itemId))).get();
 
   /// Inserts or replaces [companion] in the media_attachments table.
+  /// RQ-MED-001 / RQ-MED-003 / RQ-MED-004
   Future<void> upsertAttachment(MediaAttachmentsCompanion companion) =>
       into(mediaAttachments).insertOnConflictUpdate(companion);
 
@@ -26,10 +29,12 @@ class MediaDao extends DatabaseAccessor<AppDatabase> with _$MediaDaoMixin {
       (delete(mediaAttachments)..where((t) => t.id.isIn(ids))).go();
 
   /// Returns every attachment row of the database -- DEC-DAT-012 / DEC-MED-010.
+  /// RQ-MED-001 / RQ-MED-003 / RQ-MED-004
   Future<List<MediaAttachmentRow>> getAllAttachments() =>
       select(mediaAttachments).get();
 
   /// Rewrites the stored path / key of one attachment -- DEC-DAT-012.
+  /// RQ-MED-001 / RQ-MED-003 / RQ-MED-004
   Future<void> updateFilePath(String id, String filePath) =>
       (update(mediaAttachments)..where((t) => t.id.equals(id))).write(
         MediaAttachmentsCompanion(filePath: Value(filePath)),

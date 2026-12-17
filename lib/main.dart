@@ -32,6 +32,8 @@ import 'l10n/generated/app_localizations.dart';
 import 'presentation/app_lock/app_lock_overlay.dart';
 import 'presentation/common/locale_provider.dart';
 
+// RQ-BCK-002 / RQ-NFR-001 / RQ-NFR-002 / RQ-LNG-001 / RQ-SEC-002 / RQ-SEC-003
+// RQ-SEC-004 / RQ-SEC-001 / RQ-DAT-001 / RQ-DAT-002 / RQ-SEC-005
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
@@ -81,6 +83,7 @@ Future<void> main() async {
 class FlutinsApp extends ConsumerWidget {
   const FlutinsApp({super.key});
 
+  // RQ-NFR-001 / RQ-NFR-002
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return MaterialApp.router(

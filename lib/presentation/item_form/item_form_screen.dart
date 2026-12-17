@@ -37,21 +37,30 @@ class ItemFormScreen extends ConsumerStatefulWidget {
   /// The id of the item to edit, or null for create mode.
   final String? itemId;
 
+  // RQ-OBJ-009 / RQ-OBJ-005
   @override
   ConsumerState<ItemFormScreen> createState() => _ItemFormScreenState();
 }
 
+// RQ-OBJ-005 / RQ-OBJ-006 / RQ-OBJ-007 / RQ-OBJ-009 / RQ-OBJ-012 / RQ-OBJ-013
+// RQ-OBJ-015 / RQ-MED-001 / RQ-MED-002 / RQ-MED-008
 class _ItemFormScreenState extends ConsumerState<ItemFormScreen> {
   final _propertiesKey = GlobalKey<CustomPropertiesSectionState>();
 
   /// Capture-first prompt is shown at most once -- RQ-MED-002.
   bool _capturePrompted = false;
 
+  // RQ-OBJ-005 / RQ-OBJ-006 / RQ-OBJ-007 / RQ-OBJ-009 / RQ-OBJ-012 / RQ-OBJ-013
+  // RQ-OBJ-015 / RQ-MED-001 / RQ-MED-002 / RQ-MED-008
   ItemFormControllerProvider get _provider =>
       itemFormControllerProvider(itemId: widget.itemId);
 
+  // RQ-OBJ-005 / RQ-OBJ-006 / RQ-OBJ-007 / RQ-OBJ-009 / RQ-OBJ-012 / RQ-OBJ-013
+  // RQ-OBJ-015 / RQ-MED-001 / RQ-MED-002 / RQ-MED-008
   bool get _isEdit => widget.itemId != null;
 
+  // RQ-OBJ-005 / RQ-OBJ-006 / RQ-OBJ-007 / RQ-OBJ-009 / RQ-OBJ-012 / RQ-OBJ-013
+  // RQ-OBJ-015 / RQ-MED-001 / RQ-MED-002 / RQ-MED-008
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -95,6 +104,8 @@ class _ItemFormScreenState extends ConsumerState<ItemFormScreen> {
     );
   }
 
+  // RQ-OBJ-005 / RQ-OBJ-006 / RQ-OBJ-007 / RQ-OBJ-009 / RQ-OBJ-012 / RQ-OBJ-013
+  // RQ-OBJ-015 / RQ-MED-001 / RQ-MED-002 / RQ-MED-008
   Widget _buildForm(
     BuildContext context,
     ItemFormState formState,
@@ -171,6 +182,8 @@ class _ItemFormScreenState extends ConsumerState<ItemFormScreen> {
     });
   }
 
+  // RQ-OBJ-005 / RQ-OBJ-006 / RQ-OBJ-007 / RQ-OBJ-009 / RQ-OBJ-012 / RQ-OBJ-013
+  // RQ-OBJ-015 / RQ-MED-001 / RQ-MED-002 / RQ-MED-008
   Future<bool> _confirmDiscard(BuildContext context) async {
     final l10n = context.l10n;
     final result = await showDialog<bool>(
@@ -193,6 +206,8 @@ class _ItemFormScreenState extends ConsumerState<ItemFormScreen> {
     return result ?? false;
   }
 
+  // RQ-OBJ-005 / RQ-OBJ-006 / RQ-OBJ-007 / RQ-OBJ-009 / RQ-OBJ-012 / RQ-OBJ-013
+  // RQ-OBJ-015 / RQ-MED-001 / RQ-MED-002 / RQ-MED-008
   Future<void> _onSave(BuildContext context) async {
     final notifier = ref.read(_provider.notifier);
     final l10n = context.l10n;

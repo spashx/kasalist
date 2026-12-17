@@ -16,9 +16,11 @@ class MediaEditSession {
   bool _closed = false;
 
   /// Keys already persisted for the item when the session started.
+  /// RQ-MED-006
   void registerOriginal(Iterable<String> keys) => _original.addAll(keys);
 
   /// Imports a file and remembers its key as created by this session.
+  /// RQ-MED-006
   Future<String> importFile(
     String sourcePath, {
     required String itemId,

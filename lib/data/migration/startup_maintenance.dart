@@ -8,6 +8,7 @@ import '../database/app_database.dart';
 import 'legacy_storage_migrator.dart';
 
 /// Result of [StartupMaintenance.run], useful for logs and tests.
+/// RQ-BCK-003 / RQ-SEC-002 / RQ-SEC-003 / RQ-SEC-004 / RQ-MED-005 / RQ-MED-006
 class StartupMaintenanceReport {
   const StartupMaintenanceReport({
     required this.legacy,
@@ -38,6 +39,7 @@ class StartupMaintenance {
   final LegacyStorageMigrator _migrator;
   final RestoreRecovery? _recovery;
 
+  // RQ-BCK-003
   Future<StartupMaintenanceReport> run() async {
     final recovery = _recovery;
     var restoreSettled = true;

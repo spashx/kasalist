@@ -13,6 +13,7 @@ import '../entities/media_attachment.dart';
 class UnsupportedPhotoException implements Exception {
   const UnsupportedPhotoException();
 
+  // RQ-MED-007
   @override
   String toString() => 'UnsupportedPhotoException';
 }
@@ -35,6 +36,7 @@ abstract interface class MediaStore {
   /// copying it verbatim into the store (the source is left in place so that
   /// the caller can delete it after the database row is updated).
   /// Returns the new key.
+  /// RQ-SEC-003 / RQ-MED-007
   Future<String> importLegacyFile(
     String absolutePath, {
     required String itemId,
@@ -43,6 +45,7 @@ abstract interface class MediaStore {
 
   /// Stores [bytes] (already plaintext) for [itemId] under a new key keeping
   /// the extension of [fileName]. Used by restore (ADR-BCK-001).
+  /// RQ-SEC-003 / RQ-MED-007
   Future<String> importBytes(
     Uint8List bytes, {
     required String itemId,
@@ -55,10 +58,12 @@ abstract interface class MediaStore {
   Future<String> duplicate(String storageKey, {required String targetItemId});
 
   /// Returns the decrypted bytes of [storageKey].
+  /// RQ-SEC-003 / RQ-MED-007
   Future<Uint8List> read(String storageKey);
 
   /// Returns the decrypted thumbnail of a photo, or the full file when no
   /// thumbnail exists.
+  /// RQ-SEC-003 / RQ-MED-007
   Future<Uint8List> readThumbnail(String storageKey);
 
   /// Writes a decrypted copy of [storageKey] named [fileName] in the
@@ -76,6 +81,7 @@ abstract interface class MediaStore {
 
   /// Deletes every stored file not listed in [referencedKeys] and returns the
   /// number of files removed (ADR-MED-002 DEC-MED-010).
+  /// RQ-SEC-003 / RQ-MED-007
   Future<int> collectGarbage(Set<String> referencedKeys);
 
   /// Directory where temporary decrypted files are written (RQ-SEC-004).

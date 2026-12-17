@@ -13,10 +13,12 @@ import '../database/app_database.dart';
 /// database and restored via MediaType.values.byName.
 ///
 /// No instance construction -- use static methods only (DEC-DAT-007).
+/// RQ-MED-001 / RQ-MED-003 / RQ-MED-010
 abstract final class MediaAttachmentMapper {
   MediaAttachmentMapper._();
 
   /// Builds a domain [MediaAttachment] from a Drift [MediaAttachmentRow].
+  /// RQ-MED-001 / RQ-MED-003 / RQ-MED-010
   static MediaAttachment fromRow(MediaAttachmentRow row) {
     return MediaAttachment(
       id: row.id,
@@ -35,6 +37,7 @@ abstract final class MediaAttachmentMapper {
   }
 
   /// Produces a [MediaAttachmentsCompanion] suitable for Drift upsert.
+  /// RQ-MED-001 / RQ-MED-003 / RQ-MED-010
   static MediaAttachmentsCompanion toCompanion(MediaAttachment attachment) {
     return MediaAttachmentsCompanion(
       id: Value(attachment.id),

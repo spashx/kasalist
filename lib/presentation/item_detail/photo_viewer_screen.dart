@@ -12,6 +12,7 @@ import '../common/l10n_extension.dart';
 import 'item_detail_provider.dart';
 import 'item_photos.dart';
 
+// RQ-DET-002
 abstract final class _Layout {
   static const double maxScale = 5;
   static const Duration pageDuration = Duration(milliseconds: 250);
@@ -29,6 +30,7 @@ class PhotoViewerScreen extends ConsumerWidget {
   final String itemId;
   final int initialIndex;
 
+  // RQ-DET-002
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final item = ref.watch(itemDetailProvider(itemId)).value;
@@ -54,14 +56,17 @@ class PhotoViewer extends StatefulWidget {
   final List<String> storageKeys;
   final int initialIndex;
 
+  // RQ-DET-002
   @override
   State<PhotoViewer> createState() => _PhotoViewerState();
 }
 
+// RQ-DET-002
 class _PhotoViewerState extends State<PhotoViewer> {
   late final PageController _controller;
   late int _current;
 
+  // RQ-DET-002
   @override
   void initState() {
     super.initState();
@@ -69,12 +74,14 @@ class _PhotoViewerState extends State<PhotoViewer> {
     _controller = PageController(initialPage: _current);
   }
 
+  // RQ-DET-002
   @override
   void dispose() {
     _controller.dispose();
     super.dispose();
   }
 
+  // RQ-DET-002
   void _go(int delta, int total) {
     final target = _current + delta;
     if (target < 0 || target >= total) return;
@@ -85,6 +92,7 @@ class _PhotoViewerState extends State<PhotoViewer> {
     );
   }
 
+  // RQ-DET-002
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;

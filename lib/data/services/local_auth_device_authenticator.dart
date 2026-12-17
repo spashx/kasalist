@@ -13,6 +13,7 @@ class LocalAuthDeviceAuthenticator implements DeviceAuthenticator {
 
   final LocalAuthentication _auth;
 
+  // RQ-SEC-005
   @override
   Future<bool> isSupported() async {
     try {
@@ -23,6 +24,7 @@ class LocalAuthDeviceAuthenticator implements DeviceAuthenticator {
     }
   }
 
+  // RQ-SEC-005
   @override
   Future<bool> authenticate(String reason) async {
     try {

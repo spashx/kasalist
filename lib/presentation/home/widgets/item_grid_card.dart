@@ -50,6 +50,7 @@ class ItemGridCard extends StatelessWidget {
   static const double _selectedBorder = 2;
   static const int _nameMaxLines = 2;
 
+  // RQ-SCR-008
   @override
   Widget build(BuildContext context) {
     final value = itemValueText(item, formatters);
@@ -135,6 +136,7 @@ class _ValueChip extends StatelessWidget {
 
   final String text;
 
+  // RQ-SCR-012
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);

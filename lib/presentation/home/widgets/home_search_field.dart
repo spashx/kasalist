@@ -9,15 +9,18 @@ import '../../common/l10n_extension.dart';
 import '../search_notifier.dart';
 
 /// Search field bound to [SearchNotifier]; [focusNode] lets Ctrl+F focus it.
+/// RQ-SCR-004 / RQ-NFR-004
 class HomeSearchField extends ConsumerStatefulWidget {
   const HomeSearchField({super.key, required this.focusNode});
 
   final FocusNode focusNode;
 
+  // RQ-SCR-004 / RQ-NFR-004
   @override
   ConsumerState<HomeSearchField> createState() => _HomeSearchFieldState();
 }
 
+// RQ-SCR-004 / RQ-NFR-004
 class _HomeSearchFieldState extends ConsumerState<HomeSearchField> {
   static const double _padding = 8;
 
@@ -25,12 +28,14 @@ class _HomeSearchFieldState extends ConsumerState<HomeSearchField> {
     text: ref.read(searchNotifierProvider),
   );
 
+  // RQ-SCR-004 / RQ-NFR-004
   @override
   void dispose() {
     _controller.dispose();
     super.dispose();
   }
 
+  // RQ-SCR-004 / RQ-NFR-004
   @override
   Widget build(BuildContext context) {
     final query = ref.watch(searchNotifierProvider);

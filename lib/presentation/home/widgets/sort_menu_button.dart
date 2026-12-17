@@ -14,6 +14,7 @@ import '../item_list_provider.dart';
 class SortMenuButton extends ConsumerWidget {
   const SortMenuButton({super.key});
 
+  // RQ-SCR-002
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;

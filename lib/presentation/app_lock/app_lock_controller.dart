@@ -21,6 +21,7 @@ part 'app_lock_controller.g.dart';
 enum AppLockState { pending, unlocked, locked, authenticating }
 
 /// Clock used to measure the time spent in background (injectable in tests).
+/// RQ-SEC-005 / RQ-SEC-001
 @Riverpod(keepAlive: true)
 DateTime Function() appLockClock(Ref ref) => DateTime.now;
 
@@ -34,6 +35,7 @@ class AppLockController extends _$AppLockController {
   bool _enabled = false;
   DateTime? _backgroundedAt;
 
+  // RQ-SEC-005
   @override
   AppLockState build() {
     _observer = _LifecycleObserver(onLifecycleChanged);
@@ -92,11 +94,13 @@ class AppLockController extends _$AppLockController {
   }
 }
 
+// RQ-SEC-005 / RQ-SEC-001
 class _LifecycleObserver with WidgetsBindingObserver {
   _LifecycleObserver(this._onChange);
 
   final void Function(AppLifecycleState) _onChange;
 
+  // RQ-SEC-005 / RQ-SEC-001
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) => _onChange(state);
 }

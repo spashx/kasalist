@@ -13,6 +13,7 @@ import '../../domain/services/backup_service.dart';
 import '../common/l10n_extension.dart';
 import 'backup_file_saver.dart';
 
+// RQ-BCK-001 / RQ-BCK-002 / RQ-BCK-003 / RQ-BCK-004
 abstract final class _Layout {
   _Layout._();
 
@@ -27,6 +28,7 @@ abstract final class _Layout {
 class BackupScreen extends StatelessWidget {
   const BackupScreen({super.key});
 
+  // RQ-BCK-001 / RQ-BCK-002 / RQ-BCK-003
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -57,13 +59,16 @@ String? validateBackupPassword(BuildContext context, String? value) {
 // Create
 // ---------------------------------------------------------------------------
 
+// RQ-BCK-001 / RQ-BCK-002 / RQ-BCK-003 / RQ-BCK-004
 class _CreateBackupCard extends ConsumerStatefulWidget {
   const _CreateBackupCard();
 
+  // RQ-BCK-001 / RQ-BCK-002 / RQ-BCK-003 / RQ-BCK-004
   @override
   ConsumerState<_CreateBackupCard> createState() => _CreateBackupCardState();
 }
 
+// RQ-BCK-001 / RQ-BCK-002 / RQ-BCK-003 / RQ-BCK-004
 class _CreateBackupCardState extends ConsumerState<_CreateBackupCard> {
   final _formKey = GlobalKey<FormState>();
   final _password = TextEditingController();
@@ -73,6 +78,7 @@ class _CreateBackupCardState extends ConsumerState<_CreateBackupCard> {
   String? _error;
   String? _message;
 
+  // RQ-BCK-001 / RQ-BCK-002 / RQ-BCK-003 / RQ-BCK-004
   @override
   void dispose() {
     _password.dispose();
@@ -80,6 +86,7 @@ class _CreateBackupCardState extends ConsumerState<_CreateBackupCard> {
     super.dispose();
   }
 
+  // RQ-BCK-001 / RQ-BCK-002 / RQ-BCK-003 / RQ-BCK-004
   Future<void> _create() async {
     if (!_formKey.currentState!.validate()) return;
     setState(() {
@@ -102,6 +109,7 @@ class _CreateBackupCardState extends ConsumerState<_CreateBackupCard> {
     }
   }
 
+  // RQ-BCK-001 / RQ-BCK-002 / RQ-BCK-003 / RQ-BCK-004
   Future<void> _share(String path) async {
     final subject = context.l10n.exportShareSubject;
     try {
@@ -122,6 +130,7 @@ class _CreateBackupCardState extends ConsumerState<_CreateBackupCard> {
     );
   }
 
+  // RQ-BCK-001 / RQ-BCK-002 / RQ-BCK-003 / RQ-BCK-004
   Future<void> _saveAs(String path) async {
     final title = context.l10n.exportSaveDialogTitle;
     try {
@@ -140,6 +149,7 @@ class _CreateBackupCardState extends ConsumerState<_CreateBackupCard> {
     }
   }
 
+  // RQ-BCK-001 / RQ-BCK-002 / RQ-BCK-003 / RQ-BCK-004
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -233,13 +243,16 @@ class _CreateBackupCardState extends ConsumerState<_CreateBackupCard> {
 // Restore
 // ---------------------------------------------------------------------------
 
+// RQ-BCK-001 / RQ-BCK-002 / RQ-BCK-003 / RQ-BCK-004
 class _RestoreCard extends ConsumerStatefulWidget {
   const _RestoreCard();
 
+  // RQ-BCK-001 / RQ-BCK-002 / RQ-BCK-003 / RQ-BCK-004
   @override
   ConsumerState<_RestoreCard> createState() => _RestoreCardState();
 }
 
+// RQ-BCK-001 / RQ-BCK-002 / RQ-BCK-003 / RQ-BCK-004
 class _RestoreCardState extends ConsumerState<_RestoreCard> {
   final _password = TextEditingController();
   String? _path;
@@ -248,12 +261,14 @@ class _RestoreCardState extends ConsumerState<_RestoreCard> {
   String? _error;
   String? _message;
 
+  // RQ-BCK-001 / RQ-BCK-002 / RQ-BCK-003 / RQ-BCK-004
   @override
   void dispose() {
     _password.dispose();
     super.dispose();
   }
 
+  // RQ-BCK-001 / RQ-BCK-002 / RQ-BCK-003 / RQ-BCK-004
   Future<void> _pick() async {
     final result = await FilePicker.platform.pickFiles();
     final file = result?.files.single;
@@ -266,6 +281,7 @@ class _RestoreCardState extends ConsumerState<_RestoreCard> {
     });
   }
 
+  // RQ-BCK-001 / RQ-BCK-002 / RQ-BCK-003 / RQ-BCK-004
   Future<void> _restore() async {
     final path = _path;
     if (path == null || _password.text.isEmpty) return;
@@ -317,6 +333,7 @@ class _RestoreCardState extends ConsumerState<_RestoreCard> {
     });
   }
 
+  // RQ-BCK-001 / RQ-BCK-002 / RQ-BCK-003 / RQ-BCK-004
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -374,11 +391,13 @@ class _RestoreCardState extends ConsumerState<_RestoreCard> {
   }
 }
 
+// RQ-BCK-001 / RQ-BCK-002 / RQ-BCK-003 / RQ-BCK-004
 class _Progress extends StatelessWidget {
   const _Progress({required this.label});
 
   final String label;
 
+  // RQ-BCK-001 / RQ-BCK-002 / RQ-BCK-003 / RQ-BCK-004
   @override
   Widget build(BuildContext context) {
     return Row(

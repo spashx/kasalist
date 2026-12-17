@@ -26,6 +26,7 @@ Future<PdfFontData> _loadReportFonts() async => PdfFontData(
   bold: await rootBundle.load(_ReportFontAssets.bold),
 );
 
+// RQ-EXP-001 / RQ-EXP-002 / RQ-EXP-003 / RQ-EXP-004
 abstract final class _ReportFontAssets {
   _ReportFontAssets._();
 

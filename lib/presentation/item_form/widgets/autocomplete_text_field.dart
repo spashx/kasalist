@@ -31,26 +31,31 @@ class AutocompleteTextField extends StatefulWidget {
   final VoidCallback? onTouched;
   final TextInputAction textInputAction;
 
+  // RQ-OBJ-012 / RQ-OBJ-018
   @override
   State<AutocompleteTextField> createState() => _AutocompleteTextFieldState();
 }
 
+// RQ-OBJ-012 / RQ-OBJ-018
 class _AutocompleteTextFieldState extends State<AutocompleteTextField> {
   late final TextEditingController _controller = TextEditingController(
     text: widget.initialText,
   );
   final FocusNode _focusNode = FocusNode();
 
+  // RQ-OBJ-012 / RQ-OBJ-018
   @override
   void initState() {
     super.initState();
     _focusNode.addListener(_onFocusChange);
   }
 
+  // RQ-OBJ-012 / RQ-OBJ-018
   void _onFocusChange() {
     if (!_focusNode.hasFocus) widget.onTouched?.call();
   }
 
+  // RQ-OBJ-012 / RQ-OBJ-018
   @override
   void dispose() {
     _focusNode.removeListener(_onFocusChange);
@@ -59,6 +64,7 @@ class _AutocompleteTextFieldState extends State<AutocompleteTextField> {
     super.dispose();
   }
 
+  // RQ-OBJ-012 / RQ-OBJ-018
   Iterable<String> _optionsFor(String query) {
     final q = query.trim().toLowerCase();
     return widget.options.where(
@@ -66,6 +72,7 @@ class _AutocompleteTextFieldState extends State<AutocompleteTextField> {
     );
   }
 
+  // RQ-OBJ-012 / RQ-OBJ-018
   @override
   Widget build(BuildContext context) {
     return RawAutocomplete<String>(

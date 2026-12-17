@@ -10,6 +10,7 @@ import 'dart:typed_data';
 import 'package:image/image.dart' as img;
 
 /// Result of [PhotoProcessor.normalize].
+/// RQ-MED-007 / RQ-EXP-008
 class ProcessedPhoto {
   const ProcessedPhoto({
     required this.bytes,
@@ -50,6 +51,7 @@ class PhotoProcessor {
 
   /// Orients, downscales and re-encodes [original] for storage, and builds
   /// its thumbnail. Undecodable input is returned unchanged.
+  /// RQ-MED-007 / RQ-EXP-008
   Future<ProcessedPhoto> normalize(Uint8List original) =>
       Isolate.run(() => _normalize(original));
 
@@ -58,6 +60,7 @@ class PhotoProcessor {
   Future<Uint8List> forReport(Uint8List photo) =>
       Isolate.run(() => _resize(photo, reportMaxEdge, reportQuality) ?? photo);
 
+  // RQ-MED-007 / RQ-EXP-008
   static ProcessedPhoto _normalize(Uint8List original) {
     final decoded = _decodeOriented(original);
     if (decoded == null) {
@@ -68,11 +71,13 @@ class PhotoProcessor {
     return ProcessedPhoto(bytes: stored, thumbnail: thumb, isJpeg: true);
   }
 
+  // RQ-MED-007 / RQ-EXP-008
   static Uint8List? _resize(Uint8List bytes, int maxEdge, int quality) {
     final decoded = _decodeOriented(bytes);
     return decoded == null ? null : _encode(decoded, maxEdge, quality);
   }
 
+  // RQ-MED-007 / RQ-EXP-008
   static img.Image? _decodeOriented(Uint8List bytes) {
     try {
       final decoded = img.decodeImage(bytes);
@@ -82,6 +87,7 @@ class PhotoProcessor {
     }
   }
 
+  // RQ-MED-007 / RQ-EXP-008
   static Uint8List _encode(img.Image image, int maxEdge, int quality) {
     final longest = math.max(image.width, image.height);
     final resized = longest <= maxEdge

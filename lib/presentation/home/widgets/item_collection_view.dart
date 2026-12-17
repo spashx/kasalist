@@ -47,6 +47,7 @@ class ItemCollectionView extends ConsumerWidget {
   static const double _gridPadding = 8;
   static const double _fabClearance = 88;
 
+  // RQ-SEL-001 / RQ-SCR-008
   Widget _card(
     Item item,
     AppFormatters formatters,
@@ -67,6 +68,7 @@ class ItemCollectionView extends ConsumerWidget {
     );
   }
 
+  // RQ-SEL-001 / RQ-SCR-008
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final selection = ref.watch(selectionNotifierProvider);

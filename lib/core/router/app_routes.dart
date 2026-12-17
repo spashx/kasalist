@@ -32,7 +32,10 @@ abstract final class AppRoutes {
 
   // -- Location builders ------------------------------------------------------
 
+  // RQ-NFR-001 / RQ-OBJ-009 / RQ-DET-001 / RQ-DET-002 / RQ-SET-001 / RQ-BCK-001
   static String itemDetailOf(String id) => '/item/$id';
+  // RQ-NFR-001 / RQ-OBJ-009 / RQ-DET-001 / RQ-DET-002 / RQ-SET-001 / RQ-BCK-001
   static String itemEditOf(String id) => '/item/$id/edit';
+  // RQ-NFR-001 / RQ-OBJ-009 / RQ-DET-001 / RQ-DET-002 / RQ-SET-001 / RQ-BCK-001
   static String itemPhotosOf(String id, int index) => '/item/$id/photos/$index';
 }

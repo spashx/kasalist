@@ -19,6 +19,7 @@ class FilterChipsBar extends ConsumerWidget {
   static const double _padding = 8;
   static const double _spacing = 8;
 
+  // RQ-SCR-007
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;

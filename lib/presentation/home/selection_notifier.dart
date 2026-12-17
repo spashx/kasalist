@@ -13,6 +13,7 @@ part 'selection_notifier.g.dart';
 // ---------------------------------------------------------------------------
 
 /// Immutable selection state held by [SelectionNotifier] -- DEC-SEL-001.
+/// RQ-SEL-001 / RQ-SEL-002 / RQ-SEL-003 / RQ-SEL-004
 class SelectionState {
   const SelectionState({this.selectedIds = const {}, this.isActive = false});
 
@@ -23,8 +24,10 @@ class SelectionState {
   final bool isActive;
 
   /// Number of selected items (convenience getter).
+  /// RQ-SEL-001 / RQ-SEL-002 / RQ-SEL-003 / RQ-SEL-004
   int get count => selectedIds.length;
 
+  // RQ-SEL-001 / RQ-SEL-002 / RQ-SEL-003 / RQ-SEL-004
   SelectionState copyWith({Set<String>? selectedIds, bool? isActive}) {
     return SelectionState(
       selectedIds: selectedIds ?? this.selectedIds,
@@ -45,6 +48,7 @@ class SelectionState {
 /// - [cancel]: clears all selections and exits selection mode (RQ-SEL-002).
 @riverpod
 class SelectionNotifier extends _$SelectionNotifier {
+  // RQ-SEL-002 / RQ-SEL-003 / RQ-SEL-001
   @override
   SelectionState build() => const SelectionState();
 
@@ -56,6 +60,7 @@ class SelectionNotifier extends _$SelectionNotifier {
   /// Toggles the selection of [itemId] -- DEC-SEL-001.
   ///
   /// If the resulting set is empty, selection mode is exited automatically.
+  /// RQ-SEL-002 / RQ-SEL-003 / RQ-SEL-001
   void toggleItem(String itemId) {
     final current = Set<String>.from(state.selectedIds);
     if (current.contains(itemId)) {

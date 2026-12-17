@@ -20,11 +20,13 @@ part 'export_notifier.g.dart';
 enum ExportErrorCode { noItemsFound, noFile }
 
 /// Internal export failure carrying a localizable [code].
+/// RQ-EXP-001 / RQ-EXP-002 / RQ-EXP-003 / RQ-EXP-004 / RQ-EXP-006
 class ExportException implements Exception {
   const ExportException(this.code);
 
   final ExportErrorCode code;
 
+  // RQ-EXP-001 / RQ-EXP-002 / RQ-EXP-003 / RQ-EXP-004 / RQ-EXP-006
   @override
   String toString() => 'ExportException(${code.name})';
 }
@@ -33,21 +35,25 @@ class ExportException implements Exception {
 enum ExportFormat { pdf, zip }
 
 /// State of the export flow -- DEC-SCR-008.
+/// RQ-EXP-001 / RQ-EXP-002 / RQ-EXP-003 / RQ-EXP-004 / RQ-EXP-006
 sealed class ExportState {
   const ExportState();
 }
 
 /// Nothing generated.
+/// RQ-EXP-001 / RQ-EXP-002 / RQ-EXP-003 / RQ-EXP-004 / RQ-EXP-006
 class ExportIdle extends ExportState {
   const ExportIdle();
 }
 
 /// A file is being generated.
+/// RQ-EXP-001 / RQ-EXP-002 / RQ-EXP-003 / RQ-EXP-004 / RQ-EXP-006
 class ExportGenerating extends ExportState {
   const ExportGenerating();
 }
 
 /// A file was generated and is ready for share / save / open.
+/// RQ-EXP-001 / RQ-EXP-002 / RQ-EXP-003 / RQ-EXP-004 / RQ-EXP-006
 class ExportReady extends ExportState {
   const ExportReady(this.path, this.format);
 
@@ -55,11 +61,13 @@ class ExportReady extends ExportState {
   final ExportFormat format;
 
   /// File name shown in the result sheet.
+  /// RQ-EXP-001 / RQ-EXP-002 / RQ-EXP-003 / RQ-EXP-004 / RQ-EXP-006
   String get fileName => p.basename(path);
 }
 
 /// Generation failed: [code] is set for known failures (localized by the
 /// UI), otherwise [details] holds the technical error text.
+/// RQ-EXP-001 / RQ-EXP-002 / RQ-EXP-003 / RQ-EXP-004 / RQ-EXP-006
 class ExportError extends ExportState {
   const ExportError({this.code, this.details = ''});
 
@@ -70,6 +78,7 @@ class ExportError extends ExportState {
 /// Controller of the export flow -- RQ-EXP-004 / DEC-SCR-008.
 @riverpod
 class ExportNotifier extends _$ExportNotifier {
+  // RQ-EXP-004
   @override
   ExportState build() => const ExportIdle();
 
@@ -104,8 +113,10 @@ class ExportNotifier extends _$ExportNotifier {
       ref.read(documentOpenerProvider).open(_ready.path);
 
   /// Back to idle (flow finished).
+  /// RQ-EXP-004
   void reset() => state = const ExportIdle();
 
+  // RQ-EXP-004
   ExportReady get _ready {
     final current = state;
     if (current is! ExportReady) {
@@ -114,6 +125,7 @@ class ExportNotifier extends _$ExportNotifier {
     return current;
   }
 
+  // RQ-EXP-004
   Future<void> _generate(
     ExportFormat format,
     List<String> itemIds,
@@ -149,6 +161,7 @@ class ExportNotifier extends _$ExportNotifier {
     }
   }
 
+  // RQ-EXP-004
   Future<List<Item>> _loadItems(List<String> itemIds) async {
     final repo = ref.read(itemRepositoryProvider);
     final items = <Item>[];

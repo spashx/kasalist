@@ -16,6 +16,7 @@ class DeleteItemsUseCase {
   final ItemRepository _items;
   final MediaStore _media;
 
+  // RQ-OBJ-010 / RQ-MED-005
   Future<void> call(List<String> itemIds) async {
     if (itemIds.isEmpty) return;
     await _items.deleteItems(itemIds);

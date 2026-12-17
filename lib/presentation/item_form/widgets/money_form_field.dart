@@ -26,21 +26,25 @@ class MoneyFormField extends StatefulWidget {
   final String? errorText;
   final VoidCallback? onTouched;
 
+  // RQ-OBJ-019
   @override
   State<MoneyFormField> createState() => _MoneyFormFieldState();
 }
 
+// RQ-OBJ-001 / RQ-OBJ-012 / RQ-OBJ-019
 class _MoneyFormFieldState extends State<MoneyFormField> {
   late final TextEditingController _controller = TextEditingController(
     text: widget.initialText,
   );
 
+  // RQ-OBJ-001 / RQ-OBJ-012 / RQ-OBJ-019
   @override
   void dispose() {
     _controller.dispose();
     super.dispose();
   }
 
+  // RQ-OBJ-001 / RQ-OBJ-012 / RQ-OBJ-019
   @override
   Widget build(BuildContext context) {
     return Focus(

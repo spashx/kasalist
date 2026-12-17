@@ -20,6 +20,7 @@ import '../../common/l10n_extension.dart';
 import '../inventory_filters_notifier.dart';
 import 'dossier_providers.dart';
 
+// RQ-DOS-002 / RQ-DOS-003 / RQ-DOS-004 / RQ-SCR-011 / RQ-NFR-006
 abstract final class _Layout {
   static const double padding = 16;
   static const double gap = 12;
@@ -47,6 +48,7 @@ class DossierHeader extends ConsumerWidget {
 
   final ValueChanged<String> onOpenItem;
 
+  // RQ-DOS-004 / RQ-DOS-002
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
@@ -126,11 +128,13 @@ class DossierHeader extends ConsumerWidget {
   }
 }
 
+// RQ-DOS-002 / RQ-DOS-003 / RQ-DOS-004 / RQ-SCR-011 / RQ-NFR-006
 class _SectionTitle extends StatelessWidget {
   const _SectionTitle(this.text);
 
   final String text;
 
+  // RQ-DOS-002 / RQ-DOS-003 / RQ-DOS-004 / RQ-SCR-011 / RQ-NFR-006
   @override
   Widget build(BuildContext context) => Text(
     text,
@@ -147,6 +151,7 @@ class _SummaryCard extends StatelessWidget {
   final DossierSummary summary;
   final AppFormatters formatters;
 
+  // RQ-DOS-002
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -243,6 +248,7 @@ class _SummaryCard extends StatelessWidget {
     );
   }
 
+  // RQ-DOS-002
   static String _actionText(AppLocalizations l10n, NextDossierAction a) {
     final name = a.item.name;
     final doc = a.missing.contains(MissingProof.document);
@@ -264,6 +270,7 @@ class _WarrantyAlertCard extends StatelessWidget {
   final DateTime now;
   final VoidCallback onTap;
 
+  // RQ-DOS-004
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -340,6 +347,7 @@ class _RoomCard extends StatelessWidget {
   final AppFormatters formatters;
   final VoidCallback onTap;
 
+  // RQ-SCR-011
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);

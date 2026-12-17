@@ -30,10 +30,12 @@ class EncryptedMediaImage extends ImageProvider<EncryptedMediaImage> {
 
   static const double _scale = 1.0;
 
+  // RQ-SEC-003
   @override
   Future<EncryptedMediaImage> obtainKey(ImageConfiguration configuration) =>
       SynchronousFuture<EncryptedMediaImage>(this);
 
+  // RQ-SEC-003
   @override
   ImageStreamCompleter loadImage(
     EncryptedMediaImage key,
@@ -46,6 +48,7 @@ class EncryptedMediaImage extends ImageProvider<EncryptedMediaImage> {
     );
   }
 
+  // RQ-SEC-003
   static Future<ui.Codec> _loadCodec(
     EncryptedMediaImage key,
     ImageDecoderCallback decode,
@@ -63,11 +66,13 @@ class EncryptedMediaImage extends ImageProvider<EncryptedMediaImage> {
       other.storageKey == storageKey &&
       other.thumbnail == thumbnail;
 
+  // RQ-SEC-003
   @override
   int get hashCode => Object.hash(storageKey, thumbnail);
 }
 
 /// Displays a stored photo with a broken-image fallback -- DEC-MED-009.
+/// RQ-SEC-003 / RQ-SCR-001 / RQ-MED-001
 class MediaImage extends ConsumerWidget {
   const MediaImage({
     super.key,
@@ -86,6 +91,7 @@ class MediaImage extends ConsumerWidget {
   final double? height;
   final double? fallbackIconSize;
 
+  // RQ-SEC-003 / RQ-SCR-001 / RQ-MED-001
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final store = ref.watch(mediaStoreProvider);

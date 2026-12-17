@@ -17,16 +17,19 @@ import '../common/l10n_extension.dart';
 import 'settings_controller.dart';
 
 /// Owner-information fields, in display order.
+/// RQ-SET-001 / RQ-SET-002 / RQ-LNG-001 / RQ-BCK-004 / RQ-SEC-005
 enum _OwnerField { name, address, insurer, policy }
 
 /// Settings screen -- RQ-SET-001 / RQ-SET-002 / RQ-LNG-001 / RQ-BCK-004.
 class SettingsScreen extends ConsumerStatefulWidget {
   const SettingsScreen({super.key});
 
+  // RQ-SET-001 / RQ-SET-002 / RQ-LNG-001 / RQ-BCK-004
   @override
   ConsumerState<SettingsScreen> createState() => _SettingsScreenState();
 }
 
+// RQ-SET-001 / RQ-SET-002 / RQ-LNG-001 / RQ-BCK-004 / RQ-SEC-005
 class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   static const int _addressMaxLines = 4;
 
@@ -38,6 +41,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   };
   bool _initialised = false;
 
+  // RQ-SET-001 / RQ-SET-002 / RQ-LNG-001 / RQ-BCK-004 / RQ-SEC-005
   @override
   void initState() {
     super.initState();
@@ -48,6 +52,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     }
   }
 
+  // RQ-SET-001 / RQ-SET-002 / RQ-LNG-001 / RQ-BCK-004 / RQ-SEC-005
   @override
   void dispose() {
     for (final c in _controllers.values) {
@@ -60,6 +65,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   }
 
   /// Fills the controllers once, from the first loaded settings.
+  /// RQ-SET-001 / RQ-SET-002 / RQ-LNG-001 / RQ-BCK-004 / RQ-SEC-005
   void _initFrom(AppSettings s) {
     if (_initialised) return;
     _initialised = true;
@@ -69,6 +75,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     _controllers[_OwnerField.policy]!.text = s.policyNumber ?? '';
   }
 
+  // RQ-SET-001 / RQ-SET-002 / RQ-LNG-001 / RQ-BCK-004 / RQ-SEC-005
   void _persist(_OwnerField field) {
     final text = _controllers[field]!.text;
     final controller = ref.read(settingsControllerProvider.notifier);
@@ -97,6 +104,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     await controller.setAppLockEnabled(enable);
   }
 
+  // RQ-SET-001 / RQ-SET-002 / RQ-LNG-001 / RQ-BCK-004 / RQ-SEC-005
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -226,6 +234,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   }
 
   /// Currency symbol of [code] in [localeName], e.g. "$" for USD.
+  /// RQ-SET-001 / RQ-SET-002 / RQ-LNG-001 / RQ-BCK-004 / RQ-SEC-005
   static String _symbol(String localeName, String code) =>
       NumberFormat.simpleCurrency(
         locale: localeName,
@@ -233,11 +242,13 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
       ).currencySymbol;
 }
 
+// RQ-SET-001 / RQ-SET-002 / RQ-LNG-001 / RQ-BCK-004 / RQ-SEC-005
 class _SectionHeader extends StatelessWidget {
   const _SectionHeader(this.title);
 
   final String title;
 
+  // RQ-SET-001 / RQ-SET-002 / RQ-LNG-001 / RQ-BCK-004 / RQ-SEC-005
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -258,6 +269,7 @@ class _SectionHeader extends StatelessWidget {
   }
 }
 
+// RQ-SET-001 / RQ-SET-002 / RQ-LNG-001 / RQ-BCK-004 / RQ-SEC-005
 class _OwnerTextField extends StatelessWidget {
   const _OwnerTextField({
     required this.fieldKey,
@@ -275,6 +287,7 @@ class _OwnerTextField extends StatelessWidget {
   final VoidCallback onSubmitted;
   final int maxLines;
 
+  // RQ-SET-001 / RQ-SET-002 / RQ-LNG-001 / RQ-BCK-004 / RQ-SEC-005
   @override
   Widget build(BuildContext context) {
     return Padding(

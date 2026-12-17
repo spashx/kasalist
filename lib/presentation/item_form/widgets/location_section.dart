@@ -21,6 +21,7 @@ class LocationSection extends StatelessWidget {
   final ItemFormState state;
   final ItemFormController notifier;
 
+  // RQ-OBJ-008 / RQ-OBJ-018
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;

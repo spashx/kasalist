@@ -39,6 +39,7 @@ class ItemRepositoryImpl implements ItemRepository {
     );
   }
 
+  // RQ-OBJ-001
   @override
   Stream<Item?> watchItem(String id) {
     // RQ-DET-001: re-read on any item change (tags / media rows are written
@@ -51,6 +52,7 @@ class ItemRepositoryImpl implements ItemRepository {
     });
   }
 
+  // RQ-OBJ-001
   @override
   Future<Item?> getItemById(String id) async {
     final row = await _db.itemsDao.getItemRowById(id);
@@ -102,6 +104,7 @@ class ItemRepositoryImpl implements ItemRepository {
   // Assembly
   // ---------------------------------------------------------------------------
 
+  // RQ-OBJ-001
   Future<Item> _buildItem(ItemRow row) async {
     final tagIds = await _db.itemsDao.getTagIdsForItem(row.id);
     final propRows = await _db.itemsDao.getPropertiesForItem(row.id);

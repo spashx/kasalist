@@ -31,6 +31,7 @@ import '../common/l10n_extension.dart';
 class TagManagementScreen extends ConsumerWidget {
   const TagManagementScreen({super.key});
 
+  // RQ-TAG-001
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final tagsAsync = ref.watch(tagListProvider);
@@ -107,6 +108,7 @@ class _TagTile extends ConsumerWidget {
   /// Number of items using [tag] -- RQ-TAG-006.
   final int usageCount;
 
+  // RQ-TAG-001
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return ListTile(

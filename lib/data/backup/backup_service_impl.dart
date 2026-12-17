@@ -22,6 +22,7 @@ import '../repositories/settings_repository_impl.dart';
 import 'restore_recovery.dart';
 
 /// Format constants of the `.flutinsbackup` container -- DEC-BCK-001 / DEC-BCK-002.
+/// RQ-BCK-001 / RQ-BCK-002 / RQ-BCK-003
 abstract final class BackupFormat {
   BackupFormat._();
 
@@ -51,6 +52,7 @@ abstract final class BackupFormat {
 }
 
 /// JSON field names -- never rename (backups reference them).
+/// RQ-BCK-001 / RQ-BCK-002 / RQ-BCK-003
 abstract final class _Json {
   _Json._();
 
@@ -77,6 +79,7 @@ abstract final class _Json {
 }
 
 /// Parsed and validated `data.enc` content.
+/// RQ-BCK-001 / RQ-BCK-002 / RQ-BCK-003
 class _BackupData {
   _BackupData({
     required this.items,
@@ -96,12 +99,14 @@ class _BackupData {
 }
 
 /// Opened ZIP backup; closes its file handle in [close].
+/// RQ-BCK-001 / RQ-BCK-002 / RQ-BCK-003
 class _Container {
   _Container._(this._input, this._archive);
 
   final InputFileStream _input;
   final Archive _archive;
 
+  // RQ-BCK-001 / RQ-BCK-002 / RQ-BCK-003
   static Future<_Container> open(String path) async {
     final input = InputFileStream(path);
     try {
@@ -113,6 +118,7 @@ class _Container {
   }
 
   /// Bytes of entry [name], or null when it does not exist.
+  /// RQ-BCK-001 / RQ-BCK-002 / RQ-BCK-003
   Uint8List? read(String name) {
     final file = _archive.findFile(name);
     if (file == null || !file.isFile) return null;
@@ -123,10 +129,12 @@ class _Container {
     }
   }
 
+  // RQ-BCK-001 / RQ-BCK-002 / RQ-BCK-003
   Future<void> close() => _input.close();
 }
 
 /// [BackupService] implementation -- ADR-BCK-001.
+/// RQ-BCK-001 / RQ-BCK-002 / RQ-BCK-003
 class BackupServiceImpl implements BackupService {
   BackupServiceImpl({
     required AppDatabase database,
@@ -158,6 +166,7 @@ class BackupServiceImpl implements BackupService {
   // Create
   // -------------------------------------------------------------------------
 
+  // RQ-BCK-001 / RQ-BCK-002 / RQ-BCK-003
   @override
   Future<String> createBackup(String password) async {
     final data = await _dumpDatabase();
@@ -229,13 +238,16 @@ class BackupServiceImpl implements BackupService {
     return target;
   }
 
+  // RQ-BCK-001 / RQ-BCK-002 / RQ-BCK-003
   static void _add(ZipEncoder encoder, String name, List<int> bytes) {
     encoder.add(ArchiveFile.noCompress(name, bytes.length, bytes));
   }
 
+  // RQ-BCK-001 / RQ-BCK-002 / RQ-BCK-003
   static String _mediaEntryName(String storageKey) =>
       '${BackupFormat.mediaFolder}$storageKey${BackupFormat.encryptedSuffix}';
 
+  // RQ-BCK-001 / RQ-BCK-002 / RQ-BCK-003
   Future<_BackupData> _dumpDatabase() async {
     final settings = await _db.select(_db.appSettingsEntries).get();
     return _BackupData(
@@ -268,6 +280,7 @@ class BackupServiceImpl implements BackupService {
   // Manifest
   // -------------------------------------------------------------------------
 
+  // RQ-BCK-001 / RQ-BCK-002 / RQ-BCK-003
   @override
   Future<BackupManifest> readManifest(String path) async {
     final container = await _Container.open(path);
@@ -279,6 +292,7 @@ class BackupServiceImpl implements BackupService {
   }
 
   /// Returns the public manifest and the raw JSON map.
+  /// RQ-BCK-001 / RQ-BCK-002 / RQ-BCK-003
   (BackupManifest, Map<String, dynamic>) _parseManifest(_Container container) {
     final raw = container.read(BackupFormat.manifestEntry);
     if (raw == null) {
@@ -316,6 +330,7 @@ class BackupServiceImpl implements BackupService {
   // Restore
   // -------------------------------------------------------------------------
 
+  // RQ-BCK-001 / RQ-BCK-002 / RQ-BCK-003
   @override
   Future<void> restore(String path, String password) async {
     final container = await _Container.open(path);
@@ -368,6 +383,7 @@ class BackupServiceImpl implements BackupService {
     await recovery.deleteMarker();
   }
 
+  // RQ-BCK-001 / RQ-BCK-002 / RQ-BCK-003
   Future<MediaCipher> _openCipher(
     Map<String, dynamic> manifest,
     String password,
@@ -402,6 +418,7 @@ class BackupServiceImpl implements BackupService {
     return cipher;
   }
 
+  // RQ-BCK-001 / RQ-BCK-002 / RQ-BCK-003
   Future<_BackupData> _readData(
     _Container container,
     MediaCipher cipher,
@@ -422,6 +439,7 @@ class BackupServiceImpl implements BackupService {
     }
   }
 
+  // RQ-BCK-001 / RQ-BCK-002 / RQ-BCK-003
   _BackupData _decodeData(Map<String, dynamic> json) {
     final version = json[_Json.schemaVersion];
     if (version is! int || version > AppDatabaseConstants.schemaVersion) {
@@ -445,6 +463,7 @@ class BackupServiceImpl implements BackupService {
     return data;
   }
 
+  // RQ-BCK-001 / RQ-BCK-002 / RQ-BCK-003
   void _checkIntegrity(_BackupData data) {
     final itemIds = data.items.map((r) => r.id).toSet();
     final tagIds = data.tags.map((r) => r.id).toSet();
@@ -470,6 +489,7 @@ class BackupServiceImpl implements BackupService {
 
   /// Decrypts every media entry and stores it under a new key in [staging].
   /// Returns the media rows with their storage key rewritten (DEC-BCK-004).
+  /// RQ-BCK-001 / RQ-BCK-002 / RQ-BCK-003
   Future<List<MediaAttachmentRow>> _stageMedia(
     _Container container,
     MediaCipher backupCipher,
@@ -509,6 +529,7 @@ class BackupServiceImpl implements BackupService {
     return rewritten;
   }
 
+  // RQ-BCK-001 / RQ-BCK-002 / RQ-BCK-003
   Future<void> _replaceDatabase(
     _BackupData data,
     List<MediaAttachmentRow> media,
@@ -550,6 +571,7 @@ class BackupServiceImpl implements BackupService {
 
   /// Derives the backup cipher: PBKDF2-HMAC-SHA256 in a background isolate
   /// -- DEC-BCK-002 (public so tests can forge backups).
+  /// RQ-BCK-001 / RQ-BCK-002 / RQ-BCK-003
   static Future<MediaCipher> deriveCipher(
     String password,
     List<int> salt,

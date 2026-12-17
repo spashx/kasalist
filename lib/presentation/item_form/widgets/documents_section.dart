@@ -26,6 +26,7 @@ class DocumentsSection extends StatelessWidget {
   final ItemFormController notifier;
   final MediaPickerService pickerService;
 
+  // RQ-MED-003 / RQ-MED-010
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -56,6 +57,7 @@ class DocumentsSection extends StatelessWidget {
     );
   }
 
+  // RQ-MED-003 / RQ-MED-010
   Future<void> _add(BuildContext context) async {
     final picked = await pickerService.pickDocuments();
     if (!context.mounted) return;
@@ -72,6 +74,7 @@ class DocumentsSection extends StatelessWidget {
     });
   }
 
+  // RQ-MED-003 / RQ-MED-010
   Future<void> _delete(BuildContext context, MediaAttachment doc) async {
     if (await confirmMediaDeletion(context)) {
       notifier.removeMediaAttachment(doc.id);
@@ -79,6 +82,7 @@ class DocumentsSection extends StatelessWidget {
   }
 }
 
+// RQ-MED-006 / RQ-MED-003 / RQ-MED-004 / RQ-MED-010
 class _DocumentRow extends StatelessWidget {
   const _DocumentRow({
     super.key,
@@ -91,6 +95,7 @@ class _DocumentRow extends StatelessWidget {
   final ValueChanged<DocumentType> onTypeChanged;
   final VoidCallback onDelete;
 
+  // RQ-MED-006 / RQ-MED-003 / RQ-MED-004 / RQ-MED-010
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;

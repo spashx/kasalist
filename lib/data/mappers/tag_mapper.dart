@@ -9,13 +9,16 @@ import '../database/app_database.dart';
 /// Converts between [TagRow] (Drift persistence type) and [Tag] (domain entity).
 ///
 /// No instance construction -- use static methods only (DEC-DAT-007).
+/// RQ-OBJ-002 / RQ-TAG-001
 abstract final class TagMapper {
   TagMapper._();
 
   /// Builds a domain [Tag] from a Drift [TagRow].
+  /// RQ-OBJ-002 / RQ-TAG-001
   static Tag fromRow(TagRow row) => Tag(id: row.id, name: row.name);
 
   /// Produces a [TagsCompanion] suitable for Drift upsert from a domain [Tag].
+  /// RQ-OBJ-002 / RQ-TAG-001
   static TagsCompanion toCompanion(Tag tag) =>
       TagsCompanion(id: Value(tag.id), name: Value(tag.name));
 }

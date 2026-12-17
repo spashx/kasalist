@@ -19,6 +19,7 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 ///
 /// The returned key is a 64-character hex string representing 256 bits,
 /// suitable for use as a SQLCipher PRAGMA key value (DEC-DAT-002).
+/// RQ-SEC-001 / RQ-SEC-003
 class KeystoreService {
   KeystoreService({FlutterSecureStorage? storage})
     : _storage = storage ?? const FlutterSecureStorage();
@@ -61,12 +62,14 @@ class KeystoreService {
   }
 
   /// Decodes a lowercase hex string into bytes.
+  /// RQ-SEC-001 / RQ-SEC-003
   static List<int> hexToBytes(String hex) => [
     for (var i = 0; i < hex.length; i += _hexDigitsPerByte)
       int.parse(hex.substring(i, i + _hexDigitsPerByte), radix: _hexRadix),
   ];
 
   /// Generates a cryptographically random 256-bit key as a lowercase hex string.
+  /// RQ-SEC-001 / RQ-SEC-003
   String _generateSecureHexKey() {
     final rng = Random.secure();
     final bytes = List<int>.generate(

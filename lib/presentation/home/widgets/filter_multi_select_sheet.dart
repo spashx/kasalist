@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import '../../common/l10n_extension.dart';
 
 /// One selectable option: stable [id] and display [label].
+/// RQ-SCR-007
 class FilterOption {
   const FilterOption(this.id, this.label);
 
@@ -35,6 +36,7 @@ Future<void> showFilterMultiSelectSheet({
   );
 }
 
+// RQ-SCR-007
 class _Sheet extends StatefulWidget {
   const _Sheet({
     required this.title,
@@ -48,21 +50,25 @@ class _Sheet extends StatefulWidget {
   final Set<String> initial;
   final ValueChanged<Set<String>> onChanged;
 
+  // RQ-SCR-007
   @override
   State<_Sheet> createState() => _SheetState();
 }
 
+// RQ-SCR-007
 class _SheetState extends State<_Sheet> {
   static const double _maxHeightFactor = 0.6;
   static const double _padding = 16;
 
   late final Set<String> _selected = {...widget.initial};
 
+  // RQ-SCR-007
   void _toggle(String id, bool on) {
     setState(() => on ? _selected.add(id) : _selected.remove(id));
     widget.onChanged({..._selected});
   }
 
+  // RQ-SCR-007
   @override
   Widget build(BuildContext context) {
     final maxHeight = MediaQuery.sizeOf(context).height * _maxHeightFactor;

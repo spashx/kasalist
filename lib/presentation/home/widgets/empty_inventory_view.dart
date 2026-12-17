@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 
 import '../../common/l10n_extension.dart';
 
+// RQ-SCR-009 / RQ-SCR-007
 abstract final class _Layout {
   static const double iconSize = 96;
   static const double gap = 16;
@@ -19,6 +20,7 @@ class EmptyInventoryView extends StatelessWidget {
 
   final VoidCallback onCreate;
 
+  // RQ-SCR-009
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -64,6 +66,7 @@ class NoResultsView extends StatelessWidget {
 
   final VoidCallback onClear;
 
+  // RQ-SCR-007
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;

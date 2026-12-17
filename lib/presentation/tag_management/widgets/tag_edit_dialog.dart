@@ -49,6 +49,7 @@ Future<String?> showTagEditDialog(
 // Dialog widget (local StatefulWidget for text field tracking)
 // ---------------------------------------------------------------------------
 
+// RQ-TAG-002 / RQ-TAG-003 / RQ-TAG-005
 class _TagEditDialogContent extends StatefulWidget {
   const _TagEditDialogContent({
     required this.tags,
@@ -60,17 +61,21 @@ class _TagEditDialogContent extends StatefulWidget {
   final Tag? existing;
   final int itemCount;
 
+  // RQ-TAG-002 / RQ-TAG-003 / RQ-TAG-005
   @override
   State<_TagEditDialogContent> createState() => _TagEditDialogContentState();
 }
 
+// RQ-TAG-002 / RQ-TAG-003 / RQ-TAG-005
 class _TagEditDialogContentState extends State<_TagEditDialogContent> {
   late final TextEditingController _controller;
   bool _isValid = false;
   bool _isDuplicate = false;
 
+  // RQ-TAG-002 / RQ-TAG-003 / RQ-TAG-005
   bool get _isRenameMode => widget.existing != null;
 
+  // RQ-TAG-002 / RQ-TAG-003 / RQ-TAG-005
   @override
   void initState() {
     super.initState();
@@ -80,9 +85,11 @@ class _TagEditDialogContentState extends State<_TagEditDialogContent> {
     _controller.addListener(_onTextChanged);
   }
 
+  // RQ-TAG-002 / RQ-TAG-003 / RQ-TAG-005
   bool _validate(String text) =>
       isTagNameAvailable(text, widget.tags, excludeId: widget.existing?.id);
 
+  // RQ-TAG-002 / RQ-TAG-003 / RQ-TAG-005
   void _onTextChanged() {
     final text = _controller.text;
     final valid = _validate(text);
@@ -95,12 +102,14 @@ class _TagEditDialogContentState extends State<_TagEditDialogContent> {
     }
   }
 
+  // RQ-TAG-002 / RQ-TAG-003 / RQ-TAG-005
   @override
   void dispose() {
     _controller.dispose();
     super.dispose();
   }
 
+  // RQ-TAG-002 / RQ-TAG-003 / RQ-TAG-005
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
@@ -145,6 +154,7 @@ class _TagEditDialogContentState extends State<_TagEditDialogContent> {
     );
   }
 
+  // RQ-TAG-002 / RQ-TAG-003 / RQ-TAG-005
   void _onSave() {
     final trimmed = _controller.text.trim();
     if (_isValid) {

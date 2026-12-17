@@ -41,16 +41,23 @@ import 'widgets/sort_menu_button.dart';
 class HomeScreen extends ConsumerStatefulWidget {
   const HomeScreen({super.key});
 
+  // RQ-SCR-001
   @override
   ConsumerState<HomeScreen> createState() => _HomeScreenState();
 }
 
+// RQ-DOS-002 / RQ-SCR-011 / RQ-SCR-001 / RQ-SCR-002 / RQ-SCR-006 / RQ-SCR-007
+// RQ-SCR-008 / RQ-SCR-009 / RQ-SEL-001 / RQ-SEL-004 / RQ-NFR-003 / RQ-NFR-004
+// RQ-OBJ-005 / RQ-BCK-004 / RQ-ABT-001
 class _HomeScreenState extends ConsumerState<HomeScreen> {
   static const int _listFlex = 2;
   static const int _detailFlex = 3;
 
   final FocusNode _searchFocus = FocusNode();
 
+  // RQ-DOS-002 / RQ-SCR-011 / RQ-SCR-001 / RQ-SCR-002 / RQ-SCR-006 / RQ-SCR-007
+  // RQ-SCR-008 / RQ-SCR-009 / RQ-SEL-001 / RQ-SEL-004 / RQ-NFR-003 / RQ-NFR-004
+  // RQ-OBJ-005 / RQ-BCK-004 / RQ-ABT-001
   @override
   void dispose() {
     _searchFocus.dispose();
@@ -66,13 +73,22 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             focused.findAncestorWidgetOfExactType<EditableText>() != null);
   }
 
+  // RQ-DOS-002 / RQ-SCR-011 / RQ-SCR-001 / RQ-SCR-002 / RQ-SCR-006 / RQ-SCR-007
+  // RQ-SCR-008 / RQ-SCR-009 / RQ-SEL-001 / RQ-SEL-004 / RQ-NFR-003 / RQ-NFR-004
+  // RQ-OBJ-005 / RQ-BCK-004 / RQ-ABT-001
   void _createItem() => context.push(AppRoutes.itemCreate);
 
+  // RQ-DOS-002 / RQ-SCR-011 / RQ-SCR-001 / RQ-SCR-002 / RQ-SCR-006 / RQ-SCR-007
+  // RQ-SCR-008 / RQ-SCR-009 / RQ-SEL-001 / RQ-SEL-004 / RQ-NFR-003 / RQ-NFR-004
+  // RQ-OBJ-005 / RQ-BCK-004 / RQ-ABT-001
   void _clearFiltersAndSearch() {
     ref.read(inventoryFiltersNotifierProvider.notifier).clear();
     ref.read(searchNotifierProvider.notifier).clear();
   }
 
+  // RQ-DOS-002 / RQ-SCR-011 / RQ-SCR-001 / RQ-SCR-002 / RQ-SCR-006 / RQ-SCR-007
+  // RQ-SCR-008 / RQ-SCR-009 / RQ-SEL-001 / RQ-SEL-004 / RQ-NFR-003 / RQ-NFR-004
+  // RQ-OBJ-005 / RQ-BCK-004 / RQ-ABT-001
   @override
   Widget build(BuildContext context) {
     final selection = ref.watch(selectionNotifierProvider);
@@ -143,6 +159,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     );
   }
 
+  // RQ-DOS-002 / RQ-SCR-011 / RQ-SCR-001 / RQ-SCR-002 / RQ-SCR-006 / RQ-SCR-007
+  // RQ-SCR-008 / RQ-SCR-009 / RQ-SEL-001 / RQ-SEL-004 / RQ-NFR-003 / RQ-NFR-004
+  // RQ-OBJ-005 / RQ-BCK-004 / RQ-ABT-001
   Widget _detailPane() {
     final id = ref.watch(selectedItemIdProvider);
     if (id == null) {
@@ -156,6 +175,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     );
   }
 
+  // RQ-DOS-002 / RQ-SCR-011 / RQ-SCR-001 / RQ-SCR-002 / RQ-SCR-006 / RQ-SCR-007
+  // RQ-SCR-008 / RQ-SCR-009 / RQ-SEL-001 / RQ-SEL-004 / RQ-NFR-003 / RQ-NFR-004
+  // RQ-OBJ-005 / RQ-BCK-004 / RQ-ABT-001
   Widget _listPane(ListLayout layout, bool wide) {
     final all = ref.watch(itemListNotifierProvider);
     final displayed = ref.watch(displayedItemsProvider);

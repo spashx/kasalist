@@ -16,10 +16,12 @@ import '../database/app_database.dart';
 /// Converts between [ItemRow] (Drift persistence type) and [Item] (domain entity).
 ///
 /// No instance construction -- use static methods only (DEC-DAT-007).
+/// RQ-OBJ-001 / RQ-OBJ-019
 abstract final class ItemMapper {
   ItemMapper._();
 
   /// Builds a domain [Item] from a Drift [ItemRow] and its related data.
+  /// RQ-OBJ-001 / RQ-OBJ-019
   static Item fromRow({
     required ItemRow row,
     required List<String> tagIds,
@@ -64,6 +66,7 @@ abstract final class ItemMapper {
   }
 
   /// Produces an [ItemsCompanion] suitable for Drift upsert from a domain [Item].
+  /// RQ-OBJ-001 / RQ-OBJ-019
   static ItemsCompanion toCompanion(Item item) {
     return ItemsCompanion(
       id: Value(item.id),
@@ -89,6 +92,7 @@ abstract final class ItemMapper {
     );
   }
 
+  // RQ-OBJ-001 / RQ-OBJ-019
   static Money? _money(int? minorUnits) =>
       minorUnits == null ? null : Money(minorUnits);
 }

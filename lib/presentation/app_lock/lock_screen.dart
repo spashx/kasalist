@@ -13,21 +13,25 @@ import 'app_lock_controller.dart';
 class LockScreen extends ConsumerStatefulWidget {
   const LockScreen({super.key});
 
+  // RQ-SEC-005
   @override
   ConsumerState<LockScreen> createState() => _LockScreenState();
 }
 
+// RQ-SEC-005
 class _LockScreenState extends ConsumerState<LockScreen> {
   static const double _iconSize = 72;
 
   bool _failed = false;
 
+  // RQ-SEC-005
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) => _unlock());
   }
 
+  // RQ-SEC-005
   Future<void> _unlock() async {
     if (!mounted) return;
     final ok = await ref
@@ -36,6 +40,7 @@ class _LockScreenState extends ConsumerState<LockScreen> {
     if (mounted) setState(() => _failed = !ok);
   }
 
+  // RQ-SEC-005
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;

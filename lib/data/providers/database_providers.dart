@@ -19,6 +19,7 @@ part 'database_providers.g.dart';
 ///
 /// Throws [UnimplementedError] if accessed without the override, which
 /// catches missing-setup bugs at runtime during development (DEC-DAT-004).
+/// RQ-DAT-001
 @Riverpod(keepAlive: true)
 AppDatabase appDatabase(AppDatabaseRef ref) {
   throw UnimplementedError(

@@ -12,6 +12,7 @@ import '../item_form_controller.dart';
 import 'form_section_card.dart';
 
 /// One editable row; [committedKey] is null while the row is pending.
+/// RQ-OBJ-003 / RQ-OBJ-014 / RQ-OBJ-015
 class _Row {
   _Row({this.committedKey, String key = '', String value = ''})
     : keyController = TextEditingController(text: key),
@@ -22,11 +23,14 @@ class _Row {
   final TextEditingController keyController;
   final TextEditingController valueController;
 
+  // RQ-OBJ-003 / RQ-OBJ-014 / RQ-OBJ-015
   bool get isPending => committedKey == null;
+  // RQ-OBJ-003 / RQ-OBJ-014 / RQ-OBJ-015
   bool get hasInput =>
       keyController.text.trim().isNotEmpty ||
       valueController.text.trim().isNotEmpty;
 
+  // RQ-OBJ-003 / RQ-OBJ-014 / RQ-OBJ-015
   void dispose() {
     keyController.dispose();
     valueController.dispose();
@@ -45,6 +49,7 @@ class CustomPropertiesSection extends StatefulWidget {
   final Map<String, String> properties;
   final ItemFormController notifier;
 
+  // RQ-OBJ-003 / RQ-OBJ-014 / RQ-OBJ-015
   @override
   State<CustomPropertiesSection> createState() =>
       CustomPropertiesSectionState();
@@ -57,6 +62,7 @@ class CustomPropertiesSectionState extends State<CustomPropertiesSection> {
       _Row(committedKey: e.key, key: e.key, value: e.value),
   ];
 
+  // RQ-OBJ-015
   @override
   void dispose() {
     for (final row in _rows) {
@@ -85,10 +91,12 @@ class CustomPropertiesSectionState extends State<CustomPropertiesSection> {
     return _rows.every((r) => r.error == null);
   }
 
+  // RQ-OBJ-015
   void _syncPending() => widget.notifier.setHasPendingProperty(
     _rows.any((r) => r.isPending && r.hasInput),
   );
 
+  // RQ-OBJ-015
   void _onKeyChanged(_Row row, String text) {
     setState(() {
       if (row.isPending) {
@@ -107,12 +115,14 @@ class CustomPropertiesSectionState extends State<CustomPropertiesSection> {
     _syncPending();
   }
 
+  // RQ-OBJ-015
   void _onValueChanged(_Row row, String text) {
     final key = row.committedKey;
     if (key != null) widget.notifier.setCustomProperty(key, text);
     _syncPending();
   }
 
+  // RQ-OBJ-015
   void _remove(_Row row) {
     final key = row.committedKey;
     if (key != null) widget.notifier.removeCustomProperty(key);
@@ -121,6 +131,7 @@ class CustomPropertiesSectionState extends State<CustomPropertiesSection> {
     _syncPending();
   }
 
+  // RQ-OBJ-015
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;

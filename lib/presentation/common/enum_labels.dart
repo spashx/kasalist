@@ -7,7 +7,9 @@ import '../../domain/entities/media_attachment.dart';
 import '../../domain/value_objects/sort_option.dart';
 import '../../l10n/generated/app_localizations.dart';
 
+// RQ-OBJ-001 / RQ-MED-010 / RQ-SCR-002 / RQ-OBJ-018 / RQ-LNG-001
 extension ItemConditionLabel on ItemCondition {
+  // RQ-OBJ-001 / RQ-MED-010 / RQ-SCR-002 / RQ-OBJ-018 / RQ-LNG-001
   String label(AppLocalizations l10n) => switch (this) {
     ItemCondition.newItem => l10n.conditionNew,
     ItemCondition.veryGood => l10n.conditionVeryGood,
@@ -17,7 +19,9 @@ extension ItemConditionLabel on ItemCondition {
   };
 }
 
+// RQ-OBJ-001 / RQ-MED-010 / RQ-SCR-002 / RQ-OBJ-018 / RQ-LNG-001
 extension DocumentTypeLabel on DocumentType {
+  // RQ-OBJ-001 / RQ-MED-010 / RQ-SCR-002 / RQ-OBJ-018 / RQ-LNG-001
   String label(AppLocalizations l10n) => switch (this) {
     DocumentType.invoice => l10n.documentTypeInvoice,
     DocumentType.warranty => l10n.documentTypeWarranty,
@@ -27,7 +31,9 @@ extension DocumentTypeLabel on DocumentType {
   };
 }
 
+// RQ-OBJ-001 / RQ-MED-010 / RQ-SCR-002 / RQ-OBJ-018 / RQ-LNG-001
 extension ItemSortFieldLabel on ItemSortField {
+  // RQ-OBJ-001 / RQ-MED-010 / RQ-SCR-002 / RQ-OBJ-018 / RQ-LNG-001
   String label(AppLocalizations l10n) => switch (this) {
     ItemSortField.name => l10n.fieldName,
     ItemSortField.category => l10n.fieldCategory,

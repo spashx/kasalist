@@ -114,6 +114,7 @@ class ExportFormatSheet extends StatelessWidget {
 
   final int count;
 
+  // RQ-EXP-004
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -160,6 +161,7 @@ class ExportResultSheet extends StatelessWidget {
   final VoidCallback onSaveAs;
   final VoidCallback onOpen;
 
+  // RQ-EXP-004 / RQ-EXP-006
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -196,11 +198,13 @@ class ExportResultSheet extends StatelessWidget {
 }
 
 /// Non-dismissible "generating" dialog -- DEC-SCR-008.
+/// RQ-EXP-004 / RQ-EXP-006 / RQ-SEL-002
 class _ProgressDialog extends StatelessWidget {
   const _ProgressDialog();
 
   static const double _gap = 24.0;
 
+  // RQ-EXP-004 / RQ-EXP-006 / RQ-SEL-002
   @override
   Widget build(BuildContext context) {
     return PopScope(

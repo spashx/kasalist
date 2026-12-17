@@ -19,6 +19,7 @@ class WarrantyBadge extends StatelessWidget {
 
   static const double _iconSize = 16;
 
+  // RQ-OBJ-020
   @override
   Widget build(BuildContext context) {
     final status = warrantyStatusOf(endDate, now ?? DateTime.now());

@@ -16,6 +16,8 @@ import 'media_paths.dart';
 import 'photo_processor.dart';
 
 /// Encrypted, file-based [MediaStore] -- ADR-MED-002.
+/// RQ-BCK-002 / RQ-MED-005 / RQ-MED-006 / RQ-MED-007 / RQ-OBJ-017 / RQ-SEC-002
+/// RQ-SEC-003 / RQ-SEC-004
 class EncryptedMediaStore implements MediaStore {
   EncryptedMediaStore({
     required MediaPaths paths,
@@ -41,6 +43,8 @@ class EncryptedMediaStore implements MediaStore {
   // Import
   // -------------------------------------------------------------------------
 
+  // RQ-BCK-002 / RQ-MED-005 / RQ-MED-006 / RQ-MED-007 / RQ-OBJ-017 / RQ-SEC-002
+  // RQ-SEC-003 / RQ-SEC-004
   @override
   Future<String> importFile(
     String sourcePath, {
@@ -51,6 +55,8 @@ class EncryptedMediaStore implements MediaStore {
     return _store(bytes, itemId: itemId, fileName: sourcePath, type: type);
   }
 
+  // RQ-BCK-002 / RQ-MED-005 / RQ-MED-006 / RQ-MED-007 / RQ-OBJ-017 / RQ-SEC-002
+  // RQ-SEC-003 / RQ-SEC-004
   @override
   Future<String> importLegacyFile(
     String absolutePath, {
@@ -70,6 +76,8 @@ class EncryptedMediaStore implements MediaStore {
     );
   }
 
+  // RQ-BCK-002 / RQ-MED-005 / RQ-MED-006 / RQ-MED-007 / RQ-OBJ-017 / RQ-SEC-002
+  // RQ-SEC-003 / RQ-SEC-004
   @override
   Future<String> importBytes(
     Uint8List bytes, {
@@ -94,6 +102,8 @@ class EncryptedMediaStore implements MediaStore {
     recompress: false,
   );
 
+  // RQ-BCK-002 / RQ-MED-005 / RQ-MED-006 / RQ-MED-007 / RQ-OBJ-017 / RQ-SEC-002
+  // RQ-SEC-003 / RQ-SEC-004
   Future<String> _store(
     Uint8List bytes, {
     required String itemId,
@@ -128,6 +138,8 @@ class EncryptedMediaStore implements MediaStore {
 
   /// Lower-cased extension of [fileName] including the dot, or '' when the
   /// extension is missing or unreasonably long.
+  /// RQ-BCK-002 / RQ-MED-005 / RQ-MED-006 / RQ-MED-007 / RQ-OBJ-017
+  /// RQ-SEC-002 / RQ-SEC-003 / RQ-SEC-004
   static String _safeExtension(String fileName) {
     final ext = p.extension(fileName).toLowerCase();
     final safe = ext.replaceAll(_unsafeFileNameChars, '');
@@ -138,6 +150,8 @@ class EncryptedMediaStore implements MediaStore {
   // Copy / read
   // -------------------------------------------------------------------------
 
+  // RQ-BCK-002 / RQ-MED-005 / RQ-MED-006 / RQ-MED-007 / RQ-OBJ-017 / RQ-SEC-002
+  // RQ-SEC-003 / RQ-SEC-004
   @override
   Future<String> duplicate(
     String storageKey, {
@@ -156,12 +170,16 @@ class EncryptedMediaStore implements MediaStore {
     return newKey;
   }
 
+  // RQ-BCK-002 / RQ-MED-005 / RQ-MED-006 / RQ-MED-007 / RQ-OBJ-017 / RQ-SEC-002
+  // RQ-SEC-003 / RQ-SEC-004
   @override
   Future<Uint8List> read(String storageKey) async {
     final data = await _paths.fileOf(storageKey).readAsBytes();
     return _cipher.decrypt(data);
   }
 
+  // RQ-BCK-002 / RQ-MED-005 / RQ-MED-006 / RQ-MED-007 / RQ-OBJ-017 / RQ-SEC-002
+  // RQ-SEC-003 / RQ-SEC-004
   @override
   Future<Uint8List> readThumbnail(String storageKey) async {
     final thumb = _paths.thumbnailOf(storageKey);
@@ -171,6 +189,8 @@ class EncryptedMediaStore implements MediaStore {
     return read(storageKey);
   }
 
+  // RQ-BCK-002 / RQ-MED-005 / RQ-MED-006 / RQ-MED-007 / RQ-OBJ-017 / RQ-SEC-002
+  // RQ-SEC-003 / RQ-SEC-004
   @override
   Future<String> exportToTemp(
     String storageKey, {
@@ -184,6 +204,8 @@ class EncryptedMediaStore implements MediaStore {
     return target.path;
   }
 
+  // RQ-BCK-002 / RQ-MED-005 / RQ-MED-006 / RQ-MED-007 / RQ-OBJ-017 / RQ-SEC-002
+  // RQ-SEC-003 / RQ-SEC-004
   @override
   Future<String> tempDirectoryPath() async {
     await Directory(_paths.tempPath).create(recursive: true);
@@ -191,6 +213,8 @@ class EncryptedMediaStore implements MediaStore {
   }
 
   /// Replaces characters forbidden in Windows / Android file names.
+  /// RQ-BCK-002 / RQ-MED-005 / RQ-MED-006 / RQ-MED-007 / RQ-OBJ-017
+  /// RQ-SEC-002 / RQ-SEC-003 / RQ-SEC-004
   static String sanitizeFileName(String name) {
     final cleaned = name.replaceAll(_unsafeFileNameChars, _unsafeReplacement);
     return cleaned.trim().isEmpty ? _unsafeReplacement : cleaned;
@@ -200,6 +224,8 @@ class EncryptedMediaStore implements MediaStore {
   // Deletion and maintenance
   // -------------------------------------------------------------------------
 
+  // RQ-BCK-002 / RQ-MED-005 / RQ-MED-006 / RQ-MED-007 / RQ-OBJ-017 / RQ-SEC-002
+  // RQ-SEC-003 / RQ-SEC-004
   @override
   Future<void> delete(Iterable<String> storageKeys) async {
     for (final key in storageKeys) {
@@ -208,18 +234,24 @@ class EncryptedMediaStore implements MediaStore {
     }
   }
 
+  // RQ-BCK-002 / RQ-MED-005 / RQ-MED-006 / RQ-MED-007 / RQ-OBJ-017 / RQ-SEC-002
+  // RQ-SEC-003 / RQ-SEC-004
   @override
   Future<void> deleteItemFolder(String itemId) async {
     final folder = _paths.itemFolder(itemId);
     if (await folder.exists()) await folder.delete(recursive: true);
   }
 
+  // RQ-BCK-002 / RQ-MED-005 / RQ-MED-006 / RQ-MED-007 / RQ-OBJ-017 / RQ-SEC-002
+  // RQ-SEC-003 / RQ-SEC-004
   @override
   Future<void> purgeTemp() async {
     final temp = Directory(_paths.tempPath);
     if (await temp.exists()) await temp.delete(recursive: true);
   }
 
+  // RQ-BCK-002 / RQ-MED-005 / RQ-MED-006 / RQ-MED-007 / RQ-OBJ-017 / RQ-SEC-002
+  // RQ-SEC-003 / RQ-SEC-004
   @override
   Future<int> collectGarbage(Set<String> referencedKeys) async {
     final root = Directory(_paths.rootPath);
@@ -240,6 +272,8 @@ class EncryptedMediaStore implements MediaStore {
     return removed;
   }
 
+  // RQ-BCK-002 / RQ-MED-005 / RQ-MED-006 / RQ-MED-007 / RQ-OBJ-017 / RQ-SEC-002
+  // RQ-SEC-003 / RQ-SEC-004
   bool _isReferenced(File file, Set<String> referencedKeys) {
     var path = file.path;
     if (path.endsWith(MediaPaths.thumbnailSuffix)) {
@@ -255,6 +289,8 @@ class EncryptedMediaStore implements MediaStore {
 
   /// Writes encrypted [clear] to a temporary sibling then renames it, so a
   /// crash never leaves a truncated file under a valid key.
+  /// RQ-BCK-002 / RQ-MED-005 / RQ-MED-006 / RQ-MED-007 / RQ-OBJ-017
+  /// RQ-SEC-002 / RQ-SEC-003 / RQ-SEC-004
   Future<void> _writeEncrypted(File target, Uint8List clear) async {
     await target.parent.create(recursive: true);
     final partial = File('${target.path}$_partialSuffix');
@@ -262,6 +298,8 @@ class EncryptedMediaStore implements MediaStore {
     await partial.rename(target.path);
   }
 
+  // RQ-BCK-002 / RQ-MED-005 / RQ-MED-006 / RQ-MED-007 / RQ-OBJ-017 / RQ-SEC-002
+  // RQ-SEC-003 / RQ-SEC-004
   static Future<void> _deleteIfExists(File file) async {
     if (await file.exists()) await file.delete();
   }

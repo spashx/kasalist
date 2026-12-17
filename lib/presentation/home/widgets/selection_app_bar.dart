@@ -17,9 +17,11 @@ import 'selection_actions.dart';
 class SelectionAppBar extends ConsumerWidget implements PreferredSizeWidget {
   const SelectionAppBar({super.key});
 
+  // RQ-SEL-004
   @override
   Size get preferredSize => const Size.fromHeight(kToolbarHeight);
 
+  // RQ-SEL-004
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;

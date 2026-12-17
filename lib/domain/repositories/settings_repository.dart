@@ -9,11 +9,14 @@ import '../entities/app_settings.dart';
 /// Contract for reading and writing [AppSettings] -- RQ-SET-003.
 abstract interface class SettingsRepository {
   /// Emits the current settings, then every change.
+  /// RQ-SET-003
   Stream<AppSettings> watch();
 
   /// Returns the current settings ([AppSettings.defaults] for unset values).
+  /// RQ-SET-003
   Future<AppSettings> load();
 
   /// Persists every field of [settings].
+  /// RQ-SET-003
   Future<void> save(AppSettings settings);
 }

@@ -17,9 +17,11 @@ part 'settings_controller.g.dart';
 /// current settings, applies `copyWith` and saves (DEC-DAT-013).
 @riverpod
 class SettingsController extends _$SettingsController {
+  // RQ-SET-001 / RQ-SET-002
   @override
   FutureOr<void> build() {}
 
+  // RQ-SET-001 / RQ-SET-002
   Future<void> _update(AppSettings Function(AppSettings) change) async {
     final repository = ref.read(settingsRepositoryProvider);
     final current = await repository.load();
@@ -27,6 +29,7 @@ class SettingsController extends _$SettingsController {
   }
 
   /// Blank text means "not provided" and is stored as `null`.
+  /// RQ-SET-001 / RQ-SET-002
   static String? _clean(String? text) {
     final trimmed = text?.trim();
     return (trimmed == null || trimmed.isEmpty) ? null : trimmed;
