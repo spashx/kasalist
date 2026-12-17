@@ -136,7 +136,7 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-MIG-009: Rebuild delivered work plans
 - **Tier**: M
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Rebuild PLAN and TASK files from PLAN-v2 work packages, legacy ADR phases and git history.
 - **Requirement refs**: RQ-MIG-004
 - **ADR refs**: None
@@ -146,8 +146,8 @@ This plan implements the tasks in the format specified below.
   - Then every legacy work package maps to one PLAN and each Done task cites its commit
 - **Dependencies**: TASK-MIG-002
 - **Assignee**: AI
-- **Verification**:
-- **Assumptions**:
+- **Verification**: 31 PLAN files, 1 per MIGRATION-MAP PLAN row (0 NOFILE); 109 tasks (103 Done, 6 Not Started for release v2), 0 TASK duplicate; all 10 template fields present on 119/119 tasks; legacy IDs only in Legacy notes or quoted commit subjects
+- **Assumptions**: v1 history squashed in commit a4de41a: 17 v1 tasks retro-documented from legacy status; tiers inferred where legacy gives none; commit 29df2c7 spread over 7 plans; commit 79b3b4a and test_screens harness have no PLAN (reported)
 
 ### TASK-MIG-010: Archive legacy process documents
 - **Tier**: S
