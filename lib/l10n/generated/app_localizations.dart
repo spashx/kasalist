@@ -698,31 +698,31 @@ abstract class AppLocalizations {
   /// **'Edit item'**
   String get itemFormTitleEdit;
 
-  /// D-106
+  /// DEC-SCR-010
   ///
   /// In en, this message translates to:
   /// **'Photos'**
   String get itemFormSectionPhotos;
 
-  /// D-106
+  /// DEC-SCR-010
   ///
   /// In en, this message translates to:
   /// **'Identification'**
   String get itemFormSectionIdentification;
 
-  /// D-106
+  /// DEC-SCR-010
   ///
   /// In en, this message translates to:
   /// **'Purchase and value'**
   String get itemFormSectionPurchase;
 
-  /// D-106
+  /// DEC-SCR-010
   ///
   /// In en, this message translates to:
   /// **'Location and tags'**
   String get itemFormSectionLocation;
 
-  /// D-106
+  /// DEC-SCR-010
   ///
   /// In en, this message translates to:
   /// **'Documents'**
@@ -734,7 +734,7 @@ abstract class AppLocalizations {
   /// **'Custom properties'**
   String get itemFormSectionCustom;
 
-  /// D-106
+  /// DEC-SCR-010
   ///
   /// In en, this message translates to:
   /// **'Notes'**
@@ -1460,7 +1460,7 @@ abstract class AppLocalizations {
   /// **'Number of items'**
   String get pdfItemCount;
 
-  /// RQ-EXP-007 / D-68
+  /// RQ-EXP-007 / DEC-NFR-018
   ///
   /// In en, this message translates to:
   /// **'Total value'**

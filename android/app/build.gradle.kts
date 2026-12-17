@@ -24,7 +24,7 @@ android {
         applicationId = "com.spashx.flutins"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
-        minSdk = 26 // RQ-NFR-001 / D-10: Android 8.0 minimum
+        minSdk = 26 // RQ-NFR-001 / DEC-NFR-010: Android 8.0 minimum
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName

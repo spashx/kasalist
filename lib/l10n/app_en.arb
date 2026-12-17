@@ -440,23 +440,23 @@
   },
   "itemFormSectionPhotos": "Photos",
   "@itemFormSectionPhotos": {
-    "description": "D-106"
+    "description": "DEC-SCR-010"
   },
   "itemFormSectionIdentification": "Identification",
   "@itemFormSectionIdentification": {
-    "description": "D-106"
+    "description": "DEC-SCR-010"
   },
   "itemFormSectionPurchase": "Purchase and value",
   "@itemFormSectionPurchase": {
-    "description": "D-106"
+    "description": "DEC-SCR-010"
   },
   "itemFormSectionLocation": "Location and tags",
   "@itemFormSectionLocation": {
-    "description": "D-106"
+    "description": "DEC-SCR-010"
   },
   "itemFormSectionDocuments": "Documents",
   "@itemFormSectionDocuments": {
-    "description": "D-106"
+    "description": "DEC-SCR-010"
   },
   "itemFormSectionCustom": "Custom properties",
   "@itemFormSectionCustom": {
@@ -464,7 +464,7 @@
   },
   "itemFormSectionNotes": "Notes",
   "@itemFormSectionNotes": {
-    "description": "D-106"
+    "description": "DEC-SCR-010"
   },
   "itemFormGallery": "Media gallery",
   "@itemFormGallery": {
@@ -1039,7 +1039,7 @@
   },
   "pdfTotalValue": "Total value",
   "@pdfTotalValue": {
-    "description": "RQ-EXP-007 / D-68"
+    "description": "RQ-EXP-007 / DEC-NFR-018"
   },
   "pdfSummary": "Summary",
   "@pdfSummary": {

@@ -1,4 +1,4 @@
-# analysis_options.yaml -- RQ-NFR-001 / D-09
+# analysis_options.yaml -- RQ-NFR-001 / DEC-NFR-009
 # Enforces Clean Architecture import discipline and code quality rules.
 
 include: package:flutter_lints/flutter.yaml
