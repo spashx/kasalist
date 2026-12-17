@@ -472,7 +472,7 @@ TASK-MIG-043|78-91|Done|Record detail specification outcome
 @agnos-process/3.plan/PLAN-MIG-009-stakeholder-judgment-fixes.md
 PLAN-MIG-009|1-47||Stakeholder judgment fixes
 TASK-MIG-044|18-33|Done|Replace legacy references in test names
-TASK-MIG-045|34-47|Not Started|Convert app lock optional-feature clause
+TASK-MIG-045|34-47|Done|Convert app lock optional-feature clause
 @agnos-process/3.plan/PLAN-NFR-001-application-scaffold.md
 PLAN-NFR-001|1-29||Cross-platform application scaffold
 TASK-NFR-001|16-29|Done|Implement application scaffold

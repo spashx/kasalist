@@ -33,7 +33,7 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-MIG-045: Convert app lock optional-feature clause
 - **Tier**: S
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Rewrite the WHERE clause of RQ-SEC-005 as a WHILE state clause on device authentication support.
 - **Requirement refs**: RQ-SEC-005, RQ-MIG-002
 - **ADR refs**: ADR-SEC-001

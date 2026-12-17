@@ -19,7 +19,7 @@ Legacy: top-level-requirements-ai-reviewed.md v3.0 §3.3 (with v2.0 amendment), 
 ### RQ-SEC-005: Access locking by device authentication
 - **Category**: Functional
 - **EARS Type**: Complex
-- **Statement**: WHERE the device supports biometric or device-credential authentication, the application SHALL offer an optional app lock, disabled by default; WHILE the app lock is enabled, the application SHALL require a successful authentication at launch and whenever the application returns to the foreground after more than 60 seconds in the background.
+- **Statement**: WHILE the device supports biometric or device-credential authentication, the application SHALL offer an optional app lock, disabled by default; WHILE the app lock is enabled, the application SHALL require a successful authentication at launch and whenever the application returns to the foreground after more than 60 seconds in the background.
 - **Rationale**: The inventory reveals which valuables a household owns, where they are and their serial numbers, so the user may want to restrict access to it.
 - **Priority**: Must
 - **Acceptance Criteria**:
