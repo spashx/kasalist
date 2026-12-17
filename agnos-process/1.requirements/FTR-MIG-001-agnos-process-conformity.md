@@ -87,6 +87,24 @@ are kept unchanged. The functional behavior of the application is out of scope.
   - Then the document is found under `agnos-process/_legacy/` and no longer under `1.requirements/`, `2.architecture/` or `3.plan/`
 - **Dependencies**: RQ-MIG-002, RQ-MIG-003, RQ-MIG-004
 
+### RQ-MIG-008: Specification precedence order
+- **Category**: Functional
+- **EARS Type**: Event-driven
+- **Statement**: WHEN two sources of the specification contradict each other, the migrated requirement baseline SHALL follow the precedence order v3 requirements > v2 requirements > current code > v1 requirements, except RQ-NFR-004, which is widened to any physical keyboard.
+- **Rationale**: Records the stakeholder decision of 2026-12-17 (CHECKPOINT-MIG-001) that settles the contradictions of MIGRATION-REQUIREMENTS-REVIEW.md.
+- **Priority**: Must
+- **Acceptance Criteria**:
+  - Given a v2 or v3 requirement contradicted by the code
+  - When the contradiction is resolved
+  - Then the requirement is kept and the code defect is recorded for a code conformity task
+  - Given a v1 requirement contradicted by the code
+  - When the contradiction is resolved
+  - Then the requirement is amended to state the coded behavior
+  - Given a v1 requirement contradicted by a v2 or v3 requirement
+  - When the contradiction is resolved
+  - Then the v2 or v3 wording replaces the v1 wording
+- **Dependencies**: RQ-MIG-002
+
 ---
 
 ## Non-Functional Requirements

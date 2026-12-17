@@ -1,0 +1,151 @@
+# PLAN-MIG-002: Specification alignment
+
+## Overview
+Second migration plan of FTR-MIG-001: alignment of the migrated requirements and decision records with the
+stakeholder precedence order recorded in CHECKPOINT-MIG-001 (v3 requirements > v2 requirements > current code >
+v1 requirements), application of the MIGRATION-AUDIT.md fixes and record of the resolved contradictions of
+MIGRATION-REQUIREMENTS-REVIEW.md. Documentation only: no code change; code defects are left to PLAN-MIG-003.
+
+## References
+- **Requirements**: RQ-MIG-002, RQ-MIG-003, RQ-MIG-008
+- **ADRs**: None
+
+This plan implements the tasks in the format specified below.
+---
+
+## Tasks
+
+### TASK-MIG-011: Write specification precedence requirement
+- **Tier**: M
+- **Status**: Done
+- **Description**: Add RQ-MIG-008, the precedence order between requirement versions and code, to FTR-MIG-001.
+- **Requirement refs**: RQ-MIG-008
+- **ADR refs**: None
+- **Acceptance Criteria**:
+  - Given the stakeholder decisions of CHECKPOINT-MIG-001
+  - When FTR-MIG-001 is edited and the index regenerated
+  - Then RQ-MIG-008 is indexed once with all template fields
+- **Dependencies**: None
+- **Assignee**: AI
+- **Verification**: `agnos-index`: 422 entries, 75 documents, exit 0 (no duplicate); `RQ-MIG-008|90-109` indexed once; all 8 template fields present. Tests: N/A, documentation only (0 run, 0 skipped).
+- **Assumptions**: RQ-MIG-008 placed under Functional; EARS Event-driven (trigger = contradiction); RQ-NFR-004 exception kept inside the statement
+
+### TASK-MIG-012: Align item-centric requirements
+- **Tier**: M
+- **Status**: Not Started
+- **Description**: Amend the OBJ, SCR, SEL, TAG, DET and DOS requirements flagged in MIGRATION-REQUIREMENTS-REVIEW.md per RQ-MIG-008.
+- **Requirement refs**: RQ-MIG-002, RQ-MIG-008
+- **ADR refs**: None
+- **Acceptance Criteria**:
+  - Given a contradiction listed for these trigrams in MIGRATION-REQUIREMENTS-REVIEW.md
+  - When the requirement is amended
+  - Then its wording follows the precedence of RQ-MIG-008 and no listed contradiction remains open
+- **Dependencies**: TASK-MIG-011
+- **Assignee**: AI
+- **Verification**:
+- **Assumptions**:
+
+### TASK-MIG-013: Align cross-cutting requirements
+- **Tier**: M
+- **Status**: Not Started
+- **Description**: Amend the DAT, SEC, BCK, MED, EXP, NFR, ABT, LNG and SET requirements flagged in MIGRATION-REQUIREMENTS-REVIEW.md per RQ-MIG-008.
+- **Requirement refs**: RQ-MIG-002, RQ-MIG-008
+- **ADR refs**: None
+- **Acceptance Criteria**:
+  - Given a contradiction listed for these trigrams in MIGRATION-REQUIREMENTS-REVIEW.md
+  - When the requirement is amended
+  - Then its wording follows the precedence of RQ-MIG-008 and no listed contradiction remains open
+- **Dependencies**: TASK-MIG-011
+- **Assignee**: AI
+- **Verification**:
+- **Assumptions**:
+
+### TASK-MIG-014: Write requirements for uncovered behaviors
+- **Tier**: M
+- **Status**: Not Started
+- **Description**: Write new RQs, from the code, for the coded behaviors that no requirement covers.
+- **Requirement refs**: RQ-MIG-002, RQ-MIG-008
+- **ADR refs**: None
+- **Acceptance Criteria**:
+  - Given a coded behavior listed without requirement in MIGRATION-REQUIREMENTS-REVIEW.md
+  - When the new RQ is written
+  - Then it is indexed once, states the coded behavior and cites the source file
+- **Dependencies**: TASK-MIG-012, TASK-MIG-013
+- **Assignee**: AI
+- **Verification**:
+- **Assumptions**:
+
+### TASK-MIG-015: Write requirements for coded parameters
+- **Tier**: M
+- **Status**: Not Started
+- **Description**: Write or amend RQs to state the parameters left unspecified by the requirements and fixed in the code.
+- **Requirement refs**: RQ-MIG-002, RQ-MIG-008
+- **ADR refs**: None
+- **Acceptance Criteria**:
+  - Given a parameter listed as unspecified in MIGRATION-REQUIREMENTS-REVIEW.md
+  - When the RQ is written or amended
+  - Then it states the value read from the code and cites the source file
+- **Dependencies**: TASK-MIG-014
+- **Assignee**: AI
+- **Verification**:
+- **Assumptions**:
+
+### TASK-MIG-016: Align decision records
+- **Tier**: M
+- **Status**: Not Started
+- **Description**: Update the ADR and DEC entries whose cited requirements were amended or created by TASK-MIG-012..015.
+- **Requirement refs**: RQ-MIG-003, RQ-MIG-008
+- **ADR refs**: None
+- **Acceptance Criteria**:
+  - Given an RQ amended or created in this plan
+  - When the ADRs citing it are reviewed
+  - Then no DEC contradicts it and the index has no duplicate
+- **Dependencies**: TASK-MIG-015
+- **Assignee**: AI
+- **Verification**:
+- **Assumptions**:
+
+### TASK-MIG-017: Apply mechanical audit fixes
+- **Tier**: M
+- **Status**: Not Started
+- **Description**: Apply the "Mechanical" fixes of MIGRATION-AUDIT.md section 9.
+- **Requirement refs**: RQ-MIG-002, RQ-MIG-003
+- **ADR refs**: None
+- **Acceptance Criteria**:
+  - Given the mechanical fix list of MIGRATION-AUDIT.md
+  - When each fix is applied
+  - Then each listed finding is resolved and the index has no duplicate
+- **Dependencies**: TASK-MIG-016
+- **Assignee**: AI
+- **Verification**:
+- **Assumptions**:
+
+### TASK-MIG-018: Rename flagged artifact titles
+- **Tier**: M
+- **Status**: Not Started
+- **Description**: Rename the titles flagged in MIGRATION-AUDIT.md as recommended and record "tag" as a domain noun in agnos-process/project-rules.md.
+- **Requirement refs**: RQ-MIG-002, RQ-MIG-003
+- **ADR refs**: None
+- **Acceptance Criteria**:
+  - Given the title findings of MIGRATION-AUDIT.md section 2.1
+  - When the titles are renamed
+  - Then each renamed title meets MANDATORY TITLE FORMAT and project-rules.md records the "tag" decision
+- **Dependencies**: TASK-MIG-017
+- **Assignee**: AI
+- **Verification**:
+- **Assumptions**:
+
+### TASK-MIG-019: Record contradiction resolutions
+- **Tier**: S
+- **Status**: Not Started
+- **Description**: Mark each contradiction of MIGRATION-REQUIREMENTS-REVIEW.md with its resolution and the task that applied it.
+- **Requirement refs**: RQ-MIG-008
+- **ADR refs**: None
+- **Acceptance Criteria**:
+  - Given the contradictions of MIGRATION-REQUIREMENTS-REVIEW.md
+  - When the review is updated
+  - Then each contradiction cites its resolution and its TASK ID
+- **Dependencies**: TASK-MIG-012, TASK-MIG-013
+- **Assignee**: AI
+- **Verification**: N/A (Tier S)
+- **Assumptions**:
