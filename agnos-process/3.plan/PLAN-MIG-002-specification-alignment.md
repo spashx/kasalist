@@ -47,7 +47,7 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-MIG-013: Align cross-cutting requirements
 - **Tier**: M
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Amend the DAT, SEC, BCK, MED, EXP, NFR, ABT, LNG and SET requirements flagged in MIGRATION-REQUIREMENTS-REVIEW.md per RQ-MIG-008.
 - **Requirement refs**: RQ-MIG-002, RQ-MIG-008
 - **ADR refs**: None
@@ -57,8 +57,8 @@ This plan implements the tasks in the format specified below.
   - Then its wording follows the precedence of RQ-MIG-008 and no listed contradiction remains open
 - **Dependencies**: TASK-MIG-011
 - **Assignee**: AI
-- **Verification**:
-- **Assumptions**:
+- **Verification**: Amended (code re-read this session): RQ-EXP-002 location via Save as of RQ-EXP-006, fallback removed (save_location_service_impl.dart has none); RQ-DAT-001 records in SQLite, media files outside (app_database.dart holds settings table); RQ-ABT-001 package identifier removed (home_overflow_menu.dart); RQ-NFR-004 any physical keyboard (home_screen.dart CallbackShortcuts, no platform check). Kept: RQ-MED-003, RQ-SEC-001, RQ-SEC-005, RQ-BCK-004, RQ-EXP-001 (latest wording already retained); RQ-BCK-001, RQ-MED-007 (v2 kept, code defects for PLAN-MIG-003); RQ-NFR-002 vs RQ-NFR-006 (decision-level, TASK-MIG-016). LNG, SET: no contradiction listed. `agnos-index`: 422 entries, exit 0. Tests: N/A, documentation only (0 run, 0 skipped).
+- **Assumptions**: RQ-NFR-006 "card radius 20-24" vs `AppConstants.cardBorderRadius = 8` on form photo tiles: tiles read as non-card, recorded for confirmation in PLAN-MIG-003; RQ-EXP-002 EARS type changed to Ubiquitous after the WHEN/IF clauses were removed
 
 ### TASK-MIG-014: Write requirements for uncovered behaviors
 - **Tier**: M

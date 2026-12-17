@@ -30,19 +30,16 @@ Legacy: top-level-requirements-ai-reviewed.md v3.0 §2.8, §4.8; features-v2.md 
 
 ### RQ-EXP-002: ZIP archive export to chosen location
 - **Category**: Functional
-- **EARS Type**: Complex
-- **Statement**: The application SHALL allow the user to export a selection of items as a ZIP archive containing the PDF report and all associated media files; WHEN the archive is generated, the application SHALL ask the user, through the operating system file manager, for the location where to store it; IF the operating system cannot provide that location dialog, THEN the application SHALL save the archive into the user's documents folder or home folder, depending on the capabilities of the operating system.
+- **EARS Type**: Ubiquitous
+- **Statement**: The application SHALL allow the user to export a selection of items as a ZIP archive containing the PDF report and all associated media files, the storage location being chosen by the user through the Save as action offered once the archive is generated (RQ-EXP-006).
 - **Rationale**: The insurer needs the original proof files next to the report, stored where the user can find them.
 - **Priority**: Must
 - **Acceptance Criteria**:
   - Given a selection of items with media files
-  - When the user exports the selection as a ZIP archive
-  - Then the operating system file manager asks for the storage location
+  - When the user exports the selection as a ZIP archive and selects Save as
+  - Then the native save dialog asks for the storage location
   - And the archive written there holds the PDF report and every media file of the selection
-  - Given an operating system that cannot provide the location dialog
-  - When the user exports a ZIP archive
-  - Then the archive is saved into the user's documents folder or home folder, according to the capabilities of the operating system
-- **Dependencies**: RQ-EXP-001, ADR-NFR-001, ADR-EXP-001, ADR-EXP-002
+- **Dependencies**: RQ-EXP-001, RQ-EXP-006, ADR-NFR-001, ADR-EXP-001, ADR-EXP-002
 
 ### RQ-EXP-003: Native sharing of export files
 - **Category**: Functional

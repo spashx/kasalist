@@ -24,15 +24,15 @@ None
 - **Category**: Non-Functional
 - **NFR Type**: Portability
 - **EARS Type**: Ubiquitous
-- **Statement**: The application SHALL store all application data in a local SQLite3 database.
-- **Metric**: 100 % of application data records persisted in one local SQLite3 database file on the device; 0 remote storage access
+- **Statement**: The application SHALL store all application data records (items, tags, custom properties, settings) in a local SQLite3 database, media files being stored as files outside the database (RQ-SEC-002).
+- **Metric**: 100 % of application data records persisted in one local SQLite3 database file on the device; 0 media file content in the database; 0 remote storage access
 - **Measurement Method**: Database tests on an in-memory SQLite3 database (`test/helpers/test_database.dart`, `test/data/database/app_database_migration_test.dart`); inspection of the data layer for any storage other than the local database
 - **Priority**: Must
 - **Acceptance Criteria**:
   - Given an item with tags and custom properties saved by the user
   - When the application is restarted without network access
   - Then the item, its tags and its custom properties are read back from the local SQLite3 database
-- **Dependencies**: ADR-NFR-001, ADR-DAT-001
+- **Dependencies**: RQ-SEC-002, ADR-NFR-001, ADR-DAT-001
 
 ### RQ-DAT-002: Default database encryption
 - **Category**: Non-Functional

@@ -73,21 +73,21 @@ None
 - **Category**: Non-Functional
 - **NFR Type**: Usability
 - **EARS Type**: State-driven
-- **Statement**: WHILE the application runs on Windows, the application SHALL support the keyboard shortcuts Ctrl+N (new item), Ctrl+F (focus search), Escape (exit multi-selection mode) and Delete (delete selected items, with confirmation).
-- **Metric**: 4 of 4 listed shortcuts trigger their action on Windows.
+- **Statement**: WHILE a physical keyboard is available, on any platform, the application SHALL support the keyboard shortcuts Ctrl+N (new item), Ctrl+F (focus search), Escape (exit multi-selection mode) and Delete (delete selected items, with confirmation).
+- **Metric**: 4 of 4 listed shortcuts trigger their action with a physical keyboard.
 - **Measurement Method**: Widget tests sending each key combination to the main screen (`test/presentation/home/home_screen_test.dart`).
 - **Priority**: Must
 - **Acceptance Criteria**:
-  - Given the main screen is displayed on Windows
+  - Given the main screen is displayed with a physical keyboard
   - When the user presses Ctrl+N
   - Then the new item screen opens
-  - Given the main screen is displayed on Windows
+  - Given the main screen is displayed with a physical keyboard
   - When the user presses Ctrl+F
   - Then the search field receives the focus
-  - Given multi-selection mode is active on Windows
+  - Given multi-selection mode is active with a physical keyboard
   - When the user presses Escape
   - Then multi-selection mode is exited
-  - Given at least one item is selected on Windows
+  - Given at least one item is selected with a physical keyboard
   - When the user presses Delete
   - Then the deletion confirmation is displayed before any item is deleted
 - **Dependencies**: RQ-OBJ-005, RQ-SCR-004, RQ-SEL-002, RQ-OBJ-011, ADR-SCR-002 (DEC-SCR-011)

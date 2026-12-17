@@ -28,15 +28,15 @@ RQ-DOS-002|33-46||Dossier summary display
 RQ-DOS-003|47-60||Next proof action recommendation
 RQ-DOS-004|61-76||Warranty deadline alert
 @agnos-process/1.requirements/FTR-EXP-001-inventory-export.md
-FTR-EXP-001|1-132||Inventory export
+FTR-EXP-001|1-129||Inventory export
 RQ-EXP-001|18-30||PDF report export
-RQ-EXP-002|31-46||ZIP archive export to chosen location
-RQ-EXP-003|47-58||Native sharing of export files
-RQ-EXP-004|59-71||Export format choice
-RQ-EXP-005|72-84||Archive entry path naming
-RQ-EXP-006|85-99||Post-export action offer
-RQ-EXP-007|100-113||Insurance report content
-RQ-EXP-008|114-129||Localised self-contained report rendering
+RQ-EXP-002|31-43||ZIP archive export to chosen location
+RQ-EXP-003|44-55||Native sharing of export files
+RQ-EXP-004|56-68||Export format choice
+RQ-EXP-005|69-81||Archive entry path naming
+RQ-EXP-006|82-96||Post-export action offer
+RQ-EXP-007|97-110||Insurance report content
+RQ-EXP-008|111-126||Localised self-contained report rendering
 @agnos-process/1.requirements/FTR-LNG-001-interface-localisation.md
 FTR-LNG-001|1-57||Interface localisation
 RQ-LNG-001|17-37||User interface translation
@@ -405,7 +405,7 @@ TASK-MIG-010|152-165|Done|Archive legacy process documents
 PLAN-MIG-002|1-151||Specification alignment
 TASK-MIG-011|18-32|Done|Write specification precedence requirement
 TASK-MIG-012|33-47|Done|Align item-centric requirements
-TASK-MIG-013|48-62|Not Started|Align cross-cutting requirements
+TASK-MIG-013|48-62|Done|Align cross-cutting requirements
 TASK-MIG-014|63-77|Not Started|Write requirements for uncovered behaviors
 TASK-MIG-015|78-92|Not Started|Write requirements for coded parameters
 TASK-MIG-016|93-107|Not Started|Align decision records
