@@ -1,4 +1,4 @@
-// RQ-SET-003 / RQ-SCR-005 / RQ-SCR-008 / D-79
+// RQ-SET-003 / RQ-SCR-005 / RQ-SCR-008 / DEC-DAT-013
 // Drift-backed implementation of SettingsRepository (key/value encoding).
 // Generated with Claude Code
 
@@ -7,7 +7,7 @@ import '../../domain/repositories/settings_repository.dart';
 import '../../domain/value_objects/sort_option.dart';
 import '../database/app_database.dart';
 
-/// Storage keys of the `app_settings` table -- D-79.
+/// Storage keys of the `app_settings` table -- DEC-DAT-013.
 ///
 /// Never rename a key: stored databases and backups reference them.
 abstract final class SettingsKeys {
@@ -25,14 +25,14 @@ abstract final class SettingsKeys {
   static const String appLockEnabled = 'app_lock_enabled';
   static const String lastBackupAt = 'last_backup_at';
 
-  /// Id of the last committed restore (RQ-BCK-003 / D-94); never decoded
+  /// Id of the last committed restore (RQ-BCK-003 / DEC-BCK-004); never decoded
   /// into [AppSettings].
   static const String restoreId = 'restore_id';
 
   static const String trueValue = 'true';
 }
 
-/// Maps [AppSettings] to and from `app_settings` rows -- RQ-SET-003 / D-79.
+/// Maps [AppSettings] to and from `app_settings` rows -- RQ-SET-003 / DEC-DAT-013.
 class SettingsRepositoryImpl implements SettingsRepository {
   SettingsRepositoryImpl(this._db);
 

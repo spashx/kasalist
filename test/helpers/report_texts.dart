@@ -1,4 +1,4 @@
-// RQ-EXP-007 / D-111
+// RQ-EXP-007 / DEC-EXP-014
 // Test helper: ReportTexts with recognisable (partly French) strings.
 // Generated with Claude Code
 

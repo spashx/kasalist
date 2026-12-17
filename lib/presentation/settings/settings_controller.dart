@@ -1,4 +1,4 @@
-// RQ-SET-001 / RQ-SET-002 / RQ-LNG-001 / RQ-SEC-005 / D-79 / D-84 / D-99
+// RQ-SET-001 / RQ-SET-002 / RQ-LNG-001 / RQ-SEC-005 / DEC-DAT-013 / DEC-LNG-004 / DEC-SEC-004
 // Intent methods that update and persist a single user setting.
 // Generated with Claude Code
 
@@ -14,7 +14,7 @@ part 'settings_controller.g.dart';
 /// Writes settings changes -- RQ-SET-001 / RQ-SET-002.
 ///
 /// Reading is done through `appSettingsProvider`; every setter loads the
-/// current settings, applies `copyWith` and saves (D-79).
+/// current settings, applies `copyWith` and saves (DEC-DAT-013).
 @riverpod
 class SettingsController extends _$SettingsController {
   @override
@@ -36,7 +36,7 @@ class SettingsController extends _$SettingsController {
   Future<void> setLanguage(String? code) =>
       _update((s) => s.copyWith(languageCode: code));
 
-  /// Sets the inventory currency -- RQ-SET-002 / D-67.
+  /// Sets the inventory currency -- RQ-SET-002 / DEC-NFR-017.
   Future<void> setCurrency(String code) =>
       _update((s) => s.copyWith(currencyCode: code));
 
@@ -56,7 +56,7 @@ class SettingsController extends _$SettingsController {
   Future<void> setPolicyNumber(String? text) =>
       _update((s) => s.copyWith(policyNumber: _clean(text)));
 
-  /// Persists the app lock switch -- RQ-SEC-005 / D-99.
+  /// Persists the app lock switch -- RQ-SEC-005 / DEC-SEC-004.
   Future<void> setAppLockEnabled(bool enabled) =>
       _update((s) => s.copyWith(appLockEnabled: enabled));
 }

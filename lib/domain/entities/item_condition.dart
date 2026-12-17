@@ -1,9 +1,9 @@
-// RQ-OBJ-001 (v2.0 amendment) / D-80
+// RQ-OBJ-001 (v2.0 amendment) / DEC-DAT-014
 // Physical condition of an inventory item.
 // Pure Dart -- no dependency on Flutter or any infrastructure package.
 // Generated with Claude Code
 
-/// Condition of an item, from best to worst -- RQ-OBJ-001 / D-80.
+/// Condition of an item, from best to worst -- RQ-OBJ-001 / DEC-DAT-014.
 ///
 /// Persisted by [name]; never rename a value without a data migration.
 enum ItemCondition {

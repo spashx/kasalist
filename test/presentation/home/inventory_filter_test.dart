@@ -1,4 +1,4 @@
-// RQ-SCR-007 / RQ-SCR-004 / RQ-SCR-006 / D-68 / D-102
+// RQ-SCR-007 / RQ-SCR-004 / RQ-SCR-006 / DEC-NFR-018 / DEC-SCR-006
 // Unit tests of the pure filter function and the summary total.
 // Generated with Claude Code
 

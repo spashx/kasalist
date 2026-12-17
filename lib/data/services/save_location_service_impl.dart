@@ -1,4 +1,4 @@
-// RQ-EXP-003 / RQ-EXP-004 / D-104 / ISS-004
+// RQ-EXP-003 / RQ-EXP-004 / DEC-SCR-008 / ISS-004
 // Concrete save-as implementation using file_picker (desktop and mobile).
 // Generated with Claude Code (v2.0 changes)
 
@@ -10,7 +10,7 @@ import 'package:file_picker/file_picker.dart';
 import '../../domain/services/save_location_service.dart';
 
 /// Saves a copy of an export through the platform save dialog
-/// -- RQ-EXP-004 / D-104.
+/// -- RQ-EXP-004 / DEC-SCR-008.
 ///
 /// ISS-004: on Android and iOS `FilePicker.saveFile` writes the bytes itself
 /// and requires them; on desktop it only returns the chosen path and the

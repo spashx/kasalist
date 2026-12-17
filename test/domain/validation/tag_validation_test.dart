@@ -1,4 +1,4 @@
-// RQ-TAG-005 / D-108
+// RQ-TAG-005 / DEC-SCR-012
 // Unit tests for isTagNameAvailable and sortTagsByName.
 // Generated with Claude Code
 

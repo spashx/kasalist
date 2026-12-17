@@ -1,4 +1,4 @@
-// RQ-MED-007 / RQ-EXP-008 / D-85 / D-111
+// RQ-MED-007 / RQ-EXP-008 / DEC-MED-007 / DEC-EXP-014
 // Unit tests for PhotoProcessor (downscaling, JPEG output, thumbnails).
 // Generated with Claude Code
 

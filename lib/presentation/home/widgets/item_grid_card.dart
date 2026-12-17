@@ -1,4 +1,4 @@
-// RQ-SCR-008 / RQ-SCR-010 / RQ-SCR-012 / RQ-OBJ-020 / RQ-SEL-001 / RQ-SEL-005 / D-103 / D-114 / D-117
+// RQ-SCR-008 / RQ-SCR-010 / RQ-SCR-012 / RQ-OBJ-020 / RQ-SEL-001 / RQ-SEL-005 / DEC-SCR-007 / DEC-DET-003 / DEC-DOS-003
 // One card of the home grid: 4:3 thumbnail, name, value, warranty badge.
 // Generated with Claude Code
 
@@ -41,7 +41,7 @@ class ItemGridCard extends StatelessWidget {
   static const double cardMargin = 4;
   static const double _overlayInset = 4;
 
-  /// Photo-first card (direction "Galerie") -- RQ-SCR-012 / D-117.
+  /// Photo-first card (direction "Galerie") -- RQ-SCR-012 / DEC-DOS-003.
   static const double _photoAspect = 1;
   static const double _chipRadius = 12;
   static const double _chipPaddingH = 10;

@@ -1,20 +1,20 @@
-// RQ-BCK-001 / RQ-BCK-002 / RQ-BCK-003 / D-91 / D-93 / D-94
+// RQ-BCK-001 / RQ-BCK-002 / RQ-BCK-003 / DEC-BCK-001 / DEC-BCK-003 / DEC-BCK-004
 // Domain contract of the encrypted backup and restore feature.
 // Pure Dart -- no dependency on Flutter or any infrastructure package.
 // Generated with Claude Code
 
-/// Constants shared by the backup feature -- RQ-BCK-001 / D-92.
+/// Constants shared by the backup feature -- RQ-BCK-001 / DEC-BCK-002.
 abstract final class BackupConstants {
   BackupConstants._();
 
-  /// Minimum password length, entered twice (RQ-BCK-001 / D-92).
+  /// Minimum password length, entered twice (RQ-BCK-001 / DEC-BCK-002).
   static const int minPasswordLength = 8;
 
-  /// File extension of a backup, without the dot (D-91).
+  /// File extension of a backup, without the dot (DEC-BCK-001).
   static const String fileExtension = 'flutinsbackup';
 }
 
-/// Plaintext description of a backup file -- RQ-BCK-002 / D-91.
+/// Plaintext description of a backup file -- RQ-BCK-002 / DEC-BCK-001.
 ///
 /// Holds no inventory data: only counters and format information.
 class BackupManifest {
@@ -55,7 +55,7 @@ class BackupInvalidFileException implements Exception {
 /// Encrypted backup and restore -- RQ-BCK-001 / RQ-BCK-002 / RQ-BCK-003.
 abstract interface class BackupService {
   /// Writes an encrypted backup into the temporary directory and returns
-  /// its path (RQ-BCK-001 / D-93).
+  /// its path (RQ-BCK-001 / DEC-BCK-003).
   Future<String> createBackup(String password);
 
   /// Reads the plaintext manifest of the backup at [path]; throws
@@ -63,7 +63,7 @@ abstract interface class BackupService {
   Future<BackupManifest> readManifest(String path);
 
   /// Replaces all current data with the backup at [path] -- all or nothing
-  /// (RQ-BCK-002 / RQ-BCK-003 / D-94). Throws [BackupWrongPasswordException]
+  /// (RQ-BCK-002 / RQ-BCK-003 / DEC-BCK-004). Throws [BackupWrongPasswordException]
   /// or [BackupInvalidFileException] before anything is modified.
   Future<void> restore(String path, String password);
 }

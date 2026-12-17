@@ -1,4 +1,4 @@
-// RQ-OBJ-007 / RQ-SCR-002 / RQ-SCR-003 / D-21
+// RQ-OBJ-007 / RQ-SCR-002 / RQ-SCR-003 / DEC-OBJ-002
 // Unit tests for ItemListNotifier: verifies sorted item-list emission,
 // default sort order, and runtime sort changes.
 //

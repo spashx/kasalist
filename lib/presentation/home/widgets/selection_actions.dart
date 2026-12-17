@@ -1,4 +1,4 @@
-// RQ-SEL-004 / RQ-OBJ-010 / RQ-OBJ-011 / D-30 / D-103
+// RQ-SEL-004 / RQ-OBJ-010 / RQ-OBJ-011 / DEC-SEL-003 / DEC-SCR-007
 // Actions on the multi-selection shared by the app bar and the Delete key.
 // Generated with Claude Code
 
@@ -10,7 +10,7 @@ import '../selected_item_provider.dart';
 import '../selection_notifier.dart';
 import 'delete_confirmation_dialog.dart';
 
-/// Confirms then deletes the selected items (rows then media files, D-88),
+/// Confirms then deletes the selected items (rows then media files, DEC-MED-010),
 /// and leaves selection mode -- RQ-OBJ-011 / RQ-SEL-004.
 Future<void> deleteSelectedItems(BuildContext context, WidgetRef ref) async {
   final selection = ref.read(selectionNotifierProvider);

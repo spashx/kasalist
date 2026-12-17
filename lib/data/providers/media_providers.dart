@@ -1,4 +1,4 @@
-// RQ-BCK-001 / RQ-MED-005 / RQ-SEC-003 / RQ-OBJ-017 / D-85 / D-88
+// RQ-BCK-001 / RQ-MED-005 / RQ-SEC-003 / RQ-OBJ-017 / DEC-MED-007 / DEC-MED-010
 // Riverpod providers for the media store and the delete-items use case.
 // Generated with Claude Code
 
@@ -14,7 +14,7 @@ import 'repository_providers.dart';
 
 part 'media_providers.g.dart';
 
-/// The encrypted media store -- D-85.
+/// The encrypted media store -- DEC-MED-007.
 ///
 /// Created asynchronously in `main()` (the media key comes from the OS
 /// keystore) and injected with `overrideWithValue`, like the database.
@@ -26,7 +26,7 @@ MediaStore mediaStore(Ref ref) {
 }
 
 /// File-system layout of the media store, shared with the backup service
-/// (RQ-BCK-002 / D-94). Overridden at startup.
+/// (RQ-BCK-002 / DEC-BCK-004). Overridden at startup.
 @Riverpod(keepAlive: true)
 MediaPaths mediaPaths(Ref ref) {
   throw UnimplementedError(
@@ -34,7 +34,7 @@ MediaPaths mediaPaths(Ref ref) {
   );
 }
 
-/// Device media cipher, shared with the backup service (RQ-BCK-002 / D-86).
+/// Device media cipher, shared with the backup service (RQ-BCK-002 / DEC-MED-008).
 /// Overridden at startup.
 @Riverpod(keepAlive: true)
 MediaCipher mediaCipher(Ref ref) {

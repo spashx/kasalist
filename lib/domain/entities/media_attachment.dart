@@ -1,14 +1,14 @@
-// RQ-MED-001 / RQ-MED-002 / RQ-MED-003 / RQ-MED-004 / RQ-MED-010 / D-77 / D-80
+// RQ-MED-001 / RQ-MED-002 / RQ-MED-003 / RQ-MED-004 / RQ-MED-010 / DEC-DAT-011 / DEC-DAT-014
 // Immutable domain entity for a media attachment (photo or document).
 // Pure Dart -- no dependency on Flutter or any infrastructure package.
-// v2.0: filePath replaced by a relative storageKey (D-77); document type and
-// sort order added (RQ-MED-010 / D-80).
+// v2.0: filePath replaced by a relative storageKey (DEC-DAT-011); document type and
+// sort order added (RQ-MED-010 / DEC-DAT-014).
 // Generated with Claude Code
 
 /// Distinguishes photos from documents -- RQ-MED-001 / RQ-MED-003.
 enum MediaType { photo, document }
 
-/// Nature of a proof document -- RQ-MED-010 / D-80.
+/// Nature of a proof document -- RQ-MED-010 / DEC-DAT-014.
 ///
 /// Persisted by [name]; never rename a value without a data migration.
 enum DocumentType {
@@ -55,10 +55,10 @@ class MediaAttachment {
   /// Original file name, shown to the user and used in exports.
   final String fileName;
 
-  /// Location of the encrypted file, relative to the media root (D-77).
+  /// Location of the encrypted file, relative to the media root (DEC-DAT-011).
   ///
   /// Always `<itemId>/<file>` with `/` separators. Only the media store
-  /// resolves it to a real path (ADR-019 D-85).
+  /// resolves it to a real path (ADR-MED-002 DEC-MED-007).
   final String storageKey;
 
   /// True only for the mandatory primary photo (RQ-OBJ-001).

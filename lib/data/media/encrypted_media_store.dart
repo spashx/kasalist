@@ -1,4 +1,4 @@
-// RQ-BCK-002 / RQ-MED-005 / RQ-MED-006 / RQ-MED-007 / RQ-OBJ-017 / RQ-SEC-002 / RQ-SEC-003 / RQ-SEC-004 / D-85 / D-88 / D-89
+// RQ-BCK-002 / RQ-MED-005 / RQ-MED-006 / RQ-MED-007 / RQ-OBJ-017 / RQ-SEC-002 / RQ-SEC-003 / RQ-SEC-004 / DEC-MED-007 / DEC-MED-010 / DEC-MED-011
 // MediaStore implementation: compressed photos, AES-256-GCM encrypted files,
 // thumbnails, temporary decrypted copies and garbage collection.
 // Generated with Claude Code
@@ -15,7 +15,7 @@ import 'media_cipher.dart';
 import 'media_paths.dart';
 import 'photo_processor.dart';
 
-/// Encrypted, file-based [MediaStore] -- ADR-019.
+/// Encrypted, file-based [MediaStore] -- ADR-MED-002.
 class EncryptedMediaStore implements MediaStore {
   EncryptedMediaStore({
     required MediaPaths paths,
@@ -80,7 +80,7 @@ class EncryptedMediaStore implements MediaStore {
 
   /// Stores [bytes] exactly as given (no re-encoding) under a fresh key and
   /// regenerates the thumbnail of photos -- used by restore (RQ-BCK-002 /
-  /// D-94) so that restored media are byte-identical to the backed-up ones.
+  /// DEC-BCK-004) so that restored media are byte-identical to the backed-up ones.
   Future<String> importVerbatim(
     Uint8List bytes, {
     required String itemId,

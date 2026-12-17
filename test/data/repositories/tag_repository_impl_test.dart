@@ -1,4 +1,4 @@
-// RQ-TAG-006 / RQ-TAG-004 / D-108
+// RQ-TAG-006 / RQ-TAG-004 / DEC-SCR-012
 // Tests for TagRepositoryImpl.watchTagUsage against an in-memory database.
 // Generated with Claude Code
 

@@ -1,4 +1,4 @@
-// RQ-OBJ-001 / RQ-TAG-001 / RQ-MED-001 / RQ-SET-003 / D-07 / D-16 / D-79
+// RQ-OBJ-001 / RQ-TAG-001 / RQ-MED-001 / RQ-SET-003 / DEC-NFR-007 / DEC-DAT-005 / DEC-DAT-013
 // Riverpod providers for the three domain repository implementations.
 // Each provider is keepAlive -- repositories are app-lifetime singletons.
 
@@ -21,7 +21,7 @@ part 'repository_providers.g.dart';
 /// Provides the singleton [ItemRepository] backed by [ItemRepositoryImpl].
 ///
 /// Depends on [appDatabaseProvider] which must be overridden in ProviderScope
-/// at app startup (D-15).
+/// at app startup (DEC-DAT-004).
 @Riverpod(keepAlive: true)
 ItemRepository itemRepository(ItemRepositoryRef ref) {
   final db = ref.watch(appDatabaseProvider);
@@ -42,14 +42,14 @@ MediaRepository mediaRepository(MediaRepositoryRef ref) {
   return MediaRepositoryImpl(db);
 }
 
-/// Settings persistence -- RQ-SET-003 / D-79.
+/// Settings persistence -- RQ-SET-003 / DEC-DAT-013.
 @Riverpod(keepAlive: true)
 SettingsRepository settingsRepository(Ref ref) {
   final db = ref.watch(appDatabaseProvider);
   return SettingsRepositoryImpl(db);
 }
 
-/// Current settings, updated on every change -- RQ-SET-003 / D-79.
+/// Current settings, updated on every change -- RQ-SET-003 / DEC-DAT-013.
 @Riverpod(keepAlive: true)
 Stream<AppSettings> appSettings(Ref ref) =>
     ref.watch(settingsRepositoryProvider).watch();

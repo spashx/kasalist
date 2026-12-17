@@ -1,4 +1,4 @@
-// RQ-OBJ-008 / RQ-TAG-005 / D-108
+// RQ-OBJ-008 / RQ-TAG-005 / DEC-SCR-012
 // Widget tests for TagPicker: alphabetical chips and duplicate rejection in
 // the inline create dialog.
 // Generated with Claude Code

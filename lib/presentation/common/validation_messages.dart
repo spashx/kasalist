@@ -1,11 +1,11 @@
-// RQ-OBJ-006 / RQ-OBJ-014 / RQ-OBJ-019 / RQ-LNG-001 / D-83
+// RQ-OBJ-006 / RQ-OBJ-014 / RQ-OBJ-019 / RQ-LNG-001 / DEC-LNG-003
 // Maps language-neutral validation codes to localized messages.
 // Generated with Claude Code
 
 import '../../domain/validation/item_validation.dart';
 import '../../l10n/generated/app_localizations.dart';
 
-/// Localized text of an [ItemValidationError] -- D-83.
+/// Localized text of an [ItemValidationError] -- DEC-LNG-003.
 extension ItemValidationErrorL10n on ItemValidationError {
   String message(AppLocalizations l10n) => switch (this) {
     ItemValidationError.nameRequired => l10n.validationNameRequired,

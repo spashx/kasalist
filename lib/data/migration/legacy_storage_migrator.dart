@@ -1,4 +1,4 @@
-// RQ-SEC-002 / RQ-SEC-003 / RQ-NFR-005 / D-78
+// RQ-SEC-002 / RQ-SEC-003 / RQ-NFR-005 / DEC-DAT-012
 // Moves v1.0 files out of the user-visible Documents folder into the
 // private support directory, encrypting legacy media on the way.
 // Generated with Claude Code
@@ -23,7 +23,7 @@ class LegacyMediaReport {
   final int missing;
 }
 
-/// One-shot, idempotent relocation of v1.0 storage -- ADR-017 D-78.
+/// One-shot, idempotent relocation of v1.0 storage -- ADR-DAT-004 DEC-DAT-012.
 class LegacyStorageMigrator {
   const LegacyStorageMigrator();
 

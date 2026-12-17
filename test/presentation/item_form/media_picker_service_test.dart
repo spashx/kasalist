@@ -1,4 +1,4 @@
-// RQ-MED-001 / RQ-MED-002 / RQ-MED-003 / RQ-MED-008 / D-36
+// RQ-MED-001 / RQ-MED-002 / RQ-MED-003 / RQ-MED-008 / DEC-MED-002
 // Unit tests for MediaPickerService: verifies interface contract
 // delegation to image_picker and file_picker via mock.
 // Generated with Claude Code (v2.0 changes)

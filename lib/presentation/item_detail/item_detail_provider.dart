@@ -1,4 +1,4 @@
-// RQ-DET-001 / D-100
+// RQ-DET-001 / DEC-SCR-004
 // Riverpod stream provider exposing one item, live, for the detail screens.
 // Generated with Claude Code
 

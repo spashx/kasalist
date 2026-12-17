@@ -1,4 +1,4 @@
-// RQ-DAT-001 / RQ-MED-001 / RQ-MED-003 / RQ-MED-004 / RQ-MED-010 / D-76 / D-77
+// RQ-DAT-001 / RQ-MED-001 / RQ-MED-003 / RQ-MED-004 / RQ-MED-010 / DEC-DAT-010 / DEC-DAT-011
 // Table for media attachments (photos and documents) linked to an item.
 
 import 'package:drift/drift.dart';
@@ -22,8 +22,8 @@ class MediaAttachments extends Table {
 
   TextColumn get fileName => text()();
 
-  /// Storage key relative to the media root since schema v2 (D-77); absolute
-  /// path in v1 databases until the legacy migration (D-78) rewrites it.
+  /// Storage key relative to the media root since schema v2 (DEC-DAT-011); absolute
+  /// path in v1 databases until the legacy migration (DEC-DAT-012) rewrites it.
   TextColumn get filePath => text()();
 
   /// True only for the mandatory primary photo (RQ-OBJ-001).
@@ -32,10 +32,10 @@ class MediaAttachments extends Table {
   /// Milliseconds since epoch (UTC).
   IntColumn get createdAt => integer()();
 
-  /// DocumentType.name for documents, null for photos (RQ-MED-010 / D-76).
+  /// DocumentType.name for documents, null for photos (RQ-MED-010 / DEC-DAT-010).
   TextColumn get documentType => text().nullable()();
 
-  /// Display order in the gallery (D-76).
+  /// Display order in the gallery (DEC-DAT-010).
   IntColumn get sortOrder => integer().withDefault(const Constant(0))();
 
   @override

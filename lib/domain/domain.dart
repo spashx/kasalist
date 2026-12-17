@@ -1,4 +1,4 @@
-// RQ-NFR-001 / D-09 / RQ-DAT-001 / RQ-OBJ-004
+// RQ-NFR-001 / DEC-NFR-009 / RQ-DAT-001 / RQ-OBJ-004
 // Domain layer barrel export.
 //
 // IMPORTANT: This file must NEVER import from lib/presentation/ or lib/data/.

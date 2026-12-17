@@ -1,6 +1,6 @@
-// RQ-MED-001 / RQ-MED-003 / RQ-MED-004 / D-16
+// RQ-MED-001 / RQ-MED-003 / RQ-MED-004 / DEC-DAT-005
 // Drift DAO for media attachment rows.
-// Scoped to the MediaAttachments table only (D-16).
+// Scoped to the MediaAttachments table only (DEC-DAT-005).
 
 import 'package:drift/drift.dart';
 
@@ -25,11 +25,11 @@ class MediaDao extends DatabaseAccessor<AppDatabase> with _$MediaDaoMixin {
   Future<void> deleteAttachmentsByIds(List<String> ids) =>
       (delete(mediaAttachments)..where((t) => t.id.isIn(ids))).go();
 
-  /// Returns every attachment row of the database -- D-78 / D-88.
+  /// Returns every attachment row of the database -- DEC-DAT-012 / DEC-MED-010.
   Future<List<MediaAttachmentRow>> getAllAttachments() =>
       select(mediaAttachments).get();
 
-  /// Rewrites the stored path / key of one attachment -- D-78.
+  /// Rewrites the stored path / key of one attachment -- DEC-DAT-012.
   Future<void> updateFilePath(String id, String filePath) =>
       (update(mediaAttachments)..where((t) => t.id.equals(id))).write(
         MediaAttachmentsCompanion(filePath: Value(filePath)),

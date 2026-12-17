@@ -1,4 +1,4 @@
-// RQ-MED-006 / RQ-MED-003 / RQ-MED-004 / RQ-MED-010 / D-80 / D-106
+// RQ-MED-006 / RQ-MED-003 / RQ-MED-004 / RQ-MED-010 / DEC-DAT-014 / DEC-SCR-010
 // Documents card of the item form: typed document list, multi-add, delete.
 // Generated with Claude Code (v2.0 changes)
 

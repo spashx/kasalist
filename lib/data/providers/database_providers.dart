@@ -1,4 +1,4 @@
-// RQ-DAT-001 / D-07 / D-15
+// RQ-DAT-001 / DEC-NFR-007 / DEC-DAT-004
 // Riverpod provider for the AppDatabase singleton.
 // The provider is overridden at app startup in main() after the encrypted
 // database is opened; no widget code ever opens the database directly.
@@ -18,7 +18,7 @@ part 'database_providers.g.dart';
 ///   )
 ///
 /// Throws [UnimplementedError] if accessed without the override, which
-/// catches missing-setup bugs at runtime during development (D-15).
+/// catches missing-setup bugs at runtime during development (DEC-DAT-004).
 @Riverpod(keepAlive: true)
 AppDatabase appDatabase(AppDatabaseRef ref) {
   throw UnimplementedError(

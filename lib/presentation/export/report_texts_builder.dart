@@ -1,4 +1,4 @@
-// RQ-EXP-007 / RQ-LNG-001 / D-109 / D-111
+// RQ-EXP-007 / RQ-LNG-001 / DEC-EXP-012 / DEC-EXP-014
 // Builds the localized texts of the PDF report from AppLocalizations.
 // Generated with Claude Code
 

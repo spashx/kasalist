@@ -1,6 +1,6 @@
-// RQ-TAG-001 / RQ-TAG-002 / RQ-TAG-003 / RQ-TAG-006 / D-16
+// RQ-TAG-001 / RQ-TAG-002 / RQ-TAG-003 / RQ-TAG-006 / DEC-DAT-005
 // Drift DAO for tag rows and item-count queries.
-// Scoped to Tags and ItemTags tables (D-16).
+// Scoped to Tags and ItemTags tables (DEC-DAT-005).
 
 import 'package:drift/drift.dart';
 

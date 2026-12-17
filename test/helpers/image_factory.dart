@@ -1,4 +1,4 @@
-// RQ-MED-007 / D-85
+// RQ-MED-007 / DEC-MED-007
 // Test helper: builds small encoded images for media tests.
 // Generated with Claude Code
 

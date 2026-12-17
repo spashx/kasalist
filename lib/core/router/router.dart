@@ -1,4 +1,4 @@
-// RQ-NFR-001 / RQ-OBJ-009 / RQ-DET-001 / RQ-DET-002 / RQ-SET-001 / RQ-BCK-001 / D-08 / D-27 / D-100
+// RQ-NFR-001 / RQ-OBJ-009 / RQ-DET-001 / RQ-DET-002 / RQ-SET-001 / RQ-BCK-001 / DEC-NFR-008 / DEC-OBJ-008 / DEC-SCR-004
 // Declarative navigation graph for the application.
 // All routes reference AppRoutes constants -- no inline path strings.
 // Generated with Claude Code (v2.0 changes)
@@ -32,7 +32,7 @@ final GoRouter appRouter = GoRouter(
       builder: (BuildContext context, GoRouterState state) =>
           const ItemFormScreen(),
     ),
-    // v2.0 (D-100): read-only detail view (RQ-DET-001).
+    // v2.0 (DEC-SCR-004): read-only detail view (RQ-DET-001).
     GoRoute(
       path: AppRoutes.itemDetail,
       name: 'itemDetail',
@@ -72,7 +72,7 @@ final GoRouter appRouter = GoRouter(
       builder: (BuildContext context, GoRouterState state) =>
           const SettingsScreen(),
     ),
-    // RQ-BCK-001 / D-100
+    // RQ-BCK-001 / DEC-SCR-004
     GoRoute(
       path: AppRoutes.backup,
       name: 'backup',

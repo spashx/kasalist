@@ -1,4 +1,4 @@
-// RQ-MED-001 / RQ-MED-003 / RQ-MED-010 / D-17 / D-18 / D-77
+// RQ-MED-001 / RQ-MED-003 / RQ-MED-010 / DEC-DAT-006 / DEC-DAT-007 / DEC-DAT-011
 // Mapper between the Drift MediaAttachmentRow persistence type and the
 // MediaAttachment domain entity.
 
@@ -12,7 +12,7 @@ import '../database/app_database.dart';
 /// [MediaType] is stored as its name string ('photo' or 'document') in the
 /// database and restored via MediaType.values.byName.
 ///
-/// No instance construction -- use static methods only (D-18).
+/// No instance construction -- use static methods only (DEC-DAT-007).
 abstract final class MediaAttachmentMapper {
   MediaAttachmentMapper._();
 

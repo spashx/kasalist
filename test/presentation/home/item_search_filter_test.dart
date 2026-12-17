@@ -1,4 +1,4 @@
-// RQ-SCR-004 / D-34
+// RQ-SCR-004 / DEC-SCR-003
 // Unit tests for itemMatchesQuery: verifies filtering across all searchable
 // fields (name, category, serialNumber, customProperties, tag names).
 // Model: Claude Opus 4.6

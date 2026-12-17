@@ -1,4 +1,4 @@
-// RQ-LNG-002 / RQ-OBJ-019 / RQ-SCR-006 / D-84
+// RQ-LNG-002 / RQ-OBJ-019 / RQ-SCR-006 / DEC-LNG-004
 // Locale-aware formatting of dates and monetary amounts, shared by the UI
 // and the PDF report.
 // Generated with Claude Code
@@ -7,14 +7,14 @@ import 'package:intl/intl.dart';
 
 import '../../domain/value_objects/money.dart';
 
-/// Formats values for display according to a locale -- RQ-LNG-002 / D-84.
+/// Formats values for display according to a locale -- RQ-LNG-002 / DEC-LNG-004.
 class AppFormatters {
   const AppFormatters(this.localeName, this.currencyCode);
 
   /// Locale identifier such as `fr` or `en` (from AppLocalizations.localeName).
   final String localeName;
 
-  /// ISO 4217 code of the inventory currency (D-67).
+  /// ISO 4217 code of the inventory currency (DEC-NFR-017).
   final String currencyCode;
 
   static const int _currencyDecimals = 2;

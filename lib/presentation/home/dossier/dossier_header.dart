@@ -1,4 +1,4 @@
-// RQ-DOS-002 / RQ-DOS-003 / RQ-DOS-004 / RQ-SCR-011 / RQ-NFR-006 / D-116 / D-118
+// RQ-DOS-002 / RQ-DOS-003 / RQ-DOS-004 / RQ-SCR-011 / RQ-NFR-006 / DEC-DOS-002 / DEC-DOS-004
 // Dashboard shown above the collection: greeting, progress ring, proof
 // figures, next action, warranty alert and "By room" cards.
 // Generated with Claude Code
@@ -38,7 +38,7 @@ abstract final class _Layout {
   static const double iconSize = 18;
 }
 
-/// Dashboard above the item collection -- RQ-DOS-002 / D-116.
+/// Dashboard above the item collection -- RQ-DOS-002 / DEC-DOS-002.
 ///
 /// [onOpenItem] opens an item (detail route, or the right pane on wide
 /// windows) and is used by the warranty alert (RQ-DOS-004).
@@ -268,7 +268,7 @@ class _WarrantyAlertCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
-    // Fallback for themes without the Sérénité extension (D-118).
+    // Fallback for themes without the Sérénité extension (DEC-DOS-004).
     final warm =
         theme.extension<WarmColors>() ??
         WarmColors(

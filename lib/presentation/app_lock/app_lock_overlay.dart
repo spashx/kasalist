@@ -1,4 +1,4 @@
-// RQ-SEC-005 / D-98
+// RQ-SEC-005 / DEC-SEC-003
 // Stacks the lock screen above the navigator while the app is not unlocked.
 // Generated with Claude Code
 
@@ -8,7 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'app_lock_controller.dart';
 import 'lock_screen.dart';
 
-/// Wraps [child] (the navigator) with the opaque lock overlay -- D-98.
+/// Wraps [child] (the navigator) with the opaque lock overlay -- DEC-SEC-003.
 ///
 /// The child stays mounted so the navigation stack is preserved, but it is
 /// not rendered, focusable or reachable while locked.

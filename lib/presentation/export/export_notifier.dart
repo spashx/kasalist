@@ -1,4 +1,4 @@
-// RQ-EXP-001 / RQ-EXP-002 / RQ-EXP-003 / RQ-EXP-004 / RQ-EXP-006 / D-104
+// RQ-EXP-001 / RQ-EXP-002 / RQ-EXP-003 / RQ-EXP-004 / RQ-EXP-006 / DEC-SCR-008
 // Riverpod notifier driving the export flow: generation (PDF / ZIP) and the
 // actions on the generated file (share, save as, open).
 // Generated with Claude Code (v2.0 changes)
@@ -32,7 +32,7 @@ class ExportException implements Exception {
 /// Kind of generated file -- RQ-EXP-001 / RQ-EXP-002.
 enum ExportFormat { pdf, zip }
 
-/// State of the export flow -- D-104.
+/// State of the export flow -- DEC-SCR-008.
 sealed class ExportState {
   const ExportState();
 }
@@ -67,7 +67,7 @@ class ExportError extends ExportState {
   final String details;
 }
 
-/// Controller of the export flow -- RQ-EXP-004 / D-104.
+/// Controller of the export flow -- RQ-EXP-004 / DEC-SCR-008.
 @riverpod
 class ExportNotifier extends _$ExportNotifier {
   @override

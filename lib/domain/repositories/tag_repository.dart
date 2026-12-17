@@ -1,6 +1,6 @@
-// RQ-DAT-001 / RQ-TAG-001 / RQ-TAG-002 / RQ-TAG-003 / RQ-TAG-004 / RQ-TAG-006 / D-108
+// RQ-DAT-001 / RQ-TAG-001 / RQ-TAG-002 / RQ-TAG-003 / RQ-TAG-004 / RQ-TAG-006 / DEC-SCR-012
 // Repository interface for tag persistence.
-// Lives in Domain; implementation lives in Data (Clean Architecture D-09).
+// Lives in Domain; implementation lives in Data (Clean Architecture DEC-NFR-009).
 // This file must NEVER import from lib/data/ or lib/presentation/.
 
 import '../entities/tag.dart';

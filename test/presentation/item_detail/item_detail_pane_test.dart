@@ -1,4 +1,4 @@
-// RQ-DET-001 / RQ-DET-003 / RQ-OBJ-016 / RQ-OBJ-020 / D-100 / D-101 / D-105
+// RQ-DET-001 / RQ-DET-003 / RQ-OBJ-016 / RQ-OBJ-020 / DEC-SCR-004 / DEC-SCR-005 / DEC-SCR-009
 // Widget tests for the item detail pane.
 // Generated with Claude Code
 

@@ -1,4 +1,4 @@
-// RQ-SCR-006 / D-68
+// RQ-SCR-006 / DEC-NFR-018
 // "N items · total X" line for the displayed items.
 // Generated with Claude Code
 

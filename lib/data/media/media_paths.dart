@@ -1,4 +1,4 @@
-// RQ-SEC-002 / RQ-SEC-004 / D-77 / D-85
+// RQ-SEC-002 / RQ-SEC-004 / DEC-DAT-011 / DEC-MED-007
 // Resolves storage keys to files under the private media root.
 // Generated with Claude Code
 
@@ -17,7 +17,7 @@ class InvalidStorageKeyException implements Exception {
   String toString() => 'InvalidStorageKeyException: "$key"';
 }
 
-/// File-system layout of the media store -- RQ-SEC-002 / D-77 / D-85.
+/// File-system layout of the media store -- RQ-SEC-002 / DEC-DAT-011 / DEC-MED-007.
 ///
 /// - Media root: `<application support>/media/<itemId>/<file>`
 /// - Temporary decrypted copies: `<temporary>/flutins_tmp/` (RQ-SEC-004)
@@ -27,10 +27,10 @@ class MediaPaths {
   static const String mediaFolderName = 'media';
   static const String tempFolderName = 'flutins_tmp';
 
-  /// Separator used inside storage keys, on every platform (D-77).
+  /// Separator used inside storage keys, on every platform (DEC-DAT-011).
   static const String keySeparator = '/';
 
-  /// Suffix of the encrypted thumbnail stored next to a photo (D-85).
+  /// Suffix of the encrypted thumbnail stored next to a photo (DEC-MED-007).
   static const String thumbnailSuffix = '.thumb';
 
   static const String _parentSegment = '..';
@@ -83,7 +83,7 @@ class MediaPaths {
   }
 
   /// Returns true when [value] looks like an absolute path written by v1.0
-  /// rather than a storage key (D-78).
+  /// rather than a storage key (DEC-DAT-012).
   static bool isLegacyAbsolutePath(String value) =>
       p.isAbsolute(value) ||
       p.windows.isAbsolute(value) ||

@@ -1,4 +1,4 @@
-// RQ-SET-003 / D-79
+// RQ-SET-003 / DEC-DAT-013
 // Drift DAO for the app_settings key/value table.
 // Generated with Claude Code
 
@@ -9,7 +9,7 @@ import '../tables/app_settings_table.dart';
 
 part 'settings_dao.g.dart';
 
-/// Data-access object for user settings -- RQ-SET-003 / D-79.
+/// Data-access object for user settings -- RQ-SET-003 / DEC-DAT-013.
 @DriftAccessor(tables: [AppSettingsEntries])
 class SettingsDao extends DatabaseAccessor<AppDatabase>
     with _$SettingsDaoMixin {

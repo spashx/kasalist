@@ -1,4 +1,4 @@
-// RQ-EXP-004 / RQ-EXP-006 / RQ-SEL-002 / D-104
+// RQ-EXP-004 / RQ-EXP-006 / RQ-SEL-002 / DEC-SCR-008
 // Export flow shared by the selection app bar and the item detail view:
 // format sheet -> progress dialog -> result sheet (share / save as / open).
 // Generated with Claude Code (v2.0 changes)
@@ -25,7 +25,7 @@ String _errorText(AppLocalizations l10n, ExportError error) =>
 
 /// Starts the export of [itemIds]: asks for the format, generates the file
 /// behind a progress dialog, then offers share / save / open -- RQ-EXP-004 /
-/// D-104. Leaves multi-selection mode after a successful generation.
+/// DEC-SCR-008. Leaves multi-selection mode after a successful generation.
 Future<void> startExportFlow(
   BuildContext context,
   WidgetRef ref,
@@ -108,7 +108,7 @@ Future<void> startExportFlow(
   notifier.reset();
 }
 
-/// Modal sheet asking PDF or ZIP -- RQ-EXP-004 / D-104.
+/// Modal sheet asking PDF or ZIP -- RQ-EXP-004 / DEC-SCR-008.
 class ExportFormatSheet extends StatelessWidget {
   const ExportFormatSheet({super.key, required this.count});
 
@@ -195,7 +195,7 @@ class ExportResultSheet extends StatelessWidget {
   }
 }
 
-/// Non-dismissible "generating" dialog -- D-104.
+/// Non-dismissible "generating" dialog -- DEC-SCR-008.
 class _ProgressDialog extends StatelessWidget {
   const _ProgressDialog();
 

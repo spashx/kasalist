@@ -1,4 +1,4 @@
-// RQ-EXP-002 / D-48 / D-55
+// RQ-EXP-002 / DEC-EXP-002 / DEC-EXP-009
 // Domain-level interface for ZIP archive export.
 // Pure Dart -- no dependency on Flutter, archive package, or any infrastructure.
 // Generated with Claude Code (v2.0 changes)

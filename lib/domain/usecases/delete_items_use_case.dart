@@ -1,4 +1,4 @@
-// RQ-OBJ-010 / RQ-MED-005 / D-88
+// RQ-OBJ-010 / RQ-MED-005 / DEC-MED-010
 // Use case: delete items and every media file they own.
 // Pure Dart -- depends only on domain contracts.
 // Generated with Claude Code
@@ -6,7 +6,7 @@
 import '../repositories/item_repository.dart';
 import '../services/media_store.dart';
 
-/// Deletes items, then their media folders -- RQ-OBJ-010 / RQ-MED-005 / D-88.
+/// Deletes items, then their media folders -- RQ-OBJ-010 / RQ-MED-005 / DEC-MED-010.
 ///
 /// Rows are deleted first: if file deletion fails afterwards, the leftover
 /// files are unreferenced and removed by the startup garbage collection.

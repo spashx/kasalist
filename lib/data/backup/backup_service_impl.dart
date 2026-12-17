@@ -1,4 +1,4 @@
-// RQ-BCK-001 / RQ-BCK-002 / RQ-BCK-003 / D-91 / D-92 / D-93 / D-94
+// RQ-BCK-001 / RQ-BCK-002 / RQ-BCK-003 / DEC-BCK-001 / DEC-BCK-002 / DEC-BCK-003 / DEC-BCK-004
 // Encrypted backup container (ZIP + PBKDF2 + AES-256-GCM) and all-or-nothing restore.
 // Generated with Claude Code
 
@@ -21,7 +21,7 @@ import '../media/media_paths.dart';
 import '../repositories/settings_repository_impl.dart';
 import 'restore_recovery.dart';
 
-/// Format constants of the `.flutinsbackup` container -- D-91 / D-92.
+/// Format constants of the `.flutinsbackup` container -- DEC-BCK-001 / DEC-BCK-002.
 abstract final class BackupFormat {
   BackupFormat._();
 
@@ -30,7 +30,7 @@ abstract final class BackupFormat {
   static const String kdfName = 'PBKDF2-HMAC-SHA256';
   static const String cipherName = 'AES-256-GCM';
 
-  /// OWASP recommendation for PBKDF2-HMAC-SHA256 (D-92).
+  /// OWASP recommendation for PBKDF2-HMAC-SHA256 (DEC-BCK-002).
   static const int productionIterations = 600000;
 
   /// Upper bound accepted from a file, so a crafted manifest cannot freeze
@@ -44,7 +44,7 @@ abstract final class BackupFormat {
   static const String mediaFolder = 'media/';
   static const String encryptedSuffix = '.enc';
 
-  /// Constant encrypted into the manifest to check the password (D-91).
+  /// Constant encrypted into the manifest to check the password (DEC-BCK-001).
   static const String verifierText = 'flutins-backup-v1';
 
   static const String filePrefix = 'flutins-backup-';
@@ -126,7 +126,7 @@ class _Container {
   Future<void> close() => _input.close();
 }
 
-/// [BackupService] implementation -- ADR-020.
+/// [BackupService] implementation -- ADR-BCK-001.
 class BackupServiceImpl implements BackupService {
   BackupServiceImpl({
     required AppDatabase database,
@@ -151,7 +151,7 @@ class BackupServiceImpl implements BackupService {
   /// Application version written into new manifests.
   final String appVersion;
 
-  /// PBKDF2 iterations of new backups (stored in each manifest, D-92).
+  /// PBKDF2 iterations of new backups (stored in each manifest, DEC-BCK-002).
   final int iterations;
 
   // -------------------------------------------------------------------------
@@ -469,7 +469,7 @@ class BackupServiceImpl implements BackupService {
   }
 
   /// Decrypts every media entry and stores it under a new key in [staging].
-  /// Returns the media rows with their storage key rewritten (D-94).
+  /// Returns the media rows with their storage key rewritten (DEC-BCK-004).
   Future<List<MediaAttachmentRow>> _stageMedia(
     _Container container,
     MediaCipher backupCipher,
@@ -549,7 +549,7 @@ class BackupServiceImpl implements BackupService {
   // -------------------------------------------------------------------------
 
   /// Derives the backup cipher: PBKDF2-HMAC-SHA256 in a background isolate
-  /// -- D-92 (public so tests can forge backups).
+  /// -- DEC-BCK-002 (public so tests can forge backups).
   static Future<MediaCipher> deriveCipher(
     String password,
     List<int> salt,

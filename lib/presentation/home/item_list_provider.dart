@@ -1,4 +1,4 @@
-// RQ-OBJ-007 / RQ-SCR-002 / RQ-SCR-003 / RQ-SCR-005 / D-21 / D-69
+// RQ-OBJ-007 / RQ-SCR-002 / RQ-SCR-003 / RQ-SCR-005 / DEC-OBJ-002 / DEC-NFR-019
 // Riverpod AsyncNotifier that exposes a sorted item list to the home screen.
 // Watches ItemRepository.watchItems() and re-sorts whenever the stream emits
 // or the active SortOption changes.
@@ -27,10 +27,10 @@ class ItemListState {
   }
 }
 
-/// Stream-backed notifier that emits a sorted list of [Item] -- RQ-OBJ-007 / D-21.
+/// Stream-backed notifier that emits a sorted list of [Item] -- RQ-OBJ-007 / DEC-OBJ-002.
 ///
 /// v2.0: the sort option comes from, and is saved to, the persisted settings
-/// (RQ-SCR-005), and comparison follows D-69 (missing values last).
+/// (RQ-SCR-005), and comparison follows DEC-NFR-019 (missing values last).
 /// Call [setSort] to change sort field or direction at runtime (RQ-SCR-002).
 @riverpod
 class ItemListNotifier extends _$ItemListNotifier {

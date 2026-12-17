@@ -1,4 +1,4 @@
-// RQ-TAG-001 / RQ-TAG-005 / RQ-TAG-006 / D-108
+// RQ-TAG-001 / RQ-TAG-005 / RQ-TAG-006 / DEC-SCR-012
 // Widget tests: usage subtitle, alphabetical order, duplicate rejection in
 // the create and rename dialogs.
 // Generated with Claude Code

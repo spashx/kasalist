@@ -1,4 +1,4 @@
-// RQ-OBJ-004 / RQ-OBJ-006 / RQ-OBJ-014 / RQ-OBJ-019 / D-83
+// RQ-OBJ-004 / RQ-OBJ-006 / RQ-OBJ-014 / RQ-OBJ-019 / DEC-LNG-003
 // Domain validation for item mandatory fields.
 // Pure Dart -- no dependency on Flutter, Drift, or any infrastructure package.
 //
@@ -33,10 +33,10 @@ abstract final class ItemMandatoryFields {
 }
 
 // ---------------------------------------------------------------------------
-// Validation error codes -- D-83
+// Validation error codes -- DEC-LNG-003
 // ---------------------------------------------------------------------------
 
-/// Language-neutral validation error codes -- D-83 / RQ-LNG-001.
+/// Language-neutral validation error codes -- DEC-LNG-003 / RQ-LNG-001.
 ///
 /// The presentation layer maps each code to a localized message.
 enum ItemValidationError {

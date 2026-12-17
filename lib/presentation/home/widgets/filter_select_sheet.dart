@@ -1,4 +1,4 @@
-// RQ-SEL-003 / RQ-SEL-004 / D-31 / D-103
+// RQ-SEL-003 / RQ-SEL-004 / DEC-SEL-004 / DEC-SCR-007
 // Bottom sheet providing batch selection among the DISPLAYED items: all, by
 // tag, by category, by room. Results are ADDED to the current selection.
 // Generated with Claude Code (v2.0 changes)
@@ -13,7 +13,7 @@ import '../selection_notifier.dart';
 import '../tag_list_provider.dart';
 
 /// Shows the "Select by..." sheet over [items], which MUST be the displayed
-/// items -- RQ-SEL-003 / D-103.
+/// items -- RQ-SEL-003 / DEC-SCR-007.
 void showFilterSelectSheet({
   required BuildContext context,
   required WidgetRef ref,

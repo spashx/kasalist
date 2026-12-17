@@ -16,6 +16,6 @@ String itemSubtitle(Item item) {
   return '${item.category}${_Text.subtitleSeparator}$room';
 }
 
-/// Formatted value of [item], or null when it has none (D-68) -- RQ-SCR-001.
+/// Formatted value of [item], or null when it has none (DEC-NFR-018) -- RQ-SCR-001.
 String? itemValueText(Item item, AppFormatters formatters) =>
     item.value.minorUnits == 0 ? null : formatters.money(item.value);

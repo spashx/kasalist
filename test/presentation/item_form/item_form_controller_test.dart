@@ -1,4 +1,4 @@
-// RQ-OBJ-005 / RQ-OBJ-006 / RQ-OBJ-008 / RQ-OBJ-009 / D-22 / D-24
+// RQ-OBJ-005 / RQ-OBJ-006 / RQ-OBJ-008 / RQ-OBJ-009 / DEC-OBJ-003 / DEC-OBJ-005
 // Unit tests for ItemFormController: verifies draft mutations, live validation,
 // save result types, and edit-mode loading.
 // Model: Claude Opus 4.6
@@ -22,7 +22,7 @@ import '../../helpers/test_database.dart';
 // Constants
 // ---------------------------------------------------------------------------
 
-/// Provider instance for create mode (itemId: null) -- D-24.
+/// Provider instance for create mode (itemId: null) -- DEC-OBJ-005.
 final _createProvider = itemFormControllerProvider();
 
 // ---------------------------------------------------------------------------
@@ -33,7 +33,7 @@ ProviderContainer _makeContainer(AppDatabase db) {
   return ProviderContainer(
     overrides: [
       appDatabaseProvider.overrideWithValue(db),
-      // v2.0 (D-85): media go through the MediaStore.
+      // v2.0 (DEC-MED-007): media go through the MediaStore.
       mediaStoreProvider.overrideWithValue(FakeMediaStore()),
     ],
   );
@@ -315,7 +315,7 @@ void main() {
   });
 
   // -------------------------------------------------------------------------
-  // RQ-OBJ-009: edit mode (D-24 / D-25)
+  // RQ-OBJ-009: edit mode (DEC-OBJ-005 / DEC-OBJ-006)
   // -------------------------------------------------------------------------
 
   group('ItemFormController -- edit mode (RQ-OBJ-009)', () {

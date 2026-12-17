@@ -1,4 +1,4 @@
-// RQ-SEC-005 / D-96 / D-99
+// RQ-SEC-005 / DEC-SEC-001 / DEC-SEC-004
 // Riverpod providers for device authentication.
 // Generated with Claude Code
 
@@ -10,12 +10,12 @@ import '../services/local_auth_device_authenticator.dart';
 
 part 'device_auth_providers.g.dart';
 
-/// Device authenticator -- RQ-SEC-005 / D-96.
+/// Device authenticator -- RQ-SEC-005 / DEC-SEC-001.
 @Riverpod(keepAlive: true)
 DeviceAuthenticator deviceAuthenticator(Ref ref) =>
     LocalAuthDeviceAuthenticator();
 
-/// Whether device authentication is available -- RQ-SEC-005 / D-99.
+/// Whether device authentication is available -- RQ-SEC-005 / DEC-SEC-004.
 @Riverpod(keepAlive: true)
 Future<bool> deviceAuthSupported(Ref ref) =>
     ref.watch(deviceAuthenticatorProvider).isSupported();

@@ -1,4 +1,4 @@
-// RQ-MED-006 / D-88
+// RQ-MED-006 / DEC-MED-010
 // Tracks the media files imported and removed while an item form is open,
 // so that unused files are deleted on save and on discard.
 // Generated with Claude Code
@@ -6,7 +6,7 @@
 import '../../domain/entities/media_attachment.dart';
 import '../../domain/services/media_store.dart';
 
-/// File bookkeeping for one editing session -- RQ-MED-006 / D-88.
+/// File bookkeeping for one editing session -- RQ-MED-006 / DEC-MED-010.
 class MediaEditSession {
   MediaEditSession(this._store);
 

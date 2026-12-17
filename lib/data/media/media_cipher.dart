@@ -1,4 +1,4 @@
-// RQ-SEC-003 / RQ-BCK-001 / D-85 / D-86 / D-91
+// RQ-SEC-003 / RQ-BCK-001 / DEC-MED-007 / DEC-MED-008 / DEC-BCK-001
 // AES-256-GCM encryption of whole files with a self-describing header.
 // Generated with Claude Code
 
@@ -16,7 +16,7 @@ class MediaCipherException implements Exception {
   String toString() => 'MediaCipherException: $message';
 }
 
-/// Encrypts and decrypts byte buffers -- RQ-SEC-003 / D-85.
+/// Encrypts and decrypts byte buffers -- RQ-SEC-003 / DEC-MED-007.
 ///
 /// Format: `"FLM1"` magic (4 bytes) + nonce (12) + ciphertext + MAC (16).
 class MediaCipher {

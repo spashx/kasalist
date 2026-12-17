@@ -1,4 +1,4 @@
-// RQ-BCK-002 / RQ-BCK-003 / D-94
+// RQ-BCK-002 / RQ-BCK-003 / DEC-BCK-004
 // Crash-safe restore protocol: marker file, folder layout and startup recovery.
 // Generated with Claude Code (v2.0 changes)
 
@@ -12,7 +12,7 @@ import '../database/app_database.dart';
 import '../media/media_paths.dart';
 import '../repositories/settings_repository_impl.dart';
 
-/// Names of the restore protocol files -- RQ-BCK-002 / D-94.
+/// Names of the restore protocol files -- RQ-BCK-002 / DEC-BCK-004.
 abstract final class RestoreFiles {
   RestoreFiles._();
 
@@ -25,7 +25,7 @@ abstract final class RestoreFiles {
 }
 
 /// Folder layout and recovery of an interrupted restore -- RQ-BCK-002 /
-/// RQ-BCK-003 / D-94.
+/// RQ-BCK-003 / DEC-BCK-004.
 ///
 /// Restore protocol: stage media, write the marker (random `restoreId`),
 /// swap folders, commit the database (which stores the id under

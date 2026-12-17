@@ -1,4 +1,4 @@
-// RQ-OBJ-001 / RQ-OBJ-005 / RQ-OBJ-012 / RQ-OBJ-018 / D-106
+// RQ-OBJ-001 / RQ-OBJ-005 / RQ-OBJ-012 / RQ-OBJ-018 / DEC-SCR-010
 // Identification card of the item form: name, category, brand, model, serial.
 // Generated with Claude Code
 

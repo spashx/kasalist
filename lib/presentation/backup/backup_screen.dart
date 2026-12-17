@@ -1,4 +1,4 @@
-// RQ-BCK-001 / RQ-BCK-002 / RQ-BCK-003 / RQ-BCK-004 / D-91 / D-93 / D-94
+// RQ-BCK-001 / RQ-BCK-002 / RQ-BCK-003 / RQ-BCK-004 / DEC-BCK-001 / DEC-BCK-003 / DEC-BCK-004
 // Backup and restore screen: create an encrypted backup, share or save it, restore one.
 // Generated with Claude Code
 
@@ -43,7 +43,7 @@ class BackupScreen extends StatelessWidget {
   }
 }
 
-/// Validates the password pair of the creation form -- RQ-BCK-001 / D-92.
+/// Validates the password pair of the creation form -- RQ-BCK-001 / DEC-BCK-002.
 String? validateBackupPassword(BuildContext context, String? value) {
   if ((value ?? '').length < BackupConstants.minPasswordLength) {
     return context.l10n.backupPasswordTooShort(

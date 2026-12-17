@@ -1,4 +1,4 @@
-// RQ-DAT-001 / RQ-DAT-002 / RQ-SEC-001 / RQ-SEC-002 / D-13 / D-15 / D-78 / ISS-003
+// RQ-DAT-001 / RQ-DAT-002 / RQ-SEC-001 / RQ-SEC-002 / DEC-DAT-002 / DEC-DAT-004 / DEC-DAT-012 / ISS-003
 // Factory that opens the encrypted AppDatabase.
 // Called once in main() before runApp(); the result is injected via ProviderScope.
 
@@ -67,9 +67,9 @@ void _overrideSqliteLibraryForAndroid() {
 ///
 /// [encryptionKey] must be the 256-bit hex key obtained from KeystoreService
 /// (RQ-SEC-001). It is applied via `PRAGMA key` as the very first statement,
-/// before any schema read or write, as required by SQLCipher (D-13).
+/// before any schema read or write, as required by SQLCipher (DEC-DAT-002).
 ///
-/// v2.0 (RQ-SEC-002 / D-78): the database lives in the private application
+/// v2.0 (RQ-SEC-002 / DEC-DAT-012): the database lives in the private application
 /// support directory; a v1.0 file found in the Documents directory is moved
 /// there before opening.
 Future<AppDatabase> createEncryptedDatabase(String encryptionKey) async {
@@ -94,7 +94,7 @@ Future<AppDatabase> createEncryptedDatabase(String encryptionKey) async {
           ? _overrideSqliteLibraryForAndroid
           : null,
       setup: (rawDatabase) {
-        // Apply the cipher key before any other SQL statement -- D-13.
+        // Apply the cipher key before any other SQL statement -- DEC-DAT-002.
         // Single quotes around the key value are required by SQLCipher.
         rawDatabase.execute("PRAGMA key = '$encryptionKey'");
       },

@@ -1,4 +1,4 @@
-// RQ-NFR-006 / D-118
+// RQ-NFR-006 / DEC-DOS-004
 // Contrast ratios of the "Sérénité" palette and theme wiring.
 // Generated with Claude Code
 

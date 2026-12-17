@@ -1,4 +1,4 @@
-// RQ-EXP-001 / RQ-EXP-007 / RQ-EXP-008 / RQ-SEC-004 / D-68 / D-89 / D-109 / D-110 / D-111
+// RQ-EXP-001 / RQ-EXP-007 / RQ-EXP-008 / RQ-SEC-004 / DEC-NFR-018 / DEC-MED-011 / DEC-EXP-012 / DEC-EXP-013 / DEC-EXP-014
 // Concrete PDF report implementation using the `pdf` package: cover page,
 // summary table with totals, one section per item, page footer.
 // Generated with Claude Code (v2.0 changes)
@@ -52,7 +52,7 @@ abstract final class _PdfLayout {
   static const PdfColor tableHeaderColor = PdfColors.grey300;
 }
 
-/// Roboto font files embedded in the report -- D-110.
+/// Roboto font files embedded in the report -- DEC-EXP-013.
 class PdfFontData {
   const PdfFontData({required this.regular, required this.bold});
 
@@ -64,9 +64,9 @@ class PdfFontData {
 // Implementation
 // ---------------------------------------------------------------------------
 
-/// Generates the insurance report -- RQ-EXP-001 / RQ-EXP-007 / D-109.
+/// Generates the insurance report -- RQ-EXP-001 / RQ-EXP-007 / DEC-EXP-012.
 class PdfExportServiceImpl implements PdfExportService {
-  /// [_fontLoader] supplies the embedded Roboto fonts (D-110); without it the
+  /// [_fontLoader] supplies the embedded Roboto fonts (DEC-EXP-013); without it the
   /// PDF standard fonts are used (tests). [compress] and [clock] are
   /// injectable for tests.
   PdfExportServiceImpl(

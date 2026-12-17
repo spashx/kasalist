@@ -1,4 +1,4 @@
-// RQ-DET-002 / RQ-OBJ-001 / RQ-MED-001 / RQ-MED-002 / RQ-MED-004 / RQ-MED-008 / RQ-MED-009 / D-38 / D-90
+// RQ-DET-002 / RQ-OBJ-001 / RQ-MED-001 / RQ-MED-002 / RQ-MED-004 / RQ-MED-008 / RQ-MED-009 / DEC-MED-004 / DEC-MED-012
 // Photos card of the item form: main photo, additional photo grid, multi-add.
 // Generated with Claude Code (v2.0 changes)
 

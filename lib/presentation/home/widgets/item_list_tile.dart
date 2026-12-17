@@ -1,4 +1,4 @@
-// RQ-SCR-001 / RQ-SCR-008 / RQ-OBJ-020 / RQ-SEL-001 / RQ-SEL-005 / D-103
+// RQ-SCR-001 / RQ-SCR-008 / RQ-OBJ-020 / RQ-SEL-001 / RQ-SEL-005 / DEC-SCR-007
 // One row of the home list: thumbnail, name, "category · room", value, badge.
 // Generated with Claude Code
 
@@ -13,7 +13,7 @@ import 'item_thumbnail.dart';
 /// List row of [item] -- RQ-SCR-001 / RQ-SCR-008.
 ///
 /// [isSelected] is the multi-selection state (checkbox, RQ-SEL-005);
-/// [isCurrent] highlights the item shown in the detail pane (D-101).
+/// [isCurrent] highlights the item shown in the detail pane (DEC-SCR-005).
 class ItemListTile extends StatelessWidget {
   const ItemListTile({
     super.key,

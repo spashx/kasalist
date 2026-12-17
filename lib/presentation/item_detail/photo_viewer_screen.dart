@@ -1,4 +1,4 @@
-// RQ-DET-002 / D-100
+// RQ-DET-002 / DEC-SCR-004
 // Full-screen photo viewer: swipe, pinch zoom, previous/next, arrow keys.
 // Generated with Claude Code
 

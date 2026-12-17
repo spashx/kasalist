@@ -1,4 +1,4 @@
-// RQ-OBJ-009 / RQ-DET-001 / RQ-DET-002 / RQ-DET-003 / RQ-DET-005 / RQ-OBJ-020 / D-100 / D-105 / D-113
+// RQ-OBJ-009 / RQ-DET-001 / RQ-DET-002 / RQ-DET-003 / RQ-DET-005 / RQ-OBJ-020 / DEC-SCR-004 / DEC-SCR-009 / DEC-DET-002
 // Reusable read-only body of the item detail view (screen and master-detail).
 // Generated with Claude Code
 
@@ -30,7 +30,7 @@ abstract final class _Layout {
   static const double mainPhotoAspect = 4 / 3;
 
   /// Photo height cap: 40 % of the window height, at most 360 (RQ-DET-005 /
-  /// D-113).
+  /// DEC-DET-002).
   static const double maxPhotoHeightFraction = 0.4;
   static const double maxPhotoHeight = 360;
 

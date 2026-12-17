@@ -1,4 +1,4 @@
-// RQ-OBJ-008 / RQ-TAG-005 / D-23 / D-108
+// RQ-OBJ-008 / RQ-TAG-005 / DEC-OBJ-004 / DEC-SCR-012
 // Tag picker widget: displays all existing tags as selectable chips.
 // Allows inline creation of a new tag via an AlertDialog.
 // Generated with Claude Code (v2.0 changes)
@@ -31,7 +31,7 @@ final _tagListProvider = StreamProvider.autoDispose<List<Tag>>((ref) {
 // Widget
 // ---------------------------------------------------------------------------
 
-/// Inline tag selection and creation widget -- RQ-OBJ-008 / D-23.
+/// Inline tag selection and creation widget -- RQ-OBJ-008 / DEC-OBJ-004.
 ///
 /// Displays all existing tags as toggle chips. Selected tags (by id) are
 /// highlighted. A "New tag..." chip opens an [AlertDialog] for inline creation.

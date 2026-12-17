@@ -1,4 +1,4 @@
-// RQ-OBJ-001 / RQ-OBJ-019 / D-17 / D-18 / D-80
+// RQ-OBJ-001 / RQ-OBJ-019 / DEC-DAT-006 / DEC-DAT-007 / DEC-DAT-014
 // Mapper between the Drift ItemRow persistence type and the Item domain entity.
 // This file is the single source of truth for field-level type conversions.
 //
@@ -15,7 +15,7 @@ import '../database/app_database.dart';
 
 /// Converts between [ItemRow] (Drift persistence type) and [Item] (domain entity).
 ///
-/// No instance construction -- use static methods only (D-18).
+/// No instance construction -- use static methods only (DEC-DAT-007).
 abstract final class ItemMapper {
   ItemMapper._();
 

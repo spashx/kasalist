@@ -1,4 +1,4 @@
-// RQ-OBJ-003 / RQ-OBJ-014 / RQ-OBJ-015 / D-83 / D-106
+// RQ-OBJ-003 / RQ-OBJ-014 / RQ-OBJ-015 / DEC-LNG-003 / DEC-SCR-010
 // Custom properties card: editable key/value rows, rename, inline key errors,
 // pending rows committed on save.
 // Generated with Claude Code

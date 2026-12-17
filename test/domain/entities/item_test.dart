@@ -1,4 +1,4 @@
-// RQ-OBJ-001 / RQ-OBJ-002 / RQ-OBJ-003 / RQ-OBJ-019 / RQ-SCR-006 / D-68
+// RQ-OBJ-001 / RQ-OBJ-002 / RQ-OBJ-003 / RQ-OBJ-019 / RQ-SCR-006 / DEC-NFR-018
 // Unit tests for the Item domain entity.
 // Generated with Claude Code
 
@@ -128,7 +128,7 @@ void main() {
 }
 
 // ---------------------------------------------------------------------------
-// v2.0 fields -- RQ-OBJ-001 / RQ-OBJ-019 / RQ-SCR-006 / D-68
+// v2.0 fields -- RQ-OBJ-001 / RQ-OBJ-019 / RQ-SCR-006 / DEC-NFR-018
 // ---------------------------------------------------------------------------
 
 const _purchaseCents = 10000;

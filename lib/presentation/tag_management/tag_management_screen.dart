@@ -1,6 +1,6 @@
-// RQ-TAG-001 / RQ-TAG-002 / RQ-TAG-003 / RQ-TAG-004 / RQ-TAG-005 / RQ-TAG-006 / D-44 / D-108
+// RQ-TAG-001 / RQ-TAG-002 / RQ-TAG-003 / RQ-TAG-004 / RQ-TAG-005 / RQ-TAG-006 / DEC-TAG-004 / DEC-SCR-012
 // Tag management screen: reactive list of all tags with create, rename,
-// and delete capabilities. Entry point from HomeScreen AppBar (D-43).
+// and delete capabilities. Entry point from HomeScreen AppBar (DEC-TAG-003).
 // Generated with Claude Code (v2.0 changes)
 
 import 'package:flutter/material.dart';
@@ -24,10 +24,10 @@ import '../common/l10n_extension.dart';
 // Screen
 // ---------------------------------------------------------------------------
 
-/// Tag management screen listing all tags with CRUD support -- RQ-TAG-001 / D-44.
+/// Tag management screen listing all tags with CRUD support -- RQ-TAG-001 / DEC-TAG-004.
 ///
 /// Watches [tagListProvider] for the reactive tag list. Mutations go through
-/// [TagManagementNotifier] (D-41). Errors surface via SnackBar.
+/// [TagManagementNotifier] (DEC-TAG-001). Errors surface via SnackBar.
 class TagManagementScreen extends ConsumerWidget {
   const TagManagementScreen({super.key});
 
@@ -35,7 +35,7 @@ class TagManagementScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final tagsAsync = ref.watch(tagListProvider);
 
-    // -- Phase 3 / D-46: listen for mutation errors and show SnackBar.
+    // -- Phase 3 / DEC-TAG-006: listen for mutation errors and show SnackBar.
     ref.listen<AsyncValue<void>>(tagManagementNotifierProvider, (_, next) {
       if (next is AsyncError) {
         ScaffoldMessenger.of(context).showSnackBar(
@@ -76,7 +76,7 @@ class TagManagementScreen extends ConsumerWidget {
     );
   }
 
-  /// Opens the create-tag dialog and saves the result -- RQ-TAG-002 / D-45.
+  /// Opens the create-tag dialog and saves the result -- RQ-TAG-002 / DEC-TAG-005.
   Future<void> _onCreateTag(BuildContext context, WidgetRef ref) async {
     final tags = ref.read(tagListProvider).valueOrNull ?? const <Tag>[];
     final name = await showTagEditDialog(context, tags: tags);
@@ -91,9 +91,9 @@ class TagManagementScreen extends ConsumerWidget {
 // Tag tile
 // ---------------------------------------------------------------------------
 
-/// One row in the tag list -- RQ-TAG-001 / D-44.
+/// One row in the tag list -- RQ-TAG-001 / DEC-TAG-004.
 ///
-/// Trailing actions: rename (D-45) and delete (D-46).
+/// Trailing actions: rename (DEC-TAG-005) and delete (DEC-TAG-006).
 class _TagTile extends ConsumerWidget {
   const _TagTile({
     required this.tag,
@@ -131,7 +131,7 @@ class _TagTile extends ConsumerWidget {
     );
   }
 
-  /// Fetches item count, opens rename dialog, and saves -- D-45 / RQ-TAG-003.
+  /// Fetches item count, opens rename dialog, and saves -- DEC-TAG-005 / RQ-TAG-003.
   Future<void> _onRenameTag(BuildContext context, WidgetRef ref) async {
     final itemCount = await ref
         .read(tagRepositoryProvider)
@@ -150,7 +150,7 @@ class _TagTile extends ConsumerWidget {
     await ref.read(tagManagementNotifierProvider.notifier).saveTag(updated);
   }
 
-  /// Opens the delete confirmation dialog -- D-46 / RQ-TAG-003 / RQ-TAG-004.
+  /// Opens the delete confirmation dialog -- DEC-TAG-006 / RQ-TAG-003 / RQ-TAG-004.
   Future<void> _onDeleteTag(BuildContext context, WidgetRef ref) async {
     await showTagDeleteDialog(context, ref, tag);
   }

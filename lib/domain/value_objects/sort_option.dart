@@ -1,13 +1,13 @@
-// RQ-OBJ-007 / RQ-SCR-002 / RQ-SCR-003 / RQ-SCR-005 / D-20 / D-69
+// RQ-OBJ-007 / RQ-SCR-002 / RQ-SCR-003 / RQ-SCR-005 / DEC-OBJ-001 / DEC-NFR-019
 // Sort configuration value objects for the item list.
 // Pure Dart -- no dependency on Flutter, Drift, or Riverpod.
 // v2.0: sortable fields of the RQ-SCR-002 amendment, item comparator with
-// missing values last (D-69), name-based (de)serialisation (RQ-SCR-005).
+// missing values last (DEC-NFR-019), name-based (de)serialisation (RQ-SCR-005).
 // Generated with Claude Code
 
 import '../entities/item.dart';
 
-/// The item property by which the list can be sorted -- RQ-SCR-002 / D-20.
+/// The item property by which the list can be sorted -- RQ-SCR-002 / DEC-OBJ-001.
 ///
 /// Persisted by [name] (RQ-SCR-005); never rename a value.
 enum ItemSortField {
@@ -43,7 +43,7 @@ enum SortDirection {
 }
 
 /// Returns the comparable sort key of [item] for [field], or `null` when the
-/// item has no value for that field (D-69).
+/// item has no value for that field (DEC-NFR-019).
 Comparable<Object>? _sortKey(Item item, ItemSortField field) {
   String? text(String? value) {
     final trimmed = value?.trim();
@@ -62,7 +62,7 @@ Comparable<Object>? _sortKey(Item item, ItemSortField field) {
       as Comparable<Object>?;
 }
 
-/// Immutable combination of [ItemSortField] and [SortDirection] -- D-20.
+/// Immutable combination of [ItemSortField] and [SortDirection] -- DEC-OBJ-001.
 ///
 /// The default sort (RQ-SCR-003) is [ItemSortField.name] / [SortDirection.ascending].
 class SortOption {
@@ -89,7 +89,7 @@ class SortOption {
   SortOption withField(ItemSortField field) =>
       SortOption(field: field, direction: SortDirection.ascending);
 
-  /// Compares two items according to this option -- RQ-SCR-002 / D-69.
+  /// Compares two items according to this option -- RQ-SCR-002 / DEC-NFR-019.
   ///
   /// Items without a value for [field] are placed last whatever the
   /// direction; ties (including two missing values) are broken by name

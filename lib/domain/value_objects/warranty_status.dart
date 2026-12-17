@@ -1,4 +1,4 @@
-// RQ-OBJ-020 / D-105
+// RQ-OBJ-020 / DEC-SCR-009
 // Warranty status of an item derived from its end date.
 // Pure Dart -- no dependency on Flutter or any infrastructure package.
 // Generated with Claude Code

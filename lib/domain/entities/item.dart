@@ -1,8 +1,8 @@
-// RQ-OBJ-001 / RQ-OBJ-002 / RQ-OBJ-003 / RQ-OBJ-019 / RQ-SCR-006 / D-68 / D-80
+// RQ-OBJ-001 / RQ-OBJ-002 / RQ-OBJ-003 / RQ-OBJ-019 / RQ-SCR-006 / DEC-NFR-018 / DEC-DAT-014
 // Immutable domain entity representing an asset inventory item.
 // Pure Dart -- no dependency on Flutter, Drift, or any infrastructure package.
 // v2.0: nine optional insurance-oriented properties (RQ-OBJ-001 amendment),
-// clearable nullable fields in copyWith, and the value rule D-68.
+// clearable nullable fields in copyWith, and the value rule DEC-NFR-018.
 // Generated with Claude Code
 
 import '../value_objects/money.dart';
@@ -83,7 +83,7 @@ class Item {
   /// Free multi-line notes.
   final String? notes;
 
-  /// Value used for totals and reports -- RQ-SCR-006 / D-68:
+  /// Value used for totals and reports -- RQ-SCR-006 / DEC-NFR-018:
   /// replacement value, else purchase price, else zero.
   Money get value => replacementValue ?? purchasePrice ?? Money.zero;
 

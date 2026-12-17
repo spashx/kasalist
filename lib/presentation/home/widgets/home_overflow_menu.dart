@@ -1,4 +1,4 @@
-// RQ-ABT-001 / RQ-SET-001 / RQ-TAG-001 / D-62 / D-64
+// RQ-ABT-001 / RQ-SET-001 / RQ-TAG-001 / DEC-ABT-001 / DEC-ABT-003
 // Overflow menu of the home app bar: Tags, Settings, About.
 // Generated with Claude Code
 
@@ -28,7 +28,7 @@ class HomeOverflowMenu extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    // D-63: pre-load package metadata so it is ready when the dialog opens.
+    // DEC-ABT-002: pre-load package metadata so it is ready when the dialog opens.
     final packageInfo = ref.watch(packageInfoProvider).valueOrNull;
     return PopupMenuButton<_Entry>(
       onSelected: (entry) {

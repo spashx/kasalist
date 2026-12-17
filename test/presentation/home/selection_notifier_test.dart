@@ -1,4 +1,4 @@
-// RQ-SEL-001 / RQ-SEL-002 / RQ-SEL-003 / D-28
+// RQ-SEL-001 / RQ-SEL-002 / RQ-SEL-003 / DEC-SEL-001
 // Unit tests for SelectionNotifier: verifies enter, toggle, selectAll, cancel.
 // Model: Claude Opus 4.6
 
@@ -76,7 +76,7 @@ void main() {
     });
 
     // -----------------------------------------------------------------------
-    // D-28: toggleItem
+    // DEC-SEL-001: toggleItem
     // -----------------------------------------------------------------------
 
     group('D-28 -- toggleItem', () {
@@ -198,7 +198,7 @@ void main() {
     });
 
     // -----------------------------------------------------------------------
-    // D-28: count getter
+    // DEC-SEL-001: count getter
     // -----------------------------------------------------------------------
 
     group('D-28 -- count getter', () {

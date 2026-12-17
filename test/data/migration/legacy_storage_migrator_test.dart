@@ -1,4 +1,4 @@
-// RQ-SEC-002 / RQ-SEC-003 / RQ-NFR-005 / D-78
+// RQ-SEC-002 / RQ-SEC-003 / RQ-NFR-005 / DEC-DAT-012
 // Unit tests for LegacyStorageMigrator (database relocation, media import).
 // Generated with Claude Code
 

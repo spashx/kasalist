@@ -1,6 +1,6 @@
 // RQ-DAT-001 / RQ-OBJ-001 / RQ-OBJ-005 / RQ-OBJ-009 / RQ-OBJ-010
 // Repository interface for item persistence.
-// Lives in Domain; implementation lives in Data (Clean Architecture D-09).
+// Lives in Domain; implementation lives in Data (Clean Architecture DEC-NFR-009).
 // This file must NEVER import from lib/data/ or lib/presentation/.
 
 import '../entities/item.dart';

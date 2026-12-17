@@ -1,4 +1,4 @@
-// RQ-TAG-003 / RQ-TAG-004 / D-46
+// RQ-TAG-003 / RQ-TAG-004 / DEC-TAG-006
 // Confirmation dialog for deleting a tag.
 // Fetches and displays the number of items affected (RQ-TAG-003) before
 // the user confirms. Deletion cascade is handled by the DB (RQ-TAG-004).
@@ -20,7 +20,7 @@ import '../../common/l10n_extension.dart';
 // Public API
 // ---------------------------------------------------------------------------
 
-/// Shows a confirmation dialog before deleting [tag] -- RQ-TAG-003 / D-46.
+/// Shows a confirmation dialog before deleting [tag] -- RQ-TAG-003 / DEC-TAG-006.
 ///
 /// Fetches the item count referencing the tag, displays the impact warning,
 /// and on confirmation calls [TagManagementNotifier.deleteTag].

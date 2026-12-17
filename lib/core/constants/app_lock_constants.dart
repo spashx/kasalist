@@ -1,8 +1,8 @@
-// RQ-SEC-005 / D-97
+// RQ-SEC-005 / DEC-SEC-002
 // Constants of the optional app lock.
 // Generated with Claude Code
 
-/// App lock constants -- RQ-SEC-005 / D-97.
+/// App lock constants -- RQ-SEC-005 / DEC-SEC-002.
 abstract final class AppLockConstants {
   AppLockConstants._();
 

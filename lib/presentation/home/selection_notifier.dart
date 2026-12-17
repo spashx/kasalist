@@ -1,7 +1,7 @@
-// RQ-SEL-001 / RQ-SEL-002 / RQ-SEL-003 / RQ-SEL-004 / D-28 / D-103
+// RQ-SEL-001 / RQ-SEL-002 / RQ-SEL-003 / RQ-SEL-004 / DEC-SEL-001 / DEC-SCR-007
 // Riverpod synchronous Notifier managing multi-selection state on the home
 // screen. Owns the set of selected item ids and the active/inactive flag.
-// v2.0: selectAll adds to the selection (D-103).
+// v2.0: selectAll adds to the selection (DEC-SCR-007).
 // Generated with Claude Code (v2.0 changes)
 
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -12,7 +12,7 @@ part 'selection_notifier.g.dart';
 // State
 // ---------------------------------------------------------------------------
 
-/// Immutable selection state held by [SelectionNotifier] -- D-28.
+/// Immutable selection state held by [SelectionNotifier] -- DEC-SEL-001.
 class SelectionState {
   const SelectionState({this.selectedIds = const {}, this.isActive = false});
 
@@ -37,23 +37,23 @@ class SelectionState {
 // Notifier
 // ---------------------------------------------------------------------------
 
-/// Manages multi-selection mode for the home screen item list -- D-28.
+/// Manages multi-selection mode for the home screen item list -- DEC-SEL-001.
 ///
 /// - [enterSelectionMode]: activates selection and marks the first item (RQ-SEL-001).
 /// - [toggleItem]: adds or removes an item; exits if selection becomes empty.
-/// - [selectAll]: ADDS the given ids to the current selection (RQ-SEL-003 / D-103).
+/// - [selectAll]: ADDS the given ids to the current selection (RQ-SEL-003 / DEC-SCR-007).
 /// - [cancel]: clears all selections and exits selection mode (RQ-SEL-002).
 @riverpod
 class SelectionNotifier extends _$SelectionNotifier {
   @override
   SelectionState build() => const SelectionState();
 
-  /// Enters multi-selection mode and selects [itemId] -- RQ-SEL-001 / D-28.
+  /// Enters multi-selection mode and selects [itemId] -- RQ-SEL-001 / DEC-SEL-001.
   void enterSelectionMode(String itemId) {
     state = SelectionState(selectedIds: {itemId}, isActive: true);
   }
 
-  /// Toggles the selection of [itemId] -- D-28.
+  /// Toggles the selection of [itemId] -- DEC-SEL-001.
   ///
   /// If the resulting set is empty, selection mode is exited automatically.
   void toggleItem(String itemId) {
@@ -71,7 +71,7 @@ class SelectionNotifier extends _$SelectionNotifier {
     }
   }
 
-  /// Adds [ids] to the current selection -- RQ-SEL-003 / RQ-SEL-004 / D-103.
+  /// Adds [ids] to the current selection -- RQ-SEL-003 / RQ-SEL-004 / DEC-SCR-007.
   ///
   /// Callers pass the DISPLAYED items only. If [ids] is empty the call is
   /// ignored. Activates selection mode when it was not active.
@@ -83,7 +83,7 @@ class SelectionNotifier extends _$SelectionNotifier {
     );
   }
 
-  /// Clears all selections and exits selection mode -- RQ-SEL-002 / D-28.
+  /// Clears all selections and exits selection mode -- RQ-SEL-002 / DEC-SEL-001.
   void cancel() {
     state = const SelectionState();
   }

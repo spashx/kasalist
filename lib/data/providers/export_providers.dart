@@ -1,4 +1,4 @@
-// RQ-EXP-001 / RQ-EXP-002 / RQ-EXP-003 / RQ-EXP-004 / D-49 / D-110
+// RQ-EXP-001 / RQ-EXP-002 / RQ-EXP-003 / RQ-EXP-004 / DEC-EXP-003 / DEC-EXP-013
 // Riverpod providers for export services.
 // Generated with Claude Code (v2.0 changes)
 
@@ -20,7 +20,7 @@ import 'media_providers.dart';
 
 part 'export_providers.g.dart';
 
-/// Loads the embedded Roboto fonts -- RQ-EXP-008 / D-110.
+/// Loads the embedded Roboto fonts -- RQ-EXP-008 / DEC-EXP-013.
 Future<PdfFontData> _loadReportFonts() async => PdfFontData(
   regular: await rootBundle.load(_ReportFontAssets.regular),
   bold: await rootBundle.load(_ReportFontAssets.bold),
@@ -34,7 +34,7 @@ abstract final class _ReportFontAssets {
 }
 
 /// Provides the singleton [PdfExportService] backed by [PdfExportServiceImpl]
-/// -- D-49 / RQ-EXP-001.
+/// -- DEC-EXP-003 / RQ-EXP-001.
 @Riverpod(keepAlive: true)
 PdfExportService pdfExportService(PdfExportServiceRef ref) {
   return PdfExportServiceImpl(
@@ -51,7 +51,7 @@ ZipExportService zipExportService(ZipExportServiceRef ref) {
 }
 
 /// Provides the singleton [SaveLocationService] backed by
-/// [SaveLocationServiceImpl] -- D-57 / RQ-EXP-002.
+/// [SaveLocationServiceImpl] -- DEC-EXP-011 / RQ-EXP-002.
 @Riverpod(keepAlive: true)
 SaveLocationService saveLocationService(SaveLocationServiceRef ref) {
   return SaveLocationServiceImpl();
@@ -64,6 +64,6 @@ ShareService shareService(ShareServiceRef ref) {
   return ShareServiceImpl();
 }
 
-/// Opens files with the OS default application -- RQ-DET-003 / D-71.
+/// Opens files with the OS default application -- RQ-DET-003 / DEC-NFR-021.
 @Riverpod(keepAlive: true)
 DocumentOpener documentOpener(Ref ref) => DocumentOpenerImpl();

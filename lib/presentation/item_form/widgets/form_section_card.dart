@@ -1,4 +1,4 @@
-// RQ-OBJ-005 / D-106
+// RQ-OBJ-005 / DEC-SCR-010
 // Material 3 card wrapping one titled section of the item form.
 // Generated with Claude Code
 
@@ -6,7 +6,7 @@ import 'package:flutter/material.dart';
 
 import '../../../core/constants/app_constants.dart';
 
-/// Titled card grouping related form fields -- D-106.
+/// Titled card grouping related form fields -- DEC-SCR-010.
 class FormSectionCard extends StatelessWidget {
   const FormSectionCard({
     super.key,

@@ -1,4 +1,4 @@
-// RQ-SEC-005 / D-96 / D13
+// RQ-SEC-005 / DEC-SEC-001 / D13
 // Any plugin failure counts as "not authenticated".
 // Generated with Claude Code
 

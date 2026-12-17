@@ -1,4 +1,4 @@
-// RQ-NFR-005 / RQ-DAT-001 / RQ-TAG-004 / D-76
+// RQ-NFR-005 / RQ-DAT-001 / RQ-TAG-004 / DEC-DAT-010
 // Migration test: a v1 database upgrades to v2 without losing data (ISS-007).
 // Generated with Claude Code
 

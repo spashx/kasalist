@@ -1,4 +1,4 @@
-// RQ-SET-001 / RQ-SET-002 / RQ-LNG-001 / RQ-BCK-004 / RQ-SEC-005 / D-79 / D-84 / D-99 / D-100
+// RQ-SET-001 / RQ-SET-002 / RQ-LNG-001 / RQ-BCK-004 / RQ-SEC-005 / DEC-DAT-013 / DEC-LNG-004 / DEC-SEC-004 / DEC-SCR-004
 // Settings screen: language, currency, owner information, security, backup.
 // Generated with Claude Code
 
@@ -84,7 +84,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     }
   }
 
-  /// Enabling needs a successful authentication first (D-99); disabling
+  /// Enabling needs a successful authentication first (DEC-SEC-004); disabling
   /// does not -- RQ-SEC-005.
   Future<void> _toggleAppLock(bool enable) async {
     final controller = ref.read(settingsControllerProvider.notifier);
@@ -115,7 +115,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             settings.currencyCode,
           );
           final lastBackup = settings.lastBackupAt;
-          // RQ-SEC-005 / D-99: the switch needs device authentication.
+          // RQ-SEC-005 / DEC-SEC-004: the switch needs device authentication.
           final authSupported =
               ref.watch(deviceAuthSupportedProvider).valueOrNull ?? false;
           return ListView(

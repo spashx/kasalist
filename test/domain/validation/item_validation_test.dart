@@ -1,4 +1,4 @@
-// RQ-OBJ-004 / RQ-OBJ-006 / RQ-OBJ-014 / D-83
+// RQ-OBJ-004 / RQ-OBJ-006 / RQ-OBJ-014 / DEC-LNG-003
 // Unit tests for ItemValidator -- verifies mandatory-field enforcement.
 // Generated with Claude Code
 

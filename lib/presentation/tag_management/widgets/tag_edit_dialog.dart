@@ -1,4 +1,4 @@
-// RQ-TAG-002 / RQ-TAG-003 / RQ-TAG-005 / D-45 / D-108
+// RQ-TAG-002 / RQ-TAG-003 / RQ-TAG-005 / DEC-TAG-005 / DEC-SCR-012
 // Modal dialog for creating a new tag or renaming an existing one.
 // In rename mode, displays the number of affected items (RQ-TAG-003).
 // Generated with Claude Code (v2.0 changes)
@@ -17,7 +17,7 @@ import '../../common/l10n_extension.dart';
 // Public API
 // ---------------------------------------------------------------------------
 
-/// Shows a dialog to create or rename a tag -- RQ-TAG-002 / D-45.
+/// Shows a dialog to create or rename a tag -- RQ-TAG-002 / DEC-TAG-005.
 ///
 /// - **Create mode** (`existing` is null): empty field, title "New tag".
 /// - **Rename mode** (`existing` is non-null): pre-filled field, title

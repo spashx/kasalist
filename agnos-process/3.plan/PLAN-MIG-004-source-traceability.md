@@ -21,7 +21,7 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-MIG-024: Replace legacy references in comments
 - **Tier**: M
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Replace, inside the comment nodes of the hand-written Dart files of `lib/` and `test/`, every legacy ID (ADR-NNN, D-NN, WP-*, FEAT-NN) by its AGNOS ID from MIGRATION-MAP.md.
 - **Requirement refs**: RQ-MIG-005, RQ-MIG-001, RQ-MIG-007
 - **ADR refs**: None
@@ -33,8 +33,8 @@ This plan implements the tasks in the format specified below.
   - And `flutter analyze` reports 0 issue and `flutter test` the same passing count (546)
 - **Dependencies**: None
 - **Assignee**: AI
-- **Verification**: [to fill at closure]
-- **Assumptions**: [to fill at closure]
+- **Verification**: Tree-sitter replacement in comment nodes only: 620 references replaced in 202 files, map of 182 legacy IDs, 0 unmapped. Audit after: legacy_refs=0, legacy_files=0. Fingerprint (leaf tokens, comments excluded) compared on 227 files: 0 differing. `flutter analyze`: No issues found. `flutter test`: 546 passed, 0 skipped, 0 failed.
+- **Assumptions**: Legacy IDs in 31 string literals (test descriptions) left unchanged, since RQ-MIG-005 targets comments and RQ-MIG-007 forbids executable changes; a legacy ID maps to the first AGNOS ID of its MIGRATION-MAP.md row; two legacy IDs mapping to the same AGNOS ID may now repeat it on one line.
 
 ### TASK-MIG-025: Add inherited references in lib
 - **Tier**: M

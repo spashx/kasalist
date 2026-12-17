@@ -1,5 +1,5 @@
-// RQ-LNG-001 / D-81
-// Wraps a widget under test with the localization delegates (ADR-018).
+// RQ-LNG-001 / DEC-LNG-001
+// Wraps a widget under test with the localization delegates (ADR-LNG-001).
 // Generated with Claude Code
 
 import 'package:flutter/material.dart';

@@ -1,4 +1,4 @@
-// RQ-SCR-002 / RQ-SCR-003 / RQ-SCR-005 / D-20 / D-69
+// RQ-SCR-002 / RQ-SCR-003 / RQ-SCR-005 / DEC-OBJ-001 / DEC-NFR-019
 // Unit tests for SortOption comparison and enum (de)serialisation.
 // Generated with Claude Code
 

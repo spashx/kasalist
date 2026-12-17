@@ -429,7 +429,7 @@ TASK-MIG-022|57-72|Done|Rename photo tile radius constant
 TASK-MIG-023|73-86|Done|Record code conformity resolutions
 @agnos-process/3.plan/PLAN-MIG-004-source-traceability.md
 PLAN-MIG-004|1-86||Source code traceability
-TASK-MIG-024|22-38|Not Started|Replace legacy references in comments
+TASK-MIG-024|22-38|Done|Replace legacy references in comments
 TASK-MIG-025|39-55|Not Started|Add inherited references in lib
 TASK-MIG-026|56-72|Not Started|Add inherited references in test
 TASK-MIG-027|73-86|Not Started|Record source traceability audit

@@ -1,4 +1,4 @@
-// RQ-OBJ-009 / RQ-OBJ-016 / RQ-OBJ-017 / RQ-DET-001 / RQ-DET-003 / RQ-DET-004 / D-100 / D-101 / D-71 / D-112
+// RQ-OBJ-009 / RQ-OBJ-016 / RQ-OBJ-017 / RQ-DET-001 / RQ-DET-003 / RQ-DET-004 / DEC-SCR-004 / DEC-SCR-005 / DEC-NFR-021 / DEC-DET-001
 // Actions of the detail view: edit, duplicate, export, delete, open document.
 // Generated with Claude Code
 
@@ -33,7 +33,7 @@ class ItemDetailActions extends ConsumerWidget {
   final VoidCallback? onDeleted;
 
   /// When true only Edit stays visible; Duplicate, Export and Delete move
-  /// into an overflow menu (RQ-DET-004 / D-112).
+  /// into an overflow menu (RQ-DET-004 / DEC-DET-001).
   final bool compact;
 
   @override
@@ -124,7 +124,7 @@ class ItemDetailActions extends ConsumerWidget {
 }
 
 /// Decrypts [document] to a temporary file and opens it with the OS default
-/// application; a failure is reported in a SnackBar -- RQ-DET-003 / D-71.
+/// application; a failure is reported in a SnackBar -- RQ-DET-003 / DEC-NFR-021.
 Future<void> openDocument(
   BuildContext context,
   WidgetRef ref,

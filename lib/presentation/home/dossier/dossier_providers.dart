@@ -1,4 +1,4 @@
-// RQ-DOS-002 / RQ-DOS-003 / RQ-DOS-004 / RQ-SCR-011 / D-115 / D-116
+// RQ-DOS-002 / RQ-DOS-003 / RQ-DOS-004 / RQ-SCR-011 / DEC-DOS-001 / DEC-DOS-002
 // Riverpod providers of the dossier dashboard, computed from all items.
 // Generated with Claude Code
 

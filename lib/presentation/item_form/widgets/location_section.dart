@@ -1,4 +1,4 @@
-// RQ-OBJ-001 / RQ-OBJ-008 / RQ-OBJ-018 / D-106
+// RQ-OBJ-001 / RQ-OBJ-008 / RQ-OBJ-018 / DEC-SCR-010
 // Location and tags card: room with suggestions and the tag picker.
 // Generated with Claude Code
 

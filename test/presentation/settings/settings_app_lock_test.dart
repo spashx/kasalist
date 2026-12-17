@@ -1,4 +1,4 @@
-// RQ-SEC-005 / RQ-SET-002 / D-99
+// RQ-SEC-005 / RQ-SET-002 / DEC-SEC-004
 // Widget tests of the app lock switch in SettingsScreen.
 // Generated with Claude Code
 

@@ -1,4 +1,4 @@
-// RQ-NFR-003 / RQ-DET-004 / D-101 / D-112
+// RQ-NFR-003 / RQ-DET-004 / DEC-SCR-005 / DEC-DET-001
 // Width breakpoints driving the adaptive layouts.
 // Generated with Claude Code
 
@@ -7,10 +7,10 @@ abstract final class AppBreakpoints {
   AppBreakpoints._();
 
   /// From this width the home screen shows list and detail side by side
-  /// (master-detail, D-101).
+  /// (master-detail, DEC-SCR-005).
   static const double masterDetail = 840;
 
   /// Below this width the detail app bar keeps only the Edit action and
-  /// moves the other actions into an overflow menu (RQ-DET-004 / D-112).
+  /// moves the other actions into an overflow menu (RQ-DET-004 / DEC-DET-001).
   static const double compactActions = 600;
 }

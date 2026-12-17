@@ -1,4 +1,4 @@
-// RQ-SCR-004 / RQ-NFR-004 / D-33
+// RQ-SCR-004 / RQ-NFR-004 / DEC-SCR-002
 // Search field owning its controller (fixes the v1 per-build controller).
 // Generated with Claude Code
 

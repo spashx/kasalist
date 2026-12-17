@@ -1,4 +1,4 @@
-// RQ-SCR-004 / D-34
+// RQ-SCR-004 / DEC-SCR-003
 // Pure function for client-side item filtering across all searchable fields.
 // No Flutter or Riverpod dependency -- trivially unit-testable.
 // Model: Claude Opus 4.6
@@ -6,7 +6,7 @@
 import '../../domain/entities/item.dart';
 
 /// Returns `true` when [item] matches [lowerQuery] (already lower-cased) in
-/// any searchable field -- D-34 / RQ-SCR-004.
+/// any searchable field -- DEC-SCR-003 / RQ-SCR-004.
 ///
 /// Searchable fields:
 /// - [Item.name]

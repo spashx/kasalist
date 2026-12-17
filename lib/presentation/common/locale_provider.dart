@@ -1,4 +1,4 @@
-// RQ-LNG-001 / RQ-SET-002 / D-84
+// RQ-LNG-001 / RQ-SET-002 / DEC-LNG-004
 // Derives the application locale from the language setting.
 // Generated with Claude Code
 

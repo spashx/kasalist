@@ -1,4 +1,4 @@
-// RQ-OBJ-020 / D-105
+// RQ-OBJ-020 / DEC-SCR-009
 // Small chip flagging an expired or soon-to-expire warranty.
 // Generated with Claude Code
 

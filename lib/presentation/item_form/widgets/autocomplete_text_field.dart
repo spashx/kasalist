@@ -1,4 +1,4 @@
-// RQ-OBJ-012 / RQ-OBJ-018 / D-106
+// RQ-OBJ-012 / RQ-OBJ-018 / DEC-SCR-010
 // Text field proposing suggestions (categories, rooms) while staying free text.
 // Generated with Claude Code
 

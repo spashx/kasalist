@@ -1,4 +1,4 @@
-// RQ-SEC-005 / RQ-SEC-001 / D-97 / D-98 / D-99
+// RQ-SEC-005 / RQ-SEC-001 / DEC-SEC-002 / DEC-SEC-003 / DEC-SEC-004
 // Lock state machine: launch lock, background grace period, authentication.
 // Generated with Claude Code
 
@@ -14,7 +14,7 @@ import '../../data/providers/repository_providers.dart';
 
 part 'app_lock_controller.g.dart';
 
-/// Lock states -- RQ-SEC-005 / D-97.
+/// Lock states -- RQ-SEC-005 / DEC-SEC-002.
 ///
 /// `pending` is the initial state until the settings are loaded: the overlay
 /// is opaque but never prompts (D13).
@@ -24,7 +24,7 @@ enum AppLockState { pending, unlocked, locked, authenticating }
 @Riverpod(keepAlive: true)
 DateTime Function() appLockClock(Ref ref) => DateTime.now;
 
-/// App lock state machine -- RQ-SEC-005 / D-97.
+/// App lock state machine -- RQ-SEC-005 / DEC-SEC-002.
 ///
 /// Starts `pending` (opaque, no prompt) until the settings are known (safe default), then follows
 /// `AppSettings.appLockEnabled`.
@@ -59,7 +59,7 @@ class AppLockController extends _$AppLockController {
     return _enabled ? AppLockState.locked : AppLockState.unlocked;
   }
 
-  /// Applies an application lifecycle change -- RQ-SEC-005 / D-97.
+  /// Applies an application lifecycle change -- RQ-SEC-005 / DEC-SEC-002.
   void onLifecycleChanged(AppLifecycleState lifecycle) {
     switch (lifecycle) {
       case AppLifecycleState.paused:
@@ -82,7 +82,7 @@ class AppLockController extends _$AppLockController {
 
   /// Asks the device to authenticate; returns whether it succeeded.
   ///
-  /// On failure or cancellation the state stays `locked` -- RQ-SEC-005 / D-97.
+  /// On failure or cancellation the state stays `locked` -- RQ-SEC-005 / DEC-SEC-002.
   Future<bool> authenticate(String reason) async {
     if (state != AppLockState.locked) return state == AppLockState.unlocked;
     state = AppLockState.authenticating;

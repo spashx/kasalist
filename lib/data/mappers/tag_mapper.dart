@@ -1,4 +1,4 @@
-// RQ-OBJ-002 / RQ-TAG-001 / D-17 / D-18
+// RQ-OBJ-002 / RQ-TAG-001 / DEC-DAT-006 / DEC-DAT-007
 // Mapper between the Drift TagRow persistence type and the Tag domain entity.
 
 import 'package:drift/drift.dart';
@@ -8,7 +8,7 @@ import '../database/app_database.dart';
 
 /// Converts between [TagRow] (Drift persistence type) and [Tag] (domain entity).
 ///
-/// No instance construction -- use static methods only (D-18).
+/// No instance construction -- use static methods only (DEC-DAT-007).
 abstract final class TagMapper {
   TagMapper._();
 

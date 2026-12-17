@@ -1,4 +1,4 @@
-// RQ-OBJ-019 / RQ-SCR-006 / D-66
+// RQ-OBJ-019 / RQ-SCR-006 / DEC-NFR-016
 // Unit tests for the Money value object (parsing, formatting, arithmetic).
 // Generated with Claude Code
 

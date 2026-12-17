@@ -1,4 +1,4 @@
-// RQ-TAG-002 / D-41
+// RQ-TAG-002 / DEC-TAG-001
 // Riverpod AsyncNotifier for tag mutation operations (save, delete).
 // The tag list is read from the existing `tagListProvider` stream;
 // this notifier owns only the async mutation state.
@@ -13,7 +13,7 @@ import '../../domain/entities/tag.dart';
 
 part 'tag_management_notifier.g.dart';
 
-/// Async mutation controller for tag CRUD operations -- RQ-TAG-002 / D-41.
+/// Async mutation controller for tag CRUD operations -- RQ-TAG-002 / DEC-TAG-001.
 ///
 /// State is `AsyncValue<void>`:
 /// - `AsyncData(null)` -- idle or last operation succeeded.

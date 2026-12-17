@@ -1,11 +1,11 @@
-// RQ-OBJ-019 / RQ-SCR-006 / D-66 / D-68
+// RQ-OBJ-019 / RQ-SCR-006 / DEC-NFR-016 / DEC-NFR-018
 // Monetary amount value object, stored as integer minor units (cents).
 // Pure Dart -- no dependency on Flutter, Drift, or Riverpod.
 // Generated with Claude Code
 
-/// Non-negative monetary amount in the inventory currency -- RQ-OBJ-019 / D-66.
+/// Non-negative monetary amount in the inventory currency -- RQ-OBJ-019 / DEC-NFR-016.
 ///
-/// The currency itself is an inventory-wide setting (D-67), so [Money] only
+/// The currency itself is an inventory-wide setting (DEC-NFR-017), so [Money] only
 /// carries the amount, expressed in minor units (1/100 of the currency unit).
 class Money implements Comparable<Money> {
   const Money(this.minorUnits)

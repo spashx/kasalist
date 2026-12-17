@@ -1,4 +1,4 @@
-// RQ-SCR-007 / D-102
+// RQ-SCR-007 / DEC-SCR-006
 // Riverpod notifier holding the active category / room / tag filters.
 // Generated with Claude Code
 

@@ -1,11 +1,11 @@
-// RQ-NFR-004 / D-107
+// RQ-NFR-004 / DEC-SCR-011
 // Keyboard shortcut activators of the home screen (Windows / hardware keyboard).
 // Generated with Claude Code
 
 import 'package:flutter/widgets.dart';
 import 'package:flutter/services.dart';
 
-/// Keyboard shortcuts of the main screen -- RQ-NFR-004 / D-107.
+/// Keyboard shortcuts of the main screen -- RQ-NFR-004 / DEC-SCR-011.
 abstract final class AppShortcuts {
   AppShortcuts._();
 

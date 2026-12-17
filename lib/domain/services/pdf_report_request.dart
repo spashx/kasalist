@@ -1,4 +1,4 @@
-// RQ-EXP-001 / RQ-EXP-007 / D-109 / D-111
+// RQ-EXP-001 / RQ-EXP-007 / DEC-EXP-012 / DEC-EXP-014
 // Input of the PDF report: items, tag names, settings and localized texts.
 // Pure Dart -- no dependency on Flutter or AppLocalizations.
 // Generated with Claude Code
@@ -9,7 +9,7 @@ import '../entities/item_condition.dart';
 import '../entities/media_attachment.dart';
 
 /// Localized strings of the report, resolved by the presentation layer
-/// -- RQ-EXP-007 / D-111.
+/// -- RQ-EXP-007 / DEC-EXP-014.
 class ReportTexts {
   const ReportTexts({
     required this.localeName,
@@ -86,7 +86,7 @@ class ReportTexts {
   final Map<DocumentType, String> documentTypeLabels;
 }
 
-/// Everything the PDF service needs to build a report -- RQ-EXP-001 / D-111.
+/// Everything the PDF service needs to build a report -- RQ-EXP-001 / DEC-EXP-014.
 class PdfReportRequest {
   const PdfReportRequest({
     required this.items,

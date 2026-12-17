@@ -1,4 +1,4 @@
-// RQ-MED-001 / RQ-MED-002 / RQ-MED-003 / RQ-MED-008 / D-36 / D-90
+// RQ-MED-001 / RQ-MED-002 / RQ-MED-003 / RQ-MED-008 / DEC-MED-002 / DEC-MED-012
 // Abstraction over image_picker and file_picker for testable media selection.
 // Interface + concrete implementation + Riverpod provider.
 // Generated with Claude Code (v2.0 changes)
@@ -22,10 +22,10 @@ class PickedFile {
 }
 
 // ---------------------------------------------------------------------------
-// Interface -- D-36
+// Interface -- DEC-MED-002
 // ---------------------------------------------------------------------------
 
-/// Abstraction over platform image/file pickers -- D-36.
+/// Abstraction over platform image/file pickers -- DEC-MED-002.
 ///
 /// Enables unit testing of form logic without invoking real platform dialogs.
 abstract interface class MediaPickerService {
@@ -50,17 +50,17 @@ abstract interface class MediaPickerService {
 // ---------------------------------------------------------------------------
 
 /// Concrete [MediaPickerService] delegating to `image_picker` and
-/// `file_picker` -- D-36.
+/// `file_picker` -- DEC-MED-002.
 class MediaPickerServiceImpl implements MediaPickerService {
   MediaPickerServiceImpl({ImagePicker? imagePicker})
     : _imagePicker = imagePicker ?? ImagePicker();
 
   final ImagePicker _imagePicker;
 
-  /// Longest side of a picked photo, in pixels (D-90).
+  /// Longest side of a picked photo, in pixels (DEC-MED-012).
   static const double maxPhotoSide = 2560;
 
-  /// JPEG quality of a picked photo, 0-100 (D-90).
+  /// JPEG quality of a picked photo, 0-100 (DEC-MED-012).
   static const int photoQuality = 85;
 
   @override
@@ -122,7 +122,7 @@ class MediaPickerServiceImpl implements MediaPickerService {
 // Provider
 // ---------------------------------------------------------------------------
 
-/// Provides the [MediaPickerService] singleton -- D-36.
+/// Provides the [MediaPickerService] singleton -- DEC-MED-002.
 @Riverpod(keepAlive: true)
 MediaPickerService mediaPickerService(MediaPickerServiceRef ref) {
   return MediaPickerServiceImpl();

@@ -1,7 +1,7 @@
-// RQ-MED-001 / RQ-MED-002 / RQ-MED-008 / D-37
+// RQ-MED-001 / RQ-MED-002 / RQ-MED-008 / DEC-MED-003
 // Bottom sheet for choosing a photo source (camera or gallery).
 // Conditionally hides the camera option when no camera is detected (RQ-MED-002).
-// When only one option is available, skips the sheet entirely (D-37).
+// When only one option is available, skips the sheet entirely (DEC-MED-003).
 // Generated with Claude Code (v2.0 changes)
 
 import 'package:flutter/material.dart';
@@ -17,7 +17,7 @@ import '../../common/l10n_extension.dart';
 // Public API
 // ---------------------------------------------------------------------------
 
-/// Shows a photo source selection sheet -- D-37.
+/// Shows a photo source selection sheet -- DEC-MED-003.
 ///
 /// When camera is unavailable (RQ-MED-002), opens the gallery picker
 /// directly without showing a sheet. Returns the picked files, empty when
@@ -41,7 +41,7 @@ Future<List<PickedFile>> showPhotoSourceSheet(
 
   final hasCamera = await pickerService.isCameraAvailable();
 
-  // D-37: Skip sheet when only one option exists.
+  // DEC-MED-003: Skip sheet when only one option exists.
   if (!hasCamera) return fromGallery();
 
   if (!context.mounted) return const [];

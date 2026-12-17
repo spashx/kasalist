@@ -1,7 +1,7 @@
-// RQ-NFR-001 / RQ-OBJ-009 / RQ-DET-001 / RQ-DET-002 / RQ-SET-001 / RQ-BCK-001 / D-08 / D-100
+// RQ-NFR-001 / RQ-OBJ-009 / RQ-DET-001 / RQ-DET-002 / RQ-SET-001 / RQ-BCK-001 / DEC-NFR-008 / DEC-SCR-004
 // All named route paths are declared here as constants.
 // No route string may appear outside this file.
-// v2.0: route map of ADR-022 D-100 and location builders.
+// v2.0: route map of ADR-SCR-002 DEC-SCR-004 and location builders.
 // Generated with Claude Code (v2.0 changes)
 
 abstract final class AppRoutes {
@@ -13,21 +13,21 @@ abstract final class AppRoutes {
   static const String home = '/';
   static const String itemCreate = '/item/new';
 
-  /// Read-only detail view -- RQ-DET-001 / D-100.
+  /// Read-only detail view -- RQ-DET-001 / DEC-SCR-004.
   static const String itemDetail = '/item/:$idParam';
 
-  /// Edit form -- RQ-OBJ-009 (amended) / D-100.
+  /// Edit form -- RQ-OBJ-009 (amended) / DEC-SCR-004.
   static const String itemEdit = '/item/:$idParam/edit';
 
-  /// Full-screen photo viewer -- RQ-DET-002 / D-100.
+  /// Full-screen photo viewer -- RQ-DET-002 / DEC-SCR-004.
   static const String itemPhotos = '/item/:$idParam/photos/:$indexParam';
 
   static const String tagManagement = '/tags';
 
-  /// Settings -- RQ-SET-001 / D-100.
+  /// Settings -- RQ-SET-001 / DEC-SCR-004.
   static const String settings = '/settings';
 
-  /// Backup and restore -- RQ-BCK-001 / D-100.
+  /// Backup and restore -- RQ-BCK-001 / DEC-SCR-004.
   static const String backup = '/settings/backup';
 
   // -- Location builders ------------------------------------------------------

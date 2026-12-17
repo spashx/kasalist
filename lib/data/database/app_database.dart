@@ -1,7 +1,7 @@
-// RQ-DAT-001 / RQ-DAT-002 / RQ-SEC-001 / RQ-NFR-005 / RQ-SET-003 / D-76
+// RQ-DAT-001 / RQ-DAT-002 / RQ-SEC-001 / RQ-NFR-005 / RQ-SET-003 / DEC-DAT-010
 // Drift database class -- registers all tables and DAOs.
 // The database file is opened with SQLCipher encryption in database_factory.dart.
-// v2.0: schema version 2 with the v1 -> v2 migration (ADR-017 D-76).
+// v2.0: schema version 2 with the v1 -> v2 migration (ADR-DAT-004 DEC-DAT-010).
 // Generated with Claude Code (v2.0 changes)
 
 import 'package:drift/drift.dart';
@@ -23,7 +23,7 @@ part 'app_database.g.dart';
 abstract final class AppDatabaseConstants {
   AppDatabaseConstants._();
 
-  /// Current schema version -- D-76 (v1: initial, v2: insurance fields,
+  /// Current schema version -- DEC-DAT-010 (v1: initial, v2: insurance fields,
   /// document type, sort order, settings table).
   static const int schemaVersion = 2;
 
@@ -50,7 +50,7 @@ class AppDatabase extends _$AppDatabase {
   @override
   int get schemaVersion => AppDatabaseConstants.schemaVersion;
 
-  /// Schema creation and upgrades -- RQ-NFR-005 / D-76.
+  /// Schema creation and upgrades -- RQ-NFR-005 / DEC-DAT-010.
   @override
   MigrationStrategy get migration => MigrationStrategy(
     onCreate: (Migrator m) => m.createAll(),

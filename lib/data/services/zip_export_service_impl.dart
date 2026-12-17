@@ -1,4 +1,4 @@
-// RQ-EXP-002 / RQ-EXP-005 / RQ-SEC-004 / D-55 / D-89
+// RQ-EXP-002 / RQ-EXP-005 / RQ-SEC-004 / DEC-EXP-009 / DEC-MED-011
 // Generated with Claude Code (v2.0 changes)
 // Concrete ZIP export implementation using the `archive` package.
 // Bundles the PDF report (archive root) with all media files; the archive is
@@ -35,9 +35,9 @@ abstract final class _ZipStrings {
 // ---------------------------------------------------------------------------
 
 /// Bundles a PDF report and all item media files into a ZIP archive
-/// -- RQ-EXP-002 / D-55.
+/// -- RQ-EXP-002 / DEC-EXP-009.
 class ZipExportServiceImpl implements ZipExportService {
-  /// v2.0 (ADR-019 D-89): media bytes come from the encrypted store.
+  /// v2.0 (ADR-MED-002 DEC-MED-011): media bytes come from the encrypted store.
   ZipExportServiceImpl(this._media);
 
   final MediaStore _media;

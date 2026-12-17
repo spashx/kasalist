@@ -1,4 +1,4 @@
-// RQ-SEC-005 / D-96 / D13
+// RQ-SEC-005 / DEC-SEC-001 / D13
 // DeviceAuthenticator implemented with the local_auth plugin.
 // Generated with Claude Code
 
@@ -6,7 +6,7 @@ import 'package:local_auth/local_auth.dart';
 
 import '../../domain/services/device_authenticator.dart';
 
-/// Biometric OR device credential authentication -- RQ-SEC-005 / D-96.
+/// Biometric OR device credential authentication -- RQ-SEC-005 / DEC-SEC-001.
 class LocalAuthDeviceAuthenticator implements DeviceAuthenticator {
   LocalAuthDeviceAuthenticator([LocalAuthentication? auth])
     : _auth = auth ?? LocalAuthentication();
@@ -27,7 +27,7 @@ class LocalAuthDeviceAuthenticator implements DeviceAuthenticator {
   Future<bool> authenticate(String reason) async {
     try {
       // biometricOnly defaults to false -> the device PIN / pattern is
-      // accepted as fallback (D-96).
+      // accepted as fallback (DEC-SEC-001).
       return await _auth.authenticate(localizedReason: reason);
     } on Object {
       // PlatformException, LocalAuthException, MissingPluginException...:

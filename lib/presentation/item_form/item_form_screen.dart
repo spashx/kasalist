@@ -1,5 +1,5 @@
 // RQ-OBJ-005 / RQ-OBJ-006 / RQ-OBJ-007 / RQ-OBJ-009 / RQ-OBJ-012 / RQ-OBJ-013
-// RQ-OBJ-015 / RQ-MED-001 / RQ-MED-002 / RQ-MED-008 / D-26 / D-106
+// RQ-OBJ-015 / RQ-MED-001 / RQ-MED-002 / RQ-MED-008 / DEC-OBJ-007 / DEC-SCR-010
 // Item create / edit form screen (v2): sectioned Material 3 cards, always
 // enabled Save, error display after touch or submit, discard confirmation,
 // and capture-first photo prompt in create mode.
@@ -27,7 +27,7 @@ import 'widgets/photo_source_sheet.dart';
 import 'widgets/photos_section.dart';
 import 'widgets/purchase_section.dart';
 
-/// Item creation / edit form screen -- RQ-OBJ-005 / RQ-OBJ-009 / D-106.
+/// Item creation / edit form screen -- RQ-OBJ-005 / RQ-OBJ-009 / DEC-SCR-010.
 ///
 /// When [itemId] is null the screen operates in create mode (RQ-OBJ-005),
 /// otherwise in edit mode (RQ-OBJ-009).

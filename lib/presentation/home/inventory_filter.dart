@@ -1,4 +1,4 @@
-// RQ-SCR-007 / RQ-SCR-004 / D-102
+// RQ-SCR-007 / RQ-SCR-004 / DEC-SCR-006
 // Value object and pure function applying the text query and the category /
 // room / tag filters of the main screen. No Flutter or Riverpod dependency.
 // Generated with Claude Code
@@ -8,7 +8,7 @@ import 'item_search_filter.dart';
 
 /// Active category / room / tag filters -- RQ-SCR-007.
 ///
-/// Inside one criterion the values are OR-ed; criteria are AND-ed (D-102).
+/// Inside one criterion the values are OR-ed; criteria are AND-ed (DEC-SCR-006).
 /// An empty set means "no restriction" for that criterion.
 class InventoryFilters {
   const InventoryFilters({
@@ -52,7 +52,7 @@ class InventoryFilters {
 /// input order -- RQ-SCR-004 / RQ-SCR-007.
 ///
 /// [tagNamesById] maps tag id to tag name (any case) so that the query also
-/// matches tag names (D-34).
+/// matches tag names (DEC-SCR-003).
 List<Item> applyInventoryFilters(
   List<Item> items,
   String query,

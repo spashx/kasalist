@@ -1,4 +1,4 @@
-// RQ-SCR-007 / D-102
+// RQ-SCR-007 / DEC-SCR-006
 // Bottom sheet with checkable options, used by the filter chips.
 // Generated with Claude Code
 

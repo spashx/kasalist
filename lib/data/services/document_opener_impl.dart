@@ -1,4 +1,4 @@
-// RQ-DET-003 / RQ-EXP-006 / D-71
+// RQ-DET-003 / RQ-EXP-006 / DEC-NFR-021
 // Platform implementation of DocumentOpener: open_filex on Android,
 // explorer.exe on Windows.
 // Generated with Claude Code
@@ -16,7 +16,7 @@ typedef ProcessStarter =
 /// Signature of the Android opener, injectable for tests.
 typedef AndroidFileOpener = Future<OpenResult> Function(String filePath);
 
-/// Opens documents with the OS default application -- D-71.
+/// Opens documents with the OS default application -- DEC-NFR-021.
 class DocumentOpenerImpl implements DocumentOpener {
   DocumentOpenerImpl({
     bool? isWindows,

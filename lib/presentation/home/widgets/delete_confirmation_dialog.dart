@@ -1,4 +1,4 @@
-// RQ-OBJ-011 / D-30
+// RQ-OBJ-011 / DEC-SEL-003
 // Confirmation dialog shown before deleting selected items.
 // Displays the count of items to be deleted and offers Cancel / Delete actions.
 // Model: Claude Opus 4.6
@@ -14,7 +14,7 @@ import '../../common/l10n_extension.dart';
 // Public API
 // ---------------------------------------------------------------------------
 
-/// Shows a confirmation dialog for deleting [count] items -- RQ-OBJ-011 / D-30.
+/// Shows a confirmation dialog for deleting [count] items -- RQ-OBJ-011 / DEC-SEL-003.
 ///
 /// Returns `true` when the user confirms deletion, `false` or `null` otherwise.
 Future<bool?> showDeleteConfirmationDialog(BuildContext context, int count) {

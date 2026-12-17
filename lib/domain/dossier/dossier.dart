@@ -1,4 +1,4 @@
-// RQ-DOS-001 / RQ-DOS-002 / RQ-DOS-003 / RQ-DOS-004 / RQ-SCR-011 / D-68 / D-115
+// RQ-DOS-001 / RQ-DOS-002 / RQ-DOS-003 / RQ-DOS-004 / RQ-SCR-011 / DEC-NFR-018 / DEC-DOS-001
 // Insurance dossier rules: justified items, summary, next action, warranty
 // alert and room summaries. Pure Dart, derived from existing item fields.
 // Generated with Claude Code
@@ -86,7 +86,7 @@ class DossierSummary {
   final int itemCount;
   final int justifiedCount;
 
-  /// Sum of item values, D-68.
+  /// Sum of item values, DEC-NFR-018.
   final Money totalValue;
 
   /// Null when every item is justified.

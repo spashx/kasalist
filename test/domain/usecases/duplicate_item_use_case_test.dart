@@ -1,4 +1,4 @@
-// RQ-OBJ-017 / D-71
+// RQ-OBJ-017 / DEC-NFR-021
 // Unit tests for DuplicateItemUseCase with an in-memory database.
 // Generated with Claude Code
 

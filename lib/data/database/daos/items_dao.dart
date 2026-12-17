@@ -1,6 +1,6 @@
-// RQ-OBJ-001 / RQ-OBJ-002 / RQ-OBJ-003 / D-16
+// RQ-OBJ-001 / RQ-OBJ-002 / RQ-OBJ-003 / DEC-DAT-005
 // Drift DAO for item rows, tag associations, and custom properties.
-// Scoped to the Items, ItemTags and ItemCustomProperties tables only (D-16).
+// Scoped to the Items, ItemTags and ItemCustomProperties tables only (DEC-DAT-005).
 
 import 'package:drift/drift.dart';
 

@@ -1,4 +1,4 @@
-// RQ-OBJ-001 / RQ-OBJ-002 / RQ-OBJ-003 / RQ-OBJ-010 / D-16 / D-18
+// RQ-OBJ-001 / RQ-OBJ-002 / RQ-OBJ-003 / RQ-OBJ-010 / DEC-DAT-005 / DEC-DAT-007
 // Concrete implementation of ItemRepository using Drift DAOs.
 
 import 'package:drift/drift.dart';
@@ -17,7 +17,7 @@ const _uuid = Uuid();
 ///
 /// All multi-table writes (item + custom properties + tag associations) are
 /// executed inside a single [AppDatabase.transaction] to guarantee atomicity
-/// (D-16).
+/// (DEC-DAT-005).
 class ItemRepositoryImpl implements ItemRepository {
   ItemRepositoryImpl(this._db);
 
@@ -62,7 +62,7 @@ class ItemRepositoryImpl implements ItemRepository {
   // Write
   // ---------------------------------------------------------------------------
 
-  /// Persists [item] and all its associations atomically -- RQ-OBJ-001 / D-16.
+  /// Persists [item] and all its associations atomically -- RQ-OBJ-001 / DEC-DAT-005.
   ///
   /// Custom property rows are replaced wholesale on each save (RQ-OBJ-003).
   /// Tag associations are replaced wholesale on each save (RQ-OBJ-002).

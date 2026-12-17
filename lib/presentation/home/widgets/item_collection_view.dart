@@ -1,4 +1,4 @@
-// RQ-SCR-001 / RQ-SCR-008 / RQ-SCR-010 / RQ-DOS-002 / RQ-SEL-001 / RQ-SEL-005 / D-101 / D-103 / D-114 / D-116
+// RQ-SCR-001 / RQ-SCR-008 / RQ-SCR-010 / RQ-DOS-002 / RQ-SEL-001 / RQ-SEL-005 / DEC-SCR-005 / DEC-SCR-007 / DEC-DET-003 / DEC-DOS-002
 // Scrollable list or grid of the displayed items, with the tap and
 // selection gestures.
 // Generated with Claude Code
@@ -20,8 +20,8 @@ import 'item_list_tile.dart';
 /// List or grid (per [layout]) of [items] -- RQ-SCR-008.
 ///
 /// Tap: toggles in selection mode, otherwise calls [onOpen] (navigation or
-/// detail pane, D-101). Long-press and secondary tap enter selection mode
-/// (RQ-SEL-001 / D-103). [currentId] highlights the item shown in the detail
+/// detail pane, DEC-SCR-005). Long-press and secondary tap enter selection mode
+/// (RQ-SEL-001 / DEC-SCR-007). [currentId] highlights the item shown in the detail
 /// pane.
 class ItemCollectionView extends ConsumerWidget {
   const ItemCollectionView({
@@ -38,7 +38,7 @@ class ItemCollectionView extends ConsumerWidget {
   final ValueChanged<String> onOpen;
   final String? currentId;
 
-  /// Optional widget scrolled above the items (dossier dashboard, D-116).
+  /// Optional widget scrolled above the items (dossier dashboard, DEC-DOS-002).
   final Widget? header;
 
   /// Maximum card width of the grid.
@@ -86,7 +86,7 @@ class ItemCollectionView extends ConsumerWidget {
     if (layout == ListLayout.grid) {
       return LayoutBuilder(
         builder: (context, constraints) {
-          // RQ-SCR-010 / D-114: one row per list item, as tall as its
+          // RQ-SCR-010 / DEC-DET-003: one row per list item, as tall as its
           // tallest card.
           final usable = constraints.maxWidth - 2 * _gridPadding;
           final columns = math.max(

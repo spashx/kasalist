@@ -1,4 +1,4 @@
-// RQ-SCR-004 / RQ-SCR-007 / RQ-SCR-006 / D-102
+// RQ-SCR-004 / RQ-SCR-007 / RQ-SCR-006 / DEC-SCR-006
 // Items actually displayed on the main screen: sorted list narrowed by the
 // search query and the filters.
 // Generated with Claude Code
@@ -17,7 +17,7 @@ part 'displayed_items_provider.g.dart';
 
 /// Sorted items narrowed by query and filters -- RQ-SCR-004 / RQ-SCR-007.
 ///
-/// Summary, selection and "Select by..." all work on this list (D-103).
+/// Summary, selection and "Select by..." all work on this list (DEC-SCR-007).
 @riverpod
 AsyncValue<List<Item>> displayedItems(Ref ref) {
   final list = ref.watch(itemListNotifierProvider);

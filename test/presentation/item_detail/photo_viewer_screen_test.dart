@@ -1,4 +1,4 @@
-// RQ-DET-002 / D-100
+// RQ-DET-002 / DEC-SCR-004
 // Widget tests for the full-screen photo viewer.
 // Generated with Claude Code
 

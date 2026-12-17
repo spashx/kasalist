@@ -1,4 +1,4 @@
-// RQ-SCR-004 / D-32
+// RQ-SCR-004 / DEC-SCR-001
 // Unit tests for SearchNotifier: verifies setQuery, clear, and initial state.
 // Model: Claude Opus 4.6
 

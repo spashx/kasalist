@@ -1,4 +1,4 @@
-// RQ-OBJ-010 / RQ-MED-005 / D-88
+// RQ-OBJ-010 / RQ-MED-005 / DEC-MED-010
 // Unit tests for DeleteItemsUseCase (rows first, then media folders).
 // Generated with Claude Code
 

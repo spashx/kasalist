@@ -1,6 +1,6 @@
 // RQ-DAT-001 / RQ-MED-001 / RQ-MED-003 / RQ-MED-004
 // Repository interface for media attachment persistence.
-// Lives in Domain; implementation lives in Data (Clean Architecture D-09).
+// Lives in Domain; implementation lives in Data (Clean Architecture DEC-NFR-009).
 // This file must NEVER import from lib/data/ or lib/presentation/.
 
 import '../entities/media_attachment.dart';

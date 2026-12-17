@@ -1,4 +1,4 @@
-// RQ-BCK-003 / RQ-SEC-002 / RQ-SEC-003 / RQ-SEC-004 / RQ-MED-005 / RQ-MED-006 / D-78 / D-88
+// RQ-BCK-003 / RQ-SEC-002 / RQ-SEC-003 / RQ-SEC-004 / RQ-MED-005 / RQ-MED-006 / DEC-DAT-012 / DEC-MED-010
 // Storage maintenance executed once at startup, before the first frame.
 // Generated with Claude Code (v2.0 changes)
 
@@ -18,7 +18,7 @@ class StartupMaintenanceReport {
   final int garbageFilesRemoved;
 }
 
-/// Startup storage maintenance -- ADR-017 D-78 / ADR-019 D-88.
+/// Startup storage maintenance -- ADR-DAT-004 DEC-DAT-012 / ADR-MED-002 DEC-MED-010.
 ///
 /// Order matters: an interrupted restore is recovered first (RQ-BCK-003),
 /// then legacy media are imported so that their new keys are referenced

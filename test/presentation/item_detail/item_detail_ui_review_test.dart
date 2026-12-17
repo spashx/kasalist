@@ -1,5 +1,5 @@
-// RQ-DET-004 / RQ-DET-005 / RQ-SCR-010 / D-112 / D-113 / D-114
-// Widget tests of the three UI review fixes (WP-9, ADR-024).
+// RQ-DET-004 / RQ-DET-005 / RQ-SCR-010 / DEC-DET-001 / DEC-DET-002 / DEC-DET-003
+// Widget tests of the three UI review fixes (PLAN-DET-002, ADR-DET-001).
 // Generated with Claude Code
 
 import 'package:flutins/data/providers/media_providers.dart';
@@ -207,7 +207,7 @@ void main() {
           .height;
     }
 
-    // v3.0 (RQ-SCR-012 / D-117): the warranty badge is overlaid on the photo,
+    // v3.0 (RQ-SCR-012 / DEC-DOS-003): the warranty badge is overlaid on the photo,
     // so it no longer adds a line under it (replaces the v2.1 expectation).
     testWidgets('Given an item with a warranty badge, When shown in the '
         'grid, Then the badge sits on the photo and adds no height', (

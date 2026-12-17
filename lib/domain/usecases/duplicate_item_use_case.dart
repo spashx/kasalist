@@ -1,4 +1,4 @@
-// RQ-OBJ-017 / D-71
+// RQ-OBJ-017 / DEC-NFR-021
 // Use case: duplicate an item with copies of its media files.
 // Pure Dart -- depends only on domain contracts.
 // Generated with Claude Code

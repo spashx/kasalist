@@ -1,4 +1,4 @@
-// RQ-SCR-007 / D-102
+// RQ-SCR-007 / DEC-SCR-006
 // Category / Room / Tag filter chips below the search field.
 // Generated with Claude Code
 

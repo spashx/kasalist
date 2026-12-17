@@ -1,4 +1,4 @@
-// RQ-ABT-001 / D-62 / D-64
+// RQ-ABT-001 / DEC-ABT-001 / DEC-ABT-003
 // Widget tests for the About dialog accessible from the HomeScreen AppBar.
 // Verifies the info button exists and that tapping it opens the About dialog
 // with the expected content (app name, version, author, licence, attribution).

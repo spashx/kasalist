@@ -1,8 +1,8 @@
-// RQ-NFR-001 / D-09 / D-11
+// RQ-NFR-001 / DEC-NFR-009 / DEC-NFR-011
 // Single source of truth for all application-wide constants.
 // No string or numeric literal may be duplicated inline across the codebase.
 
-/// Application-level identity constants (D-11).
+/// Application-level identity constants (DEC-NFR-011).
 abstract final class AppConstants {
   AppConstants._();
 

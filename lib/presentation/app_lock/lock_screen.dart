@@ -1,4 +1,4 @@
-// RQ-SEC-005 / D-97 / D-98
+// RQ-SEC-005 / DEC-SEC-002 / DEC-SEC-003
 // Opaque full-screen lock overlay shown while the app is locked.
 // Generated with Claude Code
 
@@ -9,7 +9,7 @@ import '../../core/constants/app_constants.dart';
 import '../common/l10n_extension.dart';
 import 'app_lock_controller.dart';
 
-/// Lock screen -- RQ-SEC-005 / D-98. Prompts once automatically when shown.
+/// Lock screen -- RQ-SEC-005 / DEC-SEC-003. Prompts once automatically when shown.
 class LockScreen extends ConsumerStatefulWidget {
   const LockScreen({super.key});
 

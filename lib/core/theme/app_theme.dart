@@ -1,11 +1,11 @@
-// RQ-NFR-002 / RQ-NFR-006 / D-58..D-61 / D-118
+// RQ-NFR-002 / RQ-NFR-006 / DEC-NFR-012..DEC-NFR-015 / DEC-DOS-004
 // "Sérénité" visual identity: sand ground, sage accent, bundled Manrope,
 // soft rounded components, light and dark themes.
 // Generated with Claude Code
 
 import 'package:flutter/material.dart';
 
-/// Palette of the "Sérénité" identity -- RQ-NFR-006 / D-118.
+/// Palette of the "Sérénité" identity -- RQ-NFR-006 / DEC-DOS-004.
 ///
 /// Contrast ratios (WCAG) checked in `test/core/theme/app_theme_test.dart`.
 abstract final class AppPalette {
@@ -30,7 +30,7 @@ abstract final class AppPalette {
   static const Color nightOnWarmContainer = Color(0xFFF6D3B6);
 }
 
-/// Shape and typography tokens -- D-118.
+/// Shape and typography tokens -- DEC-DOS-004.
 abstract final class AppShape {
   AppShape._();
 

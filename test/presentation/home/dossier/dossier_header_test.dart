@@ -1,4 +1,4 @@
-// RQ-DOS-002 / RQ-DOS-003 / RQ-DOS-004 / RQ-SCR-011 / D-116
+// RQ-DOS-002 / RQ-DOS-003 / RQ-DOS-004 / RQ-SCR-011 / DEC-DOS-002
 // Widget tests of the dossier dashboard and its visibility rule.
 // Generated with Claude Code
 

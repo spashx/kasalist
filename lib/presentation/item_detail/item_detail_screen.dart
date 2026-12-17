@@ -1,4 +1,4 @@
-// RQ-DET-004 / RQ-OBJ-009 / RQ-DET-001 / RQ-OBJ-016 / RQ-OBJ-017 / D-100 / D-112
+// RQ-DET-004 / RQ-OBJ-009 / RQ-DET-001 / RQ-OBJ-016 / RQ-OBJ-017 / DEC-SCR-004 / DEC-DET-001
 // Full-screen item detail (narrow layouts): app bar with the item actions.
 // Generated with Claude Code
 
@@ -11,7 +11,7 @@ import 'item_detail_actions.dart';
 import 'item_detail_pane.dart';
 import 'item_detail_provider.dart';
 
-/// Detail screen of one item -- RQ-DET-001 / D-100.
+/// Detail screen of one item -- RQ-DET-001 / DEC-SCR-004.
 class ItemDetailScreen extends ConsumerWidget {
   const ItemDetailScreen({super.key, required this.itemId});
 

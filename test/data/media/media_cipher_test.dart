@@ -1,4 +1,4 @@
-// RQ-SEC-003 / RQ-BCK-001 / D-85 / D-86
+// RQ-SEC-003 / RQ-BCK-001 / DEC-MED-007 / DEC-MED-008
 // Unit tests for MediaCipher (AES-256-GCM file format).
 // Generated with Claude Code
 

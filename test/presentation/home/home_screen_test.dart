@@ -1,6 +1,6 @@
 // RQ-SCR-002 / RQ-SCR-005 / RQ-SCR-006 / RQ-SCR-007 / RQ-SCR-008 / RQ-SCR-009
 // RQ-SEL-001 / RQ-SEL-003 / RQ-SEL-004 / RQ-NFR-003 / RQ-NFR-004 / RQ-BCK-004
-// RQ-OBJ-020 / D-101 / D-103 / D-107
+// RQ-OBJ-020 / DEC-SCR-005 / DEC-SCR-007 / DEC-SCR-011
 // Widget tests of the v2 home screen.
 // Generated with Claude Code
 
@@ -95,7 +95,7 @@ final Item _lamp = makeItem(
   room: 'Office',
 ).copyWith(warrantyEndDate: DateTime(2020));
 
-/// Scroll step used to reach items below the dossier dashboard (D-116).
+/// Scroll step used to reach items below the dossier dashboard (DEC-DOS-002).
 const double _scrollStep = 200;
 
 void main() {
@@ -354,7 +354,7 @@ void main() {
         'detail pane shows it instead of navigating', (tester) async {
       await pump(tester, [_laptop, _sofa], size: const Size(1280, 800));
       expect(find.text('Select an item to see its details.'), findsOneWidget);
-      // v3.0 (D-116): the dossier dashboard now heads the list.
+      // v3.0 (DEC-DOS-002): the dossier dashboard now heads the list.
       await tester.scrollUntilVisible(
         find.text('Sofa'),
         _scrollStep,

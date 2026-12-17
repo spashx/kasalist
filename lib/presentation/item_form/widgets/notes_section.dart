@@ -1,4 +1,4 @@
-// RQ-OBJ-001 / D-106
+// RQ-OBJ-001 / DEC-SCR-010
 // Notes card of the item form: free multi-line text.
 // Generated with Claude Code
 

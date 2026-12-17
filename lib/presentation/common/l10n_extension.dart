@@ -1,4 +1,4 @@
-// RQ-LNG-001 / D-81
+// RQ-LNG-001 / DEC-LNG-001
 // Short accessor for the generated localizations.
 // Generated with Claude Code
 

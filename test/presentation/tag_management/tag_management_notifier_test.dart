@@ -1,4 +1,4 @@
-// RQ-TAG-002 / RQ-TAG-004 / D-41
+// RQ-TAG-002 / RQ-TAG-004 / DEC-TAG-001
 // Unit tests for TagManagementNotifier: verifies save and delete mutations
 // against a real in-memory database.
 // Model: Claude Opus 4.6

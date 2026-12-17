@@ -1,4 +1,4 @@
-// RQ-DAT-001 / RQ-OBJ-001 / RQ-OBJ-019 / D-76
+// RQ-DAT-001 / RQ-OBJ-001 / RQ-OBJ-019 / DEC-DAT-010
 // Drift table definition for inventory items.
 
 import 'package:drift/drift.dart';
@@ -23,21 +23,21 @@ class Items extends Table {
   /// Milliseconds since epoch (UTC).
   IntColumn get createdAt => integer()();
 
-  // -- Schema v2 (D-76 / RQ-OBJ-001 amendment) -- all nullable ---------------
+  // -- Schema v2 (DEC-DAT-010 / RQ-OBJ-001 amendment) -- all nullable ---------------
 
   TextColumn get brand => text().nullable()();
   TextColumn get model => text().nullable()();
 
-  /// Purchase price in minor units (RQ-OBJ-019 / D-66).
+  /// Purchase price in minor units (RQ-OBJ-019 / DEC-NFR-016).
   IntColumn get purchasePriceCents => integer().nullable()();
 
-  /// Replacement value in minor units (RQ-OBJ-019 / D-66).
+  /// Replacement value in minor units (RQ-OBJ-019 / DEC-NFR-016).
   IntColumn get replacementValueCents => integer().nullable()();
 
   TextColumn get purchasePlace => text().nullable()();
   TextColumn get room => text().nullable()();
 
-  /// ItemCondition.name (D-80).
+  /// ItemCondition.name (DEC-DAT-014).
   TextColumn get itemCondition => text().nullable()();
 
   /// Milliseconds since epoch (UTC) -- RQ-OBJ-020.

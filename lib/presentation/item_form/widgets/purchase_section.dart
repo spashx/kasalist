@@ -1,4 +1,4 @@
-// RQ-OBJ-001 / RQ-OBJ-012 / RQ-OBJ-019 / RQ-OBJ-020 / D-66 / D-106
+// RQ-OBJ-001 / RQ-OBJ-012 / RQ-OBJ-019 / RQ-OBJ-020 / DEC-NFR-016 / DEC-SCR-010
 // Purchase and value card: acquisition date, place, amounts, condition, warranty.
 // Generated with Claude Code
 

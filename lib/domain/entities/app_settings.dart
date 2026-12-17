@@ -1,4 +1,4 @@
-// RQ-SET-002 / RQ-SET-003 / RQ-SCR-005 / RQ-SCR-008 / RQ-SEC-005 / RQ-BCK-004 / D-79
+// RQ-SET-002 / RQ-SET-003 / RQ-SCR-005 / RQ-SCR-008 / RQ-SEC-005 / RQ-BCK-004 / DEC-DAT-013
 // Immutable user settings persisted in the encrypted database.
 // Pure Dart -- no dependency on Flutter or any infrastructure package.
 // Generated with Claude Code
@@ -20,7 +20,7 @@ enum ListLayout {
   }
 }
 
-/// Currencies offered for the inventory -- RQ-SET-002 / D-67.
+/// Currencies offered for the inventory -- RQ-SET-002 / DEC-NFR-017.
 abstract final class SupportedCurrencies {
   SupportedCurrencies._();
 
@@ -39,7 +39,7 @@ abstract final class SupportedLanguages {
   static const List<String> codes = [english, french];
 }
 
-/// All user settings -- RQ-SET-003 / D-79.
+/// All user settings -- RQ-SET-003 / DEC-DAT-013.
 class AppSettings {
   const AppSettings({
     this.languageCode,
@@ -60,7 +60,7 @@ class AppSettings {
   /// `null` = follow the operating system language (RQ-LNG-001).
   final String? languageCode;
 
-  /// ISO 4217 code of the inventory currency (RQ-SET-002 / D-67).
+  /// ISO 4217 code of the inventory currency (RQ-SET-002 / DEC-NFR-017).
   final String currencyCode;
 
   // Owner information printed in reports (RQ-SET-002 / RQ-EXP-007).

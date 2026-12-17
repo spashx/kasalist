@@ -1,6 +1,6 @@
-// RQ-MED-005 / RQ-MED-006 / RQ-MED-007 / RQ-SEC-002 / RQ-SEC-003 / RQ-SEC-004 / D-85
+// RQ-MED-005 / RQ-MED-006 / RQ-MED-007 / RQ-SEC-002 / RQ-SEC-003 / RQ-SEC-004 / DEC-MED-007
 // Domain contract of the media store: the single owner of media bytes.
-// Lives in Domain; implementation lives in Data (Clean Architecture D-09).
+// Lives in Domain; implementation lives in Data (Clean Architecture DEC-NFR-009).
 // This file must NEVER import from lib/data/ or lib/presentation/.
 // Generated with Claude Code
 
@@ -17,9 +17,9 @@ class UnsupportedPhotoException implements Exception {
   String toString() => 'UnsupportedPhotoException';
 }
 
-/// Stores, reads and deletes media files -- ADR-019 D-85.
+/// Stores, reads and deletes media files -- ADR-MED-002 DEC-MED-007.
 ///
-/// A file is identified by its storage key (`<itemId>/<file>`, D-77).
+/// A file is identified by its storage key (`<itemId>/<file>`, DEC-DAT-011).
 /// Implementations compress photos (RQ-MED-007) and encrypt every file at
 /// rest (RQ-SEC-003).
 abstract interface class MediaStore {
@@ -31,7 +31,7 @@ abstract interface class MediaStore {
     required MediaType type,
   });
 
-  /// Imports a plaintext file left by v1.0 at [absolutePath] (ADR-017 D-78),
+  /// Imports a plaintext file left by v1.0 at [absolutePath] (ADR-DAT-004 DEC-DAT-012),
   /// copying it verbatim into the store (the source is left in place so that
   /// the caller can delete it after the database row is updated).
   /// Returns the new key.
@@ -42,7 +42,7 @@ abstract interface class MediaStore {
   });
 
   /// Stores [bytes] (already plaintext) for [itemId] under a new key keeping
-  /// the extension of [fileName]. Used by restore (ADR-020).
+  /// the extension of [fileName]. Used by restore (ADR-BCK-001).
   Future<String> importBytes(
     Uint8List bytes, {
     required String itemId,
@@ -75,7 +75,7 @@ abstract interface class MediaStore {
   Future<void> purgeTemp();
 
   /// Deletes every stored file not listed in [referencedKeys] and returns the
-  /// number of files removed (ADR-019 D-88).
+  /// number of files removed (ADR-MED-002 DEC-MED-010).
   Future<int> collectGarbage(Set<String> referencedKeys);
 
   /// Directory where temporary decrypted files are written (RQ-SEC-004).

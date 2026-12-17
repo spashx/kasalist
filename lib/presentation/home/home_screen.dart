@@ -1,6 +1,6 @@
 // RQ-DOS-002 / RQ-SCR-011 / RQ-SCR-001 / RQ-SCR-002 / RQ-SCR-006 / RQ-SCR-007 / RQ-SCR-008 / RQ-SCR-009
 // RQ-SEL-001 / RQ-SEL-004 / RQ-NFR-003 / RQ-NFR-004 / RQ-OBJ-005 / RQ-BCK-004
-// RQ-ABT-001 / D-101 / D-102 / D-103 / D-107
+// RQ-ABT-001 / DEC-SCR-005 / DEC-SCR-006 / DEC-SCR-007 / DEC-SCR-011
 // Home screen v2: adaptive master-detail, sort, filters, summary, list/grid,
 // selection, backup reminder and keyboard shortcuts, composed of small widgets.
 // Generated with Claude Code (v2.0 changes)
@@ -37,7 +37,7 @@ import 'widgets/selection_actions.dart';
 import 'widgets/selection_app_bar.dart';
 import 'widgets/sort_menu_button.dart';
 
-/// Main screen -- RQ-SCR-001 and the v2.0 amendments (ADR-022).
+/// Main screen -- RQ-SCR-001 and the v2.0 amendments (ADR-SCR-002).
 class HomeScreen extends ConsumerStatefulWidget {
   const HomeScreen({super.key});
 
@@ -182,7 +182,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           layout: layout,
           currentId: currentId,
           onOpen: open,
-          // RQ-DOS-002 / D-116: dossier dashboard above the collection.
+          // RQ-DOS-002 / DEC-DOS-002: dossier dashboard above the collection.
           header: dashboardVisible ? DossierHeader(onOpenItem: open) : null,
         );
       },

@@ -1,4 +1,4 @@
-// RQ-SEC-003 / RQ-SCR-001 / RQ-MED-001 / D-87
+// RQ-SEC-003 / RQ-SCR-001 / RQ-MED-001 / DEC-MED-009
 // ImageProvider decoding media decrypted by the MediaStore, and a widget
 // wrapper with the standard broken-image fallback.
 // Generated with Claude Code
@@ -12,7 +12,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../data/providers/media_providers.dart';
 import '../../domain/services/media_store.dart';
 
-/// Decrypts and decodes a stored photo -- RQ-SEC-003 / D-87.
+/// Decrypts and decodes a stored photo -- RQ-SEC-003 / DEC-MED-009.
 ///
 /// Equality is based on ([storageKey], [thumbnail]) so that Flutter's
 /// ImageCache serves repeated displays without decrypting again.
@@ -67,7 +67,7 @@ class EncryptedMediaImage extends ImageProvider<EncryptedMediaImage> {
   int get hashCode => Object.hash(storageKey, thumbnail);
 }
 
-/// Displays a stored photo with a broken-image fallback -- D-87.
+/// Displays a stored photo with a broken-image fallback -- DEC-MED-009.
 class MediaImage extends ConsumerWidget {
   const MediaImage({
     super.key,

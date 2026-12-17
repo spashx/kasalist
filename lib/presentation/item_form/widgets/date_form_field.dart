@@ -1,4 +1,4 @@
-// RQ-OBJ-001 / RQ-OBJ-020 / D-106
+// RQ-OBJ-001 / RQ-OBJ-020 / DEC-SCR-010
 // Read-only date field opening a date picker, with an optional clear button.
 // Generated with Claude Code
 

@@ -1,6 +1,6 @@
 // RQ-OBJ-005 / RQ-OBJ-006 / RQ-OBJ-008 / RQ-OBJ-009 / RQ-OBJ-012 / RQ-OBJ-013
 // RQ-OBJ-014 / RQ-OBJ-015 / RQ-OBJ-018 / RQ-OBJ-019 / RQ-MED-006 / RQ-MED-009
-// RQ-MED-010 / D-22 / D-24 / D-25 / D-83 / D-88 / D-106
+// RQ-MED-010 / DEC-OBJ-003 / DEC-OBJ-005 / DEC-OBJ-006 / DEC-LNG-003 / DEC-MED-010 / DEC-SCR-010
 // Riverpod AsyncNotifier family managing the mutable draft state for the item
 // create/edit form: v2 fields, dirty tracking, touched-field validation display,
 // media and custom-property editing, and save.
@@ -44,7 +44,7 @@ class ItemSaveFailure extends ItemSaveResult {
 }
 
 /// Imports a picked file into the media store and returns the attachment
-/// to add to the draft -- RQ-MED-001 / RQ-MED-003 / D-85.
+/// to add to the draft -- RQ-MED-001 / RQ-MED-003 / DEC-MED-007.
 typedef MediaImporter =
     Future<MediaAttachment> Function(
       PickedFile picked,
@@ -63,10 +63,10 @@ abstract final class ItemFormFields {
 
 const _uuid = Uuid();
 
-/// Mutable draft state held by [ItemFormController] -- RQ-OBJ-005 / D-22 / D-25.
+/// Mutable draft state held by [ItemFormController] -- RQ-OBJ-005 / DEC-OBJ-003 / DEC-OBJ-006.
 ///
 /// Created fresh for each form navigation. In create mode, [createdAt] is null
-/// and [toItem] stamps a fresh UTC timestamp. In edit mode (D-25),
+/// and [toItem] stamps a fresh UTC timestamp. In edit mode (DEC-OBJ-006),
 /// [ItemFormState.fromItem] preserves the original [createdAt].
 ///
 /// Amounts are kept as the raw text typed by the user ([purchasePriceText],
@@ -101,7 +101,7 @@ class ItemFormState {
        customProperties = customProperties ?? const {},
        mediaAttachments = mediaAttachments ?? const [];
 
-  /// Constructs a form state pre-populated from an existing [Item] -- D-25.
+  /// Constructs a form state pre-populated from an existing [Item] -- DEC-OBJ-006.
   factory ItemFormState.fromItem(Item item) {
     return ItemFormState(
       id: item.id,
@@ -134,7 +134,7 @@ class ItemFormState {
   final Map<String, String> customProperties;
   final List<MediaAttachment> mediaAttachments;
 
-  /// Original creation timestamp -- null in create mode, preserved in edit mode (D-25).
+  /// Original creation timestamp -- null in create mode, preserved in edit mode (DEC-OBJ-006).
   final DateTime? createdAt;
 
   // -- v2.0 fields (RQ-OBJ-001 amendment) ------------------------------------
@@ -263,7 +263,7 @@ class ItemFormState {
 
   /// Returns the current form state as a domain [Item].
   ///
-  /// In edit mode [createdAt] is preserved (D-25); in create mode a fresh
+  /// In edit mode [createdAt] is preserved (DEC-OBJ-006); in create mode a fresh
   /// UTC timestamp is used for both createdAt and updatedAt.
   Item toItem() {
     final now = DateTime.now().toUtc();
@@ -299,7 +299,7 @@ const _sentinel = Object();
 // Controller
 // ---------------------------------------------------------------------------
 
-/// Manages the mutable draft [ItemFormState] during item create/edit -- D-22 / D-24.
+/// Manages the mutable draft [ItemFormState] during item create/edit -- DEC-OBJ-003 / DEC-OBJ-005.
 ///
 /// Parameterised by [itemId]:
 /// - `null` (create mode): build returns a blank [ItemFormState].
@@ -309,7 +309,7 @@ const _sentinel = Object();
 /// Auto-disposed: each form navigation gets a fresh draft; no stale data leaks.
 @riverpod
 class ItemFormController extends _$ItemFormController {
-  /// Tracks files imported / removed during this editing session (D-88).
+  /// Tracks files imported / removed during this editing session (DEC-MED-010).
   MediaEditSession? _session;
 
   /// Snapshot of the draft when the form opened -- RQ-OBJ-013.

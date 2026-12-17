@@ -1,4 +1,4 @@
-// RQ-DET-001 / RQ-DET-002 / D-100
+// RQ-DET-001 / RQ-DET-002 / DEC-SCR-004
 // Ordered list of the photos of an item shared by the detail and the viewer.
 // Generated with Claude Code
 

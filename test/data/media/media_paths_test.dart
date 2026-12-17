@@ -1,4 +1,4 @@
-// RQ-SEC-002 / RQ-SEC-004 / D-77 / D-78 / D-85
+// RQ-SEC-002 / RQ-SEC-004 / DEC-DAT-011 / DEC-DAT-012 / DEC-MED-007
 // Unit tests for MediaPaths storage-key validation and path resolution.
 // Generated with Claude Code
 

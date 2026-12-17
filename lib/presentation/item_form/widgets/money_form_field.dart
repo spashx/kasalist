@@ -1,4 +1,4 @@
-// RQ-OBJ-001 / RQ-OBJ-012 / RQ-OBJ-019 / D-66
+// RQ-OBJ-001 / RQ-OBJ-012 / RQ-OBJ-019 / DEC-NFR-016
 // Text field for a monetary amount with the inventory currency as suffix.
 // Generated with Claude Code
 
@@ -7,7 +7,7 @@ import 'package:flutter/material.dart';
 /// Amount input: decimal keyboard, currency code suffix -- RQ-OBJ-019.
 ///
 /// Passes the raw text to [onChanged]; parsing and validation belong to the
-/// controller (D-83). The controller is owned here and initialised once.
+/// controller (DEC-LNG-003). The controller is owned here and initialised once.
 class MoneyFormField extends StatefulWidget {
   const MoneyFormField({
     super.key,
