@@ -69,14 +69,14 @@ Legacy: top-level-requirements-ai-reviewed.md v3.0 §2.8, §4.8; features-v2.md 
 ### RQ-EXP-005: Archive entry path naming
 - **Category**: Functional
 - **EARS Type**: Ubiquitous
-- **Statement**: The application SHALL use "/" as path separator in every entry name of the ZIP archive and SHALL never write two entries with the same name into one archive.
+- **Statement**: The application SHALL use "/" as path separator in every entry name of the ZIP archive and SHALL never write two entries with the same name into one archive, a repeated name receiving the suffix " (2)", " (3)" and so on before its extension.
 - **Rationale**: Platform path separators and identical media file names produced unreadable paths or overwritten entries in the archive.
 - **Priority**: Must
 - **Acceptance Criteria**:
   - Given a selection holding two media files both named "image.jpg"
   - When the ZIP archive is generated on Windows
   - Then no entry name contains "\"
-  - And the archive holds two entries with distinct names, one per media file
+  - And the archive holds two entries with distinct names, one per media file, the second ending with "image (2).jpg"
 - **Dependencies**: RQ-EXP-002, ADR-SCR-002
 
 ### RQ-EXP-006: Post-export action offer

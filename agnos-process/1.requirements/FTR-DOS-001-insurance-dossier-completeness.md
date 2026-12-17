@@ -33,7 +33,7 @@ Legacy: top-level-requirements-ai-reviewed.md v3.0 section 5.1 (source: design e
 ### RQ-DOS-002: Dossier summary display
 - **Category**: Functional
 - **EARS Type**: State-driven
-- **Statement**: WHILE no text search, filter or multi-selection is active, the system SHALL display on the main screen a dossier summary showing a greeting with the owner's first name when it is set (RQ-SET-002), the total value of all items (DEC-NFR-018), the number of justified items out of the total number of items, and the corresponding percentage as a progress ring.
+- **Statement**: WHILE no text search, filter or multi-selection is active, the system SHALL display on the main screen a dossier summary showing a greeting with the owner's first name, being the first word of the owner full name, when it is set (RQ-SET-002), the total value of all items (DEC-NFR-018), the number of justified items out of the total number of items, and the corresponding percentage as a progress ring.
 - **Rationale**: Tells the user at a glance how complete the insurance dossier is.
 - **Priority**: Must
 - **Acceptance Criteria**:

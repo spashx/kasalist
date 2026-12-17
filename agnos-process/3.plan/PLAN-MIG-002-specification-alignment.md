@@ -77,7 +77,7 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-MIG-015: Write requirements for coded parameters
 - **Tier**: M
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Write or amend RQs to state the parameters left unspecified by the requirements and fixed in the code.
 - **Requirement refs**: RQ-MIG-002, RQ-MIG-008
 - **ADR refs**: None
@@ -87,8 +87,8 @@ This plan implements the tasks in the format specified below.
   - Then it states the value read from the code and cites the source file
 - **Dependencies**: TASK-MIG-014
 - **Assignee**: AI
-- **Verification**:
-- **Assumptions**:
+- **Verification**: Amended from code re-read this session: RQ-SCR-011 room card order (dossier.dart sort), RQ-OBJ-018 12 predefined categories (enum_labels.dart, app_en.arb), RQ-OBJ-019 12 integer digits (money.dart), RQ-EXP-005 " (n)" suffix (zip_export_service_impl.dart), RQ-DOS-002 first word of owner name (dossier_header.dart). `agnos-index` exit 0. Tests: N/A, documentation only (0 run, 0 skipped).
+- **Assumptions**: Left open (no deterministic code value): RQ-DOS-004 tie-break (first item in iteration order), RQ-LNG-002 exact formats (intl defaults), RQ-SET-002 field lengths (none coded), RQ-MED-003 file types (any); PBKDF2 parameters kept in ADR-BCK-001 only
 
 ### TASK-MIG-016: Align decision records
 - **Tier**: M

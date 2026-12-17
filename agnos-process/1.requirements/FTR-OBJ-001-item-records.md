@@ -235,7 +235,7 @@ Legacy: top-level-requirements-ai-reviewed.md v3.0 sections 2.1, 2.3, 2.4, 2.5, 
 ### RQ-OBJ-018: Item field value suggestion
 - **Category**: Functional
 - **EARS Type**: Event-driven
-- **Statement**: WHEN the user enters the category or the room of an item, the system SHALL suggest values already used in the inventory, and, for the category, SHALL also suggest a predefined list of common categories in the active language.
+- **Statement**: WHEN the user enters the category or the room of an item, the system SHALL suggest values already used in the inventory, and, for the category, SHALL also suggest a predefined list of common categories in the active language: Electronics, Household appliances, Furniture, Jewellery and watches, Art and collectibles, Clothing and accessories, Sports and leisure, Tools and DIY, Vehicles and bikes, Musical instruments, Kitchenware and tableware, Other.
 - **Rationale**: Free-text categories without suggestions produced inconsistent values for the same kind of item.
 - **Priority**: Must
 - **Acceptance Criteria**:
@@ -248,14 +248,14 @@ Legacy: top-level-requirements-ai-reviewed.md v3.0 sections 2.1, 2.3, 2.4, 2.5, 
 ### RQ-OBJ-019: Monetary amount input validation
 - **Category**: Functional
 - **EARS Type**: Complex
-- **Statement**: The system SHALL accept monetary amounts as non-negative decimal numbers with at most two decimal places, expressed in the default currency (RQ-SET-002); IF any other input is entered as a monetary amount, THEN the system SHALL reject it with an error message.
+- **Statement**: The system SHALL accept monetary amounts as non-negative decimal numbers with at most twelve integer digits and at most two decimal places, expressed in the default currency (RQ-SET-002); IF any other input is entered as a monetary amount, THEN the system SHALL reject it with an error message.
 - **Rationale**: Item values feed the totals and the insurance report and must be exact.
 - **Priority**: Must
 - **Acceptance Criteria**:
   - Given the purchase price field of an item with the default currency EUR
   - When the user enters "1299.99"
   - Then the amount is accepted in EUR
-  - And when the user enters "-5", "12.345" or "abc", an error message is displayed and the item is not saved
+  - And when the user enters "-5", "12.345", "1234567890123" or "abc", an error message is displayed and the item is not saved
 - **Dependencies**: RQ-SET-002, RQ-LNG-002, ADR-NFR-004, ADR-SCR-002
 
 ### RQ-OBJ-020: Warranty expiry indicator

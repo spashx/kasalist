@@ -99,7 +99,7 @@ RQ-OBJ-018|235-247||Item field value suggestion
 RQ-OBJ-019|248-260||Monetary amount input validation
 RQ-OBJ-020|261-275||Warranty expiry indicator
 @agnos-process/1.requirements/FTR-SCR-001-inventory-main-screen.md
-FTR-SCR-001|1-178||Inventory main screen
+FTR-SCR-001|1-179||Inventory main screen
 RQ-SCR-001|18-30||Item collection display
 RQ-SCR-002|31-44||Item list sorting
 RQ-SCR-003|45-56||Default alphabetical sort
@@ -110,8 +110,8 @@ RQ-SCR-007|97-109||Attribute-based list filtering
 RQ-SCR-008|110-122||Collection layout switching
 RQ-SCR-009|123-135||Empty inventory state
 RQ-SCR-010|136-147||Grid card content sizing
-RQ-SCR-011|148-160||Room summary display
-RQ-SCR-012|161-175||Photo-first grid card display
+RQ-SCR-011|148-161||Room summary display
+RQ-SCR-012|162-176||Photo-first grid card display
 @agnos-process/1.requirements/FTR-SEC-001-data-protection.md
 FTR-SEC-001|1-142||Data protection
 RQ-SEC-005|19-41||Access locking by device authentication
@@ -415,7 +415,7 @@ TASK-MIG-011|18-32|Done|Write specification precedence requirement
 TASK-MIG-012|33-47|Done|Align item-centric requirements
 TASK-MIG-013|48-62|Done|Align cross-cutting requirements
 TASK-MIG-014|63-77|Done|Write requirements for uncovered behaviors
-TASK-MIG-015|78-92|Not Started|Write requirements for coded parameters
+TASK-MIG-015|78-92|Done|Write requirements for coded parameters
 TASK-MIG-016|93-107|Not Started|Align decision records
 TASK-MIG-017|108-122|Not Started|Apply mechanical audit fixes
 TASK-MIG-018|123-137|Not Started|Rename flagged artifact titles

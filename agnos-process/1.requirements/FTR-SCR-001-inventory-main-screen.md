@@ -148,13 +148,14 @@ Legacy: top-level-requirements-ai-reviewed.md v3.0 sections 2.2 (incl. [v2.0] am
 ### RQ-SCR-011: Room summary display
 - **Category**: Functional
 - **EARS Type**: Complex
-- **Statement**: WHILE no text search, filter or multi-selection is active and the inventory has items with a room, the system SHALL display on the main screen a "By room" section with one card per room showing the number of items, their total value and up to three thumbnails, and WHEN the user selects a card, the system SHALL apply the corresponding room filter (RQ-SCR-007).
+- **Statement**: WHILE no text search, filter or multi-selection is active and the inventory has items with a room, the system SHALL display on the main screen a "By room" section with one card per room showing the number of items, their total value and up to three thumbnails, the cards being ordered by decreasing total value then by room name ignoring letter case, and WHEN the user selects a card, the system SHALL apply the corresponding room filter (RQ-SCR-007).
 - **Rationale**: A value total per room is expected in an insurance declaration, and the card gives a shortcut to the items of the room.
 - **Priority**: Must
 - **Acceptance Criteria**:
   - Given no search, filter or selection, four items in the room "Kitchen" and one item without room
   - When the main screen is displayed
   - Then a "By room" section shows a "Kitchen" card with 4 items, their total value and three thumbnails
+  - And given a "Bedroom" card of total value lower than the "Kitchen" card, the "Kitchen" card is shown first
   - And when the user selects the "Kitchen" card, the room filter "Kitchen" is active and only the four items are displayed
 - **Dependencies**: RQ-OBJ-001, RQ-SCR-006, RQ-SCR-007, RQ-DOS-002, RQ-NFR-002, RQ-NFR-006, ADR-DOS-001, ADR-NFR-003, DEC-DOS-004
 
