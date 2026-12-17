@@ -312,6 +312,7 @@ DEC-TAG-004|42-45||Reactive tag list screen
 DEC-TAG-005|46-49||Modal tag name dialog
 DEC-TAG-006|50-53||Count-aware tag deletion dialog
 @agnos-process/3.plan/CHECKPOINT-MIG-001.md
+@agnos-process/3.plan/CHECKPOINT-MIG-002.md
 @agnos-process/3.plan/PLAN-ABT-001-application-information-dialog.md
 PLAN-ABT-001|1-29||Application information dialog
 TASK-ABT-001|16-29|Done|Implement application information dialog
