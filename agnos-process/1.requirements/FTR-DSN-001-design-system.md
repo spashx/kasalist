@@ -164,7 +164,7 @@ Transliteration: dots removed, lowerCamelCase, class per tier (DEC-DSN-001).
 - **Theming**: light and dark; each semantic token has one global value per theme (RQ-DSN-003); component
   tokens are theme-independent and always alias the semantic tier. Other `ColorScheme` roles come from
   `ColorScheme.fromSeed(seedColor: colour.sage.600)`.
-- **User-overridable colours**: none; the user only chooses light, dark or system mode.
+- **User-overridable colours**: none; the theme follows the operating system mode (DEC-NFR-015), with no user setting.
 
 ### 2.2 Typography
 

@@ -35,19 +35,19 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-MIG-029: Write design system decision record
 - **Tier**: L
-- **Status**: Not Started
-- **Description**: Write ADR-DSN-001 (token tiers, token module, verification test) and mark ADR-NFR-003 superseded by ADR-DOS-001 under RQ-MIG-008.
+- **Status**: Done
+- **Description**: Write ADR-DSN-001 (token tiers, token module, verification test) and mark DEC-NFR-012..014 of ADR-NFR-003 superseded by DEC-DOS-004 under RQ-MIG-008, DEC-NFR-015 kept.
 - **Requirement refs**: RQ-DSN-001, RQ-DSN-002, RQ-DSN-003, RQ-MIG-008, RQ-NFR-002, RQ-NFR-006
 - **ADR refs**: ADR-DSN-001, ADR-DOS-001, ADR-NFR-003
 - **Acceptance Criteria**:
   - Given FTR-DSN-001
   - When ADR-DSN-001 is written
   - Then it follows the ADR template with DEC-DSN IDs and at least two Mermaid diagrams
-  - And ADR-NFR-003 status reads "Superseded by ADR-DOS-001"
+  - And DEC-NFR-012, DEC-NFR-013 and DEC-NFR-014 read "Superseded by DEC-DOS-004"; DEC-NFR-015 stays in force
 - **Dependencies**: TASK-MIG-028
 - **Assignee**: AI
-- **Verification**: [to fill at closure]
-- **Assumptions**: [to fill at closure]
+- **Verification**: ADR-DSN-001 written: sections Status..Diagram of the ADR template, DEC-DSN-001..004 as `###` headings, 3 Mermaid diagrams (class, sequence, flowchart). ADR-NFR-003: `grep -c 'Superseded by DEC-DOS-004'` = 3 (DEC-NFR-012..014). Theme mode claim checked by grep: no `ThemeMode` in `lib/`, `darkTheme` set at `lib/main.dart:99`, default `themeMode` = system; wording of ADR-DSN-001 and FTR-DSN-001 §2.1 corrected accordingly. `agnos-index` exit 0. Tests: N/A, documentation only (0 run, 0 skipped).
+- **Assumptions**: Acceptance criterion corrected before closure: whole-ADR supersession would retire DEC-NFR-015, still in force; check test chosen as a `RegExp` scan (no new dependency) rather than an analyzer plugin.
 
 ## Handoff (next session)
 Planned, not started, to be detailed in a new plan: (1) restructure `lib/core/theme/` into global, semantic

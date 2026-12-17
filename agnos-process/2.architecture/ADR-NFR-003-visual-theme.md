@@ -24,15 +24,15 @@ Requirements motivating the decisions: RQ-NFR-002 (amended in effect by RQ-NFR-0
 
 ### DEC-NFR-012: Native Material 3 blue-grey seed scheme
 - **Statement**: The application theme SHALL use native Flutter `ThemeData` with `ColorScheme.fromSeed`, a deep blue-grey seed (`0xFF1A5276`) in light mode and a light blue seed (`0xFF5DADE2`) in dark mode, and no theme package, for a cohesive professional colour scheme (RQ-NFR-002).
-- **Rationale**: Blue-grey evokes trust and stability for an insurance justification application; a light seed keeps contrast in dark mode; `fromSeed` derives every semantic colour (containers, surface, error) consistently; no dependency keeps the project lean.
+- **Rationale**: Blue-grey evokes trust and stability for an insurance justification application; a light seed keeps contrast in dark mode; `fromSeed` derives every semantic colour (containers, surface, error) consistently; no dependency keeps the project lean. Superseded by DEC-DOS-004 (RQ-MIG-008, DEC-DSN-004).
 
 ### DEC-NFR-013: Default Material 3 Roboto type scale
 - **Statement**: The application theme SHALL use the default Material 3 `textTheme` (Roboto, display to label styles) with no bundled font file for consistent typography (RQ-NFR-002).
-- **Rationale**: The Material 3 scale is designed for readability and hierarchy; Roboto is ubiquitous on Android and available through Material defaults; no font files reduces bundle size and start-up cost.
+- **Rationale**: The Material 3 scale is designed for readability and hierarchy; Roboto is ubiquitous on Android and available through Material defaults; no font files reduces bundle size and start-up cost. Superseded by DEC-DOS-004 (RQ-MIG-008, DEC-DSN-004).
 
 ### DEC-NFR-014: 12 dp rounded component shapes
 - **Statement**: The application theme SHALL apply component themes with a 12 dp corner radius for elevated buttons (24 x 12 padding), outlined input fields, cards (elevation 1) and dialogs for cohesive component styling (RQ-NFR-002).
-- **Rationale**: 12 dp corners look modern and approachable while staying professional; subtle Material elevation gives depth and hierarchy; one radius across components gives visual cohesion; shapes and shadows adapt to light and dark contexts.
+- **Rationale**: 12 dp corners look modern and approachable while staying professional; subtle Material elevation gives depth and hierarchy; one radius across components gives visual cohesion; shapes and shadows adapt to light and dark contexts. Superseded by DEC-DOS-004 (RQ-MIG-008, DEC-DSN-004).
 
 ### DEC-NFR-015: System-driven theme mode
 - **Statement**: The application SHALL expose a light theme and a dark theme with `ThemeMode.system` for automatic adaptation to the operating system dark-mode preference (RQ-NFR-002).
