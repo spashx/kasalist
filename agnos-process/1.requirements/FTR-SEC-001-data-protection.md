@@ -39,6 +39,31 @@ Legacy: top-level-requirements-ai-reviewed.md v3.0 §3.3 (with v2.0 amendment), 
   - Then the app lock cannot be enabled
 - **Dependencies**: RQ-SEC-001, RQ-NFR-002, RQ-NFR-006, ADR-SEC-001, ADR-NFR-003, DEC-DOS-004
 
+### RQ-SEC-006: App lock activation authentication
+- **Category**: Functional
+- **EARS Type**: Event-driven
+- **Statement**: WHEN the user enables the app lock from the settings screen, the application SHALL enable it only after a successful device authentication, and WHEN the user disables it, the application SHALL disable it without authentication.
+- **Rationale**: Prevents enabling a lock that the user cannot open on this device (coded in lib/presentation/settings/settings_screen.dart, RQ-MIG-008 rule 3).
+- **Priority**: Must
+- **Acceptance Criteria**:
+  - Given the app lock disabled
+  - When the user enables it and the device authentication fails
+  - Then the app lock stays disabled
+  - And when the user enables it and the authentication succeeds, the app lock is enabled
+- **Dependencies**: RQ-SEC-005, RQ-SET-001, RQ-MIG-008, ADR-SEC-001
+
+### RQ-SEC-007: Lock persistence after failed authentication
+- **Category**: Functional
+- **EARS Type**: Unwanted-behavior
+- **Statement**: IF the device authentication of the lock screen fails or is cancelled, THEN the application SHALL stay locked and SHALL offer a new unlock attempt.
+- **Rationale**: The inventory content must never be shown without a successful authentication (coded in lib/presentation/app_lock/app_lock_controller.dart and lock_screen.dart, RQ-MIG-008 rule 3).
+- **Priority**: Must
+- **Acceptance Criteria**:
+  - Given the lock screen displayed
+  - When the user cancels the device authentication
+  - Then the lock screen stays displayed with its unlock action
+- **Dependencies**: RQ-SEC-005, RQ-MIG-008, ADR-SEC-001
+
 ---
 
 ## Non-Functional Requirements

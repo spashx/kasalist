@@ -82,6 +82,18 @@ Legacy: top-level-requirements-ai-reviewed.md v3.0 section 4.5 ([v2.1] for RQ-DE
   - And on a window 1200 logical pixels high the photo is at most 360 logical pixels high
 - **Dependencies**: RQ-DET-001, RQ-NFR-002, RQ-NFR-006, ADR-DET-001, ADR-NFR-003, ADR-DOS-001, DEC-DOS-004
 
+### RQ-DET-006: Detail screen on narrow width
+- **Category**: Functional
+- **EARS Type**: Complex
+- **Statement**: WHILE the application window is less than 840 logical pixels wide, WHEN the user taps an item, the application SHALL display its detail view as a separate screen.
+- **Rationale**: Completes RQ-NFR-003, which only states the wide layout (coded in lib/presentation/home/home_screen.dart, RQ-MIG-008 rule 3).
+- **Priority**: Must
+- **Acceptance Criteria**:
+  - Given a window 600 logical pixels wide
+  - When the user taps the item "Camera"
+  - Then the detail view of "Camera" is displayed as a separate screen
+- **Dependencies**: RQ-DET-001, RQ-NFR-003, RQ-MIG-008, ADR-SCR-002
+
 ---
 
 ## Non-Functional Requirements

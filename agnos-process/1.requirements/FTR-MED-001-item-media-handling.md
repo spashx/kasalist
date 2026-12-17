@@ -148,6 +148,31 @@ Legacy: top-level-requirements-ai-reviewed.md v3.0 §2.4, §4.6; top-level-requi
   - Then the type "invoice" is displayed next to the document
 - **Dependencies**: RQ-NFR-002, RQ-NFR-006, ADR-DAT-004, ADR-SCR-002, ADR-EXP-003, ADR-NFR-003, DEC-DOS-004
 
+### RQ-MED-011: Orphan media removal at startup
+- **Category**: Functional
+- **EARS Type**: Event-driven
+- **Statement**: WHEN the application starts and no backup restoration is pending, the application SHALL delete every stored media file that no item references.
+- **Rationale**: Recovers the storage left by a crash between a file import and the item save (coded in lib/data/migration/startup_maintenance.dart, RQ-MIG-008 rule 3).
+- **Priority**: Must
+- **Acceptance Criteria**:
+  - Given a stored media file that no item references and no pending restoration
+  - When the application starts
+  - Then the file is deleted before the main screen is displayed
+  - And given a pending restoration marker, when the application starts, no media file is deleted
+- **Dependencies**: RQ-MED-006, RQ-BCK-006, RQ-MIG-008, ADR-MED-002
+
+### RQ-MED-012: Photo thumbnail generation
+- **Category**: Functional
+- **EARS Type**: Event-driven
+- **Statement**: WHEN the user imports a photo, the application SHALL store with it a JPEG thumbnail whose longest edge does not exceed 320 pixels, encoded with JPEG quality 80.
+- **Rationale**: Keeps list and grid scrolling fluid without decoding full-size photos (coded in lib/data/media/photo_processor.dart, RQ-MIG-008 rule 3).
+- **Priority**: Must
+- **Acceptance Criteria**:
+  - Given a photo of 4000 x 3000 pixels
+  - When the user imports it
+  - Then a JPEG thumbnail of 320 x 240 pixels encoded with quality 80 is stored with the photo
+- **Dependencies**: RQ-MED-007, RQ-MIG-008, ADR-MED-002
+
 ---
 
 ## Non-Functional Requirements

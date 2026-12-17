@@ -62,7 +62,7 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-MIG-014: Write requirements for uncovered behaviors
 - **Tier**: M
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Write new RQs, from the code, for the coded behaviors that no requirement covers.
 - **Requirement refs**: RQ-MIG-002, RQ-MIG-008
 - **ADR refs**: None
@@ -72,8 +72,8 @@ This plan implements the tasks in the format specified below.
   - Then it is indexed once, states the coded behavior and cites the source file
 - **Dependencies**: TASK-MIG-012, TASK-MIG-013
 - **Assignee**: AI
-- **Verification**:
-- **Assumptions**:
+- **Verification**: 8 RQs written from code re-read this session: RQ-MED-011 (startup_maintenance.dart), RQ-MED-012 (photo_processor.dart 320 px / q80), RQ-BCK-005 (backup_reminder_card.dart), RQ-BCK-006 (restore_recovery.dart), RQ-SEC-006 (settings_screen.dart), RQ-SEC-007 (app_lock_controller.dart, lock_screen.dart), RQ-SET-004 (money.dart), RQ-DET-006 (home_screen.dart). `agnos-index`: 430 entries, exit 0, each indexed once. Tests: N/A, documentation only (0 run, 0 skipped).
+- **Assumptions**: Behaviors taken from the review gaps (ADR-only decisions D-88, D-91, D-94, D-95, D-97, D-99, D-67, D-101 and thumbnail spec); RQ-MED-006 title already uses "Unreferenced media file cleanup", so the new startup RQ is titled "Orphan media removal at startup"
 
 ### TASK-MIG-015: Write requirements for coded parameters
 - **Tier**: M

@@ -62,6 +62,18 @@ Legacy: top-level-requirements-ai-reviewed.md v3.0 sections 4.1, 4.2; features-v
   - Then the setting is stored in the encrypted database and in no other store
 - **Dependencies**: RQ-DAT-002, ADR-DAT-004 (DEC-DAT-010, DEC-DAT-013)
 
+### RQ-SET-004: Currency change without conversion
+- **Category**: Functional
+- **EARS Type**: Event-driven
+- **Statement**: WHEN the user changes the default currency, the application SHALL display every stored amount in the new currency without converting its numeric value.
+- **Rationale**: A single inventory currency is a label, not an exchange operation (coded in lib/domain/value_objects/money.dart and lib/presentation/settings/settings_controller.dart, RQ-MIG-008 rule 3).
+- **Priority**: Must
+- **Acceptance Criteria**:
+  - Given an item valued 100 with the currency EUR
+  - When the user changes the currency to USD
+  - Then the item value is displayed as 100 in USD
+- **Dependencies**: RQ-SET-002, RQ-OBJ-019, RQ-MIG-008, ADR-NFR-004
+
 ---
 
 ## Non-Functional Requirements

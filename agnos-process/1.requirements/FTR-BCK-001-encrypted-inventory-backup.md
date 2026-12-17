@@ -82,6 +82,32 @@ Legacy: top-level-requirements-ai-reviewed.md v3.0 §4.9; features-v2.md FEAT-12
   - Then no backup reminder is displayed
 - **Dependencies**: RQ-BCK-001, RQ-NFR-002, RQ-NFR-006, ADR-BCK-001, ADR-SCR-002, ADR-NFR-003, DEC-DOS-004
 
+### RQ-BCK-005: Backup reminder dismissal
+- **Category**: Functional
+- **EARS Type**: Event-driven
+- **Statement**: WHEN the user dismisses the backup reminder (RQ-BCK-004), the application SHALL hide it until the application is restarted.
+- **Rationale**: Lets the user postpone the backup without being prompted again during the same use (coded in lib/presentation/home/widgets/backup_reminder_card.dart, RQ-MIG-008 rule 3).
+- **Priority**: Must
+- **Acceptance Criteria**:
+  - Given the backup reminder displayed on the main screen
+  - When the user dismisses it
+  - Then the reminder is hidden
+  - And after the application is restarted, the reminder is displayed again while its condition holds
+- **Dependencies**: RQ-BCK-004, RQ-MIG-008, ADR-BCK-001
+
+### RQ-BCK-006: Interrupted restoration recovery
+- **Category**: Functional
+- **EARS Type**: Event-driven
+- **Statement**: WHEN the application starts after a backup restoration was interrupted, the application SHALL keep the restored data if the restoration was committed to the database, and SHALL otherwise put back the previous media files and data.
+- **Rationale**: A crash during restoration must never leave the database and the media files out of step (coded in lib/data/backup/restore_recovery.dart, RQ-MIG-008 rule 3).
+- **Priority**: Must
+- **Acceptance Criteria**:
+  - Given a restoration interrupted after its database commit
+  - When the application starts
+  - Then the restored items and media are kept
+  - And given a restoration interrupted before its database commit, when the application starts, the previous items and media are kept
+- **Dependencies**: RQ-BCK-002, RQ-BCK-003, RQ-MIG-008, ADR-BCK-001
+
 ---
 
 ## Non-Functional Requirements
