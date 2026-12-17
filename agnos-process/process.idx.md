@@ -5,13 +5,13 @@
 FTR-ABT-001|1-35||Application information
 RQ-ABT-001|16-32||Application information display
 @agnos-process/1.requirements/FTR-BCK-001-encrypted-inventory-backup.md
-FTR-BCK-001|1-115||Encrypted inventory backup
-RQ-BCK-001|19-34||Password-encrypted backup creation
-RQ-BCK-002|35-48||Backup restoration after replacement confirmation
-RQ-BCK-003|49-65||Data preservation on failed restoration
-RQ-BCK-004|66-84||Backup reminder
-RQ-BCK-005|85-97||Backup reminder dismissal
-RQ-BCK-006|98-112||Interrupted restoration recovery
+FTR-BCK-001|1-116||Encrypted inventory backup
+RQ-BCK-001|19-35||Password-encrypted backup creation
+RQ-BCK-002|36-49||Backup restoration after replacement confirmation
+RQ-BCK-003|50-66||Data preservation on failed restoration
+RQ-BCK-004|67-85||Backup reminder
+RQ-BCK-005|86-98||Backup reminder dismissal
+RQ-BCK-006|99-113||Interrupted restoration recovery
 @agnos-process/1.requirements/FTR-DAT-001-local-data-persistence.md
 FTR-DAT-001|1-50||Local data persistence
 RQ-DAT-001|23-36||Local data record storage ratio
@@ -423,7 +423,7 @@ TASK-MIG-018|123-137|Done|Rename flagged artifact titles
 TASK-MIG-019|138-151|Done|Record contradiction resolutions
 @agnos-process/3.plan/PLAN-MIG-003-code-conformity.md
 PLAN-MIG-003|1-86||Code conformity with requirements
-TASK-MIG-020|19-34|Not Started|Amend backup settings scope
+TASK-MIG-020|19-34|Done|Amend backup settings scope
 TASK-MIG-021|35-56|Not Started|Reject undecodable photo imports
 TASK-MIG-022|57-72|Not Started|Rename photo tile radius constant
 TASK-MIG-023|73-86|Not Started|Record code conformity resolutions

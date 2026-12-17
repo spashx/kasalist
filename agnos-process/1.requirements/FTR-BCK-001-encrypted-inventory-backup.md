@@ -19,13 +19,14 @@ Legacy: top-level-requirements-ai-reviewed.md v3.0 §4.9; features-v2.md FEAT-12
 ### RQ-BCK-001: Password-encrypted backup creation
 - **Category**: Functional
 - **EARS Type**: Ubiquitous
-- **Statement**: The application SHALL allow the user to create a backup file containing all items, tags, custom properties, settings and media, encrypted with a password chosen by the user (at least 8 characters, entered twice), and SHALL allow the user to save it through the native save dialog or share it.
+- **Statement**: The application SHALL allow the user to create a backup file containing all items, tags, custom properties, settings except the device-specific app lock setting, and media, encrypted with a password chosen by the user (at least 8 characters, entered twice), and SHALL allow the user to save it through the native save dialog or share it.
 - **Rationale**: The inventory must survive the loss of the device, which is the very event it documents.
 - **Priority**: Must
 - **Acceptance Criteria**:
   - Given an inventory with items, tags, custom properties, settings and media
   - When the user enters the same password of at least 8 characters twice and creates a backup
   - Then a backup file encrypted with that password is produced
+  - And it contains no app lock setting
   - And the user can save it through the native save dialog or share it
   - Given a password shorter than 8 characters, or two entries that differ
   - When the user tries to create a backup

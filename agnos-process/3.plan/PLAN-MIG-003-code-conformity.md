@@ -18,7 +18,7 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-MIG-020: Amend backup settings scope
 - **Tier**: S
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Amend RQ-BCK-001 so that the backup contains every setting except the device-specific app lock setting, as coded and decided in ADR-BCK-001.
 - **Requirement refs**: RQ-BCK-001, RQ-MIG-008
 - **ADR refs**: ADR-BCK-001
