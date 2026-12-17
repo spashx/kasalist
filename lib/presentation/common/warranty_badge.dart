@@ -1,9 +1,10 @@
-// RQ-OBJ-020 / DEC-SCR-009
+// RQ-OBJ-020 / DEC-SCR-009 / RQ-DSN-001
 // Small chip flagging an expired or soon-to-expire warranty.
 // Generated with Claude Code
 
 import 'package:flutter/material.dart';
 
+import '../../core/theme/design_tokens.dart';
 import '../../domain/value_objects/warranty_status.dart';
 import 'l10n_extension.dart';
 
@@ -17,7 +18,7 @@ class WarrantyBadge extends StatelessWidget {
   /// Reference date, defaults to the current time (injectable for tests).
   final DateTime? now;
 
-  static const double _iconSize = 16;
+  static const double _iconSize = SemanticTokens.iconSmall;
 
   // RQ-OBJ-020
   @override

@@ -1,10 +1,11 @@
-// RQ-SEC-005 / DEC-SEC-002 / DEC-SEC-003
+// RQ-SEC-005 / DEC-SEC-002 / DEC-SEC-003 / RQ-DSN-001
 // Opaque full-screen lock overlay shown while the app is locked.
 // Generated with Claude Code
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/theme/design_tokens.dart';
 import '../../core/constants/app_constants.dart';
 import '../common/l10n_extension.dart';
 import 'app_lock_controller.dart';
@@ -20,7 +21,7 @@ class LockScreen extends ConsumerStatefulWidget {
 
 // RQ-SEC-005
 class _LockScreenState extends ConsumerState<LockScreen> {
-  static const double _iconSize = 72;
+  static const double _iconSize = SemanticTokens.iconHero;
 
   bool _failed = false;
 

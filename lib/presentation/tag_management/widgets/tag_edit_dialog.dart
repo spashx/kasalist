@@ -1,10 +1,11 @@
-// RQ-TAG-002 / RQ-TAG-003 / RQ-TAG-005 / DEC-TAG-005 / DEC-SCR-012
+// RQ-TAG-002 / RQ-TAG-003 / RQ-TAG-005 / DEC-TAG-005 / DEC-SCR-012 / RQ-DSN-001
 // Modal dialog for creating a new tag or renaming an existing one.
 // In rename mode, displays the number of affected items (RQ-TAG-003).
 // Generated with Claude Code (v2.0 changes)
 
 import 'package:flutter/material.dart';
 
+import '../../../core/theme/design_tokens.dart';
 import '../../../domain/entities/tag.dart';
 import '../../../domain/validation/tag_validation.dart';
 import '../../common/l10n_extension.dart';
@@ -124,7 +125,7 @@ class _TagEditDialogContentState extends State<_TagEditDialogContent> {
         children: [
           if (_isRenameMode && widget.itemCount > 0)
             Padding(
-              padding: const EdgeInsets.only(bottom: 8.0),
+              padding: const EdgeInsets.only(bottom: SemanticTokens.spaceSmall),
               child: Text(
                 context.l10n.tagEditAffected(widget.itemCount),
                 style: Theme.of(context).textTheme.bodySmall,

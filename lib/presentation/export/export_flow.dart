@@ -1,8 +1,9 @@
-// RQ-EXP-004 / RQ-EXP-006 / RQ-SEL-002 / DEC-SCR-008
+// RQ-EXP-004 / RQ-EXP-006 / RQ-SEL-002 / DEC-SCR-008 / RQ-DSN-001
 // Export flow shared by the selection app bar and the item detail view:
 // format sheet -> progress dialog -> result sheet (share / save as / open).
 // Generated with Claude Code (v2.0 changes)
 
+import '../../core/theme/design_tokens.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -202,7 +203,7 @@ class ExportResultSheet extends StatelessWidget {
 class _ProgressDialog extends StatelessWidget {
   const _ProgressDialog();
 
-  static const double _gap = 24.0;
+  static const double _gap = SemanticTokens.spaceLoose;
 
   // RQ-EXP-004 / RQ-EXP-006 / RQ-SEL-002
   @override

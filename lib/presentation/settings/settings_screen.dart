@@ -1,4 +1,4 @@
-// RQ-SET-001 / RQ-SET-002 / RQ-LNG-001 / RQ-BCK-004 / RQ-SEC-005 / DEC-DAT-013 / DEC-LNG-004 / DEC-SEC-004 / DEC-SCR-004
+// RQ-SET-001 / RQ-SET-002 / RQ-LNG-001 / RQ-BCK-004 / RQ-SEC-005 / DEC-DAT-013 / DEC-LNG-004 / DEC-SEC-004 / DEC-SCR-004 / RQ-DSN-001
 // Settings screen: language, currency, owner information, security, backup.
 // Generated with Claude Code
 
@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
+import '../../core/theme/design_tokens.dart';
 import '../../core/constants/app_constants.dart';
 import '../../core/formatting/app_formatters.dart';
 import '../../core/router/app_routes.dart';
@@ -257,7 +258,7 @@ class _SectionHeader extends StatelessWidget {
         AppConstants.formSectionSpacing,
         AppConstants.formSectionSpacing,
         AppConstants.formSectionSpacing,
-        AppConstants.formFieldSpacing / 2,
+        SemanticTokens.spaceCompact,
       ),
       child: Text(
         title,
@@ -293,7 +294,7 @@ class _OwnerTextField extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.symmetric(
         horizontal: AppConstants.formSectionSpacing,
-        vertical: AppConstants.formFieldSpacing / 2,
+        vertical: SemanticTokens.spaceCompact,
       ),
       child: TextField(
         key: fieldKey,

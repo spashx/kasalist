@@ -4,7 +4,7 @@
 
 import '../theme/design_tokens.dart';
 
-/// Application-level identity constants (DEC-NFR-011).
+/// Application-level identity constants (DEC-NFR-011) -- RQ-NFR-001.
 abstract final class AppConstants {
   AppConstants._();
 

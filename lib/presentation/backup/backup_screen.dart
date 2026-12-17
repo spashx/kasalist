@@ -1,4 +1,4 @@
-// RQ-BCK-001 / RQ-BCK-002 / RQ-BCK-003 / RQ-BCK-004 / DEC-BCK-001 / DEC-BCK-003 / DEC-BCK-004
+// RQ-BCK-001 / RQ-BCK-002 / RQ-BCK-003 / RQ-BCK-004 / DEC-BCK-001 / DEC-BCK-003 / DEC-BCK-004 / RQ-DSN-001
 // Backup and restore screen: create an encrypted backup, share or save it, restore one.
 // Generated with Claude Code
 
@@ -6,6 +6,7 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/theme/design_tokens.dart';
 import '../../data/providers/backup_providers.dart';
 import '../../data/providers/export_providers.dart';
 import '../../data/providers/repository_providers.dart';
@@ -17,11 +18,11 @@ import 'backup_file_saver.dart';
 abstract final class _Layout {
   _Layout._();
 
-  static const double screenPadding = 16.0;
-  static const double cardPadding = 16.0;
-  static const double spacing = 12.0;
-  static const double progressSize = 20.0;
-  static const double progressStroke = 2.0;
+  static const double screenPadding = SemanticTokens.spaceDefault;
+  static const double cardPadding = SemanticTokens.spaceDefault;
+  static const double spacing = SemanticTokens.spaceMedium;
+  static const double progressSize = SemanticTokens.indicatorSmall;
+  static const double progressStroke = SemanticTokens.strokeEmphasis;
 }
 
 /// Backup and restore screen -- RQ-BCK-001 / RQ-BCK-002 / RQ-BCK-003.

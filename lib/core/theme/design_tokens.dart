@@ -53,6 +53,7 @@ abstract final class GlobalTokens {
   static const double space0 = 0;
   static const double space2 = 2;
   static const double space4 = 4;
+  static const double space6 = 6;
   static const double space8 = 8;
   static const double space10 = 10;
   static const double space12 = 12;
@@ -206,6 +207,9 @@ abstract final class SemanticTokens {
   static const double spaceNone = GlobalTokens.space0;
   static const double spaceHairline = GlobalTokens.space2;
   static const double spaceTight = GlobalTokens.space4;
+
+  /// Off-scale step kept to preserve the settings field rendering.
+  static const double spaceCompact = GlobalTokens.space6;
   static const double spaceSmall = GlobalTokens.space8;
 
   /// Off-scale step kept to preserve the current chip and overlap rendering.

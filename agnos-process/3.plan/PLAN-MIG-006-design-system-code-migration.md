@@ -86,7 +86,7 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-MIG-034: Migrate remaining presentation constants
 - **Tier**: M
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Extend the check scope to the whole of `lib/presentation/` and alias the remaining visual constants and literals to tokens.
 - **Requirement refs**: RQ-DSN-001, RQ-DSN-002
 - **ADR refs**: ADR-DSN-001 (DEC-DSN-002)
@@ -96,8 +96,8 @@ This plan implements the tasks in the format specified below.
   - Then it passes and `flutter test` keeps every former test passing
 - **Dependencies**: TASK-MIG-032, TASK-MIG-033
 - **Assignee**: AI
-- **Verification**: [to fill at closure]
-- **Assumptions**: [to fill at closure]
+- **Verification**: Test-first: scope = `lib/core`, `lib/main.dart`, `lib/presentation`; check test red with 12 hits in 6 files. After aliasing: green. Value check: 9 constants, 0 changed; `formFieldSpacing / 2` = 6 mapped to new off-scale `spaceCompact` (6), `8.0` to `spaceSmall`. Tree-sitter audit: 230 files, 1145 declarations, 0 without RQ (AppConstants class doc completed after the import split it from the header), 0 legacy. `flutter analyze`: No issues found. `flutter test`: 570 passed, 0 skipped, 0 failed (546 before PLAN-MIG-006 + 24 design-system tests).
+- **Assumptions**: Off-scale 6 kept as a global step (`space6`) rather than rounded, to preserve rendering; to be reviewed by the stakeholder together with 10.
 
 ### TASK-MIG-035: Align design system document
 - **Tier**: S
