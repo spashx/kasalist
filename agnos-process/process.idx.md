@@ -94,19 +94,19 @@ RQ-OBJ-018|235-247||Item field value suggestion
 RQ-OBJ-019|248-260||Monetary amount input validation
 RQ-OBJ-020|261-275||Warranty expiry indicator
 @agnos-process/1.requirements/FTR-SCR-001-inventory-main-screen.md
-FTR-SCR-001|1-176||Inventory main screen
-RQ-SCR-001|18-29||Item collection display
-RQ-SCR-002|30-43||Item list sorting
-RQ-SCR-003|44-55||Default alphabetical sort
-RQ-SCR-004|56-68||Text search filtering
-RQ-SCR-005|69-81||Sort option persistence
-RQ-SCR-006|82-94||Displayed item value summary
-RQ-SCR-007|95-107||Attribute-based list filtering
-RQ-SCR-008|108-120||Collection layout switching
-RQ-SCR-009|121-133||Empty inventory state
-RQ-SCR-010|134-145||Grid card content sizing
-RQ-SCR-011|146-158||Room summary display
-RQ-SCR-012|159-173||Photo-first grid card display
+FTR-SCR-001|1-178||Inventory main screen
+RQ-SCR-001|18-30||Item collection display
+RQ-SCR-002|31-44||Item list sorting
+RQ-SCR-003|45-56||Default alphabetical sort
+RQ-SCR-004|57-70||Text search filtering
+RQ-SCR-005|71-83||Sort option persistence
+RQ-SCR-006|84-96||Displayed item value summary
+RQ-SCR-007|97-109||Attribute-based list filtering
+RQ-SCR-008|110-122||Collection layout switching
+RQ-SCR-009|123-135||Empty inventory state
+RQ-SCR-010|136-147||Grid card content sizing
+RQ-SCR-011|148-160||Room summary display
+RQ-SCR-012|161-175||Photo-first grid card display
 @agnos-process/1.requirements/FTR-SEC-001-data-protection.md
 FTR-SEC-001|1-117||Data protection
 RQ-SEC-005|19-43||Access locking by device authentication
@@ -115,12 +115,12 @@ RQ-SEC-002|65-83||Data file storage location
 RQ-SEC-003|84-101||Media encryption at rest
 RQ-SEC-004|102-117||Decrypted media copy confinement
 @agnos-process/1.requirements/FTR-SEL-001-item-multi-selection.md
-FTR-SEL-001|1-82||Item multi-selection
+FTR-SEL-001|1-83||Item multi-selection
 RQ-SEL-001|18-29||Long-press selection entry
 RQ-SEL-002|30-41||Multi-selection cancellation
-RQ-SEL-003|42-53||Criteria-based batch selection
-RQ-SEL-004|54-65||Displayed-item selection scope
-RQ-SEL-005|66-79||Right-click selection entry
+RQ-SEL-003|42-54||Criteria-based batch selection
+RQ-SEL-004|55-66||Displayed-item selection scope
+RQ-SEL-005|67-80||Right-click selection entry
 @agnos-process/1.requirements/FTR-SET-001-application-settings.md
 FTR-SET-001|1-69||Application settings
 RQ-SET-001|17-28||Settings screen access
@@ -404,7 +404,7 @@ TASK-MIG-010|152-165|Done|Archive legacy process documents
 @agnos-process/3.plan/PLAN-MIG-002-specification-alignment.md
 PLAN-MIG-002|1-151||Specification alignment
 TASK-MIG-011|18-32|Done|Write specification precedence requirement
-TASK-MIG-012|33-47|Not Started|Align item-centric requirements
+TASK-MIG-012|33-47|Done|Align item-centric requirements
 TASK-MIG-013|48-62|Not Started|Align cross-cutting requirements
 TASK-MIG-014|63-77|Not Started|Write requirements for uncovered behaviors
 TASK-MIG-015|78-92|Not Started|Write requirements for coded parameters

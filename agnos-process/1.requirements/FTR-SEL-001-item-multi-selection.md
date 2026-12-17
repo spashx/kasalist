@@ -42,13 +42,14 @@ Legacy: top-level-requirements-ai-reviewed.md v3.0 sections 2.6, 4.3; top-level-
 ### RQ-SEL-003: Criteria-based batch selection
 - **Category**: Functional
 - **EARS Type**: Ubiquitous
-- **Statement**: The system SHALL provide a filter mechanism allowing the user to select all items matching specified criteria, such as all items sharing a given tag.
+- **Statement**: The system SHALL provide a batch selection allowing the user to select all displayed items, or the displayed items sharing a given tag, category or room, within the scope defined by RQ-SEL-004.
 - **Rationale**: Selecting items one by one is impractical for a whole group, such as every item tagged "Kitchen".
 - **Priority**: Must
 - **Acceptance Criteria**:
   - Given multi-selection mode, two items tagged "Kitchen" and one item without this tag
   - When the user selects by the tag "Kitchen"
   - Then the two tagged items are selected and the third item is not
+  - And when the user selects by the category "Electronics" or by the room "Office", the displayed items of that category or room are added to the selection
 - **Dependencies**: RQ-SEL-001, RQ-SEL-004, RQ-OBJ-002, RQ-NFR-002, RQ-NFR-006, ADR-NFR-001, ADR-SEL-001, ADR-SCR-002, ADR-NFR-003, ADR-DOS-001, DEC-DOS-004
 
 ### RQ-SEL-004: Displayed-item selection scope

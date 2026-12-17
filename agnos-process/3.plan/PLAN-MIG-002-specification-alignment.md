@@ -32,7 +32,7 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-MIG-012: Align item-centric requirements
 - **Tier**: M
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Amend the OBJ, SCR, SEL, TAG, DET and DOS requirements flagged in MIGRATION-REQUIREMENTS-REVIEW.md per RQ-MIG-008.
 - **Requirement refs**: RQ-MIG-002, RQ-MIG-008
 - **ADR refs**: None
@@ -42,8 +42,8 @@ This plan implements the tasks in the format specified below.
   - Then its wording follows the precedence of RQ-MIG-008 and no listed contradiction remains open
 - **Dependencies**: TASK-MIG-011
 - **Assignee**: AI
-- **Verification**:
-- **Assumptions**:
+- **Verification**: Amended (code re-read this session): RQ-SCR-001 list+grid, row content per item_list_tile.dart/item_display.dart; RQ-SCR-004 searched fields per item_search_filter.dart; RQ-SCR-010 content per RQ-SCR-012 (v3); RQ-SEL-003 all/tag/category/room among displayed items per filter_select_sheet.dart (v2 RQ-SEL-004). Kept, no change needed: RQ-OBJ-001/003/009 (v2 wording already retained), RQ-DOS-003 (v3 edit screen overrides RQ-OBJ-009), RQ-DOS-004/RQ-OBJ-020 (no conflict), RQ-OBJ-007/RQ-TAG-004/RQ-DET-002 (status notes only). `agnos-index`: 422 entries, exit 0. Tests: N/A, documentation only (0 run, 0 skipped).
+- **Assumptions**: RQ-SCR-001 list row content taken from the code (code > v1); RQ-DOS-002 first-name derivation, RQ-OBJ-004 testability, gaps without contradiction left to TASK-MIG-015 / TASK-MIG-017; ADR-SEL-001 "tap -> EditScreen" left to TASK-MIG-016
 
 ### TASK-MIG-013: Align cross-cutting requirements
 - **Tier**: M

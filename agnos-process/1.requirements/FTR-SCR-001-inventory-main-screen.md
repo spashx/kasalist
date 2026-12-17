@@ -18,14 +18,15 @@ Legacy: top-level-requirements-ai-reviewed.md v3.0 sections 2.2 (incl. [v2.0] am
 ### RQ-SCR-001: Item collection display
 - **Category**: Functional
 - **EARS Type**: Ubiquitous
-- **Statement**: The system SHALL display all items on the main screen as a list showing a photo thumbnail and the item name.
+- **Statement**: The system SHALL display all items on the main screen in the layout chosen by the user (RQ-SCR-008), each row of the list layout showing the main photo thumbnail, the item name, its category followed by its room when set, its value when not zero and the warranty indicator (RQ-OBJ-020), and each card of the grid layout following RQ-SCR-012.
 - **Rationale**: The user needs to recognise each possession at a glance.
 - **Priority**: Must
 - **Acceptance Criteria**:
-  - Given an inventory of three items, each with a main photo
+  - Given the list layout and the item "Camera" with a main photo, the category "Electronics", the room "Office" and the value 450
   - When the main screen is displayed
-  - Then the three items are listed, each with the thumbnail of its main photo and its name
-- **Dependencies**: RQ-OBJ-001, RQ-SCR-008, RQ-NFR-002, RQ-NFR-006, ADR-NFR-001, ADR-OBJ-001, ADR-SCR-001, ADR-NFR-003, ADR-DOS-001, DEC-DOS-004
+  - Then the row of "Camera" shows the thumbnail of its main photo, the name "Camera", "Electronics" followed by "Office", and the value 450
+  - And given the grid layout, the card of "Camera" follows RQ-SCR-012
+- **Dependencies**: RQ-OBJ-001, RQ-OBJ-020, RQ-SCR-008, RQ-SCR-012, RQ-NFR-002, RQ-NFR-006, ADR-NFR-001, ADR-OBJ-001, ADR-SCR-001, ADR-NFR-003, ADR-DOS-001, DEC-DOS-004
 
 ### RQ-SCR-002: Item list sorting
 - **Category**: Functional
@@ -56,7 +57,7 @@ Legacy: top-level-requirements-ai-reviewed.md v3.0 sections 2.2 (incl. [v2.0] am
 ### RQ-SCR-004: Text search filtering
 - **Category**: Functional
 - **EARS Type**: Ubiquitous
-- **Statement**: The system SHALL display a text search bar on the main screen allowing the user to filter items by searching across all item properties or tags.
+- **Statement**: The system SHALL display a text search bar on the main screen allowing the user to filter the items whose name, category, serial number, custom property keys or values, or tag names contain the typed text, ignoring letter case.
 - **Rationale**: The user must find one possession quickly in a large inventory.
 - **Priority**: Must
 - **Acceptance Criteria**:
@@ -64,6 +65,7 @@ Legacy: top-level-requirements-ai-reviewed.md v3.0 sections 2.2 (incl. [v2.0] am
   - When the user types "sn-42" in the search bar
   - Then only item A is displayed
   - And when the user types "garage", only item B is displayed
+  - And given item D whose brand only is "Sony", when the user types "sony", item D is not displayed
 - **Dependencies**: RQ-OBJ-001, RQ-OBJ-002, RQ-OBJ-003, RQ-NFR-002, RQ-NFR-006, ADR-NFR-001, ADR-SCR-001, ADR-TAG-001, ADR-NFR-003, ADR-DOS-001, DEC-DOS-004
 
 ### RQ-SCR-005: Sort option persistence
@@ -134,7 +136,7 @@ Legacy: top-level-requirements-ai-reviewed.md v3.0 sections 2.2 (incl. [v2.0] am
 ### RQ-SCR-010: Grid card content sizing
 - **Category**: Functional
 - **EARS Type**: Ubiquitous
-- **Statement**: The system SHALL size each card of the grid layout to its content (thumbnail, name, value and, when present, warranty badge), without reserving empty space below the last line.
+- **Statement**: The system SHALL size each card of the grid layout to its content (square photo with its overlays, followed by the item name, as defined by RQ-SCR-012), without reserving empty space below the last line.
 - **Rationale**: Fixed-height grid rows left dead space in the cards.
 - **Priority**: Must
 - **Acceptance Criteria**:
