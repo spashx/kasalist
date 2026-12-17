@@ -26,7 +26,7 @@ Legacy: top-level-requirements-ai-reviewed.md v3.0 sections 2.2 (incl. [v2.0] am
   - When the main screen is displayed
   - Then the row of "Camera" shows the thumbnail of its main photo, the name "Camera", "Electronics" followed by "Office", and the value 450
   - And given the grid layout, the card of "Camera" follows RQ-SCR-012
-- **Dependencies**: RQ-OBJ-001, RQ-OBJ-020, RQ-SCR-008, RQ-SCR-012, RQ-NFR-002, RQ-NFR-006, ADR-NFR-001, ADR-OBJ-001, ADR-SCR-001, ADR-NFR-003, ADR-DOS-001, DEC-DOS-004
+- **Dependencies**: RQ-OBJ-001, RQ-OBJ-020, RQ-SCR-008, RQ-SCR-012, RQ-NFR-002, RQ-NFR-006, ADR-NFR-001, ADR-OBJ-001, ADR-SCR-001, ADR-NFR-003, ADR-DOS-001, DEC-DOS-004, RQ-DSN-001, ADR-DSN-001
 
 ### RQ-SCR-002: Item list sorting
 - **Category**: Functional
@@ -40,7 +40,7 @@ Legacy: top-level-requirements-ai-reviewed.md v3.0 sections 2.2 (incl. [v2.0] am
   - Then the list shows B, A, C
   - And when the user selects purchase price ascending, the list shows A, B, C
   - And the sort control offers no custom property
-- **Dependencies**: RQ-OBJ-001, RQ-OBJ-003, RQ-SCR-005, RQ-NFR-002, RQ-NFR-006, ADR-NFR-004, ADR-OBJ-001, ADR-SCR-002, ADR-NFR-003, ADR-DOS-001, DEC-DOS-004
+- **Dependencies**: RQ-OBJ-001, RQ-OBJ-003, RQ-SCR-005, RQ-NFR-002, RQ-NFR-006, ADR-NFR-004, ADR-OBJ-001, ADR-SCR-002, ADR-NFR-003, ADR-DOS-001, DEC-DOS-004, RQ-DSN-001, ADR-DSN-001
 
 ### RQ-SCR-003: Default alphabetical sort
 - **Category**: Functional
@@ -66,7 +66,7 @@ Legacy: top-level-requirements-ai-reviewed.md v3.0 sections 2.2 (incl. [v2.0] am
   - Then only item A is displayed
   - And when the user types "garage", only item B is displayed
   - And given item D whose brand only is "Sony", when the user types "sony", item D is not displayed
-- **Dependencies**: RQ-OBJ-001, RQ-OBJ-002, RQ-OBJ-003, RQ-NFR-002, RQ-NFR-006, ADR-NFR-001, ADR-SCR-001, ADR-TAG-001, ADR-NFR-003, ADR-DOS-001, DEC-DOS-004
+- **Dependencies**: RQ-OBJ-001, RQ-OBJ-002, RQ-OBJ-003, RQ-NFR-002, RQ-NFR-006, ADR-NFR-001, ADR-SCR-001, ADR-TAG-001, ADR-NFR-003, ADR-DOS-001, DEC-DOS-004, RQ-DSN-001, ADR-DSN-001
 
 ### RQ-SCR-005: Sort option persistence
 - **Category**: Functional
@@ -79,7 +79,7 @@ Legacy: top-level-requirements-ai-reviewed.md v3.0 sections 2.2 (incl. [v2.0] am
   - When an item is saved and the list refreshes
   - Then the list is still sorted by replacement value descending
   - And after the application is restarted, the list is still sorted by replacement value descending
-- **Dependencies**: RQ-SCR-002, RQ-SET-003, ADR-SCR-002
+- **Dependencies**: RQ-SCR-002, RQ-SET-003, ADR-SCR-002, RQ-DSN-001, ADR-DSN-001
 
 ### RQ-SCR-006: Displayed item value summary
 - **Category**: Functional
@@ -92,7 +92,7 @@ Legacy: top-level-requirements-ai-reviewed.md v3.0 sections 2.2 (incl. [v2.0] am
   - When the main screen is displayed
   - Then the summary line above the list shows 3 items and a total of 700
   - And given no search, filter or selection is active, the dashboard shows the count and total and no separate summary line is displayed
-- **Dependencies**: RQ-OBJ-001, RQ-OBJ-019, RQ-DOS-002, RQ-LNG-002, RQ-NFR-002, RQ-NFR-006, ADR-NFR-004, ADR-SCR-002, ADR-DOS-001, ADR-NFR-003, DEC-NFR-018, DEC-DOS-004
+- **Dependencies**: RQ-OBJ-001, RQ-OBJ-019, RQ-DOS-002, RQ-LNG-002, RQ-NFR-002, RQ-NFR-006, ADR-NFR-004, ADR-SCR-002, ADR-DOS-001, ADR-NFR-003, DEC-NFR-018, DEC-DOS-004, RQ-DSN-001, ADR-DSN-001
 
 ### RQ-SCR-007: Attribute-based list filtering
 - **Category**: Functional
@@ -105,7 +105,7 @@ Legacy: top-level-requirements-ai-reviewed.md v3.0 sections 2.2 (incl. [v2.0] am
   - When the user activates the category filter "TV" and the room filter "Living room"
   - Then only item A is displayed
   - And when the user also types "zzz" in the search bar, no item is displayed
-- **Dependencies**: RQ-OBJ-001, RQ-OBJ-002, RQ-SCR-004, RQ-NFR-002, RQ-NFR-006, ADR-SCR-002, ADR-NFR-003, ADR-DOS-001, DEC-DOS-004
+- **Dependencies**: RQ-OBJ-001, RQ-OBJ-002, RQ-SCR-004, RQ-NFR-002, RQ-NFR-006, ADR-SCR-002, ADR-NFR-003, ADR-DOS-001, DEC-DOS-004, RQ-DSN-001, ADR-DSN-001
 
 ### RQ-SCR-008: Collection layout switching
 - **Category**: Functional
@@ -118,7 +118,7 @@ Legacy: top-level-requirements-ai-reviewed.md v3.0 sections 2.2 (incl. [v2.0] am
   - When the user switches to the grid layout
   - Then the items are displayed as a grid
   - And after the application is restarted, the items are still displayed as a grid
-- **Dependencies**: RQ-SCR-001, RQ-SCR-012, RQ-SET-003, RQ-NFR-002, RQ-NFR-006, ADR-SCR-002, ADR-NFR-003, ADR-DOS-001, DEC-DOS-004
+- **Dependencies**: RQ-SCR-001, RQ-SCR-012, RQ-SET-003, RQ-NFR-002, RQ-NFR-006, ADR-SCR-002, ADR-NFR-003, ADR-DOS-001, DEC-DOS-004, RQ-DSN-001, ADR-DSN-001
 
 ### RQ-SCR-009: Empty inventory state
 - **Category**: Functional
@@ -131,7 +131,7 @@ Legacy: top-level-requirements-ai-reviewed.md v3.0 sections 2.2 (incl. [v2.0] am
   - When the main screen is displayed
   - Then a text explaining the purpose of the application and a button to create an item are displayed
   - And when the user activates the button, the new item form is displayed
-- **Dependencies**: RQ-OBJ-005, RQ-NFR-002, RQ-NFR-006, ADR-SCR-002, ADR-NFR-003, ADR-DOS-001, DEC-DOS-004
+- **Dependencies**: RQ-OBJ-005, RQ-NFR-002, RQ-NFR-006, ADR-SCR-002, ADR-NFR-003, ADR-DOS-001, DEC-DOS-004, RQ-DSN-001, ADR-DSN-001
 
 ### RQ-SCR-010: Grid card content sizing
 - **Category**: Functional
@@ -143,7 +143,7 @@ Legacy: top-level-requirements-ai-reviewed.md v3.0 sections 2.2 (incl. [v2.0] am
   - Given a grid row with one item without warranty badge and one item with a warranty badge
   - When the grid layout is displayed
   - Then no card shows empty space below its last line of content
-- **Dependencies**: RQ-SCR-008, RQ-SCR-012, RQ-OBJ-020, RQ-NFR-002, RQ-NFR-006, ADR-DET-001, ADR-NFR-003, ADR-DOS-001, DEC-DOS-004
+- **Dependencies**: RQ-SCR-008, RQ-SCR-012, RQ-OBJ-020, RQ-NFR-002, RQ-NFR-006, ADR-DET-001, ADR-NFR-003, ADR-DOS-001, DEC-DOS-004, RQ-DSN-001, ADR-DSN-001
 
 ### RQ-SCR-011: Room summary display
 - **Category**: Functional
@@ -157,7 +157,7 @@ Legacy: top-level-requirements-ai-reviewed.md v3.0 sections 2.2 (incl. [v2.0] am
   - Then a "By room" section shows a "Kitchen" card with 4 items, their total value and three thumbnails
   - And given a "Bedroom" card of total value lower than the "Kitchen" card, the "Kitchen" card is shown first
   - And when the user selects the "Kitchen" card, the room filter "Kitchen" is active and only the four items are displayed
-- **Dependencies**: RQ-OBJ-001, RQ-SCR-006, RQ-SCR-007, RQ-DOS-002, RQ-NFR-002, RQ-NFR-006, ADR-DOS-001, ADR-NFR-003, DEC-DOS-004
+- **Dependencies**: RQ-OBJ-001, RQ-SCR-006, RQ-SCR-007, RQ-DOS-002, RQ-NFR-002, RQ-NFR-006, ADR-DOS-001, ADR-NFR-003, DEC-DOS-004, RQ-DSN-001, ADR-DSN-001
 
 ### RQ-SCR-012: Photo-first grid card display
 - **Category**: Functional
@@ -170,7 +170,7 @@ Legacy: top-level-requirements-ai-reviewed.md v3.0 sections 2.2 (incl. [v2.0] am
   - When the grid is displayed
   - Then each card shows a square photo with the item value overlaid, followed by the item name
   - And only the card of item A shows the warranty indicator on the top of the photo
-- **Dependencies**: RQ-SCR-006, RQ-SCR-008, RQ-OBJ-020, RQ-NFR-002, RQ-NFR-006, ADR-DOS-001, ADR-NFR-003, DEC-DOS-004
+- **Dependencies**: RQ-SCR-006, RQ-SCR-008, RQ-OBJ-020, RQ-NFR-002, RQ-NFR-006, ADR-DOS-001, ADR-NFR-003, DEC-DOS-004, RQ-DSN-001, ADR-DSN-001
 
 ---
 

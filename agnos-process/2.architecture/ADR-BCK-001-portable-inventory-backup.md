@@ -6,7 +6,7 @@ Accepted
 ## Context
 Motivating requirements: RQ-BCK-001 (password-protected backup creation), RQ-BCK-002 (restore on another device),
 RQ-BCK-003 (wrong password and failure leave data unchanged), RQ-BCK-004 (backup reminder). The backup screen and
-reminder banner are UI-affecting and follow the design system (ADR-NFR-003, DEC-DOS-004).
+reminder banner are UI-affecting and follow the design system (ADR-NFR-003, DEC-DOS-004). Design system since PLAN-MIG-005: ADR-DSN-001 (FTR-DSN-001, RQ-DSN-001), which takes its global values from DEC-DOS-004.
 
 The database key and the media key are random, device-specific and stored in the OS keystore (RQ-SEC-001,
 DEC-DAT-003, DEC-MED-008). They cannot be exported. Losing the device, the very event the inventory must document,

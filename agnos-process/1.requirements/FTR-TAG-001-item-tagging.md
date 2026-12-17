@@ -26,7 +26,7 @@ Legacy: top-level-requirements-ai-reviewed.md v3.0 sections 2.7, 4.7; top-level-
   - Given the tags "Garage", "Kitchen" and "Office"
   - When the user opens the tag management screen from the main screen
   - Then the three tags are listed
-- **Dependencies**: RQ-NFR-002, RQ-NFR-006, ADR-NFR-001, ADR-TAG-001, ADR-NFR-003, ADR-DOS-001, DEC-DOS-004
+- **Dependencies**: RQ-NFR-002, RQ-NFR-006, ADR-NFR-001, ADR-TAG-001, ADR-NFR-003, ADR-DOS-001, DEC-DOS-004, RQ-DSN-001, ADR-DSN-001
 
 ### RQ-TAG-002: Tag lifecycle operations
 - **Category**: Functional
@@ -50,7 +50,7 @@ Legacy: top-level-requirements-ai-reviewed.md v3.0 sections 2.7, 4.7; top-level-
   - Given the tag "Kitchen" used by 3 items
   - When the user requests to rename or to delete "Kitchen"
   - Then the dialog states that 3 items will be affected and the change is not applied before the user confirms
-- **Dependencies**: RQ-TAG-002, RQ-NFR-002, RQ-NFR-006, ADR-DAT-002, ADR-TAG-001, ADR-NFR-003, ADR-DOS-001, DEC-DOS-004
+- **Dependencies**: RQ-TAG-002, RQ-NFR-002, RQ-NFR-006, ADR-DAT-002, ADR-TAG-001, ADR-NFR-003, ADR-DOS-001, DEC-DOS-004, RQ-DSN-001, ADR-DSN-001
 
 ### RQ-TAG-004: Silent tag unlinking on deletion
 - **Category**: Functional
@@ -74,7 +74,7 @@ Legacy: top-level-requirements-ai-reviewed.md v3.0 sections 2.7, 4.7; top-level-
   - Given the existing tag "Kitchen"
   - When the user creates the tag " kitchen " from the tag screen or from the item form, or renames another tag to "KITCHEN"
   - Then the operation is rejected with an error message and only one tag "Kitchen" exists
-- **Dependencies**: RQ-TAG-002, RQ-OBJ-008, ADR-SCR-002
+- **Dependencies**: RQ-TAG-002, RQ-OBJ-008, ADR-SCR-002, RQ-DSN-001, ADR-DSN-001
 
 ### RQ-TAG-006: Tag usage count display
 - **Category**: Functional
@@ -86,7 +86,7 @@ Legacy: top-level-requirements-ai-reviewed.md v3.0 sections 2.7, 4.7; top-level-
   - Given the tag "Kitchen" used by 3 items and the tag "Attic" used by none
   - When the tag management screen is displayed
   - Then "Kitchen" shows 3 and "Attic" shows 0
-- **Dependencies**: RQ-TAG-001, RQ-NFR-002, RQ-NFR-006, ADR-SCR-002, ADR-NFR-003, ADR-DOS-001, DEC-DOS-004
+- **Dependencies**: RQ-TAG-001, RQ-NFR-002, RQ-NFR-006, ADR-SCR-002, ADR-NFR-003, ADR-DOS-001, DEC-DOS-004, RQ-DSN-001, ADR-DSN-001
 
 ---
 

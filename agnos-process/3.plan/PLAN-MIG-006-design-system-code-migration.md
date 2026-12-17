@@ -116,7 +116,7 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-MIG-036: Reference design system in UI artifacts
 - **Tier**: M
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Add RQ-DSN-001 and ADR-DSN-001 to the Dependencies of the UI requirements and to the context of the UI decision records (MANDATORY DESIGN SYSTEM end-to-end traceability).
 - **Requirement refs**: RQ-DSN-001, RQ-MIG-002, RQ-MIG-003
 - **ADR refs**: ADR-DSN-001
@@ -126,5 +126,5 @@ This plan implements the tasks in the format specified below.
   - Then each cites RQ-DSN-001 or ADR-DSN-001
 - **Dependencies**: TASK-MIG-035
 - **Assignee**: AI
-- **Verification**: [to fill at closure]
-- **Assumptions**: [to fill at closure]
+- **Verification**: 62 requirements in 12 FTR files whose Dependencies cite RQ-NFR-002, RQ-NFR-006, ADR-NFR-003, ADR-DOS-001, DEC-DOS-004 or ADR-SCR-002 (plus RQ-NFR-002/006 themselves) now cite RQ-DSN-001 and ADR-DSN-001. 18 ADRs holding a design-system paragraph now name ADR-DSN-001 (`grep -c ADR-DSN-001` non-zero in 19 ADR files with ADR-DSN-001 itself); ADR-NFR-003 records that its design-system role passed to ADR-DSN-001. `agnos-index` exit 0. Tests: N/A, documentation only (0 run, 0 skipped).
+- **Assumptions**: UI requirement = Dependencies citing the theme or screen-structure artifacts listed above; ADR-EXP-003 (PDF report, design-system non-goal) and ADR-MED-002 annotated because they already mentioned the design system.

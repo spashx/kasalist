@@ -19,7 +19,7 @@ Platform note (Windows): a long-press is emulated by press-and-hold with the mou
 
 Requirements motivating the decisions: RQ-SEL-001, RQ-SEL-002, RQ-SEL-003, RQ-OBJ-010, RQ-OBJ-011.
 
-Design system: the visual values of the selection app bar and dialogs follow the design-system ADR ADR-NFR-003, whose palette, typography and shapes are now defined by DEC-DOS-004 (ADR-DOS-001).
+Design system: the visual values of the selection app bar and dialogs follow the design-system ADR ADR-NFR-003, whose palette, typography and shapes are now defined by DEC-DOS-004 (ADR-DOS-001). Design system since PLAN-MIG-005: ADR-DSN-001 (FTR-DSN-001, RQ-DSN-001), which takes its global values from DEC-DOS-004.
 
 ## Decision
 

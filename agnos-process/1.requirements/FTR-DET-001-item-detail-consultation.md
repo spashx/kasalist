@@ -27,7 +27,7 @@ Legacy: top-level-requirements-ai-reviewed.md v3.0 section 4.5 ([v2.1] for RQ-DE
   - When its detail view is displayed
   - Then every property, both tags, the three photos and the document are shown and none of them is editable in place
   - And the actions Edit, Duplicate, Export and Delete are available
-- **Dependencies**: RQ-OBJ-001, RQ-OBJ-009, RQ-OBJ-016, RQ-OBJ-017, RQ-NFR-002, RQ-NFR-006, ADR-SCR-002, ADR-NFR-003, ADR-DOS-001, DEC-DOS-004
+- **Dependencies**: RQ-OBJ-001, RQ-OBJ-009, RQ-OBJ-016, RQ-OBJ-017, RQ-NFR-002, RQ-NFR-006, ADR-SCR-002, ADR-NFR-003, ADR-DOS-001, DEC-DOS-004, RQ-DSN-001, ADR-DSN-001
 
 ### RQ-DET-002: Full-screen photo viewing
 - **Category**: Functional
@@ -41,7 +41,7 @@ Legacy: top-level-requirements-ai-reviewed.md v3.0 section 4.5 ([v2.1] for RQ-DE
   - Then the second photo is displayed full screen and can be zoomed by pinch or mouse wheel
   - And the user can move to the first and to the third photo
   - And tapping a photo in the item form opens the same full-screen viewer
-- **Dependencies**: RQ-DET-001, RQ-NFR-002, RQ-NFR-006, ADR-SCR-002, ADR-NFR-003, ADR-DOS-001, DEC-DOS-004
+- **Dependencies**: RQ-DET-001, RQ-NFR-002, RQ-NFR-006, ADR-SCR-002, ADR-NFR-003, ADR-DOS-001, DEC-DOS-004, RQ-DSN-001, ADR-DSN-001
 
 ### RQ-DET-003: Document opening in system application
 - **Category**: Functional
@@ -66,7 +66,7 @@ Legacy: top-level-requirements-ai-reviewed.md v3.0 section 4.5 ([v2.1] for RQ-DE
   - When the app bar is 400 logical pixels wide
   - Then only the Edit action and an overflow menu holding Duplicate, Export and Delete are shown, and the name is displayed on at most two lines
   - And when the app bar is 800 logical pixels wide, the four actions are shown in the app bar
-- **Dependencies**: RQ-DET-001, RQ-NFR-002, RQ-NFR-006, ADR-DET-001, ADR-NFR-003, ADR-DOS-001, DEC-DOS-004
+- **Dependencies**: RQ-DET-001, RQ-NFR-002, RQ-NFR-006, ADR-DET-001, ADR-NFR-003, ADR-DOS-001, DEC-DOS-004, RQ-DSN-001, ADR-DSN-001
 
 ### RQ-DET-005: Detail main photo height cap
 - **Category**: Functional
@@ -80,7 +80,7 @@ Legacy: top-level-requirements-ai-reviewed.md v3.0 section 4.5 ([v2.1] for RQ-DE
   - Then the main photo is at most 320 logical pixels high, centred, with its aspect ratio kept
   - And the first property card is visible without scrolling
   - And on a window 1200 logical pixels high the photo is at most 360 logical pixels high
-- **Dependencies**: RQ-DET-001, RQ-NFR-002, RQ-NFR-006, ADR-DET-001, ADR-NFR-003, ADR-DOS-001, DEC-DOS-004
+- **Dependencies**: RQ-DET-001, RQ-NFR-002, RQ-NFR-006, ADR-DET-001, ADR-NFR-003, ADR-DOS-001, DEC-DOS-004, RQ-DSN-001, ADR-DSN-001
 
 ### RQ-DET-006: Detail screen on narrow width
 - **Category**: Functional
@@ -92,7 +92,7 @@ Legacy: top-level-requirements-ai-reviewed.md v3.0 section 4.5 ([v2.1] for RQ-DE
   - Given a window 600 logical pixels wide
   - When the user taps the item "Camera"
   - Then the detail view of "Camera" is displayed as a separate screen
-- **Dependencies**: RQ-DET-001, RQ-NFR-003, RQ-MIG-008, ADR-SCR-002
+- **Dependencies**: RQ-DET-001, RQ-NFR-003, RQ-MIG-008, ADR-SCR-002, RQ-DSN-001, ADR-DSN-001
 
 ---
 

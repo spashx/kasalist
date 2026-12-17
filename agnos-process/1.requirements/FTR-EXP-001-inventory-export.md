@@ -64,7 +64,7 @@ Legacy: top-level-requirements-ai-reviewed.md v3.0 §2.8, §4.8; features-v2.md 
   - When the user requests an export
   - Then the application asks to choose between "PDF report" and "ZIP archive"
   - And no file is generated before the user has chosen
-- **Dependencies**: RQ-EXP-001, RQ-EXP-002, RQ-NFR-002, RQ-NFR-006, ADR-SCR-002, ADR-NFR-003, DEC-DOS-004
+- **Dependencies**: RQ-EXP-001, RQ-EXP-002, RQ-NFR-002, RQ-NFR-006, ADR-SCR-002, ADR-NFR-003, DEC-DOS-004, RQ-DSN-001, ADR-DSN-001
 
 ### RQ-EXP-005: Archive entry path naming
 - **Category**: Functional
@@ -77,7 +77,7 @@ Legacy: top-level-requirements-ai-reviewed.md v3.0 §2.8, §4.8; features-v2.md 
   - When the ZIP archive is generated on Windows
   - Then no entry name contains "\"
   - And the archive holds two entries with distinct names, one per media file, the second ending with "image (2).jpg"
-- **Dependencies**: RQ-EXP-002, ADR-SCR-002
+- **Dependencies**: RQ-EXP-002, ADR-SCR-002, RQ-DSN-001, ADR-DSN-001
 
 ### RQ-EXP-006: Post-export action offer
 - **Category**: Functional
@@ -92,7 +92,7 @@ Legacy: top-level-requirements-ai-reviewed.md v3.0 §2.8, §4.8; features-v2.md 
   - And multi-selection mode is exited
   - When the user selects Save as on Windows or Android
   - Then the native save dialog opens
-- **Dependencies**: RQ-EXP-003, RQ-EXP-004, RQ-NFR-002, RQ-NFR-006, ADR-SCR-002, ADR-NFR-003, DEC-DOS-004
+- **Dependencies**: RQ-EXP-003, RQ-EXP-004, RQ-NFR-002, RQ-NFR-006, ADR-SCR-002, ADR-NFR-003, DEC-DOS-004, RQ-DSN-001, ADR-DSN-001
 
 ### RQ-EXP-007: Insurance report content
 - **Category**: Functional

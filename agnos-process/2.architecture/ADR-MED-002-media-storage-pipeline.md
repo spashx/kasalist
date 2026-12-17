@@ -8,7 +8,7 @@ Motivating requirements: RQ-MED-005 (media deleted with their item), RQ-MED-006 
 discard), RQ-MED-007 (photo compression), RQ-SEC-002 (private storage location), RQ-SEC-003 (media encryption at
 rest), RQ-SEC-004 (decrypted temporary copies). Builds on ADR-MED-001 (media acquisition), DEC-DAT-011 (relative
 storage key) and ADR-DAT-001 (encrypted database, keystore). Image display is UI-affecting and keeps the
-broken-image placeholder of the design system (ADR-NFR-003, DEC-DOS-004).
+broken-image placeholder of the design system (ADR-NFR-003, DEC-DOS-004). Design system since PLAN-MIG-005: ADR-DSN-001 (FTR-DSN-001, RQ-DSN-001), which takes its global values from DEC-DOS-004.
 
 In v1.0 media handling was spread across the presentation layer:
 - `MediaStorageServiceImpl.copyMediaToAppStorage()` copied the picked file as-is (full camera resolution, often

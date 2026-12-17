@@ -15,7 +15,7 @@ The list sort contract also serves RQ-SCR-001, RQ-SCR-002 and RQ-SCR-003 (defaul
 
 Requirements motivating the decisions: RQ-OBJ-005, RQ-OBJ-006, RQ-OBJ-007, RQ-OBJ-008, RQ-SCR-001, RQ-SCR-002, RQ-SCR-003.
 
-Design system: the visual values of these screens follow the design-system ADR ADR-NFR-003, whose palette, typography and shapes are now defined by DEC-DOS-004 (ADR-DOS-001).
+Design system: the visual values of these screens follow the design-system ADR ADR-NFR-003, whose palette, typography and shapes are now defined by DEC-DOS-004 (ADR-DOS-001). Design system since PLAN-MIG-005: ADR-DSN-001 (FTR-DSN-001, RQ-DSN-001), which takes its global values from DEC-DOS-004.
 
 ## Decision
 

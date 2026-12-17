@@ -37,7 +37,7 @@ Legacy: top-level-requirements-ai-reviewed.md v3.0 §3.3 (with v2.0 amendment), 
   - Given a device that supports neither biometric nor device-credential authentication
   - When the user opens the settings
   - Then the app lock cannot be enabled
-- **Dependencies**: RQ-SEC-001, RQ-NFR-002, RQ-NFR-006, ADR-SEC-001, ADR-NFR-003, DEC-DOS-004
+- **Dependencies**: RQ-SEC-001, RQ-NFR-002, RQ-NFR-006, ADR-SEC-001, ADR-NFR-003, DEC-DOS-004, RQ-DSN-001, ADR-DSN-001
 
 ### RQ-SEC-006: App lock activation authentication
 - **Category**: Functional

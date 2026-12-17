@@ -6,7 +6,7 @@ Accepted
 ## Context
 Motivating requirements: RQ-SEC-005 (optional application lock), RQ-SEC-001 amended (no launch authentication by
 default), RQ-SET-002 (lock setting). The lock screen is UI-affecting and follows the design system (ADR-NFR-003,
-DEC-DOS-004).
+DEC-DOS-004). Design system since PLAN-MIG-005: ADR-DSN-001 (FTR-DSN-001, RQ-DSN-001), which takes its global values from DEC-DOS-004.
 
 The inventory reveals what valuables a household owns, where they are and their serial numbers. v1.0 deliberately
 had no launch authentication (RQ-SEC-001, ADR-NFR-001). RQ-SEC-005 adds an optional, disabled-by-default lock that

@@ -17,7 +17,7 @@ The repository `saveItem()` is an upsert, usable for both insert and update (DEC
 
 Requirements motivating the decisions: RQ-OBJ-009.
 
-Design system: the visual values of the form follow the design-system ADR ADR-NFR-003, whose palette, typography and shapes are now defined by DEC-DOS-004 (ADR-DOS-001).
+Design system: the visual values of the form follow the design-system ADR ADR-NFR-003, whose palette, typography and shapes are now defined by DEC-DOS-004 (ADR-DOS-001). Design system since PLAN-MIG-005: ADR-DSN-001 (FTR-DSN-001, RQ-DSN-001), which takes its global values from DEC-DOS-004.
 
 ## Decision
 

@@ -24,7 +24,7 @@ Legacy: top-level-requirements-ai-reviewed.md v3.0 sections 4.1, 4.2; features-v
   - Given the main screen is displayed
   - When the user opens the settings entry of the main screen
   - Then the settings screen is displayed
-- **Dependencies**: ADR-SCR-002 (DEC-SCR-004, DEC-SCR-006)
+- **Dependencies**: ADR-SCR-002 (DEC-SCR-004, DEC-SCR-006), RQ-DSN-001, ADR-DSN-001
 
 ### RQ-SET-002: User preference editing
 - **Category**: Functional

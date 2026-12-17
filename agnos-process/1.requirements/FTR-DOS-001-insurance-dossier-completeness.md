@@ -28,7 +28,7 @@ Legacy: top-level-requirements-ai-reviewed.md v3.0 section 5.1 (source: design e
   - When the justification of each item is assessed
   - Then items A and B are justified
   - And items C and D are not justified
-- **Dependencies**: RQ-MED-010, RQ-OBJ-001, RQ-OBJ-019, ADR-DOS-001
+- **Dependencies**: RQ-MED-010, RQ-OBJ-001, RQ-OBJ-019, ADR-DOS-001, RQ-DSN-001, ADR-DSN-001
 
 ### RQ-DOS-002: Dossier summary display
 - **Category**: Functional
@@ -42,7 +42,7 @@ Legacy: top-level-requirements-ai-reviewed.md v3.0 section 5.1 (source: design e
   - Then the dossier summary shows a greeting with "Marie", the total 2000, "3 / 4" justified items and a progress ring at 75 %
   - And when the user types a search query, the dossier summary is not displayed
   - And given no owner name, the greeting shows no name
-- **Dependencies**: RQ-DOS-001, RQ-SET-002, RQ-SCR-006, RQ-LNG-002, RQ-NFR-002, RQ-NFR-006, ADR-DOS-001, ADR-NFR-003, DEC-NFR-018, DEC-DOS-004
+- **Dependencies**: RQ-DOS-001, RQ-SET-002, RQ-SCR-006, RQ-LNG-002, RQ-NFR-002, RQ-NFR-006, ADR-DOS-001, ADR-NFR-003, DEC-NFR-018, DEC-DOS-004, RQ-DSN-001, ADR-DSN-001
 
 ### RQ-DOS-003: Next proof action recommendation
 - **Category**: Functional
@@ -56,7 +56,7 @@ Legacy: top-level-requirements-ai-reviewed.md v3.0 section 5.1 (source: design e
   - Then the next action names "Bike" and states that a proof document is missing
   - And when the user selects it, the edit screen of "Bike" is displayed
   - And given every item is justified, no next action is shown
-- **Dependencies**: RQ-DOS-001, RQ-DOS-002, RQ-OBJ-009, RQ-NFR-002, RQ-NFR-006, ADR-DOS-001, ADR-NFR-003, DEC-NFR-018, DEC-DOS-004
+- **Dependencies**: RQ-DOS-001, RQ-DOS-002, RQ-OBJ-009, RQ-NFR-002, RQ-NFR-006, ADR-DOS-001, ADR-NFR-003, DEC-NFR-018, DEC-DOS-004, RQ-DSN-001, ADR-DSN-001
 
 ### RQ-DOS-004: Warranty deadline alert
 - **Category**: Functional
@@ -70,7 +70,7 @@ Legacy: top-level-requirements-ai-reviewed.md v3.0 section 5.1 (source: design e
   - Then an alert names item B
   - And when the user selects the alert, the detail view of item B is displayed
   - And given only item C, no warranty alert is displayed
-- **Dependencies**: RQ-OBJ-001, RQ-OBJ-020, RQ-DET-001, RQ-NFR-002, RQ-NFR-006, ADR-DOS-001, ADR-NFR-003, DEC-DOS-004
+- **Dependencies**: RQ-OBJ-001, RQ-OBJ-020, RQ-DET-001, RQ-NFR-002, RQ-NFR-006, ADR-DOS-001, ADR-NFR-003, DEC-DOS-004, RQ-DSN-001, ADR-DSN-001
 
 ---
 

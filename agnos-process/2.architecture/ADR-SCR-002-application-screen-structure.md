@@ -11,7 +11,7 @@ RQ-SEL-004, RQ-SEL-005 (selection consistency, secondary click), RQ-MED-008 to R
 typed documents), RQ-TAG-005, RQ-TAG-006 (tag usage, uniqueness), RQ-EXP-004 to RQ-EXP-006 (export flow v2),
 RQ-NFR-003 (adaptive layout), RQ-NFR-004 (desktop shortcuts), RQ-SET-001 (settings screen), RQ-BCK-004 (reminder).
 UI-affecting: every screen follows the design system of ADR-NFR-003 and, since v3, DEC-DOS-004; texts come from
-ADR-LNG-001 and images from DEC-MED-009.
+ADR-LNG-001 and images from DEC-MED-009. Design system since PLAN-MIG-005: ADR-DSN-001 (FTR-DSN-001, RQ-DSN-001), which takes its global values from DEC-DOS-004.
 
 The v1.0 UI was functional but basic (v1.0 audit, section 4): a tap opened the edit form directly, there was no
 way to view a photo full screen or open a document, the form was a single long column with Save at the very

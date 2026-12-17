@@ -23,7 +23,7 @@ The legacy record was left in status "Proposed"; the screen, notifier and dialog
 
 Requirements motivating the decisions: RQ-TAG-001, RQ-TAG-002, RQ-TAG-003, RQ-TAG-004.
 
-Design system: the visual values of the screen and dialogs follow the design-system ADR ADR-NFR-003, whose palette, typography and shapes are now defined by DEC-DOS-004 (ADR-DOS-001).
+Design system: the visual values of the screen and dialogs follow the design-system ADR ADR-NFR-003, whose palette, typography and shapes are now defined by DEC-DOS-004 (ADR-DOS-001). Design system since PLAN-MIG-005: ADR-DSN-001 (FTR-DSN-001, RQ-DSN-001), which takes its global values from DEC-DOS-004.
 
 ## Decision
 

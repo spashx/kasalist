@@ -31,7 +31,7 @@ Legacy: top-level-requirements-ai-reviewed.md v3.0 §4.9; features-v2.md FEAT-12
   - Given a password shorter than 8 characters, or two entries that differ
   - When the user tries to create a backup
   - Then no backup file is produced
-- **Dependencies**: RQ-NFR-002, RQ-NFR-006, ADR-DAT-004, ADR-BCK-001, ADR-SCR-002, ADR-NFR-003, DEC-DOS-004
+- **Dependencies**: RQ-NFR-002, RQ-NFR-006, ADR-DAT-004, ADR-BCK-001, ADR-SCR-002, ADR-NFR-003, DEC-DOS-004, RQ-DSN-001, ADR-DSN-001
 
 ### RQ-BCK-002: Backup restoration after replacement confirmation
 - **Category**: Functional
@@ -45,7 +45,7 @@ Legacy: top-level-requirements-ai-reviewed.md v3.0 §4.9; features-v2.md FEAT-12
   - Then the current data is replaced by the content of the backup
   - When the user cancels the replacement confirmation
   - Then the current data is unchanged
-- **Dependencies**: RQ-BCK-001, RQ-NFR-002, RQ-NFR-006, ADR-BCK-001, ADR-NFR-003, DEC-DOS-004
+- **Dependencies**: RQ-BCK-001, RQ-NFR-002, RQ-NFR-006, ADR-BCK-001, ADR-NFR-003, DEC-DOS-004, RQ-DSN-001, ADR-DSN-001
 
 ### RQ-BCK-003: Data preservation on failed restoration
 - **Category**: Functional
@@ -62,7 +62,7 @@ Legacy: top-level-requirements-ai-reviewed.md v3.0 §4.9; features-v2.md FEAT-12
   - When the user starts the restoration with any password
   - Then an error message is displayed
   - And the current data is unchanged
-- **Dependencies**: RQ-BCK-002, RQ-NFR-002, RQ-NFR-006, ADR-BCK-001, ADR-NFR-003, DEC-DOS-004
+- **Dependencies**: RQ-BCK-002, RQ-NFR-002, RQ-NFR-006, ADR-BCK-001, ADR-NFR-003, DEC-DOS-004, RQ-DSN-001, ADR-DSN-001
 
 ### RQ-BCK-004: Backup reminder
 - **Category**: Functional
@@ -81,7 +81,7 @@ Legacy: top-level-requirements-ai-reviewed.md v3.0 §4.9; features-v2.md FEAT-12
   - Given an empty inventory, or a last backup 10 days old
   - When the main screen is displayed
   - Then no backup reminder is displayed
-- **Dependencies**: RQ-BCK-001, RQ-NFR-002, RQ-NFR-006, ADR-BCK-001, ADR-SCR-002, ADR-NFR-003, DEC-DOS-004
+- **Dependencies**: RQ-BCK-001, RQ-NFR-002, RQ-NFR-006, ADR-BCK-001, ADR-SCR-002, ADR-NFR-003, DEC-DOS-004, RQ-DSN-001, ADR-DSN-001
 
 ### RQ-BCK-005: Backup reminder dismissal
 - **Category**: Functional

@@ -28,7 +28,7 @@ Package evaluation:
 
 Requirements motivating the decisions: RQ-MED-001, RQ-MED-002, RQ-MED-003, RQ-MED-004, RQ-OBJ-001 (mandatory main photo).
 
-Design system: the visual values of the photo sheet and gallery follow the design-system ADR ADR-NFR-003, whose palette, typography and shapes are now defined by DEC-DOS-004 (ADR-DOS-001).
+Design system: the visual values of the photo sheet and gallery follow the design-system ADR ADR-NFR-003, whose palette, typography and shapes are now defined by DEC-DOS-004 (ADR-DOS-001). Design system since PLAN-MIG-005: ADR-DSN-001 (FTR-DSN-001, RQ-DSN-001), which takes its global values from DEC-DOS-004.
 
 ## Decision
 

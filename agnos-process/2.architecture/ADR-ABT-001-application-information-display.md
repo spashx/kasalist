@@ -14,7 +14,7 @@ The dialog must:
 2. Respect the application theme of the design system: ADR-NFR-003 (visual theme) and, since the v3 identity,
    DEC-DOS-004.
 3. Be reachable from the home screen app bar without adding a new route.
-4. Display the GPL-3.0 licence text through the standard Flutter licence viewer.
+4. Display the GPL-3.0 licence text through the standard Flutter licence viewer. Design system since PLAN-MIG-005: ADR-DSN-001 (FTR-DSN-001, RQ-DSN-001), which takes its global values from DEC-DOS-004.
 
 Flutter provides `showAboutDialog()` and the `AboutDialog` widget, which render a Material dialog with
 application icon, name, version and a link to the licence page (`showLicensePage`). Reading the version at

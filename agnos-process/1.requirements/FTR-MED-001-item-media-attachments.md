@@ -26,7 +26,7 @@ Legacy: top-level-requirements-ai-reviewed.md v3.0 §2.4, §4.6; top-level-requi
   - When the user adds a photo
   - Then the application offers the options "take a photo" and "select an image from the file system"
   - And the file-system option opens the picker on the OS-defined user image directory
-- **Dependencies**: RQ-NFR-002, RQ-NFR-006, ADR-NFR-001, ADR-MED-001, ADR-NFR-003, DEC-DOS-004
+- **Dependencies**: RQ-NFR-002, RQ-NFR-006, ADR-NFR-001, ADR-MED-001, ADR-NFR-003, DEC-DOS-004, RQ-DSN-001, ADR-DSN-001
 
 ### RQ-MED-002: Camera option removal without camera
 - **Category**: Functional
@@ -39,7 +39,7 @@ Legacy: top-level-requirements-ai-reviewed.md v3.0 §2.4, §4.6; top-level-requi
   - When the user adds a photo to an item
   - Then the "take a photo" option is not displayed
   - And the file-system option is displayed
-- **Dependencies**: RQ-MED-001, RQ-NFR-002, RQ-NFR-006, ADR-NFR-001, ADR-MED-001, ADR-NFR-003, DEC-DOS-004
+- **Dependencies**: RQ-MED-001, RQ-NFR-002, RQ-NFR-006, ADR-NFR-001, ADR-MED-001, ADR-NFR-003, DEC-DOS-004, RQ-DSN-001, ADR-DSN-001
 
 ### RQ-MED-003: Document selection from file system
 - **Category**: Functional
@@ -52,7 +52,7 @@ Legacy: top-level-requirements-ai-reviewed.md v3.0 §2.4, §4.6; top-level-requi
   - When the user adds a document
   - Then the file picker opens on the OS-defined user documents directory
   - And no camera option is presented
-- **Dependencies**: RQ-NFR-002, RQ-NFR-006, ADR-NFR-001, ADR-MED-001, ADR-NFR-003, DEC-DOS-004
+- **Dependencies**: RQ-NFR-002, RQ-NFR-006, ADR-NFR-001, ADR-MED-001, ADR-NFR-003, DEC-DOS-004, RQ-DSN-001, ADR-DSN-001
 
 ### RQ-MED-004: Media selection for deletion
 - **Category**: Functional
@@ -65,7 +65,7 @@ Legacy: top-level-requirements-ai-reviewed.md v3.0 §2.4, §4.6; top-level-requi
   - When the user activates the gallery edit mode
   - Then a checkbox is displayed on each photo thumbnail and on each document thumbnail
   - And the checked media can be deleted from the item
-- **Dependencies**: RQ-NFR-002, RQ-NFR-006, ADR-NFR-001, ADR-MED-001, ADR-NFR-003, DEC-DOS-004
+- **Dependencies**: RQ-NFR-002, RQ-NFR-006, ADR-NFR-001, ADR-MED-001, ADR-NFR-003, DEC-DOS-004, RQ-DSN-001, ADR-DSN-001
 
 ### RQ-MED-005: Media file deletion with item
 - **Category**: Functional
@@ -123,7 +123,7 @@ Legacy: top-level-requirements-ai-reviewed.md v3.0 §2.4, §4.6; top-level-requi
   - When the user selects three images in one file-system picker operation
   - Then the three photos are added to the item
   - And the same applies to several documents selected in one operation
-- **Dependencies**: RQ-MED-001, RQ-MED-003, RQ-NFR-002, RQ-NFR-006, ADR-SCR-002, ADR-NFR-003, DEC-DOS-004
+- **Dependencies**: RQ-MED-001, RQ-MED-003, RQ-NFR-002, RQ-NFR-006, ADR-SCR-002, ADR-NFR-003, DEC-DOS-004, RQ-DSN-001, ADR-DSN-001
 
 ### RQ-MED-009: Main photo designation
 - **Category**: Functional
@@ -136,7 +136,7 @@ Legacy: top-level-requirements-ai-reviewed.md v3.0 §2.4, §4.6; top-level-requi
   - When the user sets B as the main photo
   - Then B is the main photo of the item
   - And A is an additional photo of the item
-- **Dependencies**: RQ-NFR-002, RQ-NFR-006, ADR-SCR-002, ADR-NFR-003, DEC-DOS-004
+- **Dependencies**: RQ-NFR-002, RQ-NFR-006, ADR-SCR-002, ADR-NFR-003, DEC-DOS-004, RQ-DSN-001, ADR-DSN-001
 
 ### RQ-MED-010: Document type assignment
 - **Category**: Functional
@@ -150,7 +150,7 @@ Legacy: top-level-requirements-ai-reviewed.md v3.0 §2.4, §4.6; top-level-requi
   - Then its type is "other"
   - When the user sets its type to "invoice"
   - Then the type "invoice" is displayed next to the document
-- **Dependencies**: RQ-NFR-002, RQ-NFR-006, ADR-DAT-004, ADR-SCR-002, ADR-EXP-003, ADR-NFR-003, DEC-DOS-004
+- **Dependencies**: RQ-NFR-002, RQ-NFR-006, ADR-DAT-004, ADR-SCR-002, ADR-EXP-003, ADR-NFR-003, DEC-DOS-004, RQ-DSN-001, ADR-DSN-001
 
 ### RQ-MED-011: Orphan media removal at startup
 - **Category**: Functional

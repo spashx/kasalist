@@ -16,7 +16,7 @@ Package evaluation:
 | `flex_color_scheme` | 40+ pre-built schemes, higher abstraction, well maintained, one more dependency | Considered, not selected |
 | Material Theme Builder (online tool) | Exports generated `ThemeData` code once, no runtime dependency | Accepted as a design tool guiding the native implementation |
 
-This ADR is the design-system ADR of the project: every UI-affecting ADR references it. ADR-DOS-001 extends it with the v3 "Sérénité" identity (DEC-DOS-004, RQ-NFR-006). The legacy record was left in status "Proposed"; the theme was implemented, then partly replaced by DEC-DOS-004 (see Consequences).
+This ADR is the design-system ADR of the project: every UI-affecting ADR references it. ADR-DOS-001 extends it with the v3 "Sérénité" identity (DEC-DOS-004, RQ-NFR-006). The legacy record was left in status "Proposed"; the theme was implemented, then partly replaced by DEC-DOS-004 (see Consequences). Superseded in that role by ADR-DSN-001 (DEC-DSN-004); DEC-NFR-015 stays in force.
 
 Requirements motivating the decisions: RQ-NFR-002 (amended in effect by RQ-NFR-006 through ADR-DOS-001).
 

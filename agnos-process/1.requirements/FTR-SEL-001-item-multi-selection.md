@@ -25,7 +25,7 @@ Legacy: top-level-requirements-ai-reviewed.md v3.0 sections 2.6, 4.3; top-level-
   - Given the main screen out of multi-selection mode with the item "Camera"
   - When the user long-presses "Camera"
   - Then multi-selection mode is active and "Camera" is marked as selected
-- **Dependencies**: RQ-SCR-001, RQ-NFR-002, RQ-NFR-006, ADR-NFR-001, ADR-SEL-001, ADR-SCR-002, ADR-EXP-001, ADR-NFR-003, ADR-DOS-001, DEC-DOS-004
+- **Dependencies**: RQ-SCR-001, RQ-NFR-002, RQ-NFR-006, ADR-NFR-001, ADR-SEL-001, ADR-SCR-002, ADR-EXP-001, ADR-NFR-003, ADR-DOS-001, DEC-DOS-004, RQ-DSN-001, ADR-DSN-001
 
 ### RQ-SEL-002: Multi-selection cancellation
 - **Category**: Functional
@@ -37,7 +37,7 @@ Legacy: top-level-requirements-ai-reviewed.md v3.0 sections 2.6, 4.3; top-level-
   - Given multi-selection mode with two items selected and the Cancel button displayed in the action bar
   - When the user taps Cancel
   - Then multi-selection mode is exited and no item is selected
-- **Dependencies**: RQ-SEL-001, RQ-NFR-002, RQ-NFR-006, ADR-SEL-001, ADR-NFR-003, ADR-DOS-001, DEC-DOS-004
+- **Dependencies**: RQ-SEL-001, RQ-NFR-002, RQ-NFR-006, ADR-SEL-001, ADR-NFR-003, ADR-DOS-001, DEC-DOS-004, RQ-DSN-001, ADR-DSN-001
 
 ### RQ-SEL-003: Criteria-based batch selection
 - **Category**: Functional
@@ -50,7 +50,7 @@ Legacy: top-level-requirements-ai-reviewed.md v3.0 sections 2.6, 4.3; top-level-
   - When the user selects by the tag "Kitchen"
   - Then the two tagged items are selected and the third item is not
   - And when the user selects by the category "Electronics" or by the room "Office", the displayed items of that category or room are added to the selection
-- **Dependencies**: RQ-SEL-001, RQ-SEL-004, RQ-OBJ-002, RQ-NFR-002, RQ-NFR-006, ADR-NFR-001, ADR-SEL-001, ADR-SCR-002, ADR-NFR-003, ADR-DOS-001, DEC-DOS-004
+- **Dependencies**: RQ-SEL-001, RQ-SEL-004, RQ-OBJ-002, RQ-NFR-002, RQ-NFR-006, ADR-NFR-001, ADR-SEL-001, ADR-SCR-002, ADR-NFR-003, ADR-DOS-001, DEC-DOS-004, RQ-DSN-001, ADR-DSN-001
 
 ### RQ-SEL-004: Displayed-item selection scope
 - **Category**: Functional
@@ -62,7 +62,7 @@ Legacy: top-level-requirements-ai-reviewed.md v3.0 sections 2.6, 4.3; top-level-
   - Given a search that displays items A and B but hides item C, and item D selected beforehand
   - When the user applies "select all"
   - Then items A, B and D are selected and item C is not
-- **Dependencies**: RQ-SEL-003, RQ-SCR-004, RQ-SCR-007, ADR-SCR-002
+- **Dependencies**: RQ-SEL-003, RQ-SCR-004, RQ-SCR-007, ADR-SCR-002, RQ-DSN-001, ADR-DSN-001
 
 ### RQ-SEL-005: Right-click selection entry
 - **Category**: Functional
@@ -74,7 +74,7 @@ Legacy: top-level-requirements-ai-reviewed.md v3.0 sections 2.6, 4.3; top-level-
   - Given the application on Windows, out of multi-selection mode, with the item "Camera"
   - When the user right-clicks "Camera"
   - Then multi-selection mode is active and "Camera" is marked as selected
-- **Dependencies**: RQ-SEL-001, RQ-NFR-001, ADR-SCR-002
+- **Dependencies**: RQ-SEL-001, RQ-NFR-001, ADR-SCR-002, RQ-DSN-001, ADR-DSN-001
 
 ---
 

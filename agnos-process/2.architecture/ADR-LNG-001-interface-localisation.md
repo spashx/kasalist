@@ -6,7 +6,7 @@ Accepted
 ## Context
 Motivating requirements: RQ-LNG-001 (complete French and English user interface), RQ-LNG-002 (locale-aware dates
 and amounts), RQ-SET-002 (user language override). UI-affecting: every visible text follows the design system of
-ADR-NFR-003 and DEC-DOS-004 (typography, components); this ADR only decides where texts come from.
+ADR-NFR-003 and DEC-DOS-004 (typography, components); this ADR only decides where texts come from. Design system since PLAN-MIG-005: ADR-DSN-001 (FTR-DSN-001, RQ-DSN-001), which takes its global values from DEC-DOS-004.
 
 v1.0 hard-coded about 200 English strings in private `_Strings` classes spread over 20 files (DEC-ABT-004 is one
 of them), plus English validation messages inside the domain layer (`ItemValidator`, DEC-DAT-008). Dates were

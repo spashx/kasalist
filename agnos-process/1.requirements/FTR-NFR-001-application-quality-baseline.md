@@ -50,7 +50,7 @@ None
   - Given the operating system is in dark mode
   - When any screen is displayed
   - Then the dark theme is applied without any user action in the application
-- **Dependencies**: ADR-NFR-003 (DEC-NFR-012, DEC-NFR-013, DEC-NFR-014, DEC-NFR-015)
+- **Dependencies**: ADR-NFR-003 (DEC-NFR-012, DEC-NFR-013, DEC-NFR-014, DEC-NFR-015), RQ-DSN-001, ADR-DSN-001
 
 ### RQ-NFR-003: Master-detail layout breakpoint
 - **Category**: Non-Functional
@@ -67,7 +67,7 @@ None
   - Given the application window is less than 840 logical pixels wide
   - When the main screen is displayed
   - Then the list is displayed without the detail view beside it
-- **Dependencies**: RQ-DET-001, ADR-SCR-002 (DEC-SCR-005)
+- **Dependencies**: RQ-DET-001, ADR-SCR-002 (DEC-SCR-005), RQ-DSN-001, ADR-DSN-001
 
 ### RQ-NFR-004: Keyboard shortcut coverage
 - **Category**: Non-Functional
@@ -90,7 +90,7 @@ None
   - Given at least one item is selected with a physical keyboard
   - When the user presses Delete
   - Then the deletion confirmation is displayed before any item is deleted
-- **Dependencies**: RQ-OBJ-005, RQ-SCR-004, RQ-SEL-002, RQ-OBJ-011, ADR-SCR-002 (DEC-SCR-011)
+- **Dependencies**: RQ-OBJ-005, RQ-SCR-004, RQ-SEL-002, RQ-OBJ-011, ADR-SCR-002 (DEC-SCR-011), RQ-DSN-001, ADR-DSN-001
 
 ### RQ-NFR-005: Schema upgrade data preservation
 - **Category**: Non-Functional
@@ -128,4 +128,4 @@ None
   - Given any card of the application
   - When its shape is measured
   - Then its corner radius is between 20 and 24 logical pixels
-- **Dependencies**: RQ-NFR-002, ADR-DOS-001 (DEC-DOS-004)
+- **Dependencies**: RQ-NFR-002, ADR-DOS-001 (DEC-DOS-004), RQ-DSN-001, ADR-DSN-001

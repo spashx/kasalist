@@ -8,7 +8,7 @@ Motivating requirements: RQ-EXP-007 (insurance-grade report content), RQ-EXP-008
 size), RQ-EXP-001 (PDF export), RQ-SET-002 (owner and insurer settings), RQ-MED-010 (typed documents), RQ-SEC-004
 (temporary output). Builds on ADR-EXP-001 (export pipeline, `PdfExportService`), DEC-NFR-018 (item value),
 ADR-LNG-001 (localized texts) and ADR-MED-002 (media access). The report is a document, not an application screen:
-its typography is decided here (DEC-EXP-013), independently of the UI design system (ADR-NFR-003, DEC-DOS-004).
+its typography is decided here (DEC-EXP-013), independently of the UI design system (ADR-NFR-003, DEC-DOS-004). Design system since PLAN-MIG-005: ADR-DSN-001 (FTR-DSN-001, RQ-DSN-001), which takes its global values from DEC-DOS-004.
 
 The v1.0 report (`PdfExportServiceImpl`) had an English-only cover ("Flutins - Asset Inventory Report", date,
 count), then one page per item with its properties and full-resolution photos. It used the PDF standard Helvetica

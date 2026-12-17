@@ -37,7 +37,7 @@ Fallback priority when no dialog path is available: `getApplicationDocumentsDire
 
 The legacy record was left in status "Proposed". Requirements motivating the decisions: RQ-EXP-002.
 
-Design system: the save dialog is native; any application UI around it follows the design-system ADR ADR-NFR-003, whose palette, typography and shapes are now defined by DEC-DOS-004 (ADR-DOS-001).
+Design system: the save dialog is native; any application UI around it follows the design-system ADR ADR-NFR-003, whose palette, typography and shapes are now defined by DEC-DOS-004 (ADR-DOS-001). Design system since PLAN-MIG-005: ADR-DSN-001 (FTR-DSN-001, RQ-DSN-001), which takes its global values from DEC-DOS-004.
 
 ## Decision
 

@@ -7,7 +7,7 @@ Accepted
 Motivating requirements: RQ-DOS-001 (justified item rule), RQ-DOS-002 (dashboard visibility), RQ-DOS-003 (next
 action), RQ-DOS-004 (warranty alert), RQ-SCR-011 (room summaries), RQ-SCR-012 (photo-first grid card), RQ-NFR-006
 (visual identity). UI-affecting: this ADR extends the design system ADR-NFR-003 (visual theme) with the v3 identity
-DEC-DOS-004, which every later UI artifact references; it amends DEC-SCR-006 and keeps DEC-DET-003.
+DEC-DOS-004, which every later UI artifact references; it amends DEC-SCR-006 and keeps DEC-DET-003. Design system since PLAN-MIG-005: ADR-DSN-001 (FTR-DSN-001, RQ-DSN-001), which takes its global values from DEC-DOS-004.
 
 The design exploration produced three directions. The stakeholder chose (2026-12-13) the recommendation: the
 dashboard of direction C "Sérénité" (the inventory becomes a dossier that progresses) with the photo grid of

@@ -6,7 +6,7 @@ Accepted
 ## Context
 Motivating requirements: RQ-DET-004 (readable detail title on phones), RQ-DET-005 (properties visible on large
 windows), RQ-SCR-010 (grid card height follows content). UI-affecting: the corrections apply the design system of
-ADR-NFR-003 and DEC-DOS-004 (breakpoints, component metrics) and amend DEC-SCR-005, DEC-SCR-006 and DEC-SCR-009.
+ADR-NFR-003 and DEC-DOS-004 (breakpoints, component metrics) and amend DEC-SCR-005, DEC-SCR-006 and DEC-SCR-009. Design system since PLAN-MIG-005: ADR-DSN-001 (FTR-DSN-001, RQ-DSN-001), which takes its global values from DEC-DOS-004.
 
 The visual review of the v2.0 captures (`test_screens/captures/demo_*.png`, 20 demo items) showed three defects.
 Each was a contained change; this ADR records the design choices because they fix layout rules that other screens
