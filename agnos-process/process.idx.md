@@ -50,19 +50,19 @@ FTR-LNG-001|1-61||Interface localisation
 RQ-LNG-001|17-37||User interface translation
 RQ-LNG-002|38-58||Locale-aware value formatting
 @agnos-process/1.requirements/FTR-MED-001-item-media-attachments.md
-FTR-MED-001|1-184||Item media attachments
+FTR-MED-001|1-185||Item media attachments
 RQ-MED-001|18-30||Photo source selection
 RQ-MED-002|31-43||Camera option removal without camera
-RQ-MED-003|44-56||Document selection from file system
-RQ-MED-004|57-69||Media selection for deletion
-RQ-MED-005|70-81||Media file deletion with item
-RQ-MED-006|82-96||Unreferenced media file cleanup
-RQ-MED-007|97-114||Imported photo normalisation
-RQ-MED-008|115-127||Multi-file picker selection
-RQ-MED-009|128-140||Main photo designation
-RQ-MED-010|141-154||Document type assignment
-RQ-MED-011|155-167||Orphan media removal at startup
-RQ-MED-012|168-181||Photo thumbnail generation
+RQ-MED-003|44-57||Document selection from file system
+RQ-MED-004|58-70||Media selection for deletion
+RQ-MED-005|71-82||Media file deletion with item
+RQ-MED-006|83-97||Unreferenced media file cleanup
+RQ-MED-007|98-115||Imported photo normalisation
+RQ-MED-008|116-128||Multi-file picker selection
+RQ-MED-009|129-141||Main photo designation
+RQ-MED-010|142-155||Document type assignment
+RQ-MED-011|156-168||Orphan media removal at startup
+RQ-MED-012|169-182||Photo thumbnail generation
 @agnos-process/1.requirements/FTR-MIG-001-agnos-process-conformity.md
 FTR-MIG-001|1-124||AGNOS process conformity
 RQ-MIG-001|18-29||Legacy identifier mapping
@@ -134,11 +134,11 @@ RQ-SEL-003|42-54||Criteria-based batch selection
 RQ-SEL-004|55-66||Displayed-item selection scope
 RQ-SEL-005|67-80||Right-click selection entry
 @agnos-process/1.requirements/FTR-SET-001-application-settings.md
-FTR-SET-001|1-81||Application settings
+FTR-SET-001|1-84||Application settings
 RQ-SET-001|17-28||Settings screen access
-RQ-SET-002|29-49||User preference editing
-RQ-SET-003|50-64||Encrypted settings persistence
-RQ-SET-004|65-78||Currency change without conversion
+RQ-SET-002|29-52||User preference editing
+RQ-SET-003|53-67||Encrypted settings persistence
+RQ-SET-004|68-81||Currency change without conversion
 @agnos-process/1.requirements/FTR-TAG-001-item-tagging.md
 FTR-TAG-001|1-95||Item tagging
 RQ-TAG-001|19-30||Tag list display
@@ -466,8 +466,8 @@ TASK-MIG-038|34-53|Done|Localise rejected photo message
 PLAN-MIG-008|1-91||Unspecified detail specification
 TASK-MIG-039|18-32|Done|Specify warranty alert tie-break
 TASK-MIG-040|33-47|Done|Specify locale value formats
-TASK-MIG-041|48-62|Not Started|Specify owner field lengths
-TASK-MIG-042|63-77|Not Started|Specify accepted document types
+TASK-MIG-041|48-62|Done|Specify owner field lengths
+TASK-MIG-042|63-77|Done|Specify accepted document types
 TASK-MIG-043|78-91|Not Started|Record detail specification outcome
 @agnos-process/3.plan/PLAN-NFR-001-application-scaffold.md
 PLAN-NFR-001|1-29||Cross-platform application scaffold

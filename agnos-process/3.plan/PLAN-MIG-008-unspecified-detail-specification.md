@@ -47,7 +47,7 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-MIG-041: Specify owner field lengths
 - **Tier**: S
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: State in RQ-SET-002 that the owner fields have no length limit, that blank text is stored as not provided, and that the postal address field shows up to 4 lines.
 - **Requirement refs**: RQ-SET-002, RQ-MIG-008
 - **ADR refs**: None
@@ -62,7 +62,7 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-MIG-042: Specify accepted document types
 - **Tier**: S
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: State in RQ-MED-003 that any file type is accepted and that several files may be selected at once, as `pickDocuments` does.
 - **Requirement refs**: RQ-MED-003, RQ-MIG-008
 - **ADR refs**: ADR-MED-001

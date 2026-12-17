@@ -29,7 +29,7 @@ Legacy: top-level-requirements-ai-reviewed.md v3.0 sections 4.1, 4.2; features-v
 ### RQ-SET-002: User preference editing
 - **Category**: Functional
 - **EARS Type**: Ubiquitous
-- **Statement**: The settings screen SHALL allow the user to define the application language (system default, French, English; see RQ-LNG-001), the default currency (EUR, USD, GBP, CHF, CAD; default EUR), and the owner information printed in reports: full name, postal address, insurer name and insurance policy number, all optional free text.
+- **Statement**: The settings screen SHALL allow the user to define the application language (system default, French, English; see RQ-LNG-001), the default currency (EUR, USD, GBP, CHF, CAD; default EUR), and the owner information printed in reports: full name, postal address, insurer name and insurance policy number, all optional free text with no length limit (surrounding blanks removed, blank text stored as not provided, postal address field showing up to 4 lines).
 - **Rationale**: Lets the user adapt language, currency and report identity to their household and insurer.
 - **Priority**: Must
 - **Acceptance Criteria**:
@@ -45,6 +45,9 @@ Legacy: top-level-requirements-ai-reviewed.md v3.0 sections 4.1, 4.2; features-v
   - Given the settings screen is displayed
   - When the user enters a full name, a postal address, an insurer name and a policy number
   - Then these four values are stored as the owner information used by the reports
+  - Given the user enters only spaces as insurer name
+  - When the settings are saved
+  - Then the insurer name is stored as not provided
 - **Dependencies**: RQ-SET-001, RQ-SET-003, RQ-LNG-001, ADR-NFR-004 (DEC-NFR-017), ADR-DAT-004 (DEC-DAT-013), ADR-LNG-001, ADR-SEC-001, ADR-EXP-003
 
 ### RQ-SET-003: Encrypted settings persistence
