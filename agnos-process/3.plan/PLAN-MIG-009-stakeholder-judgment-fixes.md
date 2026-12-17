@@ -45,3 +45,19 @@ This plan implements the tasks in the format specified below.
 - **Assignee**: AI
 - **Verification**: N/A (Tier S)
 - **Assumptions**: None
+
+### TASK-MIG-046: Cite code-derived requirements in sources
+- **Tier**: M
+- **Status**: Done
+- **Description**: Cite the eight requirements written from the code in TASK-MIG-014 (RQ-BCK-005, RQ-BCK-006, RQ-DET-006, RQ-MED-011, RQ-MED-012, RQ-SEC-006, RQ-SEC-007, RQ-SET-004), found cited nowhere in `lib/` and `test/`, in the code and tests that implement them, and add the missing tests of RQ-BCK-005 and RQ-SET-004.
+- **Requirement refs**: RQ-MIG-005, RQ-BCK-005, RQ-BCK-006, RQ-DET-006, RQ-MED-011, RQ-MED-012, RQ-SEC-006, RQ-SEC-007, RQ-SET-004
+- **ADR refs**: None
+- **Acceptance Criteria**:
+  - Given each of the eight requirements
+  - When `lib/` and `test/` are searched for its ID
+  - Then it is found in the implementing code and in at least one test
+  - And the reminder dismissal and the currency relabelling are covered by passing tests
+- **Dependencies**: None
+- **Assignee**: AI
+- **Verification**: Found by the status computation of TASK-NFR-004 (8 RQs cited in no Dart file). Implementing declarations located with tree-sitter from the files named in each RQ rationale; IDs added to 11 `lib/` files (headers and the specific doc comments) and 7 existing test files; grep per RQ: each found in lib (1-2 files) and test (1-2 files). New tests: `backup_reminder_card_test.dart` (2) and RQ-SET-004 case in `app_formatters_test.dart` (1), green at first run as they document existing behaviour. `flutter analyze`: No issues found. `flutter test`: 578 passed, 0 skipped, 0 failed. Tree-sitter audit: 232 files, 1150 declarations, 0 without RQ, 0 legacy. CRLF unchanged on every edited file.
+- **Assumptions**: A new application start is modelled by a fresh ProviderContainer (the dismissal provider is in memory only); currency relabelling tested at the formatter level, where the amount is rendered.

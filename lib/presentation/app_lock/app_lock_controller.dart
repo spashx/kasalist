@@ -1,4 +1,4 @@
-// RQ-SEC-005 / RQ-SEC-001 / DEC-SEC-002 / DEC-SEC-003 / DEC-SEC-004
+// RQ-SEC-005 / RQ-SEC-001 / DEC-SEC-002 / DEC-SEC-003 / DEC-SEC-004 / RQ-SEC-007
 // Lock state machine: launch lock, background grace period, authentication.
 // Generated with Claude Code
 
@@ -84,7 +84,7 @@ class AppLockController extends _$AppLockController {
 
   /// Asks the device to authenticate; returns whether it succeeded.
   ///
-  /// On failure or cancellation the state stays `locked` -- RQ-SEC-005 / DEC-SEC-002.
+  /// On failure or cancellation the state stays `locked` -- RQ-SEC-005 / RQ-SEC-007 / DEC-SEC-002.
   Future<bool> authenticate(String reason) async {
     if (state != AppLockState.locked) return state == AppLockState.unlocked;
     state = AppLockState.authenticating;

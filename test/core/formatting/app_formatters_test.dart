@@ -1,4 +1,4 @@
-// RQ-LNG-002 / DEC-LNG-004
+// RQ-LNG-002 / RQ-SET-004 / DEC-LNG-004 / DEC-NFR-017
 // Direct test of the locale formats of dates and monetary amounts
 // (MIGRATION-REQUIREMENTS-REVIEW.md: RQ-LNG-002 had no direct test).
 // Generated with Claude Code
@@ -23,6 +23,8 @@ const String _enDate = 'Dec 12, 2026';
 const String _enDateTime = 'Dec 12, 2026 14:05';
 const String _enMoney = '€1,234.50';
 const String _enInput = '1234.50';
+const String _usd = 'USD';
+const String _enMoneyUsd = '\$1,234.50';
 
 // RQ-LNG-002
 void main() {
@@ -51,5 +53,12 @@ void main() {
       expect(f.money(_amount), _enMoney);
       expect(f.moneyInput(_amount), _enInput);
     });
+  });
+
+  // RQ-SET-004: a currency change relabels the amount, never converts it.
+  test('Given an amount, When the inventory currency changes from EUR to USD, '
+      'Then the same number is shown with the new symbol -- RQ-SET-004', () {
+    expect(const AppFormatters(_en, _eur).money(_amount), _enMoney);
+    expect(const AppFormatters(_en, _usd).money(_amount), _enMoneyUsd);
   });
 }

@@ -1,4 +1,4 @@
-// RQ-OBJ-019 / RQ-SCR-006 / DEC-NFR-016 / DEC-NFR-018
+// RQ-OBJ-019 / RQ-SCR-006 / DEC-NFR-016 / DEC-NFR-018 / RQ-SET-004
 // Monetary amount value object, stored as integer minor units (cents).
 // Pure Dart -- no dependency on Flutter, Drift, or Riverpod.
 // Generated with Claude Code

@@ -1,4 +1,4 @@
-// RQ-SEC-005 / DEC-SEC-002 / DEC-SEC-003 / RQ-DSN-001
+// RQ-SEC-005 / DEC-SEC-002 / DEC-SEC-003 / RQ-DSN-001 / RQ-SEC-007
 // Opaque full-screen lock overlay shown while the app is locked.
 // Generated with Claude Code
 

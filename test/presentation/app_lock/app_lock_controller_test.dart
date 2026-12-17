@@ -1,4 +1,4 @@
-// RQ-SEC-005 / DEC-SEC-002
+// RQ-SEC-005 / DEC-SEC-002 / RQ-SEC-007
 // State machine tests of AppLockController with fake authenticator and clock.
 // Generated with Claude Code
 

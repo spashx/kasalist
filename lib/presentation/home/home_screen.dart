@@ -1,4 +1,4 @@
-// RQ-DOS-002 / RQ-SCR-011 / RQ-SCR-001 / RQ-SCR-002 / RQ-SCR-006 / RQ-SCR-007 / RQ-SCR-008 / RQ-SCR-009 / RQ-DSN-001
+// RQ-DOS-002 / RQ-SCR-011 / RQ-SCR-001 / RQ-SCR-002 / RQ-SCR-006 / RQ-SCR-007 / RQ-SCR-008 / RQ-SCR-009 / RQ-DSN-001 / RQ-DET-006
 // RQ-SEL-001 / RQ-SEL-004 / RQ-NFR-003 / RQ-NFR-004 / RQ-OBJ-005 / RQ-BCK-004
 // RQ-ABT-001 / DEC-SCR-005 / DEC-SCR-006 / DEC-SCR-007 / DEC-SCR-011
 // Home screen v2: adaptive master-detail, sort, filters, summary, list/grid,
@@ -199,6 +199,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         if (items.isEmpty) {
           return NoResultsView(onClear: _clearFiltersAndSearch);
         }
+        // RQ-NFR-003 / RQ-DET-006: wide = side pane, narrow = separate screen.
         void open(String id) => wide
             ? ref.read(selectedItemIdProvider.notifier).select(id)
             : context.push(AppRoutes.itemDetailOf(id));

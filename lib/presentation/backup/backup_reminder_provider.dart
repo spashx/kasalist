@@ -1,4 +1,4 @@
-// RQ-BCK-004 / DEC-BCK-005
+// RQ-BCK-004 / DEC-BCK-005 / RQ-BCK-005
 // State of the "back up now" reminder shown on the home screen.
 // Generated with Claude Code
 
@@ -32,7 +32,7 @@ bool backupReminderDue(Ref ref) {
 }
 
 /// Whether the user dismissed the reminder during this session (not
-/// persisted) -- RQ-BCK-004 / DEC-BCK-005.
+/// persisted, so hidden until restart) -- RQ-BCK-004 / RQ-BCK-005 / DEC-BCK-005.
 @Riverpod(keepAlive: true)
 class BackupReminderDismissed extends _$BackupReminderDismissed {
   // RQ-BCK-004

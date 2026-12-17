@@ -1,4 +1,4 @@
-// RQ-BCK-002 / RQ-BCK-003 / DEC-BCK-004
+// RQ-BCK-002 / RQ-BCK-003 / DEC-BCK-004 / RQ-BCK-006
 // Crash-safe restore protocol: marker file, folder layout and startup recovery.
 // Generated with Claude Code (v2.0 changes)
 

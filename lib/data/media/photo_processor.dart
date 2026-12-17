@@ -1,4 +1,4 @@
-// RQ-MED-007 / RQ-EXP-008 / DEC-MED-007 / DEC-EXP-014
+// RQ-MED-007 / RQ-EXP-008 / DEC-MED-007 / DEC-EXP-014 / RQ-MED-012
 // Photo normalisation: orientation, downscaling, JPEG re-encoding, thumbnails.
 // Runs the CPU-heavy work in a background isolate.
 // Generated with Claude Code
@@ -38,7 +38,7 @@ class PhotoProcessor {
   /// JPEG quality of a stored photo (RQ-MED-007).
   static const int storedQuality = 85;
 
-  /// Longest edge of a thumbnail (DEC-MED-007).
+  /// Longest edge of a thumbnail (RQ-MED-012, DEC-MED-007).
   static const int thumbnailMaxEdge = 320;
   static const int thumbnailQuality = 80;
 

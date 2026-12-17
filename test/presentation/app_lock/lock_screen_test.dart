@@ -1,4 +1,4 @@
-// RQ-SEC-005 / DEC-SEC-003
+// RQ-SEC-005 / DEC-SEC-003 / RQ-SEC-007
 // Widget tests of the lock overlay: content hidden while locked.
 // Generated with Claude Code
 

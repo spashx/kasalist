@@ -1,4 +1,4 @@
-// RQ-SET-001 / RQ-SET-002 / RQ-LNG-001 / RQ-SEC-005 / DEC-DAT-013 / DEC-LNG-004 / DEC-SEC-004
+// RQ-SET-001 / RQ-SET-002 / RQ-LNG-001 / RQ-SEC-005 / DEC-DAT-013 / DEC-LNG-004 / DEC-SEC-004 / RQ-SET-004
 // Intent methods that update and persist a single user setting.
 // Generated with Claude Code
 
@@ -39,7 +39,8 @@ class SettingsController extends _$SettingsController {
   Future<void> setLanguage(String? code) =>
       _update((s) => s.copyWith(languageCode: code));
 
-  /// Sets the inventory currency -- RQ-SET-002 / DEC-NFR-017.
+  /// Sets the inventory currency, relabelling amounts without conversion
+  /// -- RQ-SET-002 / RQ-SET-004 / DEC-NFR-017.
   Future<void> setCurrency(String code) =>
       _update((s) => s.copyWith(currencyCode: code));
 

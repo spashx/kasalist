@@ -1,4 +1,4 @@
-// RQ-BCK-004 / DEC-BCK-005 / RQ-DSN-001
+// RQ-BCK-004 / DEC-BCK-005 / RQ-DSN-001 / RQ-BCK-005
 // Card inviting the user to back up, dismissible for the session.
 // Generated with Claude Code
 
@@ -12,7 +12,7 @@ import '../../backup/backup_reminder_provider.dart';
 import '../../common/l10n_extension.dart';
 
 /// Backup reminder at the top of the main screen; renders nothing unless the
-/// reminder is due and not dismissed -- RQ-BCK-004.
+/// reminder is due and not dismissed -- RQ-BCK-004 / RQ-BCK-005.
 class BackupReminderCard extends ConsumerWidget {
   const BackupReminderCard({super.key});
 
