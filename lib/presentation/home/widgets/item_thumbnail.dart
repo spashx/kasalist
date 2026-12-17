@@ -1,9 +1,10 @@
-// RQ-SCR-001 / RQ-SCR-008 / RQ-MED-001
+// RQ-SCR-001 / RQ-SCR-008 / RQ-MED-001 / RQ-DSN-001
 // Rounded thumbnail of an item's main photo, or a placeholder icon.
 // Generated with Claude Code
 
 import 'package:flutter/material.dart';
 
+import '../../../core/theme/design_tokens.dart';
 import '../../../domain/entities/item.dart';
 import '../../common/encrypted_media_image.dart';
 
@@ -18,7 +19,7 @@ class ItemThumbnail extends StatelessWidget {
   final Item item;
   final double? size;
 
-  static const double _radius = 8;
+  static const double _radius = SemanticTokens.radiusSmall;
 
   // RQ-SCR-001 / RQ-SCR-008
   @override

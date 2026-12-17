@@ -56,7 +56,7 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-MIG-032: Migrate home visual constants
 - **Tier**: M
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Extend the check scope to `lib/presentation/home/` and alias its visual constants and literals to tokens.
 - **Requirement refs**: RQ-DSN-001, RQ-DSN-002
 - **ADR refs**: ADR-DSN-001 (DEC-DSN-002)
@@ -66,8 +66,8 @@ This plan implements the tasks in the format specified below.
   - Then it passes and every migrated constant keeps its former value
 - **Dependencies**: TASK-MIG-031
 - **Assignee**: AI
-- **Verification**: [to fill at closure]
-- **Assumptions**: [to fill at closure]
+- **Verification**: Test-first: scope extended to `lib/presentation/home`, check test red with 50 hits in 14 files. After aliasing (14 files, `strokeHairline` token added for dividers): green. Value check (HEAD vs tree, aliases resolved): 48 constants, 0 changed; 4 inline divisions checked by hand (`_padding / 2` = 4 and 8, two zero insets). `flutter analyze`: No issues found. `flutter test`: 570 passed, 0 skipped, 0 failed.
+- **Assumptions**: Divider and vertical divider extent of 1 mapped to `strokeHairline`; `percentScale` (100, a percentage factor) left as a non-visual ratio; local constant names kept as aliases (DEC-DSN-002 allows local aliases).
 
 ### TASK-MIG-033: Migrate item screens visual constants
 - **Tier**: M

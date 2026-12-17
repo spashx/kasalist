@@ -1,9 +1,10 @@
-// RQ-SCR-007 / DEC-SCR-006
+// RQ-SCR-007 / DEC-SCR-006 / RQ-DSN-001
 // Bottom sheet with checkable options, used by the filter chips.
 // Generated with Claude Code
 
 import 'package:flutter/material.dart';
 
+import '../../../core/theme/design_tokens.dart';
 import '../../common/l10n_extension.dart';
 
 /// One selectable option: stable [id] and display [label].
@@ -58,7 +59,7 @@ class _Sheet extends StatefulWidget {
 // RQ-SCR-007
 class _SheetState extends State<_Sheet> {
   static const double _maxHeightFactor = 0.6;
-  static const double _padding = 16;
+  static const double _padding = SemanticTokens.spaceDefault;
 
   late final Set<String> _selected = {...widget.initial};
 
@@ -107,7 +108,7 @@ class _SheetState extends State<_Sheet> {
             Align(
               alignment: Alignment.centerRight,
               child: Padding(
-                padding: const EdgeInsets.all(_padding / 2),
+                padding: const EdgeInsets.all(SemanticTokens.spaceSmall),
                 child: TextButton(
                   onPressed: () => Navigator.of(context).pop(),
                   child: Text(context.l10n.commonDone),

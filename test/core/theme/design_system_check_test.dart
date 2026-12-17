@@ -8,7 +8,11 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 
 /// Source roots checked; extended by each migration task of PLAN-MIG-006.
-const List<String> _scopes = ['lib/core', 'lib/main.dart'];
+const List<String> _scopes = [
+  'lib/core',
+  'lib/main.dart',
+  'lib/presentation/home',
+];
 
 /// Token module: the only place allowed to hold raw visual values.
 const String _tokenModule = 'lib/core/theme/';

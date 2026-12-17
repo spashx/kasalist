@@ -1,17 +1,18 @@
-// RQ-SCR-009 / RQ-SCR-007
+// RQ-SCR-009 / RQ-SCR-007 / RQ-DSN-001
 // Empty-inventory state with a call to action, and the "no results" state.
 // Generated with Claude Code
 
 import 'package:flutter/material.dart';
 
+import '../../../core/theme/design_tokens.dart';
 import '../../common/l10n_extension.dart';
 
 // RQ-SCR-009 / RQ-SCR-007
 abstract final class _Layout {
-  static const double iconSize = 96;
-  static const double gap = 16;
-  static const double padding = 24;
-  static const double maxTextWidth = 420;
+  static const double iconSize = SemanticTokens.iconHeroLarge;
+  static const double gap = SemanticTokens.spaceDefault;
+  static const double padding = SemanticTokens.spaceLoose;
+  static const double maxTextWidth = SemanticTokens.layoutTextMaxWidth;
 }
 
 /// Shown when the inventory has no item -- RQ-SCR-009.

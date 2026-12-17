@@ -1,4 +1,4 @@
-// RQ-DOS-002 / RQ-SCR-011 / RQ-SCR-001 / RQ-SCR-002 / RQ-SCR-006 / RQ-SCR-007 / RQ-SCR-008 / RQ-SCR-009
+// RQ-DOS-002 / RQ-SCR-011 / RQ-SCR-001 / RQ-SCR-002 / RQ-SCR-006 / RQ-SCR-007 / RQ-SCR-008 / RQ-SCR-009 / RQ-DSN-001
 // RQ-SEL-001 / RQ-SEL-004 / RQ-NFR-003 / RQ-NFR-004 / RQ-OBJ-005 / RQ-BCK-004
 // RQ-ABT-001 / DEC-SCR-005 / DEC-SCR-006 / DEC-SCR-007 / DEC-SCR-011
 // Home screen v2: adaptive master-detail, sort, filters, summary, list/grid,
@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/theme/design_tokens.dart';
 import '../../core/constants/app_breakpoints.dart';
 import '../../core/constants/app_constants.dart';
 import '../../core/constants/app_shortcuts.dart';
@@ -134,7 +135,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                           flex: _listFlex,
                           child: _listPane(layout, true),
                         ),
-                        const VerticalDivider(width: 1),
+                        const VerticalDivider(
+                          width: SemanticTokens.strokeHairline,
+                        ),
                         Expanded(flex: _detailFlex, child: _detailPane()),
                       ],
                     )

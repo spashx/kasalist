@@ -1,4 +1,4 @@
-// RQ-SEL-003 / RQ-SEL-004 / DEC-SEL-004 / DEC-SCR-007
+// RQ-SEL-003 / RQ-SEL-004 / DEC-SEL-004 / DEC-SCR-007 / RQ-DSN-001
 // Bottom sheet providing batch selection among the DISPLAYED items: all, by
 // tag, by category, by room. Results are ADDED to the current selection.
 // Generated with Claude Code (v2.0 changes)
@@ -6,6 +6,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/theme/design_tokens.dart';
 import '../../../domain/entities/item.dart';
 import '../../../domain/entities/tag.dart';
 import '../../common/l10n_extension.dart';
@@ -32,7 +33,7 @@ class _SelectSheet extends StatelessWidget {
   final List<Item> items;
   final WidgetRef ref;
 
-  static const double _padding = 16;
+  static const double _padding = SemanticTokens.spaceDefault;
 
   // RQ-SEL-003 / RQ-SEL-004
   void _select(Iterable<Item> matching) => ref

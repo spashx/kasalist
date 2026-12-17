@@ -59,6 +59,7 @@ abstract final class GlobalTokens {
   static const double space24 = 24;
 
   // Stroke widths (FTR-DSN-001 §2.4).
+  static const double stroke1 = 1;
   static const double stroke2 = 2;
   static const double stroke8 = 8;
 
@@ -186,6 +187,7 @@ abstract final class SemanticTokens {
   static const double elevationFlat = GlobalTokens.elevation0;
   static const double elevationSoft = GlobalTokens.elevation1;
   static const int shadowAlpha = GlobalTokens.alpha18;
+  static const double strokeHairline = GlobalTokens.stroke1;
   static const double strokeEmphasis = GlobalTokens.stroke2;
   static const double strokeRing = GlobalTokens.stroke8;
 

@@ -1,4 +1,4 @@
-// RQ-BCK-004 / DEC-BCK-005
+// RQ-BCK-004 / DEC-BCK-005 / RQ-DSN-001
 // Card inviting the user to back up, dismissible for the session.
 // Generated with Claude Code
 
@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/theme/design_tokens.dart';
 import '../../../core/router/app_routes.dart';
 import '../../backup/backup_reminder_provider.dart';
 import '../../common/l10n_extension.dart';
@@ -15,8 +16,8 @@ import '../../common/l10n_extension.dart';
 class BackupReminderCard extends ConsumerWidget {
   const BackupReminderCard({super.key});
 
-  static const double _margin = 8;
-  static const double _padding = 12;
+  static const double _margin = SemanticTokens.spaceSmall;
+  static const double _padding = SemanticTokens.spaceMedium;
 
   // RQ-BCK-004
   @override

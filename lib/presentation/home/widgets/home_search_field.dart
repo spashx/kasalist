@@ -1,10 +1,11 @@
-// RQ-SCR-004 / RQ-NFR-004 / DEC-SCR-002
+// RQ-SCR-004 / RQ-NFR-004 / DEC-SCR-002 / RQ-DSN-001
 // Search field owning its controller (fixes the v1 per-build controller).
 // Generated with Claude Code
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/theme/design_tokens.dart';
 import '../../common/l10n_extension.dart';
 import '../search_notifier.dart';
 
@@ -22,7 +23,7 @@ class HomeSearchField extends ConsumerStatefulWidget {
 
 // RQ-SCR-004 / RQ-NFR-004
 class _HomeSearchFieldState extends ConsumerState<HomeSearchField> {
-  static const double _padding = 8;
+  static const double _padding = SemanticTokens.spaceSmall;
 
   late final TextEditingController _controller = TextEditingController(
     text: ref.read(searchNotifierProvider),
@@ -47,7 +48,12 @@ class _HomeSearchFieldState extends ConsumerState<HomeSearchField> {
       );
     }
     return Padding(
-      padding: const EdgeInsets.fromLTRB(_padding, _padding, _padding, 0),
+      padding: const EdgeInsets.fromLTRB(
+        _padding,
+        _padding,
+        _padding,
+        SemanticTokens.spaceNone,
+      ),
       child: TextField(
         controller: _controller,
         focusNode: widget.focusNode,

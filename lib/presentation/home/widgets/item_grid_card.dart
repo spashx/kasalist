@@ -1,4 +1,4 @@
-// RQ-SCR-008 / RQ-SCR-010 / RQ-SCR-012 / RQ-OBJ-020 / RQ-SEL-001 / RQ-SEL-005 / DEC-SCR-007 / DEC-DET-003 / DEC-DOS-003
+// RQ-SCR-008 / RQ-SCR-010 / RQ-SCR-012 / RQ-OBJ-020 / RQ-SEL-001 / RQ-SEL-005 / DEC-SCR-007 / DEC-DET-003 / DEC-DOS-003 / RQ-DSN-001
 // One card of the home grid: 4:3 thumbnail, name, value, warranty badge.
 // Generated with Claude Code
 
@@ -35,19 +35,19 @@ class ItemGridCard extends StatelessWidget {
   final VoidCallback onSecondaryTap;
 
   static const double thumbnailAspect = 4 / 3;
-  static const double _padding = 8;
+  static const double _padding = SemanticTokens.spaceSmall;
 
   /// Outer margin of the card.
-  static const double cardMargin = 4;
-  static const double _overlayInset = 4;
+  static const double cardMargin = SemanticTokens.spaceTight;
+  static const double _overlayInset = SemanticTokens.spaceTight;
 
   /// Photo-first card (direction "Galerie") -- RQ-SCR-012 / DEC-DOS-003.
   static const double _photoAspect = 1;
-  static const double _chipRadius = 12;
-  static const double _chipPaddingH = 10;
-  static const double _chipPaddingV = 4;
-  static const double _nameGap = 8;
-  static const double _selectedBorder = 2;
+  static const double _chipRadius = SemanticTokens.radiusMedium;
+  static const double _chipPaddingH = SemanticTokens.spaceSnug;
+  static const double _chipPaddingV = SemanticTokens.spaceTight;
+  static const double _nameGap = SemanticTokens.spaceSmall;
+  static const double _selectedBorder = SemanticTokens.strokeEmphasis;
   static const int _nameMaxLines = 2;
 
   // RQ-SCR-008

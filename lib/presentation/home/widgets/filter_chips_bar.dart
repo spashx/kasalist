@@ -1,10 +1,11 @@
-// RQ-SCR-007 / DEC-SCR-006
+// RQ-SCR-007 / DEC-SCR-006 / RQ-DSN-001
 // Category / Room / Tag filter chips below the search field.
 // Generated with Claude Code
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/theme/design_tokens.dart';
 import '../../common/l10n_extension.dart';
 import '../inventory_filters_notifier.dart';
 import '../item_list_provider.dart';
@@ -16,8 +17,8 @@ import 'filter_multi_select_sheet.dart';
 class FilterChipsBar extends ConsumerWidget {
   const FilterChipsBar({super.key});
 
-  static const double _padding = 8;
-  static const double _spacing = 8;
+  static const double _padding = SemanticTokens.spaceSmall;
+  static const double _spacing = SemanticTokens.spaceSmall;
 
   // RQ-SCR-007
   @override
@@ -58,7 +59,7 @@ class FilterChipsBar extends ConsumerWidget {
     return Padding(
       padding: const EdgeInsets.symmetric(
         horizontal: _padding,
-        vertical: _padding / 2,
+        vertical: SemanticTokens.spaceTight,
       ),
       child: Wrap(
         spacing: _spacing,

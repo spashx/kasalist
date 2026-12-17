@@ -1,10 +1,11 @@
-// RQ-SCR-002 / RQ-SCR-005
+// RQ-SCR-002 / RQ-SCR-005 / RQ-DSN-001
 // App bar sort menu: field choice (checked) and direction toggle.
 // Generated with Claude Code
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/theme/design_tokens.dart';
 import '../../../domain/value_objects/sort_option.dart';
 import '../../common/enum_labels.dart';
 import '../../common/l10n_extension.dart';
@@ -46,7 +47,7 @@ class SortMenuButton extends ConsumerWidget {
           child: Row(
             children: [
               Icon(ascending ? Icons.arrow_upward : Icons.arrow_downward),
-              const SizedBox(width: 12),
+              const SizedBox(width: SemanticTokens.spaceMedium),
               Text(
                 ascending ? l10n.homeSortAscending : l10n.homeSortDescending,
               ),

@@ -1,10 +1,11 @@
-// RQ-SCR-006 / DEC-NFR-018
+// RQ-SCR-006 / DEC-NFR-018 / RQ-DSN-001
 // "N items · total X" line for the displayed items.
 // Generated with Claude Code
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/theme/design_tokens.dart';
 import '../../../core/formatting/app_formatters.dart';
 import '../../../data/providers/repository_providers.dart';
 import '../../../domain/entities/app_settings.dart';
@@ -16,8 +17,8 @@ import '../inventory_summary.dart';
 class InventorySummaryHeader extends ConsumerWidget {
   const InventorySummaryHeader({super.key});
 
-  static const double _horizontal = 16;
-  static const double _vertical = 4;
+  static const double _horizontal = SemanticTokens.spaceDefault;
+  static const double _vertical = SemanticTokens.spaceTight;
 
   // RQ-SCR-006
   @override

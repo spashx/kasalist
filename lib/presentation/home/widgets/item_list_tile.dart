@@ -1,9 +1,10 @@
-// RQ-SCR-001 / RQ-SCR-008 / RQ-OBJ-020 / RQ-SEL-001 / RQ-SEL-005 / DEC-SCR-007
+// RQ-SCR-001 / RQ-SCR-008 / RQ-OBJ-020 / RQ-SEL-001 / RQ-SEL-005 / DEC-SCR-007 / RQ-DSN-001
 // One row of the home list: thumbnail, name, "category · room", value, badge.
 // Generated with Claude Code
 
 import 'package:flutter/material.dart';
 
+import '../../../core/theme/design_tokens.dart';
 import '../../../core/formatting/app_formatters.dart';
 import '../../../domain/entities/item.dart';
 import '../../common/warranty_badge.dart';
@@ -36,7 +37,7 @@ class ItemListTile extends StatelessWidget {
   final VoidCallback onLongPress;
   final VoidCallback onSecondaryTap;
 
-  static const double thumbnailSize = 56;
+  static const double thumbnailSize = SemanticTokens.thumbnailMedium;
 
   // RQ-SEL-005 / RQ-SCR-001 / RQ-SCR-008
   @override

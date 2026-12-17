@@ -1,4 +1,4 @@
-// RQ-SCR-001 / RQ-SCR-008 / RQ-SCR-010 / RQ-DOS-002 / RQ-SEL-001 / RQ-SEL-005 / DEC-SCR-005 / DEC-SCR-007 / DEC-DET-003 / DEC-DOS-002
+// RQ-SCR-001 / RQ-SCR-008 / RQ-SCR-010 / RQ-DOS-002 / RQ-SEL-001 / RQ-SEL-005 / DEC-SCR-005 / DEC-SCR-007 / DEC-DET-003 / DEC-DOS-002 / RQ-DSN-001
 // Scrollable list or grid of the displayed items, with the tap and
 // selection gestures.
 // Generated with Claude Code
@@ -8,6 +8,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/theme/design_tokens.dart';
 import '../../../core/formatting/app_formatters.dart';
 import '../../../data/providers/repository_providers.dart';
 import '../../../domain/entities/app_settings.dart';
@@ -42,10 +43,10 @@ class ItemCollectionView extends ConsumerWidget {
   final Widget? header;
 
   /// Maximum card width of the grid.
-  static const double gridMaxExtent = 220;
-  static const double _gridSpacing = 8;
-  static const double _gridPadding = 8;
-  static const double _fabClearance = 88;
+  static const double gridMaxExtent = SemanticTokens.layoutGridMaxExtent;
+  static const double _gridSpacing = SemanticTokens.spaceSmall;
+  static const double _gridPadding = SemanticTokens.spaceSmall;
+  static const double _fabClearance = SemanticTokens.layoutFabClearance;
 
   // RQ-SEL-001 / RQ-SCR-008
   Widget _card(

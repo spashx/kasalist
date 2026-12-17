@@ -1,4 +1,4 @@
-// RQ-DOS-002 / RQ-DOS-003 / RQ-DOS-004 / RQ-SCR-011 / RQ-NFR-006 / DEC-DOS-002 / DEC-DOS-004
+// RQ-DOS-002 / RQ-DOS-003 / RQ-DOS-004 / RQ-SCR-011 / RQ-NFR-006 / DEC-DOS-002 / DEC-DOS-004 / RQ-DSN-001
 // Dashboard shown above the collection: greeting, progress ring, proof
 // figures, next action, warranty alert and "By room" cards.
 // Generated with Claude Code
@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/theme/design_tokens.dart';
 import '../../../core/formatting/app_formatters.dart';
 import '../../../core/router/app_routes.dart';
 import '../../../core/theme/app_theme.dart';
@@ -22,21 +23,21 @@ import 'dossier_providers.dart';
 
 // RQ-DOS-002 / RQ-DOS-003 / RQ-DOS-004 / RQ-SCR-011 / RQ-NFR-006
 abstract final class _Layout {
-  static const double padding = 16;
-  static const double gap = 12;
-  static const double smallGap = 4;
-  static const double ringSize = 76;
-  static const double ringStroke = 8;
+  static const double padding = SemanticTokens.spaceDefault;
+  static const double gap = SemanticTokens.spaceMedium;
+  static const double smallGap = SemanticTokens.spaceTight;
+  static const double ringSize = SemanticTokens.indicatorRing;
+  static const double ringStroke = SemanticTokens.strokeRing;
   static const double percentScale = 100;
-  static const double roomCardWidth = 156;
-  static const double roomListHeight = 124;
-  static const double thumbSize = 40;
-  static const double thumbOverlap = 10;
-  static const double thumbRadius = 12;
-  static const double thumbBorder = 2;
-  static const double iconBox = 36;
-  static const double iconRadius = 12;
-  static const double iconSize = 18;
+  static const double roomCardWidth = SemanticTokens.layoutStripCardWidth;
+  static const double roomListHeight = SemanticTokens.layoutStripHeight;
+  static const double thumbSize = SemanticTokens.thumbnailSmall;
+  static const double thumbOverlap = SemanticTokens.spaceSnug;
+  static const double thumbRadius = SemanticTokens.radiusMedium;
+  static const double thumbBorder = SemanticTokens.strokeEmphasis;
+  static const double iconBox = SemanticTokens.iconBox;
+  static const double iconRadius = SemanticTokens.radiusMedium;
+  static const double iconSize = SemanticTokens.iconMedium;
 }
 
 /// Dashboard above the item collection -- RQ-DOS-002 / DEC-DOS-002.
@@ -68,7 +69,7 @@ class DossierHeader extends ConsumerWidget {
         _Layout.padding,
         _Layout.smallGap,
         _Layout.padding,
-        0,
+        SemanticTokens.spaceNone,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -222,7 +223,10 @@ class _SummaryCard extends StatelessWidget {
               ],
             ),
           ),
-          Divider(height: 1, color: theme.colorScheme.outlineVariant),
+          Divider(
+            height: SemanticTokens.strokeHairline,
+            color: theme.colorScheme.outlineVariant,
+          ),
           if (action == null)
             ListTile(
               leading: Icon(
@@ -307,7 +311,9 @@ class _WarrantyAlertCard extends StatelessWidget {
                 width: _Layout.iconBox,
                 height: _Layout.iconBox,
                 decoration: BoxDecoration(
-                  color: warm.onContainer.withAlpha(30),
+                  color: warm.onContainer.withAlpha(
+                    SemanticTokens.attentionTintAlpha,
+                  ),
                   borderRadius: BorderRadius.circular(_Layout.iconRadius),
                 ),
                 child: Icon(
