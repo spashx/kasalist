@@ -72,7 +72,7 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-MIG-023: Record code conformity resolutions
 - **Tier**: S
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Update the RQ-BCK-001, RQ-MED-007 and RQ-NFR-006 rows of the resolution table of MIGRATION-REQUIREMENTS-REVIEW.md with the outcome of this plan.
 - **Requirement refs**: RQ-MIG-008, RQ-BCK-001, RQ-MED-007, RQ-NFR-006
 - **ADR refs**: None

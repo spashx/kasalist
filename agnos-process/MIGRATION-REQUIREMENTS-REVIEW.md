@@ -202,9 +202,9 @@ Precedence applied: v3 requirements > v2 requirements > current code > v1 requir
 | RQ-ABT-001 | Package identifier required vs not displayed | Amended: package identifier removed (code > v1) | TASK-MIG-013 |
 | RQ-NFR-004 | "On Windows" vs any hardware keyboard | Amended: any physical keyboard (stakeholder exception) | TASK-MIG-013 |
 | RQ-SEC-001 / RQ-SEC-005 | v1 no launch authentication vs v2 app lock | v2 amended wording already retained | TASK-MIG-013 |
-| RQ-BCK-001 | Backup of all settings vs code excluding the app lock setting | v2 RQ kept; code defect for PLAN-MIG-003 | TASK-MIG-013 |
-| RQ-MED-007 | Always JPEG vs code keeping undecodable originals | v2 RQ kept; code defect for PLAN-MIG-003 | TASK-MIG-013 |
-| RQ-NFR-006 | Card radius 20-24 vs `cardBorderRadius = 8` on form photo tiles | v3 RQ kept; tiles read as non-card, to confirm in PLAN-MIG-003 | TASK-MIG-013 |
+| RQ-BCK-001 | Backup of all settings vs code excluding the app lock setting | Amended: app lock setting excluded, device-specific (stakeholder answer, ADR-BCK-001) | TASK-MIG-013, TASK-MIG-020 |
+| RQ-MED-007 | Always JPEG vs code keeping undecodable originals | v2 RQ kept; code fixed: undecodable photo import rejected (stakeholder answer, DEC-MED-007 amended) | TASK-MIG-013, TASK-MIG-021 |
+| RQ-NFR-006 | Card radius 20-24 vs `cardBorderRadius = 8` on form photo tiles | v3 RQ kept; tiles confirmed non-card (stakeholder answer), constant renamed `photoTileRadius` | TASK-MIG-013, TASK-MIG-022 |
 | RQ-NFR-002 / RQ-NFR-006 | ADR-NFR-003 theme decisions vs ADR-DOS-001 | Requirements compatible; decision-level conflict still open (design-system work) | TASK-MIG-016 |
 
 New RQs written from the code (RQ-MIG-008 rule 3): RQ-MED-011, RQ-MED-012, RQ-BCK-005, RQ-BCK-006, RQ-SEC-006,

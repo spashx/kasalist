@@ -426,7 +426,7 @@ PLAN-MIG-003|1-86||Code conformity with requirements
 TASK-MIG-020|19-34|Done|Amend backup settings scope
 TASK-MIG-021|35-56|Done|Reject undecodable photo imports
 TASK-MIG-022|57-72|Done|Rename photo tile radius constant
-TASK-MIG-023|73-86|Not Started|Record code conformity resolutions
+TASK-MIG-023|73-86|Done|Record code conformity resolutions
 @agnos-process/3.plan/PLAN-NFR-001-application-scaffold.md
 PLAN-NFR-001|1-29||Cross-platform application scaffold
 TASK-NFR-001|16-29|Done|Implement application scaffold
