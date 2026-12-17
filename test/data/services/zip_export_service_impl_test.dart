@@ -15,11 +15,13 @@ import '../../helpers/fake_media_store.dart';
 import '../../helpers/item_factory.dart';
 
 /// MediaStore whose temp directory is a real, writable folder.
+/// RQ-EXP-002 / RQ-EXP-005
 class _TempMediaStore extends FakeMediaStore {
   _TempMediaStore(this.dir);
 
   final String dir;
 
+  // RQ-EXP-002 / RQ-EXP-005
   @override
   Future<String> tempDirectoryPath() async => dir;
 }
@@ -30,6 +32,7 @@ const String _third = 'media/item/photo (3).jpg';
 const String _noExt = 'media/item/README';
 const String _dotFolder = 'media/v1.0/README';
 
+// RQ-EXP-002 / RQ-EXP-005
 void main() {
   group('ZipExportServiceImpl.uniqueEntryName -- RQ-EXP-005', () {
     test('Given an unused name, When made unique, Then unchanged', () {

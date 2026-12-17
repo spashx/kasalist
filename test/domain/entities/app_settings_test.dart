@@ -10,6 +10,7 @@ import 'package:flutins/domain/value_objects/sort_option.dart';
 const String _owner = 'Jane';
 const String _usd = 'USD';
 
+// RQ-SET-002 / RQ-SET-003 / RQ-SCR-005 / RQ-SCR-008
 void main() {
   group('AppSettings defaults -- RQ-SET-003', () {
     test('Given defaults, When read, Then documented values apply', () {

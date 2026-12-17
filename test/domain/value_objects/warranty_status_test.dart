@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 final DateTime _now = DateTime(2026, 6, 15, 14, 30);
 
+// RQ-OBJ-020
 void main() {
   group('warrantyStatusOf -- RQ-OBJ-020', () {
     test('Given no end date, When computing, Then status is none', () {

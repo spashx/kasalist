@@ -25,6 +25,7 @@ import '../../helpers/test_database.dart';
 
 final _date = DateTime.utc(2024);
 
+// RQ-OBJ-007 / RQ-SCR-002 / RQ-SCR-003
 Item _makeItem({
   required String id,
   required String name,
@@ -49,6 +50,7 @@ Item _makeItem({
 // Helpers
 // ---------------------------------------------------------------------------
 
+// RQ-OBJ-007 / RQ-SCR-002 / RQ-SCR-003
 ProviderContainer _makeContainer(AppDatabase db) {
   return ProviderContainer(
     overrides: [appDatabaseProvider.overrideWithValue(db)],
@@ -58,6 +60,7 @@ ProviderContainer _makeContainer(AppDatabase db) {
 /// Starts [itemListNotifierProvider] and returns the first [ItemListState].
 ///
 /// Call this AFTER all pre-seeding inserts so the first snapshot is complete.
+/// RQ-OBJ-007 / RQ-SCR-002 / RQ-SCR-003
 Future<ItemListState> _startAndAwaitFirst(ProviderContainer container) {
   // Adding a listener triggers the provider build and keeps it alive.
   container.listen(itemListNotifierProvider, (prev, next) {});
@@ -68,6 +71,7 @@ Future<ItemListState> _startAndAwaitFirst(ProviderContainer container) {
 // Tests
 // ---------------------------------------------------------------------------
 
+// RQ-OBJ-007 / RQ-SCR-002 / RQ-SCR-003
 void main() {
   group('ItemListNotifier --', () {
     late AppDatabase db;

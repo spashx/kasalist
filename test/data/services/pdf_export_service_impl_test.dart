@@ -34,6 +34,7 @@ final RegExp _textOperator = RegExp(r'\[\(((?:\\.|[^)\\])*)\)\]TJ');
 
 /// Text of an uncompressed PDF: the words of every `[(word)]TJ` operator,
 /// separated by spaces.
+/// RQ-EXP-001 / RQ-EXP-007 / RQ-EXP-008 / RQ-SEC-004
 String _pdfText(String path) {
   final raw = latin1.decode(File(path).readAsBytesSync());
   return _textOperator
@@ -43,15 +44,18 @@ String _pdfText(String path) {
 }
 
 /// MediaStore whose temp directory is a real, writable folder.
+/// RQ-EXP-001 / RQ-EXP-007 / RQ-EXP-008 / RQ-SEC-004
 class _TempMediaStore extends FakeMediaStore {
   _TempMediaStore(this.dir);
 
   final String dir;
 
+  // RQ-EXP-001 / RQ-EXP-007 / RQ-EXP-008 / RQ-SEC-004
   @override
   Future<String> tempDirectoryPath() async => dir;
 }
 
+// RQ-EXP-001 / RQ-EXP-007 / RQ-EXP-008 / RQ-SEC-004
 void main() {
   late Directory tempDir;
   late _TempMediaStore media;

@@ -21,12 +21,14 @@ const String _shortPassword = 'short';
 const String _validPassword = 'long enough password';
 const String _otherPassword = 'another long password';
 
+// RQ-BCK-001 / RQ-BCK-002
 Future<void> _pumpScreen(WidgetTester tester) async {
   await tester.pumpWidget(
     ProviderScope(child: localizedApp(const BackupScreen())),
   );
 }
 
+// RQ-BCK-001 / RQ-BCK-002
 Future<void> _tapCreate(WidgetTester tester) async {
   final create = find.text('Create backup');
   await tester.ensureVisible(create);
@@ -34,6 +36,7 @@ Future<void> _tapCreate(WidgetTester tester) async {
   await tester.pump();
 }
 
+// RQ-BCK-001 / RQ-BCK-002
 void main() {
   group('BackupScreen -- RQ-BCK-001 / RQ-BCK-002', () {
     testWidgets('Given the screen, When opened, Then both cards are shown', (
@@ -134,36 +137,46 @@ void main() {
   });
 }
 
+// RQ-BCK-001 / RQ-BCK-002
 class _FakeBackup implements BackupService {
+  // RQ-BCK-001 / RQ-BCK-002
   @override
   Future<String> createBackup(String password) async => '/tmp/x.flutinsbackup';
 
+  // RQ-BCK-001 / RQ-BCK-002
   @override
   Future<BackupManifest> readManifest(String path) =>
       throw UnimplementedError();
 
+  // RQ-BCK-001 / RQ-BCK-002
   @override
   Future<void> restore(String path, String password) =>
       throw UnimplementedError();
 }
 
+// RQ-BCK-001 / RQ-BCK-002
 class _RecordingShare implements ShareService {
   final List<String> paths = [];
 
+  // RQ-BCK-001 / RQ-BCK-002
   @override
   Future<void> shareFile(String filePath, {String subject = ''}) async =>
       paths.add(filePath);
 }
 
+// RQ-BCK-001 / RQ-BCK-002
 class _MemorySettings implements SettingsRepository {
   AppSettings current = const AppSettings();
 
+  // RQ-BCK-001 / RQ-BCK-002
   @override
   Stream<AppSettings> watch() => Stream.value(current);
 
+  // RQ-BCK-001 / RQ-BCK-002
   @override
   Future<AppSettings> load() async => current;
 
+  // RQ-BCK-001 / RQ-BCK-002
   @override
   Future<void> save(AppSettings settings) async => current = settings;
 }

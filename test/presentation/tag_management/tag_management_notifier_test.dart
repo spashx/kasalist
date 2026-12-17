@@ -26,16 +26,19 @@ const _tag = Tag(id: _tagId, name: _tagName);
 // Helpers
 // ---------------------------------------------------------------------------
 
+// RQ-TAG-002 / RQ-TAG-004
 ProviderContainer _makeContainer(AppDatabase db) {
   return ProviderContainer(
     overrides: [appDatabaseProvider.overrideWithValue(db)],
   );
 }
 
+// RQ-TAG-002 / RQ-TAG-004
 TagManagementNotifier _readNotifier(ProviderContainer container) =>
     container.read(tagManagementNotifierProvider.notifier);
 
 /// Waits for the tag list stream to emit its first non-loading value.
+/// RQ-TAG-002 / RQ-TAG-004
 Future<List<Tag>> _awaitTagList(ProviderContainer container) async {
   container.listen(tagListProvider, (_, next) {});
   return container.read(tagListProvider.future);
@@ -45,6 +48,7 @@ Future<List<Tag>> _awaitTagList(ProviderContainer container) async {
 // Tests
 // ---------------------------------------------------------------------------
 
+// RQ-TAG-002 / RQ-TAG-004
 void main() {
   group('TagManagementNotifier --', () {
     late AppDatabase db;

@@ -27,14 +27,17 @@ import '../../../helpers/item_factory.dart';
 const String _editScreen = 'edit-screen';
 final DateTime _now = DateTime(2026, 12, 13);
 
+// RQ-DOS-002 / RQ-DOS-003 / RQ-DOS-004 / RQ-SCR-011
 class _FakeList extends ItemListNotifier {
   _FakeList(this.items);
   final List<Item> items;
+  // RQ-DOS-002 / RQ-DOS-003 / RQ-DOS-004 / RQ-SCR-011
   @override
   Stream<ItemListState> build() =>
       Stream.value(ItemListState(items: items, sort: SortOption.defaultSort));
 }
 
+// RQ-DOS-002 / RQ-DOS-003 / RQ-DOS-004 / RQ-SCR-011
 Item _justified() => makeItem(
   id: 'ok',
   name: 'Bague',
@@ -51,6 +54,7 @@ Item _justified() => makeItem(
   ],
 );
 
+// RQ-DOS-002 / RQ-DOS-003 / RQ-DOS-004 / RQ-SCR-011
 Item _screen() => makeItem(
   id: 'tv',
   name: 'Écran 49',
@@ -58,6 +62,7 @@ Item _screen() => makeItem(
   purchasePrice: const Money(90000),
 ).copyWith(warrantyEndDate: _now.add(const Duration(days: 20)));
 
+// RQ-DOS-002 / RQ-DOS-003 / RQ-DOS-004 / RQ-SCR-011
 Item _cheap() => makeItem(
   id: 'tee',
   name: 'T-shirt',
@@ -65,6 +70,7 @@ Item _cheap() => makeItem(
   purchasePrice: const Money(1500),
 );
 
+// RQ-DOS-002 / RQ-DOS-003 / RQ-DOS-004 / RQ-SCR-011
 Future<List<String>> _pump(
   WidgetTester tester,
   List<Item> items, {
@@ -115,6 +121,7 @@ Future<List<String>> _pump(
   return opened;
 }
 
+// RQ-DOS-002 / RQ-DOS-003 / RQ-DOS-004 / RQ-SCR-011
 void main() {
   group('Dossier summary -- RQ-DOS-002', () {
     testWidgets('Given 1 justified item out of 3, When shown, Then the '

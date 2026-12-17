@@ -10,6 +10,7 @@ import 'package:flutins/domain/services/pdf_report_request.dart';
 const String frenchOwnerLabel = 'Propriétaire';
 
 /// Builds report texts; [localeName] drives dates and amounts.
+/// RQ-EXP-007
 ReportTexts makeReportTexts({String localeName = 'en'}) => ReportTexts(
   localeName: localeName,
   title: 'Inventaire des biens',

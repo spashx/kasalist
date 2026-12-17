@@ -22,6 +22,7 @@ const String _itemId = 'item-1';
 const String _keptKey = '$_itemId/kept.jpg';
 const String _orphanKey = '$_itemId/orphan.jpg';
 
+// RQ-SEC-002 / RQ-SEC-004 / RQ-MED-005 / RQ-MED-006
 void main() {
   group('StartupMaintenance.run -- D-88', () {
     late AppDatabase db;
@@ -127,6 +128,7 @@ void main() {
   });
 }
 
+// RQ-SEC-002 / RQ-SEC-004 / RQ-MED-005 / RQ-MED-006
 class _FailingRecovery extends RestoreRecovery {
   _FailingRecovery(AppDatabase db, RestoreRecovery real)
     : super(
@@ -137,6 +139,7 @@ class _FailingRecovery extends RestoreRecovery {
         ),
       );
 
+  // RQ-SEC-002 / RQ-SEC-004 / RQ-MED-005 / RQ-MED-006
   @override
   Future<void> recoverInterruptedRestore() async =>
       throw const FileSystemException('boom');

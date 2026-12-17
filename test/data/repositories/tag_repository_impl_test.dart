@@ -11,6 +11,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/test_database.dart';
 
+// RQ-TAG-006 / RQ-TAG-004
 Item _item(String id, List<String> tagIds) => Item(
   id: id,
   name: 'Item $id',
@@ -23,6 +24,7 @@ Item _item(String id, List<String> tagIds) => Item(
   updatedAt: DateTime.utc(2024, 6),
 );
 
+// RQ-TAG-006 / RQ-TAG-004
 void main() {
   group('RQ-TAG-006 -- TagRepositoryImpl.watchTagUsage', () {
     late AppDatabase db;

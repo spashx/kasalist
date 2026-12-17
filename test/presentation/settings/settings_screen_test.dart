@@ -15,9 +15,11 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/test_database.dart';
 
+// RQ-SET-001 / RQ-SET-002 / RQ-LNG-001 / RQ-BCK-004
 class _App extends ConsumerWidget {
   const _App();
 
+  // RQ-SET-001 / RQ-SET-002 / RQ-LNG-001 / RQ-BCK-004
   @override
   Widget build(BuildContext context, WidgetRef ref) => MaterialApp(
     locale: ref.watch(localeProvider) ?? const Locale('en'),
@@ -27,6 +29,7 @@ class _App extends ConsumerWidget {
   );
 }
 
+// RQ-SET-001 / RQ-SET-002 / RQ-LNG-001 / RQ-BCK-004
 void main() {
   late AppDatabase db;
 

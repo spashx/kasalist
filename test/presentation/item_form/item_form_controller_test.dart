@@ -29,6 +29,7 @@ final _createProvider = itemFormControllerProvider();
 // Helpers
 // ---------------------------------------------------------------------------
 
+// RQ-OBJ-005 / RQ-OBJ-006 / RQ-OBJ-008 / RQ-OBJ-009
 ProviderContainer _makeContainer(AppDatabase db) {
   return ProviderContainer(
     overrides: [
@@ -41,9 +42,11 @@ ProviderContainer _makeContainer(AppDatabase db) {
 
 /// Reads the current [ItemFormState] from [_createProvider], unwrapping the
 /// [AsyncValue] produced by the AsyncNotifier family.
+/// RQ-OBJ-005 / RQ-OBJ-006 / RQ-OBJ-008 / RQ-OBJ-009
 ItemFormState _readState(ProviderContainer container) =>
     container.read(_createProvider).requireValue;
 
+// RQ-OBJ-005 / RQ-OBJ-006 / RQ-OBJ-008 / RQ-OBJ-009
 MediaAttachment _makeMainPhoto(String itemId) {
   return MediaAttachment(
     id: 'photo-001',
@@ -64,6 +67,7 @@ MediaAttachment _makeMainPhoto(String itemId) {
 // Tests
 // ---------------------------------------------------------------------------
 
+// RQ-OBJ-005 / RQ-OBJ-006 / RQ-OBJ-008 / RQ-OBJ-009
 void main() {
   group('ItemFormController --', () {
     late AppDatabase db;

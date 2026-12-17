@@ -9,6 +9,7 @@ import 'package:flutins/l10n/generated/app_localizations.dart';
 const Locale testLocale = Locale('en');
 
 /// MaterialApp with the app localizations, for widget tests.
+/// RQ-LNG-001
 Widget localizedApp(Widget home, {Locale locale = testLocale}) {
   return MaterialApp(
     locale: locale,

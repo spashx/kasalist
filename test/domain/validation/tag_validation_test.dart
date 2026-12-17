@@ -10,6 +10,7 @@ const _tags = [
   Tag(id: 'b', name: 'furniture'),
 ];
 
+// RQ-TAG-005
 void main() {
   group('RQ-TAG-005 -- isTagNameAvailable', () {
     test('Given a blank name, When checked, Then it is not available', () {

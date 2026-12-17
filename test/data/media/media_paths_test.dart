@@ -13,6 +13,7 @@ const String _itemId = 'item-1';
 const String _fileName = 'photo.jpg';
 const String _validKey = '$_itemId/$_fileName';
 
+// RQ-SEC-002 / RQ-SEC-004
 void main() {
   group('MediaPaths key validation -- RQ-SEC-002 / D-77', () {
     test('Given item id and file, When buildKey, Then item/file', () {

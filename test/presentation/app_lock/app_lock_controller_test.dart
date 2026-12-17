@@ -15,6 +15,7 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../helpers/test_database.dart';
 import 'fakes.dart';
 
+// RQ-SEC-005
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 

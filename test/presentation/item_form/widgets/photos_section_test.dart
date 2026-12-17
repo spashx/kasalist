@@ -16,11 +16,14 @@ import '../../../helpers/fake_media_store.dart';
 import '../../../helpers/item_factory.dart';
 import '../../../helpers/pump_app.dart';
 
+// RQ-DET-002 / RQ-MED-001
 class _NoopController implements ItemFormController {
+  // RQ-DET-002 / RQ-MED-001
   @override
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
 
+// RQ-DET-002 / RQ-MED-001
 void main() {
   Future<void> pump(WidgetTester tester) async {
     await tester.pumpWidget(

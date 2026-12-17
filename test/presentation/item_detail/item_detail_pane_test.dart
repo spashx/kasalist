@@ -29,10 +29,12 @@ const String _docName = 'invoice.pdf';
 const double _surfaceWidth = 800;
 const double _surfaceHeight = 3000;
 
+// RQ-DET-001 / RQ-DET-003 / RQ-OBJ-016 / RQ-OBJ-020
 class _FakeOpener implements DocumentOpener {
   final List<String> opened = [];
   Object? error;
 
+  // RQ-DET-001 / RQ-DET-003 / RQ-OBJ-016 / RQ-OBJ-020
   @override
   Future<void> open(String filePath) async {
     if (error != null) throw error!;
@@ -40,27 +42,34 @@ class _FakeOpener implements DocumentOpener {
   }
 }
 
+// RQ-DET-001 / RQ-DET-003 / RQ-OBJ-016 / RQ-OBJ-020
 class _FakeRepo implements ItemRepository {
   _FakeRepo(this.item);
   final Item? item;
   final List<List<String>> deleted = [];
 
+  // RQ-DET-001 / RQ-DET-003 / RQ-OBJ-016 / RQ-OBJ-020
   @override
   Stream<Item?> watchItem(String id) => Stream.value(item);
 
+  // RQ-DET-001 / RQ-DET-003 / RQ-OBJ-016 / RQ-OBJ-020
   @override
   Future<void> deleteItems(List<String> ids) async => deleted.add(ids);
 
+  // RQ-DET-001 / RQ-DET-003 / RQ-OBJ-016 / RQ-OBJ-020
   @override
   Stream<List<Item>> watchItems() => throw UnimplementedError();
 
+  // RQ-DET-001 / RQ-DET-003 / RQ-OBJ-016 / RQ-OBJ-020
   @override
   Future<Item?> getItemById(String id) => throw UnimplementedError();
 
+  // RQ-DET-001 / RQ-DET-003 / RQ-OBJ-016 / RQ-OBJ-020
   @override
   Future<void> saveItem(Item item) => throw UnimplementedError();
 }
 
+// RQ-DET-001 / RQ-DET-003 / RQ-OBJ-016 / RQ-OBJ-020
 Item _fullItem({DateTime? warrantyEnd}) => Item(
   id: 'item-1',
   name: 'Lamp',
@@ -87,6 +96,7 @@ Item _fullItem({DateTime? warrantyEnd}) => Item(
   notes: 'Some notes',
 );
 
+// RQ-DET-001 / RQ-DET-003 / RQ-OBJ-016 / RQ-OBJ-020
 void main() {
   late FakeMediaStore media;
   late _FakeOpener opener;

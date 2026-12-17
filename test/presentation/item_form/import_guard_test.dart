@@ -13,6 +13,7 @@ import '../../helpers/pump_app.dart';
 const String _runLabel = 'run';
 const String _failurePrefix = 'Could not add the file';
 
+// RQ-MED-007 / RQ-MED-006
 void main() {
   // RQ-MED-007: an undecodable photo is rejected with a visible message.
   testWidgets(

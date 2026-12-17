@@ -16,6 +16,7 @@ const int _mediaKeyBytes = 32;
 const String _storedHex =
     'a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4';
 
+// RQ-SEC-001 / RQ-SEC-003
 @GenerateNiceMocks([MockSpec<FlutterSecureStorage>()])
 void main() {
   group('KeystoreService -- RQ-SEC-001', () {

@@ -38,6 +38,7 @@ const int _docLength = 300;
 const int _timestamp = 1700000000000;
 const int _photoSize = 40;
 
+// RQ-BCK-001 / RQ-BCK-002 / RQ-BCK-003
 class _Device {
   _Device(this.root, int keyFill)
     : cipher = MediaCipher(List<int>.filled(MediaCipher.keyLength, keyFill)),
@@ -63,6 +64,7 @@ class _Device {
   late final EncryptedMediaStore store;
   late final BackupServiceImpl service;
 
+  // RQ-BCK-001 / RQ-BCK-002 / RQ-BCK-003
   Future<void> addItem(String id, String name) => db
       .into(db.items)
       .insert(
@@ -79,6 +81,7 @@ class _Device {
         ),
       );
 
+  // RQ-BCK-001 / RQ-BCK-002 / RQ-BCK-003
   Future<void> addMedia(
     String itemId,
     String mediaId,
@@ -110,6 +113,7 @@ class _Device {
         );
   }
 
+  // RQ-BCK-001 / RQ-BCK-002 / RQ-BCK-003
   Future<void> seed() async {
     await addItem(_itemA, _itemNameA);
     await addItem(_itemB, 'Second');
@@ -155,6 +159,7 @@ class _Device {
     ).save(const AppSettings(ownerName: _ownerName, appLockEnabled: true));
   }
 
+  // RQ-BCK-001 / RQ-BCK-002 / RQ-BCK-003
   Future<Map<String, Object?>> snapshot() async => {
     'items': [for (final r in await db.select(db.items).get()) r.toJson()],
     'tags': [for (final r in await db.select(db.tags).get()) r.toJson()],
@@ -174,11 +179,13 @@ class _Device {
     },
   };
 
+  // RQ-BCK-001 / RQ-BCK-002 / RQ-BCK-003
   Future<Map<String, Uint8List>> mediaBytes() async => {
     for (final r in await db.select(db.mediaAttachments).get())
       r.id: await store.read(r.filePath),
   };
 
+  // RQ-BCK-001 / RQ-BCK-002 / RQ-BCK-003
   Set<String> filesOnDisk() {
     final dir = Directory(paths.rootPath);
     if (!dir.existsSync()) return {};
@@ -188,10 +195,12 @@ class _Device {
     };
   }
 
+  // RQ-BCK-001 / RQ-BCK-002 / RQ-BCK-003
   Future<void> close() => db.close();
 }
 
 /// Rewrites [path] replacing the entry [name] with [transform] of its bytes.
+/// RQ-BCK-001 / RQ-BCK-002 / RQ-BCK-003
 void _rewriteEntry(
   String path,
   String name,
@@ -206,6 +215,7 @@ void _rewriteEntry(
   File(path).writeAsBytesSync(ZipEncoder().encode(out));
 }
 
+// RQ-BCK-001 / RQ-BCK-002 / RQ-BCK-003
 void main() {
   late Directory tmp;
   late _Device source;
@@ -618,6 +628,7 @@ void main() {
 
 /// Builds a backup whose media rows point at [badKey], encrypted with the
 /// real backup key (derived from the password and the file's own salt).
+/// RQ-BCK-001 / RQ-BCK-002 / RQ-BCK-003
 Future<String> _tamperKey(_Device device, String path, String badKey) async {
   final archive = ZipDecoder().decodeBytes(File(path).readAsBytesSync());
   final manifest =

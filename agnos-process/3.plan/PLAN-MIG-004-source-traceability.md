@@ -55,7 +55,7 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-MIG-026: Add inherited references in test
 - **Tier**: M
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Apply the inheritance rule of TASK-MIG-025 to the classes, functions and methods of `test/`, `main()` included.
 - **Requirement refs**: RQ-MIG-005, RQ-MIG-007
 - **ADR refs**: None
@@ -67,8 +67,8 @@ This plan implements the tasks in the format specified below.
   - And `flutter analyze` reports 0 issue and `flutter test` the same passing count
 - **Dependencies**: TASK-MIG-024
 - **Assignee**: AI
-- **Verification**: [to fill at closure]
-- **Assumptions**: [to fill at closure]
+- **Verification**: Tree-sitter insertion: 234 comment lines in 71 files of `test/`, 0 skipped. Audit after: 1135 declarations, missing=0, legacy_refs=0 in `lib/` and `test/` (includes the 2 TASK-MIG-021 gaps: `UnsupportedPhotoException.toString`, `import_guard_test.dart` main). Fingerprint (comments excluded) on 227 files: 0 differing. `flutter analyze`: No issues found. `flutter test`: 546 passed, 0 skipped, 0 failed.
+- **Assumptions**: Same insertion rule as TASK-MIG-025; `test()` calls left without comment (stakeholder answer).
 
 ### TASK-MIG-027: Record source traceability audit
 - **Tier**: S

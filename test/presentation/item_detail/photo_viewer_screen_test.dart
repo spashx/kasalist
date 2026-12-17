@@ -16,26 +16,33 @@ import '../../helpers/fake_media_store.dart';
 import '../../helpers/item_factory.dart';
 import '../../helpers/pump_app.dart';
 
+// RQ-DET-002
 class _Repo implements ItemRepository {
   _Repo(this.item);
   final Item item;
 
+  // RQ-DET-002
   @override
   Stream<Item?> watchItem(String id) => Stream.value(item);
 
+  // RQ-DET-002
   @override
   Future<void> deleteItems(List<String> ids) => throw UnimplementedError();
 
+  // RQ-DET-002
   @override
   Stream<List<Item>> watchItems() => throw UnimplementedError();
 
+  // RQ-DET-002
   @override
   Future<Item?> getItemById(String id) => throw UnimplementedError();
 
+  // RQ-DET-002
   @override
   Future<void> saveItem(Item item) => throw UnimplementedError();
 }
 
+// RQ-DET-002
 void main() {
   Future<void> pump(WidgetTester tester, {int index = 0}) async {
     final item = makeItem(

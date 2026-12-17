@@ -10,6 +10,7 @@ const int _twelveUnits = 1200;
 const int _twelveFifty = 1250;
 const int _thousandsAmount = 123456;
 
+// RQ-OBJ-019 / RQ-SCR-006
 void main() {
   group('Money.tryParse -- RQ-OBJ-019', () {
     const valid = <String, int>{

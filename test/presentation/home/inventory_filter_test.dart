@@ -10,6 +10,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/item_factory.dart';
 
+// RQ-SCR-007 / RQ-SCR-004 / RQ-SCR-006
 void main() {
   final laptop = makeItem(
     id: 'a',

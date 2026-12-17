@@ -17,6 +17,7 @@ const String _originalRemoved = '$_itemId/orig-removed.jpg';
 const String _sourceOne = '/src/one.jpg';
 const String _sourceTwo = '/src/two.jpg';
 
+// RQ-MED-006
 void main() {
   group('MediaEditSession -- RQ-MED-006 / D-88', () {
     late FakeMediaStore store;

@@ -11,6 +11,7 @@ import 'package:flutins/domain/value_objects/money.dart';
 
 import '../../helpers/item_factory.dart';
 
+// RQ-OBJ-001 / RQ-OBJ-002 / RQ-OBJ-003 / RQ-OBJ-019 / RQ-SCR-006
 void main() {
   group('Item entity -- RQ-OBJ-001 / RQ-OBJ-002 / RQ-OBJ-003', () {
     final baseItem = Item(
@@ -136,6 +137,7 @@ const _replacementCents = 25000;
 const _brandName = 'Apple';
 const _roomName = 'Office';
 
+// RQ-OBJ-001 / RQ-OBJ-002 / RQ-OBJ-003 / RQ-OBJ-019 / RQ-SCR-006
 void _v2Tests() {
   final base = makeItem();
 

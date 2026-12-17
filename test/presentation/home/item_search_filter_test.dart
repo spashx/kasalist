@@ -21,6 +21,7 @@ final Map<String, String> _tagMap = {
   _tagIdInsured: _tagNameInsured,
 };
 
+// RQ-SCR-004
 Item _makeItem({
   String name = 'Canon EOS R5',
   String category = 'Camera',
@@ -47,6 +48,7 @@ Item _makeItem({
 // Tests
 // ---------------------------------------------------------------------------
 
+// RQ-SCR-004
 void main() {
   group('itemMatchesQuery -- D-34 / RQ-SCR-004', () {
     // -----------------------------------------------------------------------

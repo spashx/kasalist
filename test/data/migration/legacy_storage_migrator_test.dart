@@ -36,6 +36,7 @@ const String _missingPrefix = '$_itemId/missing_';
 const int _photoEdge = 64;
 const int _keyFill = 3;
 
+// RQ-SEC-002 / RQ-SEC-003 / RQ-NFR-005
 void main() {
   late Directory tmp;
   late String legacyDir;
@@ -273,12 +274,14 @@ void main() {
 }
 
 /// Store whose legacy import fails for one path.
+/// RQ-SEC-002 / RQ-SEC-003 / RQ-NFR-005
 class _FailingStore implements MediaStore {
   _FailingStore(this._inner, {required this.failingPath});
 
   final MediaStore _inner;
   final String failingPath;
 
+  // RQ-SEC-002 / RQ-SEC-003 / RQ-NFR-005
   @override
   Future<String> importLegacyFile(
     String absolutePath, {
@@ -289,6 +292,7 @@ class _FailingStore implements MediaStore {
     return _inner.importLegacyFile(absolutePath, itemId: itemId, type: type);
   }
 
+  // RQ-SEC-002 / RQ-SEC-003 / RQ-NFR-005
   @override
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }

@@ -4,6 +4,7 @@
 
 import 'package:flutins/domain/services/device_authenticator.dart';
 
+// RQ-SEC-005
 class FakeDeviceAuthenticator implements DeviceAuthenticator {
   FakeDeviceAuthenticator({this.supported = true, this.succeeds = true});
 
@@ -11,9 +12,11 @@ class FakeDeviceAuthenticator implements DeviceAuthenticator {
   bool succeeds;
   final List<String> reasons = <String>[];
 
+  // RQ-SEC-005
   @override
   Future<bool> isSupported() async => supported;
 
+  // RQ-SEC-005
   @override
   Future<bool> authenticate(String reason) async {
     reasons.add(reason);

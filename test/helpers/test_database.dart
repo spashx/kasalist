@@ -11,6 +11,7 @@ import 'package:flutins/data/database/app_database.dart';
 /// Suitable for unit tests that exercise the Drift schema without encryption.
 /// The multi-database warning is suppressed because each test deliberately
 /// creates an isolated instance.  Call [AppDatabase.close] in tearDown.
+/// RQ-DAT-001 / RQ-OBJ-001
 AppDatabase createTestDatabase() {
   driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
   return AppDatabase(NativeDatabase.memory());

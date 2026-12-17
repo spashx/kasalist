@@ -11,12 +11,14 @@ import 'package:flutter_test/flutter_test.dart';
 /// WCAG 2.x minimum contrast for body text.
 const double _minContrast = 4.5;
 
+// RQ-NFR-006
 double _contrast(Color a, Color b) {
   final la = a.computeLuminance();
   final lb = b.computeLuminance();
   return (math.max(la, lb) + 0.05) / (math.min(la, lb) + 0.05);
 }
 
+// RQ-NFR-006
 void main() {
   group('Palette contrast -- RQ-NFR-006', () {
     final pairs = <String, (Color, Color)>{

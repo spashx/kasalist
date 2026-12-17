@@ -17,6 +17,7 @@ final _acquisitionDate = DateTime.utc(2024, 6);
 final _createdAt = DateTime.utc(2024, 6, 1, 10);
 final _updatedAt = DateTime.utc(2024, 6, 1, 10);
 
+// RQ-OBJ-001 / RQ-OBJ-002 / RQ-OBJ-003 / RQ-OBJ-010
 Item _makeItem({
   String id = 'item-001',
   String name = 'MacBook Pro',
@@ -42,6 +43,7 @@ Item _makeItem({
 // Tests
 // ---------------------------------------------------------------------------
 
+// RQ-OBJ-001 / RQ-OBJ-002 / RQ-OBJ-003 / RQ-OBJ-010
 void main() {
   group('ItemRepositoryImpl --', () {
     late ItemRepositoryImpl repository;
@@ -328,6 +330,7 @@ void main() {
 }
 
 /// Inserts tags so that item_tags foreign keys are satisfied (ISS-007).
+/// RQ-OBJ-001 / RQ-OBJ-002 / RQ-OBJ-003 / RQ-OBJ-010
 Future<void> _insertTags(AppDatabase db, List<String> ids) async {
   for (final id in ids) {
     await db.tagsDao.upsertTag(TagsCompanion.insert(id: id, name: id));

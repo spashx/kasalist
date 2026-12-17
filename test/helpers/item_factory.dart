@@ -9,6 +9,7 @@ import 'package:flutins/domain/value_objects/money.dart';
 final DateTime testDate = DateTime(2024, 1, 15);
 
 /// Builds an [Item]; every v2 field is optional.
+/// RQ-OBJ-001 / RQ-OBJ-019
 Item makeItem({
   String id = 'item-1',
   String name = 'MacBook Pro',
@@ -37,6 +38,7 @@ Item makeItem({
 }
 
 /// Builds a [MediaAttachment].
+/// RQ-OBJ-001 / RQ-OBJ-019
 MediaAttachment makeAttachment({
   String id = 'att-1',
   String itemId = 'item-1',

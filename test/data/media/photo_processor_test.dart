@@ -18,6 +18,7 @@ const int _smallHeight = 100;
 const int _garbageLength = 64;
 const int _garbageFill = 3;
 
+// RQ-MED-007 / RQ-EXP-008
 void main() {
   const processor = PhotoProcessor();
 

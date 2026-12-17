@@ -11,6 +11,7 @@ import '../../helpers/item_factory.dart';
 
 const String _unknownName = 'unknown-value';
 
+// RQ-OBJ-001 / RQ-MED-010
 void main() {
   group('ItemCondition.fromName -- RQ-OBJ-001', () {
     for (final condition in ItemCondition.values) {

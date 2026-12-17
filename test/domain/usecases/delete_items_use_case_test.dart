@@ -17,29 +17,36 @@ const String _idTwo = 'item-2';
 const String _fileOne = '$_idOne/a.jpg';
 const String _fileTwo = '$_idTwo/b.jpg';
 
+// RQ-OBJ-010 / RQ-MED-005
 class _FakeItemRepository implements ItemRepository {
   final List<List<String>> deleteCalls = [];
   final List<String> log = [];
 
+  // RQ-OBJ-010 / RQ-MED-005
   @override
   Future<void> deleteItems(List<String> ids) async {
     deleteCalls.add(ids);
     log.add('rows');
   }
 
+  // RQ-OBJ-010 / RQ-MED-005
   @override
   Stream<List<Item>> watchItems() => throw UnimplementedError();
 
+  // RQ-OBJ-010 / RQ-MED-005
   @override
   Stream<Item?> watchItem(String id) => throw UnimplementedError();
 
+  // RQ-OBJ-010 / RQ-MED-005
   @override
   Future<Item?> getItemById(String id) => throw UnimplementedError();
 
+  // RQ-OBJ-010 / RQ-MED-005
   @override
   Future<void> saveItem(Item item) => throw UnimplementedError();
 }
 
+// RQ-OBJ-010 / RQ-MED-005
 void main() {
   group('DeleteItemsUseCase -- RQ-OBJ-010 / RQ-MED-005 / D-88', () {
     late _FakeItemRepository repo;

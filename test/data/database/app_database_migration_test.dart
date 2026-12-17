@@ -51,6 +51,7 @@ const List<String> _v1Schema = [
 
 const int _v1Version = 1;
 
+// RQ-NFR-005 / RQ-DAT-001 / RQ-TAG-004
 Database _buildV1Database() {
   final raw = sqlite3.openInMemory();
   for (final ddl in _v1Schema) {
@@ -75,6 +76,7 @@ Database _buildV1Database() {
   return raw;
 }
 
+// RQ-NFR-005 / RQ-DAT-001 / RQ-TAG-004
 void main() {
   group('AppDatabase migration v1 -> v2 -- RQ-NFR-005', () {
     late AppDatabase db;

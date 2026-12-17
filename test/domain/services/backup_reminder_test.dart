@@ -9,6 +9,7 @@ import 'package:flutins/domain/services/backup_reminder.dart';
 final DateTime _now = DateTime.utc(2026, 6, 30, 12);
 const int _someItems = 3;
 
+// RQ-BCK-004
 void main() {
   group('isBackupReminderDue -- RQ-BCK-004 / D-95', () {
     test('Given an empty inventory, When checked, Then no reminder', () {

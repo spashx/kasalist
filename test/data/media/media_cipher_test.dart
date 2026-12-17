@@ -14,8 +14,10 @@ const int _keyFill = 7;
 const int _otherKeyFill = 9;
 const int _flipMask = 0xFF;
 
+// RQ-SEC-003 / RQ-BCK-001
 List<int> _key(int fill) => List<int>.filled(MediaCipher.keyLength, fill);
 
+// RQ-SEC-003 / RQ-BCK-001
 void main() {
   final plain = Uint8List.fromList(utf8.encode(_plainText));
   late MediaCipher cipher;

@@ -20,6 +20,8 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../helpers/fake_media_store.dart';
 import '../../helpers/test_database.dart';
 
+// RQ-OBJ-001 / RQ-OBJ-012 / RQ-OBJ-013 / RQ-OBJ-014 / RQ-OBJ-015 / RQ-OBJ-018
+// RQ-OBJ-019 / RQ-MED-006 / RQ-MED-009 / RQ-MED-010
 MediaAttachment _photo(String id, String itemId, {bool main = false}) =>
     MediaAttachment(
       id: id,
@@ -31,6 +33,8 @@ MediaAttachment _photo(String id, String itemId, {bool main = false}) =>
       createdAt: DateTime.utc(2024),
     );
 
+// RQ-OBJ-001 / RQ-OBJ-012 / RQ-OBJ-013 / RQ-OBJ-014 / RQ-OBJ-015 / RQ-OBJ-018
+// RQ-OBJ-019 / RQ-MED-006 / RQ-MED-009 / RQ-MED-010
 void main() {
   late AppDatabase db;
   late FakeMediaStore store;

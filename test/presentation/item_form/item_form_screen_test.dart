@@ -22,6 +22,7 @@ import '../../helpers/fake_media_store.dart';
 import '../../helpers/pump_app.dart';
 import '../../helpers/test_database.dart';
 
+// RQ-OBJ-012 / RQ-OBJ-013 / RQ-OBJ-015 / RQ-OBJ-018 / RQ-OBJ-019
 void main() {
   late AppDatabase db;
   late FakeMediaPickerService picker;
@@ -260,7 +261,9 @@ void main() {
   });
 }
 
+// RQ-OBJ-012 / RQ-OBJ-013 / RQ-OBJ-015 / RQ-OBJ-018 / RQ-OBJ-019
 class _ThrowingStore extends FakeMediaStore {
+  // RQ-OBJ-012 / RQ-OBJ-013 / RQ-OBJ-015 / RQ-OBJ-018 / RQ-OBJ-019
   @override
   Future<String> importFile(
     String sourcePath, {

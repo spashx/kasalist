@@ -14,6 +14,7 @@ const Money _price = Money(10000);
 const Money _high = Money(90000);
 final DateTime _now = DateTime(2026, 12, 13);
 
+// RQ-DOS-001 / RQ-DOS-002 / RQ-DOS-003 / RQ-DOS-004 / RQ-SCR-011
 MediaAttachment _doc(DocumentType? type, {String id = 'd'}) => makeAttachment(
   id: id,
   type: MediaType.document,
@@ -21,12 +22,14 @@ MediaAttachment _doc(DocumentType? type, {String id = 'd'}) => makeAttachment(
   documentType: type,
 );
 
+// RQ-DOS-001 / RQ-DOS-002 / RQ-DOS-003 / RQ-DOS-004 / RQ-SCR-011
 Item _justified({String id = 'j', Money value = _price}) => makeItem(
   id: id,
   purchasePrice: value,
   mediaAttachments: [_doc(DocumentType.invoice)],
 );
 
+// RQ-DOS-001 / RQ-DOS-002 / RQ-DOS-003 / RQ-DOS-004 / RQ-SCR-011
 void main() {
   group('isJustified / missingProofOf -- RQ-DOS-001', () {
     test('Given an invoice and a price, When checked, Then justified', () {

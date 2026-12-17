@@ -14,6 +14,7 @@ import '../../helpers/pump_app.dart';
 import '../../helpers/test_database.dart';
 import '../app_lock/fakes.dart';
 
+// RQ-SEC-005 / RQ-SET-002
 void main() {
   group('RQ-SEC-005 settings app lock switch', () {
     Future<ProviderContainer> pump(

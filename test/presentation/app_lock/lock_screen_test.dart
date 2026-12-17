@@ -15,6 +15,7 @@ import '../../helpers/pump_app.dart';
 import '../../helpers/test_database.dart';
 import 'fakes.dart';
 
+// RQ-SEC-005
 void main() {
   group('RQ-SEC-005 lock overlay', () {
     Future<FakeDeviceAuthenticator> pump(

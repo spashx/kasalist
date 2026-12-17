@@ -33,6 +33,7 @@ final AppSettings _full = AppSettings(
   lastBackupAt: DateTime.fromMillisecondsSinceEpoch(_backupMillis, isUtc: true),
 );
 
+// RQ-SET-003 / RQ-SCR-005 / RQ-SCR-008
 void main() {
   group('SettingsRepositoryImpl encode/decode -- RQ-SET-003', () {
     test('Given full settings, When encoded and decoded, Then equal', () {

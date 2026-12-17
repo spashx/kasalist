@@ -15,14 +15,18 @@ const String _beta = 'Beta';
 const String _gamma = 'gamma';
 const String _unknown = 'nope';
 
+// RQ-SCR-002 / RQ-SCR-003 / RQ-SCR-005
 SortOption _asc(ItemSortField f) =>
     SortOption(field: f, direction: SortDirection.ascending);
+// RQ-SCR-002 / RQ-SCR-003 / RQ-SCR-005
 SortOption _desc(ItemSortField f) =>
     SortOption(field: f, direction: SortDirection.descending);
 
+// RQ-SCR-002 / RQ-SCR-003 / RQ-SCR-005
 List<String> _ids(SortOption o, List<Item> items) =>
     o.sorted(items).map((i) => i.id).toList();
 
+// RQ-SCR-002 / RQ-SCR-003 / RQ-SCR-005
 void main() {
   // Three items ordered a < b < c on every field.
   final a = makeItem(

@@ -31,26 +31,34 @@ const _pdfPath = '/tmp/fake/flutins_report_2026-12-12_090507.pdf';
 const _savedPath = '/user/chosen/report.pdf';
 const _startLabel = 'start';
 
+// RQ-EXP-004 / RQ-EXP-006 / RQ-SEL-002
 class _Pdf implements PdfExportService {
+  // RQ-EXP-004 / RQ-EXP-006 / RQ-SEL-002
   @override
   Future<String> exportToPdf(PdfReportRequest request) async => _pdfPath;
 }
 
+// RQ-EXP-004 / RQ-EXP-006 / RQ-SEL-002
 class _Zip implements ZipExportService {
+  // RQ-EXP-004 / RQ-EXP-006 / RQ-SEL-002
   @override
   Future<String> exportToZip(String pdfPath, List<Item> items) async =>
       '/tmp/fake/flutins_export_x.zip';
 }
 
+// RQ-EXP-004 / RQ-EXP-006 / RQ-SEL-002
 class _Share implements ShareService {
   int calls = 0;
 
+  // RQ-EXP-004 / RQ-EXP-006 / RQ-SEL-002
   @override
   Future<void> shareFile(String filePath, {String subject = ''}) async =>
       calls++;
 }
 
+// RQ-EXP-004 / RQ-EXP-006 / RQ-SEL-002
 class _Save implements SaveLocationService {
+  // RQ-EXP-004 / RQ-EXP-006 / RQ-SEL-002
   @override
   Future<String?> saveCopy(
     String sourcePath, {
@@ -58,15 +66,18 @@ class _Save implements SaveLocationService {
   }) async => _savedPath;
 }
 
+// RQ-EXP-004 / RQ-EXP-006 / RQ-SEL-002
 class _Opener implements DocumentOpener {
   bool fail = false;
 
+  // RQ-EXP-004 / RQ-EXP-006 / RQ-SEL-002
   @override
   Future<void> open(String filePath) async {
     if (fail) throw const DocumentOpenException('no app');
   }
 }
 
+// RQ-EXP-004 / RQ-EXP-006 / RQ-SEL-002
 void main() {
   group('ExportFormatSheet / ExportResultSheet -- RQ-EXP-004', () {
     testWidgets('Given 3 items, When the format sheet is shown, Then the '

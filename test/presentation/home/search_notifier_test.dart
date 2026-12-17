@@ -10,13 +10,16 @@ import 'package:flutins/presentation/home/search_notifier.dart';
 // Helpers
 // ---------------------------------------------------------------------------
 
+// RQ-SCR-004
 ProviderContainer _makeContainer() {
   return ProviderContainer();
 }
 
+// RQ-SCR-004
 String _readQuery(ProviderContainer container) =>
     container.read(searchNotifierProvider);
 
+// RQ-SCR-004
 SearchNotifier _readNotifier(ProviderContainer container) =>
     container.read(searchNotifierProvider.notifier);
 
@@ -24,6 +27,7 @@ SearchNotifier _readNotifier(ProviderContainer container) =>
 // Tests
 // ---------------------------------------------------------------------------
 
+// RQ-SCR-004
 void main() {
   group('SearchNotifier -- D-32 / RQ-SCR-004', () {
     late ProviderContainer container;

@@ -33,41 +33,71 @@ import '../../helpers/item_factory.dart';
 const String _newScreen = 'NEW-SCREEN';
 const String _detailScreen = 'DETAIL-SCREEN';
 
+// RQ-SCR-002 / RQ-SCR-005 / RQ-SCR-006 / RQ-SCR-007 / RQ-SCR-008 / RQ-SCR-009
+// RQ-SEL-001 / RQ-SEL-003 / RQ-SEL-004 / RQ-NFR-003 / RQ-NFR-004 / RQ-BCK-004
+// RQ-OBJ-020
 class _FakeItemRepo implements ItemRepository {
   _FakeItemRepo(this.items);
   final List<Item> items;
   final List<List<String>> deleted = [];
 
+  // RQ-SCR-002 / RQ-SCR-005 / RQ-SCR-006 / RQ-SCR-007 / RQ-SCR-008 / RQ-SCR-009
+  // RQ-SEL-001 / RQ-SEL-003 / RQ-SEL-004 / RQ-NFR-003 / RQ-NFR-004 / RQ-BCK-004
+  // RQ-OBJ-020
   @override
   Stream<List<Item>> watchItems() => Stream.value(items);
 
+  // RQ-SCR-002 / RQ-SCR-005 / RQ-SCR-006 / RQ-SCR-007 / RQ-SCR-008 / RQ-SCR-009
+  // RQ-SEL-001 / RQ-SEL-003 / RQ-SEL-004 / RQ-NFR-003 / RQ-NFR-004 / RQ-BCK-004
+  // RQ-OBJ-020
   @override
   Stream<Item?> watchItem(String id) =>
       Stream.value(items.where((i) => i.id == id).firstOrNull);
 
+  // RQ-SCR-002 / RQ-SCR-005 / RQ-SCR-006 / RQ-SCR-007 / RQ-SCR-008 / RQ-SCR-009
+  // RQ-SEL-001 / RQ-SEL-003 / RQ-SEL-004 / RQ-NFR-003 / RQ-NFR-004 / RQ-BCK-004
+  // RQ-OBJ-020
   @override
   Future<void> deleteItems(List<String> ids) async => deleted.add(ids);
 
+  // RQ-SCR-002 / RQ-SCR-005 / RQ-SCR-006 / RQ-SCR-007 / RQ-SCR-008 / RQ-SCR-009
+  // RQ-SEL-001 / RQ-SEL-003 / RQ-SEL-004 / RQ-NFR-003 / RQ-NFR-004 / RQ-BCK-004
+  // RQ-OBJ-020
   @override
   Future<Item?> getItemById(String id) async => null;
 
+  // RQ-SCR-002 / RQ-SCR-005 / RQ-SCR-006 / RQ-SCR-007 / RQ-SCR-008 / RQ-SCR-009
+  // RQ-SEL-001 / RQ-SEL-003 / RQ-SEL-004 / RQ-NFR-003 / RQ-NFR-004 / RQ-BCK-004
+  // RQ-OBJ-020
   @override
   Future<void> saveItem(Item item) async {}
 }
 
+// RQ-SCR-002 / RQ-SCR-005 / RQ-SCR-006 / RQ-SCR-007 / RQ-SCR-008 / RQ-SCR-009
+// RQ-SEL-001 / RQ-SEL-003 / RQ-SEL-004 / RQ-NFR-003 / RQ-NFR-004 / RQ-BCK-004
+// RQ-OBJ-020
 class _FakeSettingsRepo implements SettingsRepository {
   AppSettings current = const AppSettings();
   final StreamController<AppSettings> _changes = StreamController.broadcast();
 
+  // RQ-SCR-002 / RQ-SCR-005 / RQ-SCR-006 / RQ-SCR-007 / RQ-SCR-008 / RQ-SCR-009
+  // RQ-SEL-001 / RQ-SEL-003 / RQ-SEL-004 / RQ-NFR-003 / RQ-NFR-004 / RQ-BCK-004
+  // RQ-OBJ-020
   @override
   Stream<AppSettings> watch() async* {
     yield current;
     yield* _changes.stream;
   }
 
+  // RQ-SCR-002 / RQ-SCR-005 / RQ-SCR-006 / RQ-SCR-007 / RQ-SCR-008 / RQ-SCR-009
+  // RQ-SEL-001 / RQ-SEL-003 / RQ-SEL-004 / RQ-NFR-003 / RQ-NFR-004 / RQ-BCK-004
+  // RQ-OBJ-020
   @override
   Future<AppSettings> load() async => current;
 
+  // RQ-SCR-002 / RQ-SCR-005 / RQ-SCR-006 / RQ-SCR-007 / RQ-SCR-008 / RQ-SCR-009
+  // RQ-SEL-001 / RQ-SEL-003 / RQ-SEL-004 / RQ-NFR-003 / RQ-NFR-004 / RQ-BCK-004
+  // RQ-OBJ-020
   @override
   Future<void> save(AppSettings settings) async {
     current = settings;
@@ -98,6 +128,9 @@ final Item _lamp = makeItem(
 /// Scroll step used to reach items below the dossier dashboard (DEC-DOS-002).
 const double _scrollStep = 200;
 
+// RQ-SCR-002 / RQ-SCR-005 / RQ-SCR-006 / RQ-SCR-007 / RQ-SCR-008 / RQ-SCR-009
+// RQ-SEL-001 / RQ-SEL-003 / RQ-SEL-004 / RQ-NFR-003 / RQ-NFR-004 / RQ-BCK-004
+// RQ-OBJ-020
 void main() {
   late _FakeItemRepo repo;
   late _FakeSettingsRepo settings;

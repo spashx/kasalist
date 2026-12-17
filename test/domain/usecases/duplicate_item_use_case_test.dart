@@ -22,6 +22,7 @@ import '../../helpers/test_database.dart';
 const String _copyName = 'Lamp (copy)';
 final DateTime _fixedNow = DateTime(2026, 3, 1, 10);
 
+// RQ-OBJ-017
 void main() {
   late AppDatabase db;
   late ItemRepositoryImpl repo;

@@ -10,13 +10,16 @@ import 'package:flutins/presentation/home/selection_notifier.dart';
 // Helpers
 // ---------------------------------------------------------------------------
 
+// RQ-SEL-001 / RQ-SEL-002 / RQ-SEL-003
 ProviderContainer _makeContainer() {
   return ProviderContainer();
 }
 
+// RQ-SEL-001 / RQ-SEL-002 / RQ-SEL-003
 SelectionState _readState(ProviderContainer container) =>
     container.read(selectionNotifierProvider);
 
+// RQ-SEL-001 / RQ-SEL-002 / RQ-SEL-003
 SelectionNotifier _readNotifier(ProviderContainer container) =>
     container.read(selectionNotifierProvider.notifier);
 
@@ -24,6 +27,7 @@ SelectionNotifier _readNotifier(ProviderContainer container) =>
 // Tests
 // ---------------------------------------------------------------------------
 
+// RQ-SEL-001 / RQ-SEL-002 / RQ-SEL-003
 void main() {
   group('SelectionNotifier --', () {
     late ProviderContainer container;

@@ -25,21 +25,28 @@ const Size _desktop = Size(1280, 800);
 const double _maxPhotoHeight = 360;
 const double _photoFraction = 0.4;
 
+// RQ-DET-004 / RQ-DET-005 / RQ-SCR-010
 class _Repo implements ItemRepository {
   _Repo(this.item);
   final Item item;
+  // RQ-DET-004 / RQ-DET-005 / RQ-SCR-010
   @override
   Stream<Item?> watchItem(String id) => Stream.value(item);
+  // RQ-DET-004 / RQ-DET-005 / RQ-SCR-010
   @override
   Stream<List<Item>> watchItems() => Stream.value([item]);
+  // RQ-DET-004 / RQ-DET-005 / RQ-SCR-010
   @override
   Future<void> deleteItems(List<String> ids) async {}
+  // RQ-DET-004 / RQ-DET-005 / RQ-SCR-010
   @override
   Future<Item?> getItemById(String id) async => item;
+  // RQ-DET-004 / RQ-DET-005 / RQ-SCR-010
   @override
   Future<void> saveItem(Item item) async {}
 }
 
+// RQ-DET-004 / RQ-DET-005 / RQ-SCR-010
 Item _item({DateTime? warranty}) => Item(
   id: 'i1',
   name: _longName,
@@ -53,6 +60,7 @@ Item _item({DateTime? warranty}) => Item(
   warrantyEndDate: warranty,
 );
 
+// RQ-DET-004 / RQ-DET-005 / RQ-SCR-010
 List<Override> _overrides(Item item, FakeMediaStore media) => [
   itemRepositoryProvider.overrideWithValue(_Repo(item)),
   mediaStoreProvider.overrideWithValue(media),
@@ -60,12 +68,14 @@ List<Override> _overrides(Item item, FakeMediaStore media) => [
   tagListProvider.overrideWith((ref) => Stream.value(const [])),
 ];
 
+// RQ-DET-004 / RQ-DET-005 / RQ-SCR-010
 void _surface(WidgetTester tester, Size size) {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
 }
 
+// RQ-DET-004 / RQ-DET-005 / RQ-SCR-010
 void main() {
   group('Detail app bar -- RQ-DET-004', () {
     testWidgets('Given a phone width, When the detail screen is shown, '

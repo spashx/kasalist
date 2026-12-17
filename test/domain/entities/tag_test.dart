@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:flutins/domain/entities/tag.dart';
 
+// RQ-OBJ-002 / RQ-TAG-001
 void main() {
   group('Tag entity -- RQ-OBJ-002 / RQ-TAG-001', () {
     const baseTag = Tag(id: 'tag-1', name: 'Electronics');
