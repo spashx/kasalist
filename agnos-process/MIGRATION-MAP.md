@@ -22,7 +22,7 @@ Legacy documents are archived unchanged under `agnos-process/_legacy/` (RQ-MIG-0
 | ADR-011 | `ADR-011-export-and-share.md` | ADR-EXP-001 | Export pipeline |
 | ADR-012 | `ADR-012-zip-save-location-dialog.md` | ADR-EXP-002 | Archive save location |
 | ADR-013 | `ADR-013-professional-ui-theme.md` | ADR-NFR-003 | Visual theme |
-| ADR-014 | `ADR-014-about-dialog.md` | ADR-ABT-001 | Application information dialog |
+| ADR-014 | `ADR-014-about-dialog.md` | ADR-ABT-001 | Application information display |
 | ADR-015 | `ADR-015-android-sqlcipher-library-workaround.md` | ADR-DAT-003 | Android SQLCipher library loading |
 | ADR-016 | `ADR-016-requirements-baseline-v2.md` | ADR-NFR-004 | Product scope baseline revision |
 | ADR-017 | `ADR-017-data-foundation-v2-schema-settings-storage.md` | ADR-DAT-004 | Persistent data foundation |
@@ -32,8 +32,8 @@ Legacy documents are archived unchanged under `agnos-process/_legacy/` (RQ-MIG-0
 | ADR-021 | `ADR-021-optional-app-lock.md` | ADR-SEC-001 | Application access lock |
 | ADR-022 | `ADR-022-ux-v2-navigation-detail-home-form-export.md` | ADR-SCR-002 | Application screen structure |
 | ADR-023 | `ADR-023-insurance-pdf-report-v2.md` | ADR-EXP-003 | Insurance report generation |
-| ADR-024 | `ADR-024-ui-review-fixes.md` | ADR-DET-001 | Responsive layout corrections |
-| ADR-025 | `ADR-025-design-v3-dossier-dashboard.md` | ADR-DOS-001 | Insurance dossier dashboard |
+| ADR-024 | `ADR-024-ui-review-fixes.md` | ADR-DET-001 | Narrow-width layout adaptation |
+| ADR-025 | `ADR-025-design-v3-dossier-dashboard.md` | ADR-DOS-001 | Dossier completeness presentation |
 
 ## Decisions
 

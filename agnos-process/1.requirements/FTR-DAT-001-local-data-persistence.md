@@ -20,7 +20,7 @@ None
 
 ## Non-Functional Requirements
 
-### RQ-DAT-001: Local SQLite data storage
+### RQ-DAT-001: Local data record storage ratio
 - **Category**: Non-Functional
 - **NFR Type**: Portability
 - **EARS Type**: Ubiquitous
@@ -34,7 +34,7 @@ None
   - Then the item, its tags and its custom properties are read back from the local SQLite3 database
 - **Dependencies**: RQ-SEC-002, ADR-NFR-001, ADR-DAT-001
 
-### RQ-DAT-002: Default database encryption
+### RQ-DAT-002: Encrypted database content ratio
 - **Category**: Non-Functional
 - **NFR Type**: Security
 - **EARS Type**: Ubiquitous

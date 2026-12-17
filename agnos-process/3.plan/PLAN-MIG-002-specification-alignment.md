@@ -122,7 +122,7 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-MIG-018: Rename flagged artifact titles
 - **Tier**: M
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Rename the titles flagged in MIGRATION-AUDIT.md as recommended and record "tag" as a domain noun in agnos-process/project-rules.md.
 - **Requirement refs**: RQ-MIG-002, RQ-MIG-003
 - **ADR refs**: None
@@ -132,8 +132,8 @@ This plan implements the tasks in the format specified below.
   - Then each renamed title meets MANDATORY TITLE FORMAT and project-rules.md records the "tag" decision
 - **Dependencies**: TASK-MIG-017
 - **Assignee**: AI
-- **Verification**:
-- **Assumptions**:
+- **Verification**: 16 titles renamed (FTR-MED-001, ADR-ABT-001, ADR-DET-001, ADR-DOS-001, DEC-EXP-001, DEC-MED-001, DEC-NFR-009/010/024, PLAN-TAG-002, RQ-SEC-001..004, RQ-DAT-001/002), 5 files renamed to match (git mv), MIGRATION-MAP.md ADR titles updated; project-rules.md records "tag", MIG type words and technology-constraint rules. Each new title checked: 2-8 words, noun phrase, no and/or, no modal. `agnos-index` exit 0. Tests: N/A, documentation only (0 run, 0 skipped).
+- **Assumptions**: MIG type-word and SQLite/PDF/ZIP findings accepted as rules (audit notes "likely acceptable") rather than renamed; RQ-DAT-001 renamed anyway as an NFR title; PLAN-DET-002 and PLAN-DOS-001 titles kept (not flagged); TASK-MIG-016 renamed nothing
 
 ### TASK-MIG-019: Record contradiction resolutions
 - **Tier**: S

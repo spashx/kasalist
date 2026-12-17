@@ -1,0 +1,14 @@
+# Flutins project rules
+
+Project-specific rules added to the AGNOS process. This file is the improvement target of the project.
+
+## Title rules
+
+- **Domain noun "tag"**: the word "tag" is the domain noun of the item tagging feature and MAY appear in the
+  titles of TAG artifacts, although it coincides with the trigram TAG (stakeholder decision of 2026-12-17,
+  CHECKPOINT-MIG-001; MIGRATION-AUDIT.md section 2.1; TASK-MIG-018).
+- **Artifact-type words in MIG titles**: in MIG artifacts, the words "feature", "requirement", "decision" and
+  "plan" MAY name the migrated artifacts that the title is about (ex: "Feature file conformity"); they never
+  name the title's own artifact type (TASK-MIG-018).
+- **Technology in RQ titles**: a technology name (SQLite, PDF, ZIP) MAY appear in a RQ title only when the RQ
+  statement makes it a stated constraint (TASK-MIG-018).

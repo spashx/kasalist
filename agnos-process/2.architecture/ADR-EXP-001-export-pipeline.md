@@ -36,7 +36,7 @@ Design system: the visual values of the export UI follow the design-system ADR A
 
 ## Decision
 
-### DEC-EXP-001: pdf, archive, share_plus packages
+### DEC-EXP-001: Third-party export packages
 - **Statement**: The data layer SHALL use the pure-Dart `pdf` and `archive` packages and the platform-channel `share_plus` package for report generation, archive creation and native sharing (RQ-EXP-001, RQ-EXP-002, RQ-EXP-003).
 - **Rationale**: `pdf` and `archive` have no native dependency on Windows; `share_plus` needs no CMake native build and works on Windows and Android; `printing` was tried first and removed because its `pdfium` dependency breaks the Windows build.
 

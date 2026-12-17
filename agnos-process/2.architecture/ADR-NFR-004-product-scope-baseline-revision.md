@@ -62,7 +62,7 @@ RQ-SET-004 (currency change without conversion), written from the code by PLAN-M
 - **Statement**: The development process SHALL apply one targeted fix per failure, at most one second different root-cause analysis, and a stop with report after the third failure on the same check, for error recovery.
 - **Rationale**: The rules file contained two conflicting thresholds ("one attempt then stop" and "after 3 failures stop"); the stricter wording was kept for guessing, the explicit threshold for stopping.
 
-### DEC-NFR-024: Explicit out-of-scope feature list
+### DEC-NFR-024: Explicit out-of-scope capability list
 - **Statement**: The v2.0 baseline SHALL apply an explicit out-of-scope list (no cloud sync, no undo, no custom-property sort, no notifications, no multi-currency) for bounding the release.
 - **Rationale**: Keeps v2.0 finite and testable.
 

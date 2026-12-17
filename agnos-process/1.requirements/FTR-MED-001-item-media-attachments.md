@@ -1,4 +1,4 @@
-# FTR-MED-001: Item media handling
+# FTR-MED-001: Item media attachments
 
 ## Overview
 Acquisition, storage and lifecycle of the photos and documents attached to an inventory item: photo and

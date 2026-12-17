@@ -1,4 +1,4 @@
-# ADR-DOS-001: Insurance dossier dashboard
+# ADR-DOS-001: Dossier completeness presentation
 
 ## Status
 Accepted

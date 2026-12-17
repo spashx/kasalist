@@ -31,11 +31,11 @@ Requirements motivating the decisions: RQ-NFR-001. The layered structure mirrors
 - **Statement**: The presentation SHALL use go_router with all routes declared in a single router file and named route constants in an `AppRoutes` class for declarative, URL-based navigation (RQ-NFR-001).
 - **Rationale**: go_router is maintained by the Flutter team (lower third-party risk); a declarative configuration gives an explicit, inspectable navigation graph; deep-linking readiness comes at no extra cost, which may serve a future share-target integration (RQ-EXP-003).
 
-### DEC-NFR-009: Three-layer clean architecture
+### DEC-NFR-009: Three-layer architecture
 - **Statement**: The codebase SHALL apply a three-layer structure (`lib/presentation/`, `lib/domain/`, `lib/data/`) with cross-cutting concerns in `lib/core/`, where presentation and data depend on the domain only, for testability and separation of concerns (RQ-NFR-001).
 - **Rationale**: The domain layer can be unit-tested without Flutter widgets or a database; the structure mirrors the baseline architecture of ADR-NFR-001 and allows parallel development across layers.
 
-### DEC-NFR-010: Android 8.0, Windows 10 minimum targets
+### DEC-NFR-010: Minimum platform versions
 - **Statement**: The build configuration SHALL use Android minimum SDK 26 (Android 8.0) and Windows 10 (build 1903 or later) as minimum OS targets for platform support (RQ-NFR-001).
 - **Rationale**: API 26 covers about 95 % of active Android devices as of 2026-Q1; Android Keystore symmetric key generation needed by DEC-NFR-001 is supported from API 23, and API 26 gives headroom; Windows 10 is the minimum supported by Flutter desktop.
 

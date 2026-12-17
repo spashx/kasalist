@@ -32,7 +32,7 @@ Design system: the visual values of the photo sheet and gallery follow the desig
 
 ## Decision
 
-### DEC-MED-001: image_picker plus file_picker packages
+### DEC-MED-001: Third-party media picker packages
 - **Statement**: The application SHALL use the `image_picker` package for photos and the `file_picker` package for documents as its platform media pickers (RQ-MED-001, RQ-MED-003).
 - **Rationale**: `image_picker` is the Flutter team's official camera and gallery package; `file_picker` is the de-facto standard for cross-platform file selection with extension filtering and initial directory support; both are null-safe, maintained and platform-aware.
 

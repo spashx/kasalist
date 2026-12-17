@@ -1,4 +1,4 @@
-# ADR-DET-001: Responsive layout corrections
+# ADR-DET-001: Narrow-width layout adaptation
 
 ## Status
 Accepted

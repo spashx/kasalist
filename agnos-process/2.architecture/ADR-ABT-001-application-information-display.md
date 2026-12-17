@@ -1,4 +1,4 @@
-# ADR-ABT-001: Application information dialog
+# ADR-ABT-001: Application information display
 
 ## Status
 Accepted

@@ -14,8 +14,8 @@ RQ-BCK-005|85-97||Backup reminder dismissal
 RQ-BCK-006|98-112||Interrupted restoration recovery
 @agnos-process/1.requirements/FTR-DAT-001-local-data-persistence.md
 FTR-DAT-001|1-50||Local data persistence
-RQ-DAT-001|23-36||Local SQLite data storage
-RQ-DAT-002|37-50||Default database encryption
+RQ-DAT-001|23-36||Local data record storage ratio
+RQ-DAT-002|37-50||Encrypted database content ratio
 @agnos-process/1.requirements/FTR-DET-001-item-detail-consultation.md
 FTR-DET-001|1-101||Item detail consultation
 RQ-DET-001|19-31||Item detail display
@@ -44,8 +44,8 @@ RQ-EXP-008|111-126||Localised self-contained report rendering
 FTR-LNG-001|1-57||Interface localisation
 RQ-LNG-001|17-37||User interface translation
 RQ-LNG-002|38-54||Locale-aware value formatting
-@agnos-process/1.requirements/FTR-MED-001-item-media-handling.md
-FTR-MED-001|1-180||Item media handling
+@agnos-process/1.requirements/FTR-MED-001-item-media-attachments.md
+FTR-MED-001|1-180||Item media attachments
 RQ-MED-001|18-30||Photo source selection
 RQ-MED-002|31-43||Camera option removal without camera
 RQ-MED-003|44-56||Document selection from file system
@@ -117,10 +117,10 @@ FTR-SEC-001|1-142||Data protection
 RQ-SEC-005|19-41||Access locking by device authentication
 RQ-SEC-006|42-54||App lock activation authentication
 RQ-SEC-007|55-68||Lock persistence after failed authentication
-RQ-SEC-001|71-89||Transparent device-bound encryption key
-RQ-SEC-002|90-108||Data file storage location
-RQ-SEC-003|109-126||Media encryption at rest
-RQ-SEC-004|127-142||Decrypted media copy confinement
+RQ-SEC-001|71-89||Encryption key exposure outside keystore
+RQ-SEC-002|90-108||Private-directory data file ratio
+RQ-SEC-003|109-126||Encrypted media file ratio
+RQ-SEC-004|127-142||Decrypted media copy leakage
 @agnos-process/1.requirements/FTR-SEL-001-item-multi-selection.md
 FTR-SEL-001|1-83||Item multi-selection
 RQ-SEL-001|18-29||Long-press selection entry
@@ -142,8 +142,8 @@ RQ-TAG-003|43-54||Impact count before tag change
 RQ-TAG-004|55-66||Silent tag unlinking on deletion
 RQ-TAG-005|67-78||Tag name uniqueness enforcement
 RQ-TAG-006|79-92||Tag usage count display
-@agnos-process/2.architecture/ADR-ABT-001-application-information-dialog.md
-ADR-ABT-001|1-108|Accepted|Application information dialog
+@agnos-process/2.architecture/ADR-ABT-001-application-information-display.md
+ADR-ABT-001|1-108|Accepted|Application information display
 DEC-ABT-001|26-29||Built-in Flutter about dialog
 DEC-ABT-002|30-33||package_info_plus runtime metadata provider
 DEC-ABT-003|34-37||Home app bar info button
@@ -177,20 +177,20 @@ DEC-DAT-011|29-32||Relative media storage key
 DEC-DAT-012|33-36||Startup legacy file relocation
 DEC-DAT-013|37-40||Encrypted key-value settings store
 DEC-DAT-014|41-44||Optional entity field extension
-@agnos-process/2.architecture/ADR-DET-001-responsive-layout-corrections.md
-ADR-DET-001|1-104|Accepted|Responsive layout corrections
+@agnos-process/2.architecture/ADR-DET-001-narrow-width-layout-adaptation.md
+ADR-DET-001|1-104|Accepted|Narrow-width layout adaptation
 DEC-DET-001|23-26||Compact overflow menu for detail actions
 DEC-DET-002|27-30||Window-relative photo height cap
 DEC-DET-003|31-34||Intrinsic-height grid rows
-@agnos-process/2.architecture/ADR-DOS-001-insurance-dossier-dashboard.md
-ADR-DOS-001|1-141|Accepted|Insurance dossier dashboard
+@agnos-process/2.architecture/ADR-DOS-001-dossier-completeness-presentation.md
+ADR-DOS-001|1-141|Accepted|Dossier completeness presentation
 DEC-DOS-001|20-23||Pure domain dossier functions
 DEC-DOS-002|24-27||Collection-header dossier dashboard
 DEC-DOS-003|28-31||Photo-first grid card
 DEC-DOS-004|32-35||Sérénité theme tokens
 @agnos-process/2.architecture/ADR-EXP-001-export-pipeline.md
 ADR-EXP-001|1-144|Accepted|Export pipeline
-DEC-EXP-001|39-42||pdf, archive, share_plus packages
+DEC-EXP-001|39-42||Third-party export packages
 DEC-EXP-002|43-46||Domain PDF export service interface
 DEC-EXP-003|47-50||Keep-alive export service provider
 DEC-EXP-004|51-54||Async export notifier
@@ -216,7 +216,7 @@ DEC-LNG-003|25-28||Presentation-side error code translation
 DEC-LNG-004|29-32||Settings-driven locale resolution
 @agnos-process/2.architecture/ADR-MED-001-media-acquisition-interface.md
 ADR-MED-001|1-155|Accepted|Media acquisition interface
-DEC-MED-001|35-38||image_picker plus file_picker packages
+DEC-MED-001|35-38||Third-party media picker packages
 DEC-MED-002|39-42||Picker service interface
 DEC-MED-003|43-46||Camera-aware photo source sheet
 DEC-MED-004|47-50||App-storage copy of picked photo
@@ -242,8 +242,8 @@ ADR-NFR-002|1-122|Accepted|Application scaffold
 DEC-NFR-006|22-25||Flutter stable channel SDK
 DEC-NFR-007|26-29||Riverpod provider graph
 DEC-NFR-008|30-33||go_router declarative routing
-DEC-NFR-009|34-37||Three-layer clean architecture
-DEC-NFR-010|38-41||Android 8.0, Windows 10 minimum targets
+DEC-NFR-009|34-37||Three-layer architecture
+DEC-NFR-010|38-41||Minimum platform versions
 DEC-NFR-011|42-45||com.spashx.flutins application identifier
 @agnos-process/2.architecture/ADR-NFR-003-visual-theme.md
 ADR-NFR-003|1-123|Accepted|Visual theme
@@ -261,7 +261,7 @@ DEC-NFR-020|49-52||Full media copy for duplicates
 DEC-NFR-021|53-56||Platform-specific document opener
 DEC-NFR-022|57-60||Neutral generator file header
 DEC-NFR-023|61-64||Three-failure error recovery threshold
-DEC-NFR-024|65-68||Explicit out-of-scope feature list
+DEC-NFR-024|65-68||Explicit out-of-scope capability list
 DEC-NFR-025|69-72||Status file traceability baseline
 @agnos-process/2.architecture/ADR-OBJ-001-item-creation-interface.md
 ADR-OBJ-001|1-137|Accepted|Item creation interface
@@ -418,7 +418,7 @@ TASK-MIG-014|63-77|Done|Write requirements for uncovered behaviors
 TASK-MIG-015|78-92|Done|Write requirements for coded parameters
 TASK-MIG-016|93-107|Done|Align decision records
 TASK-MIG-017|108-122|Done|Apply mechanical audit fixes
-TASK-MIG-018|123-137|Not Started|Rename flagged artifact titles
+TASK-MIG-018|123-137|Done|Rename flagged artifact titles
 TASK-MIG-019|138-151|Not Started|Record contradiction resolutions
 @agnos-process/3.plan/PLAN-NFR-001-application-scaffold.md
 PLAN-NFR-001|1-29||Cross-platform application scaffold
@@ -502,7 +502,7 @@ PLAN-TAG-001|1-59||Tag administration screen
 TASK-TAG-001|16-30|Done|Implement tag list screen
 TASK-TAG-002|31-45|Done|Implement tag edit dialog
 TASK-TAG-003|46-59|Done|Implement tag deletion confirmation
-@agnos-process/3.plan/PLAN-TAG-002-tag-name-uniqueness.md
-PLAN-TAG-002|1-44||Tag name uniqueness with usage counts
+@agnos-process/3.plan/PLAN-TAG-002-unique-tag-naming.md
+PLAN-TAG-002|1-44||Unique tag naming
 TASK-TAG-004|16-30|Done|Enforce unique tag names
 TASK-TAG-005|31-44|Done|Display tag usage counts

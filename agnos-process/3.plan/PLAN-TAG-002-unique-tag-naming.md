@@ -1,4 +1,4 @@
-# PLAN-TAG-002: Tag name uniqueness with usage counts
+# PLAN-TAG-002: Unique tag naming
 
 ## Overview
 Delivered v2 tag integrity: rejection of duplicate tag names and per-tag usage counts (DEC-SCR-012).

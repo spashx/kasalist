@@ -68,7 +68,7 @@ Legacy: top-level-requirements-ai-reviewed.md v3.0 §3.3 (with v2.0 amendment), 
 
 ## Non-Functional Requirements
 
-### RQ-SEC-001: Transparent device-bound encryption key
+### RQ-SEC-001: Encryption key exposure outside keystore
 - **Category**: Non-Functional
 - **NFR Type**: Security
 - **EARS Type**: Complex
@@ -87,7 +87,7 @@ Legacy: top-level-requirements-ai-reviewed.md v3.0 §3.3 (with v2.0 amendment), 
   - And no authentication screen is displayed
 - **Dependencies**: RQ-SEC-005, ADR-NFR-001, ADR-NFR-002, ADR-DAT-001, ADR-BCK-001, ADR-SEC-001
 
-### RQ-SEC-002: Data file storage location
+### RQ-SEC-002: Private-directory data file ratio
 - **Category**: Non-Functional
 - **NFR Type**: Security
 - **EARS Type**: Complex
@@ -106,7 +106,7 @@ Legacy: top-level-requirements-ai-reviewed.md v3.0 §3.3 (with v2.0 amendment), 
   - And they no longer exist in the former location
 - **Dependencies**: RQ-DAT-001, ADR-DAT-004, ADR-MED-002
 
-### RQ-SEC-003: Media encryption at rest
+### RQ-SEC-003: Encrypted media file ratio
 - **Category**: Non-Functional
 - **NFR Type**: Security
 - **EARS Type**: Complex
@@ -124,7 +124,7 @@ Legacy: top-level-requirements-ai-reviewed.md v3.0 §3.3 (with v2.0 amendment), 
   - Then every one of these files is stored encrypted
 - **Dependencies**: RQ-SEC-001, RQ-SEC-002, ADR-MED-002, ADR-SEC-001
 
-### RQ-SEC-004: Decrypted media copy confinement
+### RQ-SEC-004: Decrypted media copy leakage
 - **Category**: Non-Functional
 - **NFR Type**: Security
 - **EARS Type**: Complex
