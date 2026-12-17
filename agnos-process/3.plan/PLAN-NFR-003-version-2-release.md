@@ -81,7 +81,7 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-NFR-007: Write integration smoke tests
 - **Tier**: M
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Write integration smoke tests over the main user flows.
 - **Requirement refs**: RQ-ABT-001, RQ-BCK-001, RQ-BCK-002, RQ-BCK-003, RQ-BCK-004, RQ-DAT-001, RQ-DAT-002, RQ-DET-001, RQ-DET-002, RQ-DET-003, RQ-DET-004, RQ-DET-005, RQ-DOS-001, RQ-DOS-002, RQ-DOS-003, RQ-DOS-004, RQ-EXP-001, RQ-EXP-002, RQ-EXP-003, RQ-EXP-004, RQ-EXP-005, RQ-EXP-006, RQ-EXP-007, RQ-EXP-008, RQ-LNG-001, RQ-LNG-002, RQ-MED-001, RQ-MED-002, RQ-MED-003, RQ-MED-004, RQ-MED-005, RQ-MED-006, RQ-MED-007, RQ-MED-008, RQ-MED-009, RQ-MED-010, RQ-NFR-001, RQ-NFR-002, RQ-NFR-003, RQ-NFR-004, RQ-NFR-005, RQ-NFR-006, RQ-OBJ-001, RQ-OBJ-002, RQ-OBJ-003, RQ-OBJ-004, RQ-OBJ-005, RQ-OBJ-006, RQ-OBJ-007, RQ-OBJ-008, RQ-OBJ-009, RQ-OBJ-010, RQ-OBJ-011, RQ-OBJ-012, RQ-OBJ-013, RQ-OBJ-014, RQ-OBJ-015, RQ-OBJ-016, RQ-OBJ-017, RQ-OBJ-018, RQ-OBJ-019, RQ-OBJ-020, RQ-SCR-001, RQ-SCR-002, RQ-SCR-003, RQ-SCR-004, RQ-SCR-005, RQ-SCR-006, RQ-SCR-007, RQ-SCR-008, RQ-SCR-009, RQ-SCR-010, RQ-SCR-011, RQ-SCR-012, RQ-SEC-001, RQ-SEC-002, RQ-SEC-003, RQ-SEC-004, RQ-SEC-005, RQ-SEL-001, RQ-SEL-002, RQ-SEL-003, RQ-SEL-004, RQ-SEL-005, RQ-SET-001, RQ-SET-002, RQ-SET-003, RQ-TAG-001, RQ-TAG-002, RQ-TAG-003, RQ-TAG-004, RQ-TAG-005, RQ-TAG-006
 - **ADR refs**: ADR-NFR-004
@@ -91,8 +91,8 @@ This plan implements the tasks in the format specified below.
   - Then the main flows pass
 - **Dependencies**: TASK-DOS-006
 - **Assignee**: AI
-- **Verification**:
-- **Assumptions**: Tier inherited from the legacy work package (M); task split from the legacy scope 'README, status, version 2.0.0, APK, integration smoke tests, delivery bundle'; flows covered not recorded in legacy documents
+- **Verification**: `test/smoke/app_smoke_test.dart`: full `FlutinsApp` on an in-memory database, 3 flows: first launch shows the empty inventory; a stored item is listed and opens its detail screen on a narrow window; Settings opens from the home menu. 3 passed after two test-side fixes found while writing (grid built off-screen at 800x600 -> narrow tall surface 600x2000; global `appRouter` kept the previous route -> reset to home in teardown). `flutter analyze`: No issues found. `flutter test`: 581 passed, 0 skipped, 0 failed. Tree-sitter audit: 0 declaration without RQ.
+- **Assumptions**: Main flows chosen by the agent (launch, browse and open, settings); widget-level full-app tests instead of `integration_test` (no device or emulator in the container); item creation through the form is covered by the existing item form tests, not repeated here. Tier inherited from the legacy work package (M); task split from the legacy scope 'README, status, version 2.0.0, APK, integration smoke tests, delivery bundle'; flows covered not recorded in legacy documents
 
 ### TASK-NFR-008: Assemble delivery bundle
 - **Tier**: M
