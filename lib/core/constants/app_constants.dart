@@ -22,8 +22,9 @@ abstract final class AppConstants {
   /// Vertical gap before a new form section heading.
   static const double formSectionSpacing = 24.0;
 
-  /// Border radius for card and placeholder containers.
-  static const double cardBorderRadius = 8.0;
+  /// Border radius of the form photo tiles and main-photo placeholder, which
+  /// are not cards under RQ-NFR-006 (card radius 20-24 is AppShape.cardRadius).
+  static const double photoTileRadius = 8.0;
 
   /// Height of the main-photo placeholder card in the item form.
   static const double photoPlaceholderHeight = 160.0;

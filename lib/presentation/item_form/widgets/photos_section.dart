@@ -168,7 +168,7 @@ class _MainPhoto extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    final radius = BorderRadius.circular(AppConstants.cardBorderRadius);
+    final radius = BorderRadius.circular(AppConstants.photoTileRadius);
     return InkWell(
       onTap: onTap,
       borderRadius: radius,
@@ -240,7 +240,7 @@ class _PhotoTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     return ClipRRect(
-      borderRadius: BorderRadius.circular(AppConstants.cardBorderRadius),
+      borderRadius: BorderRadius.circular(AppConstants.photoTileRadius),
       child: Stack(
         fit: StackFit.expand,
         children: [

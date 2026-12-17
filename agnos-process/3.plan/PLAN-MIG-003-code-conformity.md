@@ -56,7 +56,7 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-MIG-022: Rename photo tile radius constant
 - **Tier**: S
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Rename `AppConstants.cardBorderRadius` (8) to a photo tile radius constant with a rationale note stating that form photo tiles are not cards under RQ-NFR-006.
 - **Requirement refs**: RQ-NFR-006
 - **ADR refs**: None

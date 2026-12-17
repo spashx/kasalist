@@ -45,19 +45,19 @@ FTR-LNG-001|1-57||Interface localisation
 RQ-LNG-001|17-37||User interface translation
 RQ-LNG-002|38-54||Locale-aware value formatting
 @agnos-process/1.requirements/FTR-MED-001-item-media-attachments.md
-FTR-MED-001|1-180||Item media attachments
+FTR-MED-001|1-184||Item media attachments
 RQ-MED-001|18-30||Photo source selection
 RQ-MED-002|31-43||Camera option removal without camera
 RQ-MED-003|44-56||Document selection from file system
 RQ-MED-004|57-69||Media selection for deletion
 RQ-MED-005|70-81||Media file deletion with item
 RQ-MED-006|82-96||Unreferenced media file cleanup
-RQ-MED-007|97-110||Imported photo normalisation
-RQ-MED-008|111-123||Multi-file picker selection
-RQ-MED-009|124-136||Main photo designation
-RQ-MED-010|137-150||Document type assignment
-RQ-MED-011|151-163||Orphan media removal at startup
-RQ-MED-012|164-177||Photo thumbnail generation
+RQ-MED-007|97-114||Imported photo normalisation
+RQ-MED-008|115-127||Multi-file picker selection
+RQ-MED-009|128-140||Main photo designation
+RQ-MED-010|141-154||Document type assignment
+RQ-MED-011|155-167||Orphan media removal at startup
+RQ-MED-012|168-181||Photo thumbnail generation
 @agnos-process/1.requirements/FTR-MIG-001-agnos-process-conformity.md
 FTR-MIG-001|1-124||AGNOS process conformity
 RQ-MIG-001|18-29||Legacy identifier mapping
@@ -425,7 +425,7 @@ TASK-MIG-019|138-151|Done|Record contradiction resolutions
 PLAN-MIG-003|1-86||Code conformity with requirements
 TASK-MIG-020|19-34|Done|Amend backup settings scope
 TASK-MIG-021|35-56|Not Started|Reject undecodable photo imports
-TASK-MIG-022|57-72|Not Started|Rename photo tile radius constant
+TASK-MIG-022|57-72|Done|Rename photo tile radius constant
 TASK-MIG-023|73-86|Not Started|Record code conformity resolutions
 @agnos-process/3.plan/PLAN-NFR-001-application-scaffold.md
 PLAN-NFR-001|1-29||Cross-platform application scaffold
