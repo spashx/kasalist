@@ -255,5 +255,18 @@
   "dossierWarrantyEndedAgo": "{name} : garantie terminée {days, plural, =0{aujourd'hui} =1{depuis 1 jour} other{depuis {days} jours}}",
   "dossierByRoom": "Par pièce",
   "dossierRoomCard": "{count, plural, =1{1 bien} other{{count} biens}} · {total}",
-  "dossierAllItems": "Tous les biens"
+  "dossierAllItems": "Tous les biens",
+  "recognitionReviewTitle": "Valeurs reconnues",
+  "recognitionReviewLanguage": "Langue du document",
+  "recognitionReviewCurrentValue": "Actuel : {value}",
+  "recognitionReviewApply": "Appliquer",
+  "recognitionNoValueFound": "Aucune valeur trouvée",
+  "recognitionInProgress": "Reconnaissance en cours…",
+  "recognitionLanguageEnglish": "Anglais",
+  "recognitionLanguageFrench": "Français",
+  "recognitionLanguageApplication": "Langue de l'application",
+  "recognitionRecogniseDocument": "Reconnaître le texte",
+  "recognitionRecognisePhoto": "Reconnaître le texte d'une photo",
+  "recognitionReadBarcode": "Lire un code-barres",
+  "settingsRecognitionLanguage": "Langue de reconnaissance"
 }

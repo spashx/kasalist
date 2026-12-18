@@ -942,4 +942,45 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dossierAllItems => 'All items';
+
+  @override
+  String get recognitionReviewTitle => 'Recognised values';
+
+  @override
+  String get recognitionReviewLanguage => 'Document language';
+
+  @override
+  String recognitionReviewCurrentValue(String value) {
+    return 'Current: $value';
+  }
+
+  @override
+  String get recognitionReviewApply => 'Apply';
+
+  @override
+  String get recognitionNoValueFound => 'No value found';
+
+  @override
+  String get recognitionInProgress => 'Recognition in progress…';
+
+  @override
+  String get recognitionLanguageEnglish => 'English';
+
+  @override
+  String get recognitionLanguageFrench => 'French';
+
+  @override
+  String get recognitionLanguageApplication => 'Application language';
+
+  @override
+  String get recognitionRecogniseDocument => 'Recognise text';
+
+  @override
+  String get recognitionRecognisePhoto => 'Recognise text on a photo';
+
+  @override
+  String get recognitionReadBarcode => 'Read a barcode';
+
+  @override
+  String get settingsRecognitionLanguage => 'Recognition language';
 }

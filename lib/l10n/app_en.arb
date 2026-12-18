@@ -1227,5 +1227,62 @@
   "dossierAllItems": "All items",
   "@dossierAllItems": {
     "description": "RQ-DOS-002 -- title above the collection"
+  },
+  "recognitionReviewTitle": "Recognised values",
+  "@recognitionReviewTitle": {
+    "description": "RQ-OCR-005 -- title of the candidate review sheet"
+  },
+  "recognitionReviewLanguage": "Document language",
+  "@recognitionReviewLanguage": {
+    "description": "RQ-OCR-011 -- label of the language selector of the review sheet"
+  },
+  "recognitionReviewCurrentValue": "Current: {value}",
+  "@recognitionReviewCurrentValue": {
+    "description": "RQ-OCR-005 -- current form value under a candidate",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "recognitionReviewApply": "Apply",
+  "@recognitionReviewApply": {
+    "description": "RQ-OCR-005 -- button copying the selected values into the form"
+  },
+  "recognitionNoValueFound": "No value found",
+  "@recognitionNoValueFound": {
+    "description": "RQ-OCR-006 -- message when a recognition finds no value"
+  },
+  "recognitionInProgress": "Recognition in progress…",
+  "@recognitionInProgress": {
+    "description": "RQ-OCR-009 -- progress message during a recognition"
+  },
+  "recognitionLanguageEnglish": "English",
+  "@recognitionLanguageEnglish": {
+    "description": "RQ-OCR-010 / RQ-OCR-012 -- name of the English recognition language"
+  },
+  "recognitionLanguageFrench": "French",
+  "@recognitionLanguageFrench": {
+    "description": "RQ-OCR-010 / RQ-OCR-012 -- name of the French recognition language"
+  },
+  "recognitionLanguageApplication": "Application language",
+  "@recognitionLanguageApplication": {
+    "description": "RQ-OCR-010 -- recognition language setting following the application language"
+  },
+  "recognitionRecogniseDocument": "Recognise text",
+  "@recognitionRecogniseDocument": {
+    "description": "RQ-OCR-001 -- action on an image or PDF document"
+  },
+  "recognitionRecognisePhoto": "Recognise text on a photo",
+  "@recognitionRecognisePhoto": {
+    "description": "RQ-OCR-002 -- item form action"
+  },
+  "recognitionReadBarcode": "Read a barcode",
+  "@recognitionReadBarcode": {
+    "description": "RQ-OCR-003 -- item form action"
+  },
+  "settingsRecognitionLanguage": "Recognition language",
+  "@settingsRecognitionLanguage": {
+    "description": "RQ-OCR-010 -- settings entry of the recognition language"
   }
 }

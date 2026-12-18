@@ -1633,6 +1633,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'All items'**
   String get dossierAllItems;
+
+  /// RQ-OCR-005 -- title of the candidate review sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Recognised values'**
+  String get recognitionReviewTitle;
+
+  /// RQ-OCR-011 -- label of the language selector of the review sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Document language'**
+  String get recognitionReviewLanguage;
+
+  /// RQ-OCR-005 -- current form value under a candidate
+  ///
+  /// In en, this message translates to:
+  /// **'Current: {value}'**
+  String recognitionReviewCurrentValue(String value);
+
+  /// RQ-OCR-005 -- button copying the selected values into the form
+  ///
+  /// In en, this message translates to:
+  /// **'Apply'**
+  String get recognitionReviewApply;
+
+  /// RQ-OCR-006 -- message when a recognition finds no value
+  ///
+  /// In en, this message translates to:
+  /// **'No value found'**
+  String get recognitionNoValueFound;
+
+  /// RQ-OCR-009 -- progress message during a recognition
+  ///
+  /// In en, this message translates to:
+  /// **'Recognition in progress…'**
+  String get recognitionInProgress;
+
+  /// RQ-OCR-010 / RQ-OCR-012 -- name of the English recognition language
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get recognitionLanguageEnglish;
+
+  /// RQ-OCR-010 / RQ-OCR-012 -- name of the French recognition language
+  ///
+  /// In en, this message translates to:
+  /// **'French'**
+  String get recognitionLanguageFrench;
+
+  /// RQ-OCR-010 -- recognition language setting following the application language
+  ///
+  /// In en, this message translates to:
+  /// **'Application language'**
+  String get recognitionLanguageApplication;
+
+  /// RQ-OCR-001 -- action on an image or PDF document
+  ///
+  /// In en, this message translates to:
+  /// **'Recognise text'**
+  String get recognitionRecogniseDocument;
+
+  /// RQ-OCR-002 -- item form action
+  ///
+  /// In en, this message translates to:
+  /// **'Recognise text on a photo'**
+  String get recognitionRecognisePhoto;
+
+  /// RQ-OCR-003 -- item form action
+  ///
+  /// In en, this message translates to:
+  /// **'Read a barcode'**
+  String get recognitionReadBarcode;
+
+  /// RQ-OCR-010 -- settings entry of the recognition language
+  ///
+  /// In en, this message translates to:
+  /// **'Recognition language'**
+  String get settingsRecognitionLanguage;
 }
 
 class _AppLocalizationsDelegate

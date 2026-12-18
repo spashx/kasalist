@@ -118,7 +118,7 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-OCR-006: Implement candidate review sheet
 - **Tier**: M
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Add the modal review sheet listing each candidate with its field, editable value, current form value and selection, with a recognition language selector listing the registered languages that derives the candidates again from the kept text, built from design-system tokens and localised in French and English.
 - **Requirement refs**: RQ-OCR-005, RQ-OCR-006, RQ-OCR-011, RQ-OCR-012, RQ-DSN-001, RQ-LNG-001
 - **ADR refs**: ADR-OCR-001 (DEC-OCR-006, DEC-OCR-007, DEC-OCR-009), ADR-DSN-001, ADR-LNG-001
@@ -135,8 +135,8 @@ This plan implements the tasks in the format specified below.
   - And the raw visual literal check test of DEC-DSN-003 passes
 - **Dependencies**: TASK-OCR-005
 - **Assignee**: AI
-- **Verification**:
-- **Assumptions**:
+- **Verification**: `flutter test test/presentation/item_form/recognition test/core/theme/design_system_check_test.dart`: 13 passed, 0 failed, 0 skipped (serial selected / brand with current value not selected; corrected serial SN-99 returned alone; cancel returns null; no language selector without text; French "Mar 12, 2026" becomes "Dec 3, 2026" after selecting English, apply returns 2026-12-03; third registered language "DE" offered; raw visual literal check passes). `flutter analyze`: No issues found. Full suite: 619 passed.
+- **Assumptions**: 13 ARB keys added at once for TASK-OCR-006 to TASK-OCR-010 (fr and en); a language without translated name shows its code in upper case; several candidates of one field (barcodes) allow one selection; date values are edited with the date picker; an emptied value is not applied. The sheet has no access to the recognition services or the settings, so a language change cannot call them.
 
 ### TASK-OCR-007: Add document recognition action
 - **Tier**: M
