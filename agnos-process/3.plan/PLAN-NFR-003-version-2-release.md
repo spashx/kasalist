@@ -51,7 +51,7 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-NFR-005: Set release application version
 - **Tier**: M
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Set the application version of the release (DEC-NFR-025).
 - **Requirement refs**: RQ-NFR-001, RQ-ABT-001
 - **ADR refs**: ADR-NFR-004
@@ -61,12 +61,12 @@ This plan implements the tasks in the format specified below.
   - Then it shows the release version
 - **Dependencies**: TASK-DOS-006
 - **Assignee**: AI
-- **Verification**:
-- **Assumptions**: Tier inherited from the legacy work package (M); task split from the legacy scope 'README, status, version 2.0.0, APK, integration smoke tests, delivery bundle'; legacy value 2.0.0 conflicts with version 3.0.0+3 already set by the design v3 commit; value to confirm
+- **Verification**: `pubspec.yaml` version 3.0.0+3 -> 3.0.1+4. The About entry shows `packageInfo.version+buildNumber` (home_overflow_menu.dart L44-45); the built APK reports versionName='3.0.1', versionCode='4' (`aapt2 dump badging`).
+- **Assumptions**: 3.0.1+4 chosen by the agent as a corrective release after the delivered 3.0.0+3 (fixes and refactoring, no new feature); legacy 2.0.0 value of DEC-NFR-025 obsolete. Tier inherited from the legacy work package (M); task split from the legacy scope 'README, status, version 2.0.0, APK, integration smoke tests, delivery bundle'; legacy value 2.0.0 conflicts with version 3.0.0+3 already set by the design v3 commit; value to confirm
 
 ### TASK-NFR-006: Build release Android APK
 - **Tier**: M
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Build the Android APK of the release.
 - **Requirement refs**: RQ-NFR-001
 - **ADR refs**: ADR-NFR-004
@@ -76,8 +76,8 @@ This plan implements the tasks in the format specified below.
   - Then it installs and starts on Android
 - **Dependencies**: TASK-NFR-005
 - **Assignee**: AI
-- **Verification**:
-- **Assumptions**: Tier inherited from the legacy work package (M); task split from the legacy scope 'README, status, version 2.0.0, APK, integration smoke tests, delivery bundle'
+- **Verification**: Android SDK (platform 36, build-tools 36.0.0, NDK/CMake fetched by Gradle) installed outside the project; `flutter build apk --release`: built `app-release.apk` (79.8 MB, SHA-256 71423dd6...01da72) in 278 s, 3 javac warnings (obsolete source/target 8 in a plugin). `aapt2`: com.spashx.flutins, versionName 3.0.1, versionCode 4, minSdk 26, targetSdk 36. `apksigner`: signed with the Android debug certificate (existing release config), same certificate SHA-256 bae146de...b7d048 as the delivered 3.0.0 APK, so it updates it in place. Not verified: install and start on an Android device (no device or emulator in the container). `android/.kotlin/` (Gradle cache) added to `android/.gitignore`.
+- **Assumptions**: Debug signing kept as configured (no release keystore in the repository). Tier inherited from the legacy work package (M); task split from the legacy scope 'README, status, version 2.0.0, APK, integration smoke tests, delivery bundle'
 
 ### TASK-NFR-007: Write integration smoke tests
 - **Tier**: M
