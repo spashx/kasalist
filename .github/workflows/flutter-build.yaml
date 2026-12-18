@@ -1,0 +1,90 @@
+# RQ-NFR-001 / ADR-NFR-002 / PLAN-NFR-004 / TASK-NFR-009
+# Continuous build: analyse and test, then build the release Android APK and
+# the release Windows application (RQ-NFR-001 platforms) and publish them as
+# workflow artifacts. The SonarQube scan stays in build.yaml.
+name: Flutter build
+
+on:
+  push:
+    branches: ["**"]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: flutter-build-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Flutter version used to develop and test the project (Dart 3.11, pubspec.lock).
+  FLUTTER_VERSION: "3.41.9"
+
+jobs:
+  analyze-test:
+    name: Analyze and test
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+      - name: Get packages
+        run: flutter pub get
+      - name: Static analysis
+        run: flutter analyze
+      - name: Tests
+        run: flutter test
+
+  android:
+    name: Android APK
+    needs: analyze-test
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+      - name: Get packages
+        run: flutter pub get
+      - name: Build release APK
+        run: flutter build apk --release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: flutins-android-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error
+
+  windows:
+    name: Windows application
+    needs: analyze-test
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+      - name: Get packages
+        run: flutter pub get
+      - name: Build release Windows application
+        run: flutter build windows --release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: flutins-windows-x64
+          path: build/windows/x64/runner/Release/
+          if-no-files-found: error
