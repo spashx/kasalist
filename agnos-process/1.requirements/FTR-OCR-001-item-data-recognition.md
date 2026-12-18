@@ -5,14 +5,17 @@ On-device recognition of item data from the documents and photos of an item, to 
 recognition on an attached image or PDF document (invoice, warranty), text recognition on a photo of the device
 (brand plate, rating label) and barcode reading of the serial number. Recognised values are proposed field by field
 and applied to the form only after the user's review. Android only in this first version; Windows keeps the form
-unchanged. Requirements RQ-OCR-001 to RQ-OCR-009.
+unchanged. The language used to interpret the recognised text follows the application language or a
+language chosen in the settings, and can be changed in the review. Requirements RQ-OCR-001 to RQ-OCR-012.
 Source: user request of 2026-12-18 (session OCR) and its clarification answers (Android first, on-device processing,
 images and PDF, review before application, purchase date included, category from text keywords, barcode decoded
-from a photo).
+from a photo) and its follow-up request of the same day (recognition language setting: application language or a
+specific language, English and French first, extensible, changeable in the review).
 
 ## Stakeholders
 - **Owner**: Project stakeholder (product owner)
-- **Consumers**: Application user (item owner), item form (FTR-OBJ-001), item media attachments (FTR-MED-001)
+- **Consumers**: Application user (item owner), item form (FTR-OBJ-001), item media attachments (FTR-MED-001),
+  settings screen (FTR-SET-001)
 
 ---
 
@@ -63,7 +66,7 @@ from a photo).
 ### RQ-OCR-004: Item field value extraction
 - **Category**: Functional
 - **EARS Type**: Ubiquitous
-- **Statement**: The application SHALL derive from a recognised text candidate values for the item name, category, brand, model, serial number, purchase place, purchase price, purchase date and warranty end date, the category candidate being taken only among the categories the item form proposes.
+- **Statement**: The application SHALL derive from a recognised text candidate values for the item name, category, brand, model, serial number, purchase place, purchase price, purchase date and warranty end date, applying the labels, date order, amount format and category keywords of the recognition language in effect (RQ-OCR-010, RQ-OCR-011), the category candidate being taken only among the categories the item form proposes.
 - **Rationale**: A raw text is of no use to the user: only values mapped to the item fields can pre-fill the form.
 - **Priority**: Must
 - **Acceptance Criteria**:
@@ -74,7 +77,9 @@ from a photo).
   - Then this category is the category candidate
   - Given a recognised text holding no keyword of any proposed category
   - Then no category candidate is produced
-- **Dependencies**: RQ-OBJ-001, RQ-LNG-002, ADR-OCR-001
+  - Given the recognised text of an English invoice dated "12/03/2026" with the recognition language English
+  - Then the purchase date candidate is 3 December 2026
+- **Dependencies**: RQ-OBJ-001, RQ-LNG-002, RQ-OCR-010, ADR-OCR-001
 
 ### RQ-OCR-005: Candidate review before application
 - **Category**: Functional
@@ -118,6 +123,36 @@ from a photo).
   - Then no recognition or barcode reading action is presented
 - **Dependencies**: RQ-NFR-001, ADR-OCR-001
 
+### RQ-OCR-010: Recognition language setting
+- **Category**: Functional
+- **EARS Type**: Ubiquitous
+- **Statement**: The application SHALL let the user choose in the settings the recognition language among "application language", the default, and each supported recognition language, English and French in this version, and SHALL use the chosen language, or the application language for the default, as the recognition language in effect at the opening of each review.
+- **Rationale**: A user of the application in French may hold invoices written in English.
+- **Priority**: Must
+- **Acceptance Criteria**:
+  - Given the application in French and the recognition language "application language"
+  - When a recognition runs
+  - Then the French rules interpret the text
+  - When the user sets the recognition language to English in the settings
+  - And a recognition runs
+  - Then the English rules interpret the text
+  - And the choice is kept after a restart of the application
+- **Dependencies**: RQ-SET-002, RQ-SET-003, RQ-LNG-001, ADR-LNG-001, RQ-DSN-001, ADR-DSN-001, ADR-OCR-001
+
+### RQ-OCR-011: Recognition language change in review
+- **Category**: Functional
+- **EARS Type**: Event-driven
+- **Statement**: WHEN the user selects another recognition language in the candidate review, the application SHALL derive again the candidate values from the same recognised text with the rules of the selected language, without a new recognition and without changing the setting of RQ-OCR-010.
+- **Rationale**: The language of a document is known only when the user sees it; changing it must not require leaving the form.
+- **Priority**: Must
+- **Acceptance Criteria**:
+  - Given a review opened with the French rules on an English invoice
+  - When the user selects English in the review
+  - Then the candidates are replaced by those derived with the English rules
+  - And no new recognition is run
+  - And the recognition language setting is unchanged
+- **Dependencies**: RQ-OCR-004, RQ-OCR-005, RQ-OCR-010, ADR-OCR-001
+
 ---
 
 ## Non-Functional Requirements
@@ -150,3 +185,18 @@ from a photo).
   - When the user requests a recognition on it
   - Then the candidate review opens within 5 seconds
 - **Dependencies**: RQ-NFR-001, ADR-OCR-001
+
+### RQ-OCR-012: Recognition language extensibility
+- **Category**: Non-Functional
+- **NFR Type**: Maintainability
+- **EARS Type**: Ubiquitous
+- **Statement**: The application SHALL allow a new recognition language to be added by writing one language rule set and registering it, without change to the field extractor, the settings screen or the candidate review.
+- **Metric**: Files changed to add a recognition language = the new rule set, its registration, its tests and the translated language name; changes to the extractor, settings screen and review = 0.
+- **Measurement Method**: Unit test iterating over the registered languages (each one offered in the settings and in the review); code review of the change adding a language.
+- **Priority**: Must
+- **Acceptance Criteria**:
+  - Given a test rule set registered for a third language
+  - When the settings screen and the review are built
+  - Then both offer the third language
+  - And the extractor applies its rules without code change
+- **Dependencies**: RQ-OCR-004, RQ-OCR-010, RQ-OCR-011, ADR-OCR-001

@@ -7,9 +7,10 @@ Proposed
 Motivating requirements: RQ-OCR-001 (document text recognition), RQ-OCR-002 (photo text recognition), RQ-OCR-003
 (barcode serial number reading), RQ-OCR-004 (item field value extraction), RQ-OCR-005 (candidate review before
 application), RQ-OCR-006 (empty result notification), RQ-OCR-007 (recognition action absence outside Android),
-RQ-OCR-008 (recognised data confinement), RQ-OCR-009 (recognition response time). Builds on ADR-MED-001 (media
+RQ-OCR-008 (recognised data confinement), RQ-OCR-009 (recognition response time), RQ-OCR-010 (recognition language
+setting), RQ-OCR-011 (recognition language change in review), RQ-OCR-012 (recognition language extensibility). Builds on ADR-MED-001 (media
 acquisition), ADR-MED-002 (encrypted media store, DEC-MED-007, DEC-MED-011), ADR-OBJ-002 (item edit interface),
-ADR-LNG-001 (localisation) and the design system ADR-DSN-001 (RQ-DSN-001) for the review screen.
+ADR-LNG-001 (localisation), ADR-DAT-004 (settings store, DEC-DAT-013) and the design system ADR-DSN-001 (RQ-DSN-001) for the review screen.
 
 Forces, verified in session OCR:
 - Primary platforms are Windows and Android (RQ-NFR-001). The application declares no INTERNET permission
@@ -25,6 +26,11 @@ Forces, verified in session OCR:
   page to image bytes (`page.render`).
 - Item categories proposed by the form are `predefinedCategories(l10n)` (12 localised entries,
   `lib/presentation/common/enum_labels.dart`) plus the categories already used in the inventory.
+- The text recognizer takes a script (`TextRecognizer(script: TextRecognitionScript.latin)`, plugin README), not a
+  language: the recognition language can only steer the interpretation of the text (labels, date order, amount
+  format, keywords), not the engine.
+- Settings are one string row per `AppSettings` field; adding a setting needs no migration (DEC-DAT-013). The
+  application languages are `SupportedLanguages.codes` = en, fr (`lib/domain/entities/app_settings.dart`).
 
 ## Decision
 
@@ -49,12 +55,20 @@ Forces, verified in session OCR:
 - **Rationale**: One recognition path for scanned and digital PDFs; invoices hold the purchase data on their first pages; the page and size limits bound the time of RQ-OCR-009. The limits are a proposal of session OCR, to confirm by the device measurement of TASK-OCR-009.
 
 ### DEC-OCR-006: Rule-based field extractor
-- **Statement**: The domain layer SHALL expose a pure-Dart `ItemFieldExtractor` applying labelled-line patterns, date and amount parsing and a per-category keyword table bound to the predefined categories, for candidate value derivation from a recognised text (RQ-OCR-004).
-- **Rationale**: Deterministic, offline and unit-testable without a device; French and English labels (marque, brand, modèle, model, S/N, n° de série, total TTC, garantie...) cover the expected documents. A category candidate is produced only from the keyword table or an exact name match with a proposed category.
+- **Statement**: The domain layer SHALL expose a pure-Dart `ItemFieldExtractor` applying the labelled-line patterns, date and amount parsing and per-category keyword table of one `RecognitionLanguageRules` (DEC-OCR-009), for candidate value derivation from a recognised text (RQ-OCR-004, RQ-OCR-011).
+- **Rationale**: Deterministic, offline and unit-testable without a device; the extractor holds the algorithm, the language rule set holds the words and formats (marque / brand, modèle / model, n° de série / S/N, total TTC / total, garantie / warranty...). A category candidate is produced only from the keyword table or an exact name match with a proposed category. The review calls the extractor again on the kept text when its language changes (RQ-OCR-011).
 
 ### DEC-OCR-007: Candidate review sheet
 - **Statement**: The item form SHALL present recognition candidates in a modal review sheet built from design-system tokens, and SHALL apply the confirmed values through one `ItemFormController.applyRecognisedValues` call, for user-controlled pre-filling (RQ-OCR-005, RQ-OCR-006).
 - **Rationale**: The form keeps its single source of state (ADR-OBJ-002); values are only drafted, so discard and save keep their current behaviour (RQ-OBJ-013).
+
+### DEC-OCR-009: Registered language rule sets
+- **Statement**: The domain layer SHALL expose a `RecognitionLanguageRules` interface (language code, field labels, date order, decimal and thousands separators, category keywords keyed by predefined category) with one implementation per language, English and French, listed in one `RecognitionLanguages` registry that the extractor, the settings screen and the review read, for recognition language extensibility (RQ-OCR-012).
+- **Rationale**: Adding a language is one new class, one registry entry, its tests and its translated name; nothing else enumerates languages. Category keywords are keyed by the predefined category identity and resolved to the localised category name by the presentation layer, so a French rule set can propose a category in an English interface.
+
+### DEC-OCR-010: Optional recognition language setting
+- **Statement**: The `AppSettings` entity SHALL hold a nullable `recognitionLanguageCode`, null meaning the application language, persisted as one row of the settings store, for the recognition language choice (RQ-OCR-010).
+- **Rationale**: Same pattern as `languageCode`; no database migration (DEC-DAT-013); the setting travels in the backup. The language in effect is the setting when it names a registered language, else the resolved application language, else English when the application language has no rule set.
 
 ### DEC-OCR-008: Dart SDK constraint raise
 - **Statement**: The project SHALL declare the Dart SDK constraint ^3.12.0, Flutter 3.44 or later, for compatibility with the ML Kit plugins (DEC-OCR-001, DEC-OCR-002).
@@ -67,6 +81,7 @@ Forces, verified in session OCR:
 - Constrained: the Flutter toolchain of every developer moves to 3.44 or later. Each ML Kit library may declare
   network permissions in its own manifest: TASK-OCR-001 inspects the merged manifest and removes them if present
   (not verified yet).
+- Constrained: no code outside `RecognitionLanguages` may list the recognition languages (RQ-OCR-012).
 - New dependencies: `google_mlkit_text_recognition`, `google_mlkit_barcode_scanning`, `pdfx`.
 
 ## Alternatives Considered
@@ -100,7 +115,23 @@ classDiagram
     class MlKitBarcodeReadingService
     class UnavailableRecognitionServices
     class ItemFieldExtractor {
-        +extract(text, categories) List~FieldCandidate~
+        +extract(text, rules, categories) List~FieldCandidate~
+    }
+    class RecognitionLanguageRules {
+        <<interface>>
+        +String languageCode
+        +labels
+        +dateOrder
+        +categoryKeywords
+    }
+    class EnglishRecognitionRules
+    class FrenchRecognitionRules
+    class RecognitionLanguages {
+        +List~RecognitionLanguageRules~ all
+        +effective(settingCode, appLanguageCode) RecognitionLanguageRules
+    }
+    class AppSettings {
+        +String? recognitionLanguageCode
     }
     class FieldCandidate {
         +RecognisedField field
@@ -118,6 +149,11 @@ classDiagram
     BarcodeReadingService <|.. MlKitBarcodeReadingService
     BarcodeReadingService <|.. UnavailableRecognitionServices
     ItemFieldExtractor --> FieldCandidate
+    ItemFieldExtractor ..> RecognitionLanguageRules
+    RecognitionLanguageRules <|.. EnglishRecognitionRules
+    RecognitionLanguageRules <|.. FrenchRecognitionRules
+    RecognitionLanguages o-- RecognitionLanguageRules
+    RecognitionLanguages ..> AppSettings : setting
     MlKitTextRecognitionService ..> MediaStore : bytes
     ItemFormController ..> FieldCandidate
 ```
@@ -136,12 +172,17 @@ sequenceDiagram
     Store-->>Form: decrypted bytes (memory)
     Form->>OCR: recognisePdf / recogniseImage
     OCR-->>Form: recognised text
-    Form->>Ext: extract(text, categories)
+    Form->>Ext: extract(text, effective rules, categories)
     Ext-->>Form: candidates
     alt no candidate or failure
         Form-->>User: No value found message
     else candidates
         Form->>Sheet: show(candidates, current values)
+        opt language changed in review
+            User->>Sheet: select another language
+            Sheet->>Ext: extract(same text, selected rules, categories)
+            Ext-->>Sheet: new candidates
+        end
         User->>Sheet: select, correct, confirm
         Sheet->>Ctrl: applyRecognisedValues(selected)
     end

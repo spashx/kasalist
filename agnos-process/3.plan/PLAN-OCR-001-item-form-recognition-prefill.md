@@ -3,11 +3,12 @@
 ## Overview
 Delivers the on-device recognition of item data on Android: text recognition of attached documents (image, PDF) and
 of photos, barcode reading of the serial number, extraction of candidate field values and their review before they
-pre-fill the item form. Windows keeps the form without recognition action.
+pre-fill the item form, interpreted in the recognition language chosen in the settings or in the review. Windows
+keeps the form without recognition action.
 
 ## References
-- **Requirements**: RQ-OCR-001, RQ-OCR-002, RQ-OCR-003, RQ-OCR-004, RQ-OCR-005, RQ-OCR-006, RQ-OCR-007, RQ-OCR-008, RQ-OCR-009, RQ-DSN-001, RQ-LNG-001
-- **ADRs**: ADR-OCR-001, ADR-MED-002, ADR-OBJ-002, ADR-DSN-001, ADR-LNG-001
+- **Requirements**: RQ-OCR-001, RQ-OCR-002, RQ-OCR-003, RQ-OCR-004, RQ-OCR-005, RQ-OCR-006, RQ-OCR-007, RQ-OCR-008, RQ-OCR-009, RQ-OCR-010, RQ-OCR-011, RQ-OCR-012, RQ-SET-002, RQ-SET-003, RQ-DSN-001, RQ-LNG-001
+- **ADRs**: ADR-OCR-001, ADR-MED-002, ADR-OBJ-002, ADR-DAT-004, ADR-DSN-001, ADR-LNG-001
 
 This plan implements the tasks in the format specified below.
 ---
@@ -72,9 +73,9 @@ This plan implements the tasks in the format specified below.
 ### TASK-OCR-004: Implement item field extractor
 - **Tier**: M
 - **Status**: Not Started
-- **Description**: Add the pure-Dart `ItemFieldExtractor` deriving name, category, brand, model, serial number, purchase place, purchase price, purchase date and warranty end date candidates from a recognised text.
-- **Requirement refs**: RQ-OCR-004
-- **ADR refs**: ADR-OCR-001 (DEC-OCR-006)
+- **Description**: Add the `RecognitionLanguageRules` interface, its English and French rule sets, the `RecognitionLanguages` registry and the pure-Dart `ItemFieldExtractor` deriving name, category, brand, model, serial number, purchase place, purchase price, purchase date and warranty end date candidates from a recognised text with one rule set.
+- **Requirement refs**: RQ-OCR-004, RQ-OCR-012
+- **ADR refs**: ADR-OCR-001 (DEC-OCR-006, DEC-OCR-009)
 - **Acceptance Criteria**:
   - Given the text of a French invoice sample with seller, date, "Total TTC", product line and "N° de série"
   - When the values are extracted
@@ -83,6 +84,12 @@ This plan implements the tasks in the format specified below.
   - Then the model and serial number candidates hold the label values
   - Given a text with no keyword of any proposed category
   - Then no category candidate is produced
+  - Given the date "12/03/2026"
+  - Then the French rules give 12 March 2026 and the English rules give 3 December 2026
+  - Given a test rule set registered for a third language
+  - Then the extractor applies its labels without code change
+  - Given a setting naming no registered language and an application language without rule set
+  - Then the English rules are in effect
 - **Dependencies**: None
 - **Assignee**: AI
 - **Verification**:
@@ -107,15 +114,19 @@ This plan implements the tasks in the format specified below.
 ### TASK-OCR-006: Implement candidate review sheet
 - **Tier**: M
 - **Status**: Not Started
-- **Description**: Add the modal review sheet listing each candidate with its field, editable value, current form value and selection, built from design-system tokens and localised in French and English.
-- **Requirement refs**: RQ-OCR-005, RQ-OCR-006, RQ-DSN-001, RQ-LNG-001
-- **ADR refs**: ADR-OCR-001 (DEC-OCR-007), ADR-DSN-001, ADR-LNG-001
+- **Description**: Add the modal review sheet listing each candidate with its field, editable value, current form value and selection, with a recognition language selector listing the registered languages that derives the candidates again from the kept text, built from design-system tokens and localised in French and English.
+- **Requirement refs**: RQ-OCR-005, RQ-OCR-006, RQ-OCR-011, RQ-OCR-012, RQ-DSN-001, RQ-LNG-001
+- **ADR refs**: ADR-OCR-001 (DEC-OCR-006, DEC-OCR-007, DEC-OCR-009), ADR-DSN-001, ADR-LNG-001
 - **Acceptance Criteria**:
   - Given candidates for an empty serial number and a filled brand
   - When the sheet opens
   - Then the serial number is selected and the brand is not
   - When the user corrects the serial number and confirms
   - Then the sheet returns only the corrected serial number
+  - Given a sheet opened with the French rules
+  - When the user selects English
+  - Then the candidates are derived again from the same text with the English rules
+  - And no recognition service is called and the setting is unchanged
   - And the raw visual literal check test of DEC-DSN-003 passes
 - **Dependencies**: TASK-OCR-005
 - **Assignee**: AI
@@ -172,5 +183,23 @@ This plan implements the tasks in the format specified below.
   - And the recognised text of a known sample is correct
 - **Dependencies**: TASK-OCR-007, TASK-OCR-008
 - **Assignee**: Human
+- **Verification**:
+- **Assumptions**:
+
+### TASK-OCR-010: Add recognition language setting
+- **Tier**: M
+- **Status**: Not Started
+- **Description**: Add the nullable `AppSettings.recognitionLanguageCode`, its settings store row and a settings screen choice listing "application language" and the registered recognition languages; the item form opens the review with the language in effect.
+- **Requirement refs**: RQ-OCR-010, RQ-OCR-012, RQ-SET-002, RQ-SET-003, RQ-DSN-001, RQ-LNG-001
+- **ADR refs**: ADR-OCR-001 (DEC-OCR-009, DEC-OCR-010), ADR-DAT-004, ADR-DSN-001, ADR-LNG-001
+- **Acceptance Criteria**:
+  - Given default settings
+  - Then the recognition language is "application language"
+  - When the user selects English and the settings are reloaded from the store
+  - Then the recognition language is English
+  - Given the settings screen with a test rule set registered for a third language
+  - Then the third language is offered
+- **Dependencies**: TASK-OCR-004
+- **Assignee**: AI
 - **Verification**:
 - **Assumptions**:
