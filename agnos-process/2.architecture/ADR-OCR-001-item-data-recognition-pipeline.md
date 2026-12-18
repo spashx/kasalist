@@ -92,7 +92,7 @@ Forces, verified in session OCR:
 ## Consequences
 - Easier: recognition works offline, keeps the encryption guarantees, and its extraction rules are unit-tested.
 - Harder: Windows users get no recognition until a second engine is chosen in a later ADR; the APK grows by the
-  bundled models (size not measured yet).
+  bundled models (universal release APK 127.9 MB, against 76.1 MB for the last pre-OCR release APK, session OCR).
 - Constrained: the Flutter toolchain of every developer moves to 3.44 or later.
 - Constrained: the ML Kit libraries add a network permission to the application (DEC-OCR-011).
 - Harder: a decrypted PDF stays in the application private cache during its recognition (DEC-OCR-012).
