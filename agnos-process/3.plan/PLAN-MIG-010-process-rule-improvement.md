@@ -51,7 +51,7 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-MIG-049: Add failure diagnosis rule
 - **Tier**: S
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Third iteration (stakeholder extension, theme 3): add to project-rules.md a rule requiring an inspection of the actual state before each fix of a failing check, motivated by 4 Error Recovery Protocol invocations, 3 of them on new smoke tests fixed by guesses (METRICS_LOG.md 2026-12-18).
 - **Requirement refs**: RQ-MIG-007, RQ-MIG-004
 - **ADR refs**: None
@@ -62,5 +62,5 @@ This plan implements the tasks in the format specified below.
   - And the target stays within its 100-line ceiling
 - **Dependencies**: TASK-MIG-047
 - **Assignee**: AI
-- **Verification**: [to fill at closure]
-- **Assumptions**: [to fill at closure]
+- **Verification**: Section "Failure diagnosis" added (6 lines: blank, heading, blank, 3-line rule). Budget script: `target=agnos-process/project-rules.md ceiling=100 lines=40 left=60` (exit 0). Conflict check: consistent with the Error Recovery Protocol (read the full error, one targeted fix, then stop); it adds the state inspection before the fix; no conflict found.
+- **Assumptions**: None

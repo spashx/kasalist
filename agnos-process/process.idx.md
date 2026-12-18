@@ -478,7 +478,7 @@ TASK-MIG-046|49-63|Done|Cite code-derived requirements in sources
 PLAN-MIG-010|1-66||Process rule improvement
 TASK-MIG-047|20-35|Done|Add code claim verification rule
 TASK-MIG-048|36-51|Done|Add line ending preservation rule
-TASK-MIG-049|52-66|Not Started|Add failure diagnosis rule
+TASK-MIG-049|52-66|Done|Add failure diagnosis rule
 @agnos-process/3.plan/PLAN-NFR-001-application-scaffold.md
 PLAN-NFR-001|1-29||Cross-platform application scaffold
 TASK-NFR-001|16-29|Done|Implement application scaffold

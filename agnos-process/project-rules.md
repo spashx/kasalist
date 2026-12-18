@@ -32,3 +32,9 @@ Project-specific rules added to the AGNOS process. This file is the improvement 
 - **Line endings kept**: a scripted edit SHALL write files in binary mode (or with `newline=''`) so that a CRLF file
   stays CRLF, and before each commit the agent SHALL compare the carriage-return count of every edited file with
   its last committed version (session MIG: 2 files lost CRLF, PLAN-MIG-010).
+
+## Failure diagnosis
+
+- **Inspect before fixing**: when a compile, lint or test check fails, the agent SHALL read the actual state (full
+  error, widget tree dump, printed values) before each fix and SHALL NOT apply a guessed fix; a second failure of
+  the same check stops the work as the Error Recovery Protocol orders (session MIG: 3 guessed fixes, PLAN-MIG-010).
