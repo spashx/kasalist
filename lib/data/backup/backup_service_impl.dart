@@ -138,15 +138,13 @@ class _Container {
 class BackupServiceImpl implements BackupService {
   BackupServiceImpl({
     required AppDatabase database,
-    required MediaPaths paths,
-    required MediaCipher deviceCipher,
+    required this._paths,
+    required this._deviceCipher,
     this.appVersion = '',
     this.iterations = BackupFormat.productionIterations,
     DateTime Function()? clock,
     Random? random,
   }) : _db = database,
-       _paths = paths,
-       _deviceCipher = deviceCipher,
        _clock = clock ?? DateTime.now,
        _random = random ?? Random.secure();
 

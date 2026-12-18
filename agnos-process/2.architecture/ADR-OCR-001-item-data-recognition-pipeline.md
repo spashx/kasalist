@@ -92,6 +92,8 @@ Forces, verified in session OCR:
 - Constrained: the Flutter toolchain of every developer moves to 3.44 or later.
 - Constrained: the ML Kit libraries add a network permission to the application (DEC-OCR-011).
 - Constrained: no code outside `RecognitionLanguages` may list the recognition languages (RQ-OCR-012).
+- Harder: on Windows, `pdfx` downloads pdfium from GitHub (bblanchon/pdfium-binaries) at build time and ships it,
+  although PDF recognition runs on Android only (`pdfx` windows/CMakeLists.txt, read in session OCR).
 - New dependencies: `google_mlkit_text_recognition`, `google_mlkit_barcode_scanning`, `pdfx`.
 
 ## Alternatives Considered

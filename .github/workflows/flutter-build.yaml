@@ -19,8 +19,9 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  # Flutter version used to develop and test the project (Dart 3.11, pubspec.lock).
-  FLUTTER_VERSION: "3.41.9"
+  # Flutter version used to develop and test the project (Dart 3.12, pubspec.lock).
+  # DEC-OCR-008: 3.44 or later required by the ML Kit plugins (RQ-OCR-001).
+  FLUTTER_VERSION: "3.44.9"
 
 jobs:
   analyze-test:

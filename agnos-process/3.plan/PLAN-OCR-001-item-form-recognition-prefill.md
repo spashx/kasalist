@@ -17,7 +17,7 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-OCR-001: Add recognition dependencies
 - **Tier**: L
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Raise the Dart SDK constraint to ^3.12.0 and add `google_mlkit_text_recognition`, `google_mlkit_barcode_scanning` and `pdfx`; remove from the Android manifest the `INTERNET` and `ACCESS_NETWORK_STATE` permissions merged from the ML Kit dependencies.
 - **Requirement refs**: RQ-OCR-001, RQ-OCR-002, RQ-OCR-003, RQ-OCR-008
 - **ADR refs**: ADR-OCR-001 (DEC-OCR-001, DEC-OCR-002, DEC-OCR-005, DEC-OCR-008, DEC-OCR-011)
@@ -25,15 +25,15 @@ This plan implements the tasks in the format specified below.
   - Given the updated pubspec
   - When `flutter pub get` and `flutter analyze` run
   - Then both succeed and the existing test suite passes
-  - Given the Android debug build
+  - Given the Android release build
   - When its merged manifest is inspected
   - Then it declares neither the INTERNET nor the ACCESS_NETWORK_STATE permission
   - Given the Android manifest source
   - Then it holds a `tools:node="remove"` entry for each of these permissions
 - **Dependencies**: None
 - **Assignee**: AI (Android build: Human if no Android SDK is available to the agent)
-- **Verification**:
-- **Assumptions**:
+- **Verification**: Flutter 3.44.9 / Dart 3.12.2 installed in session. `flutter pub get`: +google_mlkit_text_recognition 1.0.3, +google_mlkit_barcode_scanning 1.0.3, +pdfx 2.11.1; pubspec.lock sdks dart >=3.12.0, flutter >=3.44.0. `flutter analyze`: No issues found (after converting 10 pre-existing `prefer_initializing_formals` infos raised by the Dart 3.12 language version to private named initializing formals, in 5 files of lib/data). `flutter test`: 586 passed, 0 failed, 0 skipped (baseline before the task: 586 passed, after deleting a stale build/unit_test_assets shader cache). `gradlew :app:processReleaseMainManifest`: merged release manifest holds 0 INTERNET / ACCESS_NETWORK_STATE entry; merger report: both REJECTED from transport-backend-cct 2.3.3 by src/main/AndroidManifest.xml:6-7. CI FLUTTER_VERSION set to 3.44.9. `flutter build apk --debug` (Android SDK installed in session): Built app-debug.apk, exit 0.
+- **Assumptions**: Flutter 3.44.9 chosen as the latest 3.44.x stable (closest to the plugin minimum). The debug and profile builds keep INTERNET from the Flutter template manifests src/debug and src/profile (development tooling, pre-existing); acceptance criterion corrected from debug to release build. Tool-generated changes kept: `android.builtInKotlin=false` and `android.newDsl=false` added to android/gradle.properties by the Flutter 3.44 migrator (CRLF restored), pdfx entries in windows/flutter generated plugin files.
 
 ### TASK-OCR-002: Implement text recognition service
 - **Tier**: L

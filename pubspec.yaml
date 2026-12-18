@@ -19,7 +19,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 version: 3.0.1+4
 
 environment:
-  sdk: ^3.11.3
+  sdk: ^3.12.0 # DEC-OCR-008: required by the ML Kit plugins (RQ-OCR-001)
 
 # Dependencies specify other packages that your package needs in order to work.
 # To automatically upgrade your package dependencies to the latest versions
@@ -93,6 +93,13 @@ dependencies:
 
   # DEC-MED-007: photo orientation, downscaling and JPEG re-encoding (RQ-MED-007)
   image: ">=4.8.0 <4.11.0" # 4.11 needs archive >4.0.9, pinned by the SDK
+
+  # DEC-OCR-001: on-device text recognition, bundled Latin model, Android only (RQ-OCR-001 / RQ-OCR-002)
+  google_mlkit_text_recognition: ^1.0.3 # DEC-OCR-001 (RQ-OCR-001)
+  # DEC-OCR-002: on-device barcode decoding, bundled model, Android only (RQ-OCR-003)
+  google_mlkit_barcode_scanning: ^1.0.3 # DEC-OCR-002 (RQ-OCR-003)
+  # DEC-OCR-005: PDF page rasterisation for recognition (RQ-OCR-001)
+  pdfx: ^2.11.1 # DEC-OCR-005 (RQ-OCR-001)
 
   # DEC-NFR-021: open a document with the OS default app on Android (RQ-DET-003);
   # Windows uses explorer.exe through dart:io (no plugin).

@@ -29,10 +29,9 @@ class StartupMaintenance {
   const StartupMaintenance(
     this._db,
     this._store, {
-    LegacyStorageMigrator migrator = const LegacyStorageMigrator(),
-    RestoreRecovery? recovery,
-  }) : _migrator = migrator,
-       _recovery = recovery;
+    this._migrator = const LegacyStorageMigrator(),
+    this._recovery,
+  });
 
   final AppDatabase _db;
   final MediaStore _store;

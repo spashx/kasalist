@@ -20,14 +20,11 @@ import 'photo_processor.dart';
 /// RQ-SEC-003 / RQ-SEC-004
 class EncryptedMediaStore implements MediaStore {
   EncryptedMediaStore({
-    required MediaPaths paths,
-    required MediaCipher cipher,
-    PhotoProcessor processor = const PhotoProcessor(),
-    Uuid uuid = const Uuid(),
-  }) : _paths = paths,
-       _cipher = cipher,
-       _processor = processor,
-       _uuid = uuid;
+    required this._paths,
+    required this._cipher,
+    this._processor = const PhotoProcessor(),
+    this._uuid = const Uuid(),
+  });
 
   final MediaPaths _paths;
   final MediaCipher _cipher;

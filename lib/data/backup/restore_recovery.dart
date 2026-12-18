@@ -33,9 +33,8 @@ abstract final class RestoreFiles {
 /// [recoverInterruptedRestore] decides, from the database `restore_id`, whether an
 /// interrupted restore was committed.
 class RestoreRecovery {
-  RestoreRecovery({required AppDatabase database, required MediaPaths paths})
-    : _db = database,
-      _paths = paths;
+  RestoreRecovery({required AppDatabase database, required this._paths})
+    : _db = database;
 
   final AppDatabase _db;
   final MediaPaths _paths;

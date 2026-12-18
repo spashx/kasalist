@@ -74,11 +74,10 @@ class PdfExportServiceImpl implements PdfExportService {
   /// injectable for tests.
   PdfExportServiceImpl(
     this._media, {
-    Future<PdfFontData> Function()? fontLoader,
+    this._fontLoader,
     this.compress = true,
     DateTime Function()? clock,
-  }) : _fontLoader = fontLoader,
-       _clock = clock ?? DateTime.now;
+  }) : _clock = clock ?? DateTime.now;
 
   final MediaStore _media;
   final Future<PdfFontData> Function()? _fontLoader;

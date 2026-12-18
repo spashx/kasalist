@@ -301,7 +301,7 @@ DEC-OBJ-006|28-31||Form state factory from item
 DEC-OBJ-007|32-35||Single form screen with item-id mode
 DEC-OBJ-008|36-39||Path-parameter edit route
 @agnos-process/2.architecture/ADR-OCR-001-item-data-recognition-pipeline.md
-ADR-OCR-001|1-199|Accepted|Item data recognition pipeline
+ADR-OCR-001|1-201|Accepted|Item data recognition pipeline
 DEC-OCR-001|44-47||ML Kit bundled text recognizer
 DEC-OCR-002|48-51||ML Kit bundled barcode scanner
 DEC-OCR-003|52-55||Platform-gated recognition interfaces
@@ -558,7 +558,7 @@ TASK-OBJ-017|106-120|Done|Implement document type assignment
 TASK-OBJ-018|121-134|Done|Report media import failures
 @agnos-process/3.plan/PLAN-OCR-001-item-form-recognition-prefill.md
 PLAN-OCR-001|1-207||Item form recognition pre-fill
-TASK-OCR-001|18-37|Not Started|Add recognition dependencies
+TASK-OCR-001|18-37|Done|Add recognition dependencies
 TASK-OCR-002|38-56|Not Started|Implement text recognition service
 TASK-OCR-003|57-74|Not Started|Implement barcode reading service
 TASK-OCR-004|75-99|Not Started|Implement item field extractor
