@@ -1,4 +1,4 @@
-// RQ-SET-002 / RQ-SET-003 / RQ-SCR-005 / RQ-SCR-008 / RQ-SEC-005 / RQ-BCK-004 / DEC-DAT-013
+// RQ-SET-002 / RQ-SET-003 / RQ-SCR-005 / RQ-SCR-008 / RQ-SEC-005 / RQ-BCK-004 / DEC-DAT-013 / RQ-OCR-010 / DEC-OCR-010
 // Immutable user settings persisted in the encrypted database.
 // Pure Dart -- no dependency on Flutter or any infrastructure package.
 // Generated with Claude Code
@@ -53,6 +53,7 @@ class AppSettings {
     this.listLayout = ListLayout.list,
     this.appLockEnabled = false,
     this.lastBackupAt,
+    this.recognitionLanguageCode,
   });
 
   /// Default settings used before anything is saved.
@@ -82,6 +83,10 @@ class AppSettings {
   /// Time of the last successful backup (RQ-BCK-004).
   final DateTime? lastBackupAt;
 
+  /// Recognition language code; `null` = the application language
+  /// (RQ-OCR-010 / DEC-OCR-010).
+  final String? recognitionLanguageCode;
+
   static const Object _keep = Object();
 
   /// Returns a copy with the given fields replaced; nullable fields can be
@@ -98,6 +103,7 @@ class AppSettings {
     ListLayout? listLayout,
     bool? appLockEnabled,
     Object? lastBackupAt = _keep,
+    Object? recognitionLanguageCode = _keep,
   }) {
     T? pick<T>(Object? candidate, T? current) =>
         identical(candidate, _keep) ? current : candidate as T?;
@@ -113,6 +119,10 @@ class AppSettings {
       listLayout: listLayout ?? this.listLayout,
       appLockEnabled: appLockEnabled ?? this.appLockEnabled,
       lastBackupAt: pick<DateTime>(lastBackupAt, this.lastBackupAt),
+      recognitionLanguageCode: pick<String>(
+        recognitionLanguageCode,
+        this.recognitionLanguageCode,
+      ),
     );
   }
 
@@ -129,7 +139,8 @@ class AppSettings {
           sortOption == other.sortOption &&
           listLayout == other.listLayout &&
           appLockEnabled == other.appLockEnabled &&
-          lastBackupAt == other.lastBackupAt;
+          lastBackupAt == other.lastBackupAt &&
+          recognitionLanguageCode == other.recognitionLanguageCode;
 
   // RQ-SET-003
   @override
@@ -144,5 +155,6 @@ class AppSettings {
     listLayout,
     appLockEnabled,
     lastBackupAt,
+    recognitionLanguageCode,
   );
 }

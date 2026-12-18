@@ -1,8 +1,9 @@
-// RQ-SET-003 / RQ-SCR-005 / RQ-SCR-008 / DEC-DAT-013
+// RQ-SET-003 / RQ-SCR-005 / RQ-SCR-008 / DEC-DAT-013 / RQ-OCR-010 / DEC-OCR-010
 // Drift-backed implementation of SettingsRepository (key/value encoding).
 // Generated with Claude Code
 
 import '../../domain/entities/app_settings.dart';
+import '../../domain/recognition/recognition_languages.dart';
 import '../../domain/repositories/settings_repository.dart';
 import '../../domain/value_objects/sort_option.dart';
 import '../database/app_database.dart';
@@ -25,6 +26,8 @@ abstract final class SettingsKeys {
   static const String listLayout = 'list_layout';
   static const String appLockEnabled = 'app_lock_enabled';
   static const String lastBackupAt = 'last_backup_at';
+  // RQ-OCR-010 / DEC-OCR-010
+  static const String recognitionLanguageCode = 'recognition_language_code';
 
   /// Id of the last committed restore (RQ-BCK-003 / DEC-BCK-004); never decoded
   /// into [AppSettings].
@@ -76,6 +79,7 @@ class SettingsRepositoryImpl implements SettingsRepository {
     }
 
     putText(SettingsKeys.languageCode, s.languageCode);
+    putText(SettingsKeys.recognitionLanguageCode, s.recognitionLanguageCode);
     putText(SettingsKeys.ownerName, s.ownerName);
     putText(SettingsKeys.ownerAddress, s.ownerAddress);
     putText(SettingsKeys.insurerName, s.insurerName);
@@ -96,6 +100,7 @@ class SettingsRepositoryImpl implements SettingsRepository {
     const d = AppSettings.defaults;
     final language = values[SettingsKeys.languageCode];
     final currency = values[SettingsKeys.currencyCode];
+    final recognitionLanguage = values[SettingsKeys.recognitionLanguageCode];
     final backupMillis = int.tryParse(values[SettingsKeys.lastBackupAt] ?? '');
 
     return AppSettings(
@@ -124,6 +129,11 @@ class SettingsRepositoryImpl implements SettingsRepository {
       lastBackupAt: backupMillis == null
           ? null
           : DateTime.fromMillisecondsSinceEpoch(backupMillis, isUtc: true),
+      // RQ-OCR-010: a code of no registered language falls back to null.
+      recognitionLanguageCode:
+          RecognitionLanguages.standard.byCode(recognitionLanguage) == null
+          ? null
+          : recognitionLanguage,
     );
   }
 }

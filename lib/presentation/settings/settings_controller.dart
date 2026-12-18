@@ -39,6 +39,11 @@ class SettingsController extends _$SettingsController {
   Future<void> setLanguage(String? code) =>
       _update((s) => s.copyWith(languageCode: code));
 
+  /// Sets the recognition language; `null` follows the application language
+  /// -- RQ-OCR-010 / DEC-OCR-010.
+  Future<void> setRecognitionLanguage(String? code) =>
+      _update((s) => s.copyWith(recognitionLanguageCode: code));
+
   /// Sets the inventory currency, relabelling amounts without conversion
   /// -- RQ-SET-002 / RQ-SET-004 / DEC-NFR-017.
   Future<void> setCurrency(String code) =>

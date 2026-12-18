@@ -7,12 +7,12 @@ part of 'settings_controller.dart';
 // **************************************************************************
 
 String _$settingsControllerHash() =>
-    r'645b539582fec5ab09ea46dc57d6de5459eb4874';
+    r'58dfe55ac913bf96cfc5e94236d450d762f3835d';
 
 /// Writes settings changes -- RQ-SET-001 / RQ-SET-002.
 ///
 /// Reading is done through `appSettingsProvider`; every setter loads the
-/// current settings, applies `copyWith` and saves (D-79).
+/// current settings, applies `copyWith` and saves (DEC-DAT-013).
 ///
 /// Copied from [SettingsController].
 @ProviderFor(SettingsController)

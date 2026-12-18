@@ -49,5 +49,26 @@ final barcodeReadingServiceProvider = Provider<BarcodeReadingService>.internal(
 @Deprecated('Will be removed in 3.0. Use Ref instead')
 // ignore: unused_element
 typedef BarcodeReadingServiceRef = ProviderRef<BarcodeReadingService>;
+String _$recognitionLanguagesHash() =>
+    r'62141284603b7c2edd2f1e94d74e394bfb53ddc3';
+
+/// Registered recognition languages, read by the settings screen and the
+/// review; tests override it -- RQ-OCR-012 / DEC-OCR-009.
+///
+/// Copied from [recognitionLanguages].
+@ProviderFor(recognitionLanguages)
+final recognitionLanguagesProvider = Provider<RecognitionLanguages>.internal(
+  recognitionLanguages,
+  name: r'recognitionLanguagesProvider',
+  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+      ? null
+      : _$recognitionLanguagesHash,
+  dependencies: null,
+  allTransitiveDependencies: null,
+);
+
+@Deprecated('Will be removed in 3.0. Use Ref instead')
+// ignore: unused_element
+typedef RecognitionLanguagesRef = ProviderRef<RecognitionLanguages>;
 // ignore_for_file: type=lint
 // ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package

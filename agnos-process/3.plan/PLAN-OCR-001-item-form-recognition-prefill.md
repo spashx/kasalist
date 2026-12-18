@@ -193,7 +193,7 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-OCR-010: Add recognition language setting
 - **Tier**: M
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Add the nullable `AppSettings.recognitionLanguageCode`, its settings store row and a settings screen choice listing "application language" and the registered recognition languages; the item form opens the review with the language in effect.
 - **Requirement refs**: RQ-OCR-010, RQ-OCR-012, RQ-SET-002, RQ-SET-003, RQ-DSN-001, RQ-LNG-001
 - **ADR refs**: ADR-OCR-001 (DEC-OCR-009, DEC-OCR-010), ADR-DAT-004, ADR-DSN-001, ADR-LNG-001
@@ -206,5 +206,5 @@ This plan implements the tasks in the format specified below.
   - Then the third language is offered
 - **Dependencies**: TASK-OCR-004
 - **Assignee**: AI
-- **Verification**:
-- **Assumptions**:
+- **Verification**: `flutter test test/data/repositories/recognition_language_setting_test.dart test/presentation/settings`: 21 passed, 0 failed, 0 skipped (default null; English saved and reloaded from the store; back to null removes the row; unknown stored code decoded as null; settings dropdown shows "Application language", selecting English stores `en`, a third registered language "DE" is offered; existing settings tests unchanged). `flutter analyze`: No issues found. Full suite: 626 passed. The review opening with the language in effect is wired by TASK-OCR-007 and TASK-OCR-008.
+- **Assumptions**: Stored codes are validated against `RecognitionLanguages.standard`; the dropdown sits under the interface language; the registry is exposed by `recognitionLanguagesProvider` (overridable). `settings_controller.g.dart` regenerated (provider hash, doc comment ID refreshed).

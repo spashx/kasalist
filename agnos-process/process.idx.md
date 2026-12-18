@@ -568,7 +568,7 @@ TASK-OCR-006|119-140|Done|Implement candidate review sheet
 TASK-OCR-007|141-159|Not Started|Add document recognition action
 TASK-OCR-008|160-177|Not Started|Add photo recognition actions
 TASK-OCR-009|178-193|Not Started|Verify recognition on Android device
-TASK-OCR-010|194-210|Not Started|Add recognition language setting
+TASK-OCR-010|194-210|Done|Add recognition language setting
 @agnos-process/3.plan/PLAN-SCR-001-main-screen-text-search.md
 PLAN-SCR-001|1-29||Main screen text search
 TASK-SCR-001|16-29|Done|Implement text search

@@ -1,4 +1,4 @@
-// RQ-OCR-001 / RQ-OCR-002 / RQ-OCR-003 / RQ-OCR-007 / DEC-OCR-003
+// RQ-OCR-001 / RQ-OCR-002 / RQ-OCR-003 / RQ-OCR-007 / RQ-OCR-012 / DEC-OCR-003 / DEC-OCR-009
 // Riverpod providers binding the recognition services by platform.
 // Generated with Claude Code
 
@@ -7,6 +7,7 @@ import 'dart:io';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import '../../domain/recognition/recognition_languages.dart';
 import '../../domain/services/barcode_reading_service.dart';
 import '../../domain/services/text_recognition_service.dart';
 import '../recognition/barcode_engine.dart';
@@ -40,3 +41,9 @@ BarcodeReadingService barcodeReadingService(Ref ref) {
   ref.onDispose(engine.close);
   return MlKitBarcodeReadingService(engine);
 }
+
+/// Registered recognition languages, read by the settings screen and the
+/// review; tests override it -- RQ-OCR-012 / DEC-OCR-009.
+@Riverpod(keepAlive: true)
+RecognitionLanguages recognitionLanguages(Ref ref) =>
+    RecognitionLanguages.standard;

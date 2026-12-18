@@ -1,4 +1,4 @@
-// RQ-SET-001 / RQ-SET-002 / RQ-LNG-001 / RQ-BCK-004 / RQ-SEC-005 / DEC-DAT-013 / DEC-LNG-004 / DEC-SEC-004 / DEC-SCR-004 / RQ-DSN-001 / RQ-SEC-006
+// RQ-SET-001 / RQ-SET-002 / RQ-LNG-001 / RQ-BCK-004 / RQ-SEC-005 / DEC-DAT-013 / DEC-LNG-004 / DEC-SEC-004 / DEC-SCR-004 / RQ-DSN-001 / RQ-SEC-006 / RQ-OCR-010 / RQ-OCR-012
 // Settings screen: language, currency, owner information, security, backup.
 // Generated with Claude Code
 
@@ -12,9 +12,11 @@ import '../../core/constants/app_constants.dart';
 import '../../core/formatting/app_formatters.dart';
 import '../../core/router/app_routes.dart';
 import '../../data/providers/device_auth_providers.dart';
+import '../../data/providers/recognition_providers.dart';
 import '../../data/providers/repository_providers.dart';
 import '../../domain/entities/app_settings.dart';
 import '../common/l10n_extension.dart';
+import '../item_form/recognition/recognition_labels.dart';
 import 'settings_controller.dart';
 
 /// Owner-information fields, in display order.
@@ -110,6 +112,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final settingsAsync = ref.watch(appSettingsProvider);
+    final recognitionLanguages = ref.watch(recognitionLanguagesProvider);
     final controller = ref.read(settingsControllerProvider.notifier);
 
     return Scaffold(
@@ -148,6 +151,27 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                       value: SupportedLanguages.french,
                       child: Text(l10n.settingsLanguageFrench),
                     ),
+                  ],
+                ),
+              ),
+              // RQ-OCR-010 / RQ-OCR-012 / DEC-OCR-009: registered languages only.
+              ListTile(
+                title: Text(l10n.settingsRecognitionLanguage),
+                trailing: DropdownButton<String?>(
+                  key: const Key('settingsRecognitionLanguageDropdown'),
+                  value: recognitionLanguages
+                      .byCode(settings.recognitionLanguageCode)
+                      ?.languageCode,
+                  onChanged: controller.setRecognitionLanguage,
+                  items: <DropdownMenuItem<String?>>[
+                    DropdownMenuItem<String?>(
+                      child: Text(l10n.recognitionLanguageApplication),
+                    ),
+                    for (final code in recognitionLanguages.codes)
+                      DropdownMenuItem<String?>(
+                        value: code,
+                        child: Text(recognitionLanguageName(l10n, code)),
+                      ),
                   ],
                 ),
               ),
