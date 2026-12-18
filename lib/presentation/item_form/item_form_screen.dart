@@ -1,5 +1,6 @@
 // RQ-OBJ-005 / RQ-OBJ-006 / RQ-OBJ-007 / RQ-OBJ-009 / RQ-OBJ-012 / RQ-OBJ-013
 // RQ-OBJ-015 / RQ-MED-001 / RQ-MED-002 / RQ-MED-008 / DEC-OBJ-007 / DEC-SCR-010
+// RQ-OCR-001 / RQ-OCR-005 / RQ-OCR-007 / DEC-OCR-007
 // Item create / edit form screen (v2): sectioned Material 3 cards, always
 // enabled Save, error display after touch or submit, discard confirmation,
 // and capture-first photo prompt in create mode.
@@ -10,6 +11,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/constants/app_constants.dart';
 import '../../core/formatting/app_formatters.dart';
+import '../../data/providers/recognition_providers.dart';
 import '../../data/providers/repository_providers.dart';
 import '../../domain/entities/app_settings.dart';
 import '../../domain/entities/media_attachment.dart';
@@ -17,6 +19,7 @@ import '../../domain/validation/item_validation.dart';
 import '../common/validation_messages.dart';
 import '../common/l10n_extension.dart';
 import 'item_form_controller.dart';
+import 'recognition/item_recognition_flow.dart';
 import 'services/media_picker_service.dart';
 import 'widgets/custom_properties_section.dart';
 import 'widgets/documents_section.dart';
@@ -49,6 +52,13 @@ class _ItemFormScreenState extends ConsumerState<ItemFormScreen> {
 
   /// Capture-first prompt is shown at most once -- RQ-MED-002.
   bool _capturePrompted = false;
+
+  /// Incremented when recognised values are applied, so that the sections
+  /// owning text controllers are rebuilt from the state -- RQ-OCR-005.
+  int _recognitionRevision = 0;
+
+  static const String _identificationKey = 'identification';
+  static const String _purchaseKey = 'purchase';
 
   // RQ-OBJ-005 / RQ-OBJ-006 / RQ-OBJ-007 / RQ-OBJ-009 / RQ-OBJ-012 / RQ-OBJ-013
   // RQ-OBJ-015 / RQ-MED-001 / RQ-MED-002 / RQ-MED-008
@@ -118,6 +128,16 @@ class _ItemFormScreenState extends ConsumerState<ItemFormScreen> {
         SupportedCurrencies.defaultCode;
     final formatters = AppFormatters(context.l10n.localeName, currency);
     final picker = ref.read(mediaPickerServiceProvider);
+    // RQ-OCR-001 / RQ-OCR-007 / DEC-OCR-003 / DEC-OCR-007
+    final recognitionAvailable = ref
+        .watch(textRecognitionServiceProvider)
+        .isAvailable;
+    final flow = ItemRecognitionFlow(
+      ref: ref,
+      notifier: notifier,
+      currentState: () => ref.read(_provider).requireValue,
+      onApplied: () => setState(() => _recognitionRevision++),
+    );
 
     return SingleChildScrollView(
       padding: const EdgeInsets.all(AppConstants.formPadding),
@@ -133,12 +153,14 @@ class _ItemFormScreenState extends ConsumerState<ItemFormScreen> {
             ),
           ),
           IdentificationSection(
+            key: ValueKey('$_identificationKey$_recognitionRevision'),
             state: formState,
             notifier: notifier,
             errors: errors,
-            autofocusName: !_isEdit,
+            autofocusName: !_isEdit && _recognitionRevision == 0,
           ),
           PurchaseSection(
+            key: ValueKey('$_purchaseKey$_recognitionRevision'),
             state: formState,
             notifier: notifier,
             errors: errors,
@@ -149,6 +171,9 @@ class _ItemFormScreenState extends ConsumerState<ItemFormScreen> {
             attachments: formState.mediaAttachments,
             notifier: notifier,
             pickerService: picker,
+            onRecognise: recognitionAvailable
+                ? (doc) => flow.recogniseDocument(context, doc)
+                : null,
           ),
           CustomPropertiesSection(
             key: _propertiesKey,

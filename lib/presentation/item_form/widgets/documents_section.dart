@@ -1,4 +1,4 @@
-// RQ-MED-006 / RQ-MED-003 / RQ-MED-004 / RQ-MED-010 / DEC-DAT-014 / DEC-SCR-010 / RQ-DSN-001
+// RQ-MED-006 / RQ-MED-003 / RQ-MED-004 / RQ-MED-010 / DEC-DAT-014 / DEC-SCR-010 / RQ-DSN-001 / RQ-OCR-001 / RQ-OCR-007
 // Documents card of the item form: typed document list, multi-add, delete.
 // Generated with Claude Code (v2.0 changes)
 
@@ -9,6 +9,7 @@ import '../../../domain/entities/media_attachment.dart';
 import '../../common/enum_labels.dart';
 import '../../common/l10n_extension.dart';
 import '../item_form_controller.dart';
+import '../recognition/recognisable_document.dart';
 import '../services/media_picker_service.dart';
 import 'delete_media_dialog.dart';
 import 'form_section_card.dart';
@@ -21,11 +22,16 @@ class DocumentsSection extends StatelessWidget {
     required this.attachments,
     required this.notifier,
     required this.pickerService,
+    this.onRecognise,
   });
 
   final List<MediaAttachment> attachments;
   final ItemFormController notifier;
   final MediaPickerService pickerService;
+
+  /// Recognition of a document; null when recognition is unavailable, which
+  /// hides the action -- RQ-OCR-001 / RQ-OCR-007.
+  final ValueChanged<MediaAttachment>? onRecognise;
 
   // RQ-MED-003 / RQ-MED-010
   @override
@@ -48,6 +54,11 @@ class DocumentsSection extends StatelessWidget {
             document: doc,
             onTypeChanged: (t) => notifier.setDocumentType(doc.id, t),
             onDelete: () => _delete(context, doc),
+            onRecognise:
+                onRecognise == null ||
+                    RecognisableDocument.kindOf(doc.fileName) == null
+                ? null
+                : () => onRecognise!(doc),
           ),
         OutlinedButton.icon(
           icon: const Icon(Icons.note_add_outlined),
@@ -90,11 +101,15 @@ class _DocumentRow extends StatelessWidget {
     required this.document,
     required this.onTypeChanged,
     required this.onDelete,
+    this.onRecognise,
   });
 
   final MediaAttachment document;
   final ValueChanged<DocumentType> onTypeChanged;
   final VoidCallback onDelete;
+
+  /// Recognition of this image or PDF document, or null -- RQ-OCR-001.
+  final VoidCallback? onRecognise;
 
   // RQ-MED-006 / RQ-MED-003 / RQ-MED-004 / RQ-MED-010
   @override
@@ -128,6 +143,12 @@ class _DocumentRow extends StatelessWidget {
             ],
           ),
         ),
+        if (onRecognise != null)
+          IconButton(
+            icon: const Icon(Icons.document_scanner_outlined),
+            tooltip: l10n.recognitionRecogniseDocument,
+            onPressed: onRecognise,
+          ),
         IconButton(
           icon: const Icon(Icons.delete_outline),
           tooltip: l10n.commonDelete,

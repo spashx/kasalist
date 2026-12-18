@@ -565,7 +565,7 @@ TASK-OCR-003|60-77|Done|Implement barcode reading service
 TASK-OCR-004|78-102|Done|Implement item field extractor
 TASK-OCR-005|103-118|Done|Implement recognised value application
 TASK-OCR-006|119-140|Done|Implement candidate review sheet
-TASK-OCR-007|141-159|Not Started|Add document recognition action
+TASK-OCR-007|141-159|Done|Add document recognition action
 TASK-OCR-008|160-177|Not Started|Add photo recognition actions
 TASK-OCR-009|178-193|Not Started|Verify recognition on Android device
 TASK-OCR-010|194-210|Done|Add recognition language setting

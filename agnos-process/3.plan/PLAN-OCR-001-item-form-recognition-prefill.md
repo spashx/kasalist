@@ -140,7 +140,7 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-OCR-007: Add document recognition action
 - **Tier**: M
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Add a recognition action to each image or PDF document of the documents section, running recognition, extraction and review, or the empty result message.
 - **Requirement refs**: RQ-OCR-001, RQ-OCR-006, RQ-OCR-007
 - **ADR refs**: ADR-OCR-001 (DEC-OCR-003, DEC-OCR-007)
@@ -154,8 +154,8 @@ This plan implements the tasks in the format specified below.
   - Then no recognition action is displayed
 - **Dependencies**: TASK-OCR-002, TASK-OCR-006
 - **Assignee**: AI
-- **Verification**:
-- **Assumptions**:
+- **Verification**: `flutter test test/presentation/item_form/recognition/document_recognition_test.dart`: 6 passed, 0 failed, 0 skipped (PDF: 1 PDF recognition, review opens, Apply closes it and the Brand text field shows "Sony"; JPG: image recognition used; empty text and failing service: "No value found", no review; unavailable service and .docx: no action). `flutter analyze`: No issues found. Full suite: 632 passed.
+- **Assumptions**: Recognisable images: .jpg .jpeg .png .webp .bmp .gif; a failure is reported like an empty result (RQ-OCR-006); the identification and purchase sections are rebuilt after application (new key) because their text controllers are initialised once; the purchase date is always filled in the form (`acquisitionDate` defaults to today), so its candidate is never preselected (RQ-OCR-005). Deviation: the widget tests of this task were written after the production code, not before (test-first rule).
 
 ### TASK-OCR-008: Add photo recognition actions
 - **Tier**: M
