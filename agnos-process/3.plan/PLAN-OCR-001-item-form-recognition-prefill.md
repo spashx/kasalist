@@ -38,9 +38,9 @@ This plan implements the tasks in the format specified below.
 ### TASK-OCR-002: Implement text recognition service
 - **Tier**: L
 - **Status**: Not Started
-- **Description**: Add the `TextRecognitionService` domain interface, its ML Kit implementation (in-memory bitmap input, first 3 PDF pages rendered by pdfx) and its unavailable implementation, bound by platform through Riverpod.
+- **Description**: Add the `TextRecognitionService` domain interface, its ML Kit implementation (in-memory RGBA bitmap input, first 3 PDF pages rendered by pdfx, pdfx cache cleanup) and its unavailable implementation, bound by platform through Riverpod.
 - **Requirement refs**: RQ-OCR-001, RQ-OCR-002, RQ-OCR-007, RQ-OCR-008
-- **ADR refs**: ADR-OCR-001 (DEC-OCR-001, DEC-OCR-003, DEC-OCR-004, DEC-OCR-005)
+- **ADR refs**: ADR-OCR-001 (DEC-OCR-001, DEC-OCR-003, DEC-OCR-004, DEC-OCR-005, DEC-OCR-012)
 - **Acceptance Criteria**:
   - Given a platform other than Android
   - When the service provider is read
@@ -48,7 +48,10 @@ This plan implements the tasks in the format specified below.
   - Given a PDF of 5 pages
   - When it is prepared for recognition
   - Then exactly 3 page images are passed to the recognizer
-  - And no file is written to the temporary directory
+  - And the image recognition receives in-memory pixels only
+  - Given `*.pdf` files and a `pdf_renderer_cache` folder at the root of the temporary directory, and a `flutins_tmp` folder
+  - When a PDF recognition ends, or the cleanup runs at start
+  - Then the `*.pdf` files and the `pdf_renderer_cache` folder are deleted and `flutins_tmp` is kept
 - **Dependencies**: TASK-OCR-001
 - **Assignee**: AI
 - **Verification**:

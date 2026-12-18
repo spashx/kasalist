@@ -54,8 +54,8 @@ Forces, verified in session OCR:
 - **Rationale**: Keeps ML Kit out of the domain and of the Windows build path; widgets read `isAvailable` instead of testing the platform; tests inject fakes (DEC-NFR-007).
 
 ### DEC-OCR-004: In-memory bitmap recognition input
-- **Statement**: The recognition service SHALL decode the decrypted media bytes read from `MediaStore.read` into raw pixels in memory and SHALL pass them through `InputImage.fromBitmap`, for recognition without any decrypted file on disk (RQ-OCR-008, RQ-SEC-004).
-- **Rationale**: `exportToTemp` copies (DEC-MED-011) would leave a plaintext file until deletion; memory input removes it. A photo just taken for recognition is read from the picker file, which is deleted after the recognition. Not verified yet: the pixel order expected by `fromBitmap` on Android (the plugin comment says BGRA while its example uses RGBA); TASK-OCR-002 verifies it.
+- **Statement**: The recognition service SHALL decode the decrypted image bytes read from `MediaStore.read`, and the PDF page images, into raw RGBA pixels in memory and SHALL pass them through `InputImage.fromBitmap`, for recognition without any decrypted image file on disk (RQ-OCR-008, RQ-SEC-004).
+- **Rationale**: `exportToTemp` copies (DEC-MED-011) would leave a plaintext file until deletion; memory input removes it. A photo just taken for recognition is read from the picker file, which is deleted after the recognition. Pixel order: the Android side of `google_mlkit_commons` 1.0.3 reads the bytes as R, G, B, A (`InputImageConverter.kt`, `createBitmapFromRawData`, read in session OCR); device confirmation in TASK-OCR-009. PDFs are the exception handled by DEC-OCR-012.
 
 ### DEC-OCR-005: First-pages PDF rasterisation
 - **Statement**: The recognition service SHALL render with `pdfx` the first 3 pages of a PDF document, longest edge 2000 px, as the recognition input of a PDF (RQ-OCR-001, RQ-OCR-009).
@@ -81,6 +81,10 @@ Forces, verified in session OCR:
 - **Statement**: The Android application manifest SHALL remove with `tools:node="remove"` the `INTERNET` and `ACCESS_NETWORK_STATE` permissions merged from the ML Kit dependencies, for recognised data confinement (RQ-OCR-008).
 - **Rationale**: The models are bundled, so the recognition needs no network; without the permission the operating system blocks any socket of the application, whatever a library attempts. Evidence: dependency manifests read on maven.google.com in session OCR. Not verified yet: that the recognition still runs without the permission; TASK-OCR-009 checks it on a device.
 
+### DEC-OCR-012: PDF renderer cache cleanup
+- **Statement**: The PDF rasteriser SHALL delete, after each PDF recognition and at each application start, the `*.pdf` files at the root of the application temporary directory and its `pdf_renderer_cache` folder, for removal of the decrypted copies left by `pdfx` (RQ-OCR-008, RQ-SEC-004).
+- **Rationale**: On Android, `pdfx` 2.11.1 `openData` writes the bytes to `cacheDir/<random>.pdf` and never deletes it, because `PdfRenderer` needs a file; rendered pages go through `cacheDir/pdf_renderer_cache` (`Messages.kt` lines 202-206 and 359-364, read in session OCR). `getTemporaryDirectory` is `cacheDir` on Android (`path_provider_android` 2.3.1). The application's own temporary files live in the `flutins_tmp` sub-folder (DEC-MED-011), never at the root, so the cleanup touches only `pdfx` files. Consequence accepted by the user (session OCR): the decrypted PDF exists in the private cache for the duration of one recognition.
+
 ### DEC-OCR-008: Dart SDK constraint raise
 - **Statement**: The project SHALL declare the Dart SDK constraint ^3.12.0, Flutter 3.44 or later, for compatibility with the ML Kit plugins (DEC-OCR-001, DEC-OCR-002).
 - **Rationale**: Required by the plugin constraints read on pub.dev; no earlier plugin version accepts Dart 3.11 (versions 0.16.0 to 1.0.3 read in session OCR).
@@ -91,6 +95,7 @@ Forces, verified in session OCR:
   bundled models (size not measured yet).
 - Constrained: the Flutter toolchain of every developer moves to 3.44 or later.
 - Constrained: the ML Kit libraries add a network permission to the application (DEC-OCR-011).
+- Harder: a decrypted PDF stays in the application private cache during its recognition (DEC-OCR-012).
 - Constrained: no code outside `RecognitionLanguages` may list the recognition languages (RQ-OCR-012).
 - Harder: on Windows, `pdfx` downloads pdfium from GitHub (bblanchon/pdfium-binaries) at build time and ships it,
   although PDF recognition runs on Android only (`pdfx` windows/CMakeLists.txt, read in session OCR).
