@@ -59,7 +59,7 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-OCR-003: Implement barcode reading service
 - **Tier**: M
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Add the `BarcodeReadingService` domain interface, its ML Kit implementation (all formats, in-memory input) and its unavailable implementation.
 - **Requirement refs**: RQ-OCR-003, RQ-OCR-007, RQ-OCR-008
 - **ADR refs**: ADR-OCR-001 (DEC-OCR-002, DEC-OCR-003, DEC-OCR-004)
@@ -72,8 +72,8 @@ This plan implements the tasks in the format specified below.
   - Then it returns the non-empty distinct values in scanner order
 - **Dependencies**: TASK-OCR-002
 - **Assignee**: AI
-- **Verification**:
-- **Assumptions**:
+- **Verification**: `flutter test test/data/recognition`: 12 passed, 0 failed, 0 skipped (scanner values [SN123456, null, '', 3700123456789, SN123456] -> [SN123456, 3700123456789], engine receives a 2x2 bitmap; non-image bytes -> RecognitionException; provider on Linux: isAvailable false). `flutter analyze`: No issues found. Full suite: 611 passed. Not verified: ML Kit decoding on a device (TASK-OCR-009).
+- **Assumptions**: Values are trimmed before de-duplication; the service method is named `read` (domain `BarcodeReadingService`).
 
 ### TASK-OCR-004: Implement item field extractor
 - **Tier**: M

@@ -1,4 +1,4 @@
-// RQ-OCR-001 / RQ-OCR-002 / RQ-OCR-007 / DEC-OCR-003
+// RQ-OCR-001 / RQ-OCR-002 / RQ-OCR-003 / RQ-OCR-007 / DEC-OCR-003
 // Riverpod providers binding the recognition services by platform.
 // Generated with Claude Code
 
@@ -7,7 +7,10 @@ import 'dart:io';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import '../../domain/services/barcode_reading_service.dart';
 import '../../domain/services/text_recognition_service.dart';
+import '../recognition/barcode_engine.dart';
+import '../recognition/ml_kit_barcode_reading_service.dart';
 import '../recognition/ml_kit_text_recognition_service.dart';
 import '../recognition/pdf_page_rasteriser.dart';
 import '../recognition/text_recognition_engine.dart';
@@ -26,4 +29,14 @@ TextRecognitionService textRecognitionService(Ref ref) {
     engine: engine,
     rasteriser: PdfxPageRasteriser(),
   );
+}
+
+/// Barcode reading service: ML Kit on Android, unavailable elsewhere --
+/// RQ-OCR-003 / RQ-OCR-007 / DEC-OCR-003.
+@Riverpod(keepAlive: true)
+BarcodeReadingService barcodeReadingService(Ref ref) {
+  if (!Platform.isAndroid) return const UnavailableBarcodeReadingService();
+  final engine = MlKitBarcodeEngine();
+  ref.onDispose(engine.close);
+  return MlKitBarcodeReadingService(engine);
 }
