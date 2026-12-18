@@ -1,4 +1,4 @@
-# Checkpoint — session MIG (end of PLAN-MIG-003 to PLAN-MIG-011 and PLAN-NFR-003)
+# Checkpoint — session MIG (end of PLAN-MIG-003 to PLAN-MIG-011, PLAN-NFR-003 and PLAN-NFR-004)
 
 Date: 2026-12-17. Branch: feature/MIG (pushed). Tools: tree-sitter (`tree-sitter`, `tree-sitter-language-pack`,
 grammar `dart`) and Flutter 3.41.9, both in a scratch folder outside the project.
@@ -28,6 +28,9 @@ grammar `dart`) and Flutter 3.41.9, both in a scratch folder outside the project
   "File editing" (line endings) and "Failure diagnosis" (40 of 100 lines).
 - PLAN-MIG-011 Missing requirement tests: TASK-MIG-050..052 Done; RQ-MED-004 aligned with the coded per-media
   deletion (DEC-MED-006 already superseded by DEC-SCR-010) and tested; RQ-TAG-003 impact counts tested.
+- PLAN-NFR-004 Continuous build pipeline: TASK-NFR-009..011 Done; `.github/workflows/flutter-build.yaml` analyses,
+  tests and builds the Android APK and the Windows application on GitHub (run 50250277191 green, artifacts
+  `flutins-android-apk`, `flutins-windows-x64`); Windows plugins build with Visual Studio 18 after a CMake define.
 - Final figures: `flutter analyze` 0 issue; `flutter test` 586 passed, 0 skipped, 0 failed; tree-sitter audit
   0 declaration without RQ, 0 legacy ID in Dart files; 103 of 103 product RQs cited by code and tests.
 
