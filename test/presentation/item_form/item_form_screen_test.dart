@@ -1,4 +1,4 @@
-// RQ-OBJ-012 / RQ-OBJ-013 / RQ-OBJ-015 / RQ-OBJ-018 / RQ-OBJ-019 / DEC-SCR-010
+// RQ-OBJ-012 / RQ-OBJ-013 / RQ-OBJ-015 / RQ-OBJ-018 / RQ-OBJ-019 / DEC-SCR-010 / RQ-MED-004
 // Widget tests for the v2 item form screen.
 // Generated with Claude Code
 
@@ -224,6 +224,86 @@ void main() {
         tester,
       ).read(itemFormControllerProvider()).requireValue.mediaAttachments;
       expect(media.where((a) => a.type == MediaType.photo), hasLength(3));
+      await unmount(tester);
+    });
+  });
+
+  // RQ-MED-004 (aligned with the code by TASK-MIG-050): each extra photo and
+  // each document has its own delete button, confirmed by a dialog; the main
+  // photo is replaced, never deleted.
+  group('RQ-MED-004 -- media deletion', () {
+    const deleteLabel = 'Delete';
+    const cancelLabel = 'Cancel';
+
+    List<MediaAttachment> media(WidgetTester tester) => containerOf(
+      tester,
+    ).read(itemFormControllerProvider()).requireValue.mediaAttachments;
+
+    Future<void> addMedia(WidgetTester tester) async {
+      picker.galleryMultiResult = [
+        const PickedFile(fileName: 'extra.jpg', filePath: '/extra.jpg'),
+      ];
+      picker.documentsResult = [
+        const PickedFile(fileName: 'invoice.pdf', filePath: '/invoice.pdf'),
+      ];
+      await tester.ensureVisible(find.text('Add photo'));
+      await tester.tap(find.text('Add photo'));
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.text('Add document'));
+      await tester.tap(find.text('Add document'));
+      await tester.pumpAndSettle();
+    }
+
+    Future<void> tapDelete(WidgetTester tester, int index) async {
+      final button = find.byTooltip(deleteLabel).at(index);
+      await tester.ensureVisible(button);
+      await tester.tap(button);
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('Given an extra photo and a document, When Delete is tapped '
+        'and confirmed on each, Then both leave the item', (tester) async {
+      await pumpForm(tester);
+      await addMedia(tester);
+      expect(media(tester), hasLength(2));
+
+      await tapDelete(tester, 0);
+      await tester.tap(find.widgetWithText(TextButton, deleteLabel));
+      await tester.pumpAndSettle();
+      expect(media(tester), hasLength(1));
+
+      await tapDelete(tester, 0);
+      await tester.tap(find.widgetWithText(TextButton, deleteLabel));
+      await tester.pumpAndSettle();
+      expect(media(tester), isEmpty);
+      await unmount(tester);
+    });
+
+    testWidgets('Given an extra photo, When Delete is tapped and cancelled, '
+        'Then the photo stays', (tester) async {
+      await pumpForm(tester);
+      await addMedia(tester);
+
+      await tapDelete(tester, 0);
+      await tester.tap(find.widgetWithText(TextButton, cancelLabel));
+      await tester.pumpAndSettle();
+
+      expect(media(tester), hasLength(2));
+      await unmount(tester);
+    });
+
+    testWidgets('Given a main photo, When the form is shown, Then it offers no '
+        'delete button', (tester) async {
+      await pumpForm(tester);
+      await addMedia(tester);
+      final before = find.byTooltip(deleteLabel).evaluate().length;
+      final extra = media(tester).firstWhere((a) => a.type == MediaType.photo);
+      containerOf(
+        tester,
+      ).read(itemFormControllerProvider().notifier).setMainPhoto(extra.id);
+      await tester.pumpAndSettle();
+
+      expect(find.byTooltip(deleteLabel), findsNWidgets(before - 1));
       await unmount(tester);
     });
   });

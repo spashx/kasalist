@@ -11,7 +11,7 @@ The media attachment data layer was implemented and tested (ADR-DAT-001, ADR-DAT
 | RQ-MED-001 | Add a photo through the camera or the file system (defaulting to the OS image directory) |
 | RQ-MED-002 | Hide the "take a photo" option when no camera is detected (baseline DEC-NFR-004) |
 | RQ-MED-003 | Add a document through the file system only (OS documents directory, no camera option) |
-| RQ-MED-004 | Media gallery edit mode with checkboxes for deletion |
+| RQ-MED-004 | Individual media deletion (v1.1 checkbox edit mode replaced, see DEC-MED-006 consequence) |
 
 Platform notes:
 - Windows: Flutter has no built-in camera API; `image_picker` delegates to file selection on desktop, so the camera is never detected and RQ-MED-002 hides the option naturally.

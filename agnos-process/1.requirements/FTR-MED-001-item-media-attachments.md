@@ -55,17 +55,18 @@ Legacy: top-level-requirements-ai-reviewed.md v3.0 §2.4, §4.6; top-level-requi
   - And files of any type can be selected, several at once
 - **Dependencies**: RQ-NFR-002, RQ-NFR-006, ADR-NFR-001, ADR-MED-001, ADR-NFR-003, DEC-DOS-004, RQ-DSN-001, ADR-DSN-001
 
-### RQ-MED-004: Media selection for deletion
+### RQ-MED-004: Individual media deletion
 - **Category**: Functional
 - **EARS Type**: Event-driven
-- **Statement**: WHEN the user activates edit mode on the media gallery of an item, the application SHALL display a checkbox on each photo and document thumbnail, allowing the user to select media for deletion.
-- **Rationale**: Gives the user a way to remove attached media, which the draft requirements did not provide.
+- **Statement**: WHEN the user requests the deletion of an additional photo or of a document of an item, the application SHALL ask for confirmation and remove only that media from the item once confirmed; the main photo SHALL offer no deletion, only replacement.
+- **Rationale**: Gives the user a way to remove attached media, which the draft requirements did not provide. Aligned with the code by TASK-MIG-050 (RQ-MIG-008: code > v1.1 checkbox edit mode; DEC-MED-006 superseded by DEC-SCR-010).
 - **Priority**: Must
 - **Acceptance Criteria**:
-  - Given an item whose gallery holds at least one photo and one document
-  - When the user activates the gallery edit mode
-  - Then a checkbox is displayed on each photo thumbnail and on each document thumbnail
-  - And the checked media can be deleted from the item
+  - Given an item form with an additional photo and a document
+  - When the user taps Delete on one of them and confirms
+  - Then that media is removed from the item
+  - And when the user cancels, the media stays
+  - And the main photo shows no Delete button
 - **Dependencies**: RQ-NFR-002, RQ-NFR-006, ADR-NFR-001, ADR-MED-001, ADR-NFR-003, DEC-DOS-004, RQ-DSN-001, ADR-DSN-001
 
 ### RQ-MED-005: Media file deletion with item
