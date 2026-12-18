@@ -21,7 +21,7 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-NFR-003: Update release README
 - **Tier**: M
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Update the README for the release.
 - **Requirement refs**: RQ-NFR-001
 - **ADR refs**: ADR-NFR-004
@@ -31,8 +31,8 @@ This plan implements the tasks in the format specified below.
   - Then it describes the released version
 - **Dependencies**: TASK-DOS-006
 - **Assignee**: AI
-- **Verification**:
-- **Assumptions**: Tier inherited from the legacy work package (M); task split from the legacy scope 'README, status, version 2.0.0, APK, integration smoke tests, delivery bundle'; requirement refs limited to the platform requirement
+- **Verification**: README.md: header table (581 tests, 26 ADRs / 123 decisions, AGNOS process line), new section 0 "Version 3.0.1" (AGNOS artifacts, traceability, design system, behaviour fixes, release), Android SDK note in Build; traceability matrix ADR column in AGNOS IDs (35 rows); history narrative keeps legacy names qualified as "legacy" next to the AGNOS ID (6 occurrences); archived document paths point to `agnos-process/_legacy/`; section 4 (verbatim prompt) unchanged. Figures cross-checked against `process.idx.md` (26 ADR, 123 DEC, 112 RQ, 17 FTR) and the last `flutter test` (581 passed).
+- **Assumptions**: History sections kept (versions 3.0, 2.0, process story, reflections) as the record of how the product was built; only identifiers and paths updated there. Tier inherited from the legacy work package (M); task split from the legacy scope 'README, status, version 2.0.0, APK, integration smoke tests, delivery bundle'; requirement refs limited to the platform requirement
 
 ### TASK-NFR-004: Update requirement status table
 - **Tier**: M

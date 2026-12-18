@@ -482,7 +482,7 @@ PLAN-NFR-002|1-29||Material 3 visual theme
 TASK-NFR-002|16-29|Done|Configure Material 3 theme
 @agnos-process/3.plan/PLAN-NFR-003-version-2-release.md
 PLAN-NFR-003|1-110||Version 2 release
-TASK-NFR-003|22-36|Not Started|Update release README
+TASK-NFR-003|22-36|Done|Update release README
 TASK-NFR-004|37-51|Done|Update requirement status table
 TASK-NFR-005|52-66|Done|Set release application version
 TASK-NFR-006|67-81|Done|Build release Android APK
