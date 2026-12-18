@@ -37,7 +37,7 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-OCR-002: Implement text recognition service
 - **Tier**: L
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Add the `TextRecognitionService` domain interface, its ML Kit implementation (in-memory RGBA bitmap input, first 3 PDF pages rendered by pdfx, pdfx cache cleanup) and its unavailable implementation, bound by platform through Riverpod.
 - **Requirement refs**: RQ-OCR-001, RQ-OCR-002, RQ-OCR-007, RQ-OCR-008
 - **ADR refs**: ADR-OCR-001 (DEC-OCR-001, DEC-OCR-003, DEC-OCR-004, DEC-OCR-005, DEC-OCR-012)
@@ -54,8 +54,8 @@ This plan implements the tasks in the format specified below.
   - Then the `*.pdf` files and the `pdf_renderer_cache` folder are deleted and `flutins_tmp` is kept
 - **Dependencies**: TASK-OCR-001
 - **Assignee**: AI
-- **Verification**:
-- **Assumptions**:
+- **Verification**: `flutter test test/data/recognition`: 9 passed, 0 failed, 0 skipped (5-page PDF: pages [1, 2, 3] rendered at 2000 px, 3 engine calls, document closed, cache cleaned once, also on open failure with RecognitionException; image: engine receives 4x2 RGBA bitmap, 32 bytes, first pixel [255, 0, 0, 255]; non-image bytes: RecognitionException; cleaner on Android deletes root *.pdf and pdf_renderer_cache, keeps notes.txt and flutins_tmp/export.pdf; cleaner off Android deletes nothing; provider on Linux: isAvailable false). `flutter analyze`: No issues found. Full suite: 608 passed. Not verified: ML Kit and pdfx calls on a device (TASK-OCR-009).
+- **Assumptions**: The new camera photo is passed as encoded bytes (`recogniseImage`), its picker file deleted by the caller (TASK-OCR-008); startup cleanup runs in main after the storage maintenance, a failure never blocking the start; the cleaner sweeps nothing outside Android (shared `%TEMP%` on Windows). 20 stale generated `.g.dart` files rewritten by build_runner (old IDs such as D-85 in doc comments) were restored, not committed: out of scope.
 
 ### TASK-OCR-003: Implement barcode reading service
 - **Tier**: M

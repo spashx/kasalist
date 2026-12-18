@@ -560,7 +560,7 @@ TASK-OBJ-018|121-134|Done|Report media import failures
 @agnos-process/3.plan/PLAN-OCR-001-item-form-recognition-prefill.md
 PLAN-OCR-001|1-210||Item form recognition pre-fill
 TASK-OCR-001|18-37|Done|Add recognition dependencies
-TASK-OCR-002|38-59|Not Started|Implement text recognition service
+TASK-OCR-002|38-59|Done|Implement text recognition service
 TASK-OCR-003|60-77|Not Started|Implement barcode reading service
 TASK-OCR-004|78-102|Done|Implement item field extractor
 TASK-OCR-005|103-118|Not Started|Implement recognised value application

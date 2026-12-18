@@ -1,0 +1,32 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+
+part of 'recognition_providers.dart';
+
+// **************************************************************************
+// RiverpodGenerator
+// **************************************************************************
+
+String _$textRecognitionServiceHash() =>
+    r'7fdfa5d50a4a5eb7e6eb1b25fd8c237bfb6f01e8';
+
+/// Text recognition service: ML Kit on Android, unavailable elsewhere --
+/// RQ-OCR-007 / DEC-OCR-003.
+///
+/// Copied from [textRecognitionService].
+@ProviderFor(textRecognitionService)
+final textRecognitionServiceProvider =
+    Provider<TextRecognitionService>.internal(
+      textRecognitionService,
+      name: r'textRecognitionServiceProvider',
+      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+          ? null
+          : _$textRecognitionServiceHash,
+      dependencies: null,
+      allTransitiveDependencies: null,
+    );
+
+@Deprecated('Will be removed in 3.0. Use Ref instead')
+// ignore: unused_element
+typedef TextRecognitionServiceRef = ProviderRef<TextRecognitionService>;
+// ignore_for_file: type=lint
+// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package

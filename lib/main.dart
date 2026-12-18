@@ -1,4 +1,4 @@
-// RQ-BCK-002 / RQ-NFR-001 / RQ-NFR-002 / RQ-LNG-001 / RQ-SEC-002 / RQ-SEC-003 / RQ-SEC-004 / DEC-NFR-007 / DEC-NFR-008 / DEC-NFR-009 / DEC-NFR-011 / DEC-DAT-004 / DEC-NFR-012 / DEC-NFR-013 / DEC-NFR-014 / DEC-NFR-015 / DEC-SEC-003
+// RQ-BCK-002 / RQ-NFR-001 / RQ-NFR-002 / RQ-LNG-001 / RQ-SEC-002 / RQ-SEC-003 / RQ-SEC-004 / RQ-OCR-008 / DEC-OCR-012 / DEC-NFR-007 / DEC-NFR-008 / DEC-NFR-009 / DEC-NFR-011 / DEC-DAT-004 / DEC-NFR-012 / DEC-NFR-013 / DEC-NFR-014 / DEC-NFR-015 / DEC-SEC-003
 // Application entry point.
 //
 // Initialisation order (DEC-DAT-004):
@@ -28,6 +28,7 @@ import 'data/media/media_paths.dart';
 import 'data/migration/startup_maintenance.dart';
 import 'data/providers/database_providers.dart';
 import 'data/providers/media_providers.dart';
+import 'data/recognition/pdf_renderer_cache_cleaner.dart';
 import 'l10n/generated/app_localizations.dart';
 import 'presentation/app_lock/app_lock_overlay.dart';
 import 'presentation/common/locale_provider.dart';
@@ -62,6 +63,14 @@ Future<void> main() async {
     ).run();
   } on Object catch (error) {
     debugPrint('Startup maintenance failed: $error');
+  }
+
+  // RQ-OCR-008 / DEC-OCR-012: remove decrypted PDF copies left by an
+  // interrupted recognition (Android only, inside the cleaner).
+  try {
+    await PdfRendererCacheCleaner().clean();
+  } on Object catch (error) {
+    debugPrint('PDF renderer cache cleanup failed: $error');
   }
 
   runApp(
