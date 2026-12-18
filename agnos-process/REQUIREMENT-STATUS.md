@@ -7,15 +7,14 @@ the legacy status appendix of DEC-NFR-025 (ADR-NFR-004).
 Method and limits: a requirement counts as implemented when a source file of `lib/` cites its ID, and as tested
 when a file of `test/` cites it. Since PLAN-MIG-004, declarations without their own reference inherit the IDs of
 their class or file header (stakeholder choice), so a citation proves traceability, not full coverage. Last full
-run: `flutter analyze` 0 issue, `flutter test` 578 passed, 0 skipped, 0 failed.
+run: `flutter analyze` 0 issue, `flutter test` 586 passed, 0 skipped, 0 failed.
 
 ## Summary
 
 | Status | Requirements |
 |---|---|
-| Implemented and tested | 101 |
+| Implemented and tested | 103 |
 | Implemented as a test (design-system check) | 1 |
-| Implemented, no test cites it | 2 |
 | Process requirement (agnos-process/) | 8 |
 | Total | 112 |
 
@@ -30,14 +29,14 @@ run: `flutter analyze` 0 issue, `flutter test` 578 passed, 0 skipped, 0 failed.
 | RQ-BCK-004 | Backup reminder | FTR-BCK-001 | Implemented and tested | 7 | 5 |
 | RQ-BCK-005 | Backup reminder dismissal | FTR-BCK-001 | Implemented and tested | 2 | 1 |
 | RQ-BCK-006 | Interrupted restoration recovery | FTR-BCK-001 | Implemented and tested | 1 | 1 |
-| RQ-DAT-001 | Local data record storage ratio | FTR-DAT-001 | Implemented and tested | 14 | 2 |
+| RQ-DAT-001 | Local data record storage ratio | FTR-DAT-001 | Implemented and tested | 14 | 3 |
 | RQ-DAT-002 | Encrypted database content ratio | FTR-DAT-001 | Implemented and tested | 4 | 1 |
-| RQ-DET-001 | Item detail display | FTR-DET-001 | Implemented and tested | 9 | 1 |
+| RQ-DET-001 | Item detail display | FTR-DET-001 | Implemented and tested | 9 | 2 |
 | RQ-DET-002 | Full-screen photo viewing | FTR-DET-001 | Implemented and tested | 6 | 2 |
 | RQ-DET-003 | Document opening in system application | FTR-DET-001 | Implemented and tested | 6 | 1 |
 | RQ-DET-004 | Detail action overflow on narrow width | FTR-DET-001 | Implemented and tested | 3 | 1 |
 | RQ-DET-005 | Detail main photo height cap | FTR-DET-001 | Implemented and tested | 1 | 1 |
-| RQ-DET-006 | Detail screen on narrow width | FTR-DET-001 | Implemented and tested | 1 | 1 |
+| RQ-DET-006 | Detail screen on narrow width | FTR-DET-001 | Implemented and tested | 1 | 2 |
 | RQ-DOS-001 | Item justification assessment | FTR-DOS-001 | Implemented and tested | 1 | 1 |
 | RQ-DOS-002 | Dossier summary display | FTR-DOS-001 | Implemented and tested | 5 | 3 |
 | RQ-DOS-003 | Next proof action recommendation | FTR-DOS-001 | Implemented and tested | 3 | 2 |
@@ -58,7 +57,7 @@ run: `flutter analyze` 0 issue, `flutter test` 578 passed, 0 skipped, 0 failed.
 | RQ-MED-001 | Photo source selection | FTR-MED-001 | Implemented and tested | 18 | 5 |
 | RQ-MED-002 | Camera option removal without camera | FTR-MED-001 | Implemented and tested | 5 | 1 |
 | RQ-MED-003 | Document selection from file system | FTR-MED-001 | Implemented and tested | 9 | 3 |
-| RQ-MED-004 | Media selection for deletion | FTR-MED-001 | Implemented, no test cites it | 8 | 0 |
+| RQ-MED-004 | Individual media deletion | FTR-MED-001 | Implemented and tested | 8 | 1 |
 | RQ-MED-005 | Media file deletion with item | FTR-MED-001 | Implemented and tested | 5 | 4 |
 | RQ-MED-006 | Unreferenced media file cleanup | FTR-MED-001 | Implemented and tested | 8 | 7 |
 | RQ-MED-007 | Imported photo normalisation | FTR-MED-001 | Implemented and tested | 5 | 5 |
@@ -75,7 +74,7 @@ run: `flutter analyze` 0 issue, `flutter test` 578 passed, 0 skipped, 0 failed.
 | RQ-MIG-006 | Legacy document archive | FTR-MIG-001 | Process requirement (agnos-process/) | 0 | 0 |
 | RQ-MIG-008 | Specification precedence order | FTR-MIG-001 | Process requirement (agnos-process/) | 0 | 0 |
 | RQ-MIG-007 | Application behavior preservation | FTR-MIG-001 | Process requirement (agnos-process/) | 0 | 0 |
-| RQ-NFR-001 | Primary platform coverage | FTR-NFR-001 | Implemented and tested | 6 | 2 |
+| RQ-NFR-001 | Primary platform coverage | FTR-NFR-001 | Implemented and tested | 6 | 3 |
 | RQ-NFR-002 | Visual theme consistency | FTR-NFR-001 | Implemented and tested | 2 | 2 |
 | RQ-NFR-003 | Master-detail layout breakpoint | FTR-NFR-001 | Implemented and tested | 3 | 1 |
 | RQ-NFR-004 | Keyboard shortcut coverage | FTR-NFR-001 | Implemented and tested | 3 | 1 |
@@ -101,7 +100,7 @@ run: `flutter analyze` 0 issue, `flutter test` 578 passed, 0 skipped, 0 failed.
 | RQ-OBJ-018 | Item field value suggestion | FTR-OBJ-001 | Implemented and tested | 5 | 2 |
 | RQ-OBJ-019 | Monetary amount input validation | FTR-OBJ-001 | Implemented and tested | 10 | 5 |
 | RQ-OBJ-020 | Warranty expiry indicator | FTR-OBJ-001 | Implemented and tested | 11 | 3 |
-| RQ-SCR-001 | Item collection display | FTR-SCR-001 | Implemented and tested | 6 | 2 |
+| RQ-SCR-001 | Item collection display | FTR-SCR-001 | Implemented and tested | 6 | 3 |
 | RQ-SCR-002 | Item list sorting | FTR-SCR-001 | Implemented and tested | 5 | 3 |
 | RQ-SCR-003 | Default alphabetical sort | FTR-SCR-001 | Implemented and tested | 2 | 2 |
 | RQ-SCR-004 | Text search filtering | FTR-SCR-001 | Implemented and tested | 6 | 3 |
@@ -125,13 +124,13 @@ run: `flutter analyze` 0 issue, `flutter test` 578 passed, 0 skipped, 0 failed.
 | RQ-SEL-003 | Criteria-based batch selection | FTR-SEL-001 | Implemented and tested | 3 | 2 |
 | RQ-SEL-004 | Displayed-item selection scope | FTR-SEL-001 | Implemented and tested | 5 | 1 |
 | RQ-SEL-005 | Right-click selection entry | FTR-SEL-001 | Implemented and tested | 3 | 1 |
-| RQ-SET-001 | Settings screen access | FTR-SET-001 | Implemented and tested | 5 | 2 |
+| RQ-SET-001 | Settings screen access | FTR-SET-001 | Implemented and tested | 5 | 3 |
 | RQ-SET-002 | User preference editing | FTR-SET-001 | Implemented and tested | 5 | 4 |
 | RQ-SET-003 | Encrypted settings persistence | FTR-SET-001 | Implemented and tested | 7 | 2 |
 | RQ-SET-004 | Currency change without conversion | FTR-SET-001 | Implemented and tested | 2 | 1 |
 | RQ-TAG-001 | Tag list display | FTR-TAG-001 | Implemented and tested | 11 | 3 |
 | RQ-TAG-002 | Tag lifecycle operations | FTR-TAG-001 | Implemented and tested | 6 | 1 |
-| RQ-TAG-003 | Impact count before tag change | FTR-TAG-001 | Implemented, no test cites it | 6 | 0 |
+| RQ-TAG-003 | Impact count before tag change | FTR-TAG-001 | Implemented and tested | 6 | 1 |
 | RQ-TAG-004 | Silent tag unlinking on deletion | FTR-TAG-001 | Implemented and tested | 8 | 3 |
 | RQ-TAG-005 | Tag name uniqueness enforcement | FTR-TAG-001 | Implemented and tested | 4 | 3 |
 | RQ-TAG-006 | Tag usage count display | FTR-TAG-001 | Implemented and tested | 5 | 2 |

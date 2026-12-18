@@ -482,7 +482,7 @@ TASK-MIG-049|52-66|Done|Add failure diagnosis rule
 @agnos-process/3.plan/PLAN-MIG-011-missing-requirement-tests.md
 PLAN-MIG-011|1-66||Missing requirement tests
 TASK-MIG-050|20-36|Done|Align media deletion with code
-TASK-MIG-051|37-52|Not Started|Test tag impact counts
+TASK-MIG-051|37-52|Done|Test tag impact counts
 TASK-MIG-052|53-66|Not Started|Update session checkpoint
 @agnos-process/3.plan/PLAN-NFR-001-application-scaffold.md
 PLAN-NFR-001|1-29||Cross-platform application scaffold

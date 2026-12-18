@@ -36,7 +36,7 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-MIG-051: Test tag impact counts
 - **Tier**: M
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Add widget tests showing that the rename and delete dialogs of a used tag state the number of affected items and change nothing before confirmation.
 - **Requirement refs**: RQ-TAG-003
 - **ADR refs**: ADR-TAG-001
@@ -47,8 +47,8 @@ This plan implements the tasks in the format specified below.
   - And when the user cancels, the tag is unchanged
 - **Dependencies**: None
 - **Assignee**: AI
-- **Verification**: [to fill at closure]
-- **Assumptions**: [to fill at closure]
+- **Verification**: Code read: `_onRenameTag` fetches `getItemCountForTag` and passes it to `showTagEditDialog` (warning `tagEditAffected` when > 0); `showTagDeleteDialog` shows `tagDeleteUsed` with the count before confirmation. New group in `tag_management_screen_test.dart`: rename and delete of "Apple" (used by 1 item) show "This tag is used by 1 item." / "Deleting “Apple” will remove it from 1 item. This cannot be undone.", cancel leaves the tag; file 5 passed. Full run: `flutter analyze` No issues found; `flutter test` 586 passed, 0 skipped, 0 failed; audit 0 declaration without RQ. REQUIREMENT-STATUS.md regenerated: 103 product RQs implemented and tested, 1 implemented as a test, 8 process.
+- **Assumptions**: None
 
 ### TASK-MIG-052: Update session checkpoint
 - **Tier**: S

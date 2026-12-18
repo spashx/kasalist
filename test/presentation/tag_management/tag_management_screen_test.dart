@@ -1,4 +1,4 @@
-// RQ-TAG-001 / RQ-TAG-005 / RQ-TAG-006 / DEC-SCR-012
+// RQ-TAG-001 / RQ-TAG-005 / RQ-TAG-006 / DEC-SCR-012 / RQ-TAG-003
 // Widget tests: usage subtitle, alphabetical order, duplicate rejection in
 // the create and rename dialogs.
 // Generated with Claude Code
@@ -16,6 +16,9 @@ import '../../helpers/pump_app.dart';
 import '../../helpers/test_database.dart';
 
 const _duplicateMessage = 'A tag with this name already exists.';
+const _renameImpact = 'This tag is used by 1 item.';
+const _deleteImpact =
+    'Deleting “Apple” will remove it from 1 item. This cannot be undone.';
 
 // RQ-TAG-001 / RQ-TAG-005 / RQ-TAG-006
 void main() {
@@ -128,6 +131,46 @@ void main() {
             .onPressed,
         isNull,
       );
+      await unmount(tester);
+    });
+  });
+
+  // RQ-TAG-003: the impact count is shown before any change is applied.
+  group('RQ-TAG-003 -- impact count', () {
+    testWidgets('Given a tag used by 1 item, When Rename is asked then '
+        'cancelled, Then the dialog states 1 affected item and the tag is '
+        'unchanged', (tester) async {
+      final db = createTestDatabase();
+      addTearDown(db.close);
+      await seed(tester, db);
+      await pumpScreen(tester, db);
+
+      await tester.tap(find.byTooltip('Rename tag').first);
+      await tester.pumpAndSettle();
+      expect(find.text(_renameImpact), findsOneWidget);
+
+      await tester.tap(find.widgetWithText(TextButton, 'Cancel'));
+      await tester.pumpAndSettle();
+      expect(find.text('Apple'), findsOneWidget);
+      await unmount(tester);
+    });
+
+    testWidgets('Given a tag used by 1 item, When Delete is asked then '
+        'cancelled, Then the dialog states 1 affected item and the tag stays', (
+      tester,
+    ) async {
+      final db = createTestDatabase();
+      addTearDown(db.close);
+      await seed(tester, db);
+      await pumpScreen(tester, db);
+
+      await tester.tap(find.byTooltip('Delete tag').first);
+      await tester.pumpAndSettle();
+      expect(find.text(_deleteImpact), findsOneWidget);
+
+      await tester.tap(find.widgetWithText(TextButton, 'Cancel'));
+      await tester.pumpAndSettle();
+      expect(find.text('Apple'), findsOneWidget);
       await unmount(tester);
     });
   });
