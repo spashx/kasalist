@@ -1,8 +1,9 @@
-// RQ-OCR-001 / RQ-OCR-005 / RQ-OCR-006 / RQ-OCR-009 / RQ-OCR-010 / DEC-OCR-007 / DEC-OCR-010 / RQ-DSN-001
+// RQ-OCR-001 / RQ-OCR-002 / RQ-OCR-003 / RQ-OCR-005 / RQ-OCR-006 / RQ-OCR-009 / RQ-OCR-010 / DEC-OCR-007 / DEC-OCR-010 / RQ-DSN-001
 // Runs a recognition from the item form: progress, review or empty-result message, application.
 // Generated with Claude Code
 
 import 'dart:async';
+import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
@@ -19,6 +20,8 @@ import '../../../domain/recognition/field_candidate.dart';
 import '../../../domain/recognition/recognised_field.dart';
 import '../../common/l10n_extension.dart';
 import '../item_form_controller.dart';
+import '../services/media_picker_service.dart';
+import 'photo_recognition_source_sheet.dart';
 import 'recognisable_document.dart';
 import 'recognition_labels.dart';
 import 'recognition_review_sheet.dart';
@@ -66,6 +69,74 @@ class ItemRecognitionFlow {
           : await service.recogniseImage(bytes);
       return RecognitionOutcome.text(text);
     });
+  }
+
+  /// Recognises the text of a new camera photo or an attached photo --
+  /// RQ-OCR-002.
+  Future<void> recognisePhotoText(BuildContext context) async {
+    final service = ref.read(textRecognitionServiceProvider);
+    final bytes = await _photoBytes(
+      context,
+      context.l10n.recognitionRecognisePhoto,
+    );
+    if (bytes == null || !context.mounted) return;
+    await run(
+      context,
+      () async => RecognitionOutcome.text(await service.recogniseImage(bytes)),
+    );
+  }
+
+  /// Reads the barcodes of a new camera photo or an attached photo, each
+  /// value proposed as serial number -- RQ-OCR-003.
+  Future<void> readBarcode(BuildContext context) async {
+    final service = ref.read(barcodeReadingServiceProvider);
+    final bytes = await _photoBytes(
+      context,
+      context.l10n.recognitionReadBarcode,
+    );
+    if (bytes == null || !context.mounted) return;
+    await run(context, () async {
+      final values = await service.read(bytes);
+      return RecognitionOutcome.values([
+        for (final v in values) FieldCandidate(RecognisedField.serialNumber, v),
+      ]);
+    });
+  }
+
+  /// Bytes of the chosen photo; a new camera photo is read in memory, then
+  /// its picker file is deleted and it is never attached -- RQ-OCR-002 /
+  /// RQ-OCR-003 / RQ-OCR-008.
+  Future<Uint8List?> _photoBytes(BuildContext context, String title) async {
+    final picker = ref.read(mediaPickerServiceProvider);
+    final photos = [
+      for (final a in currentState().mediaAttachments)
+        if (a.type == MediaType.photo) a,
+    ];
+    final cameraAvailable = await picker.isCameraAvailable();
+    if (!context.mounted) return null;
+    final source = await showPhotoRecognitionSource(
+      context,
+      title: title,
+      cameraAvailable: cameraAvailable,
+      photos: photos,
+    );
+    switch (source) {
+      case null:
+        return null;
+      case AttachedPhotoSource(:final photo):
+        return ref.read(mediaStoreProvider).read(photo.storageKey);
+      case CameraPhotoSource():
+        final picked = await picker.pickPhotoFromCamera();
+        if (picked == null) return null;
+        final file = File(picked.filePath);
+        try {
+          return await file.readAsBytes();
+        } on FileSystemException {
+          return null;
+        } finally {
+          if (file.existsSync()) await file.delete();
+        }
+    }
   }
 
   /// Shows the progress while [recognise] runs, then the review or the

@@ -1,6 +1,6 @@
 // RQ-OBJ-005 / RQ-OBJ-006 / RQ-OBJ-007 / RQ-OBJ-009 / RQ-OBJ-012 / RQ-OBJ-013
 // RQ-OBJ-015 / RQ-MED-001 / RQ-MED-002 / RQ-MED-008 / DEC-OBJ-007 / DEC-SCR-010
-// RQ-OCR-001 / RQ-OCR-005 / RQ-OCR-007 / DEC-OCR-007
+// RQ-OCR-001 / RQ-OCR-002 / RQ-OCR-003 / RQ-OCR-005 / RQ-OCR-007 / DEC-OCR-007
 // Item create / edit form screen (v2): sectioned Material 3 cards, always
 // enabled Save, error display after touch or submit, discard confirmation,
 // and capture-first photo prompt in create mode.
@@ -132,6 +132,9 @@ class _ItemFormScreenState extends ConsumerState<ItemFormScreen> {
     final recognitionAvailable = ref
         .watch(textRecognitionServiceProvider)
         .isAvailable;
+    final barcodeAvailable = ref
+        .watch(barcodeReadingServiceProvider)
+        .isAvailable;
     final flow = ItemRecognitionFlow(
       ref: ref,
       notifier: notifier,
@@ -158,6 +161,12 @@ class _ItemFormScreenState extends ConsumerState<ItemFormScreen> {
             notifier: notifier,
             errors: errors,
             autofocusName: !_isEdit && _recognitionRevision == 0,
+            onRecognisePhoto: recognitionAvailable
+                ? () => flow.recognisePhotoText(context)
+                : null,
+            onReadBarcode: barcodeAvailable
+                ? () => flow.readBarcode(context)
+                : null,
           ),
           PurchaseSection(
             key: ValueKey('$_purchaseKey$_recognitionRevision'),

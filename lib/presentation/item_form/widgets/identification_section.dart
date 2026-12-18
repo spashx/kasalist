@@ -1,9 +1,10 @@
-// RQ-OBJ-001 / RQ-OBJ-005 / RQ-OBJ-012 / RQ-OBJ-018 / DEC-SCR-010
+// RQ-OBJ-001 / RQ-OBJ-005 / RQ-OBJ-012 / RQ-OBJ-018 / DEC-SCR-010 / RQ-OCR-002 / RQ-OCR-003 / RQ-OCR-007 / RQ-DSN-001
 // Identification card of the item form: name, category, brand, model, serial.
 // Generated with Claude Code
 
 import 'package:flutter/material.dart';
 
+import '../../../core/theme/design_tokens.dart';
 import '../../../domain/validation/item_validation.dart';
 import '../../common/enum_labels.dart';
 import '../../common/l10n_extension.dart';
@@ -23,6 +24,8 @@ class IdentificationSection extends StatefulWidget {
     required this.notifier,
     required this.errors,
     required this.autofocusName,
+    this.onRecognisePhoto,
+    this.onReadBarcode,
   });
 
   final ItemFormState state;
@@ -33,6 +36,13 @@ class IdentificationSection extends StatefulWidget {
 
   /// True in create mode only.
   final bool autofocusName;
+
+  /// Photo text recognition, or null when unavailable -- RQ-OCR-002 /
+  /// RQ-OCR-007.
+  final VoidCallback? onRecognisePhoto;
+
+  /// Barcode reading, or null when unavailable -- RQ-OCR-003 / RQ-OCR-007.
+  final VoidCallback? onReadBarcode;
 
   // RQ-OBJ-005
   @override
@@ -74,6 +84,26 @@ class _IdentificationSectionState extends State<IdentificationSection> {
     return FormSectionCard(
       title: l10n.itemFormSectionIdentification,
       children: [
+        // RQ-OCR-002 / RQ-OCR-003 / RQ-OCR-007
+        if (widget.onRecognisePhoto != null || widget.onReadBarcode != null)
+          Wrap(
+            spacing: SemanticTokens.spaceSmall,
+            runSpacing: SemanticTokens.spaceSmall,
+            children: [
+              if (widget.onRecognisePhoto != null)
+                OutlinedButton.icon(
+                  icon: const Icon(Icons.document_scanner_outlined),
+                  label: Text(l10n.recognitionRecognisePhoto),
+                  onPressed: widget.onRecognisePhoto,
+                ),
+              if (widget.onReadBarcode != null)
+                OutlinedButton.icon(
+                  icon: const Icon(Icons.qr_code_scanner_outlined),
+                  label: Text(l10n.recognitionReadBarcode),
+                  onPressed: widget.onReadBarcode,
+                ),
+            ],
+          ),
         Focus(
           onFocusChange: (f) {
             if (!f) notifier.markTouched(ItemMandatoryFields.name);

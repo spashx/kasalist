@@ -159,7 +159,7 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-OCR-008: Add photo recognition actions
 - **Tier**: M
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Add to the item form the text recognition and barcode reading actions on a new camera photo or on an attached photo, without attaching the new photo to the item.
 - **Requirement refs**: RQ-OCR-002, RQ-OCR-003, RQ-OCR-006, RQ-OCR-007
 - **ADR refs**: ADR-OCR-001 (DEC-OCR-002, DEC-OCR-003, DEC-OCR-007), ADR-MED-001
@@ -172,8 +172,8 @@ This plan implements the tasks in the format specified below.
   - Then neither action is displayed
 - **Dependencies**: TASK-OCR-003, TASK-OCR-006
 - **Assignee**: AI
-- **Verification**:
-- **Assumptions**:
+- **Verification**: `flutter test test/presentation/item_form/recognition/photo_recognition_test.dart`: 4 passed, 0 failed, 0 skipped (barcode on a new camera photo: review opens, after Apply the serial number field shows SN123456, item photos empty, picker file deleted; no barcode: "No value found"; text on an attached photo: 1 image recognition, review opens; unavailable services: no action). `flutter analyze`: No issues found. Full suite: 636 passed. Not verified: camera and ML Kit on a device (TASK-OCR-009).
+- **Assumptions**: The actions sit at the top of the identification section; the source sheet lists the camera (when available) and the attached photos; with neither, nothing opens. Test tooling: the camera tests alternate real-time waits (`tester.runAsync`) and pumps until the review or the message appears, because each real file I/O step (read, then delete) resumes only on the next pump; diagnosed with a delegated agent at the user's request, after 3 failures of this check (user lifted the two-failure limit for the session). A `use_build_context_synchronously` warning was fixed by awaiting the camera availability before opening the sheet.
 
 ### TASK-OCR-009: Verify recognition on Android device
 - **Tier**: M
