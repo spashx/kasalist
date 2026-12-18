@@ -96,7 +96,7 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-NFR-008: Assemble delivery bundle
 - **Tier**: M
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Assemble the delivery bundle of the release.
 - **Requirement refs**: RQ-NFR-001
 - **ADR refs**: ADR-NFR-004
@@ -106,5 +106,5 @@ This plan implements the tasks in the format specified below.
   - Then it holds every release deliverable
 - **Dependencies**: TASK-NFR-003, TASK-NFR-004, TASK-NFR-006, TASK-NFR-007
 - **Assignee**: AI
-- **Verification**:
-- **Assumptions**: Tier inherited from the legacy work package (M); task split from the legacy scope 'README, status, version 2.0.0, APK, integration smoke tests, delivery bundle'; bundle content not recorded in legacy documents
+- **Verification**: Delivery folder `livraison/` (outside the repository, next to the 3.0.0 delivery): `flutins-v3.0.1-release.apk` (79.8 MB), `flutins-v3.0.1.bundle` (git bundle of all refs, `git bundle verify` OK, feature/MIG at the release commit), `flutins-v3.0.1-README.md`, `flutins-v3.0.1-REQUIREMENT-STATUS.md`, `SHA256SUMS-v3.0.1.txt` (`sha256sum -c`: 4 OK). The bundle and its checksum are refreshed after the last commit of the session.
+- **Assumptions**: Bundle content modelled on the 3.0.0 delivery (APK + git bundle) plus README and status; no new screenshots (no device in the container, the 3.0.0 captures stay). Tier inherited from the legacy work package (M); task split from the legacy scope 'README, status, version 2.0.0, APK, integration smoke tests, delivery bundle'; bundle content not recorded in legacy documents

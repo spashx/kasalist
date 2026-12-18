@@ -487,7 +487,7 @@ TASK-NFR-004|37-51|Done|Update requirement status table
 TASK-NFR-005|52-66|Done|Set release application version
 TASK-NFR-006|67-81|Done|Build release Android APK
 TASK-NFR-007|82-96|Done|Write integration smoke tests
-TASK-NFR-008|97-110|Not Started|Assemble delivery bundle
+TASK-NFR-008|97-110|Done|Assemble delivery bundle
 @agnos-process/3.plan/PLAN-OBJ-001-item-creation-screen.md
 PLAN-OBJ-001|1-29||Item creation screen
 TASK-OBJ-001|16-29|Done|Implement item creation interface
