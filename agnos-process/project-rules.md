@@ -20,3 +20,9 @@ Project-specific rules added to the AGNOS process. This file is the improvement 
   tree-sitter (Python packages `tree-sitter` and `tree-sitter-language-pack`, grammar `dart`, installed in a
   scratch virtual environment, never in the project) rather than infer the structure from text search
   (user decision of 2026-12-17, session MIG). Text search stays allowed for locating an ID or a literal.
+
+## Verification of claims
+
+- **Code claims need evidence**: a fact about the code (value, call, default, user setting, file location)
+  written into an `agnos-process/` artifact SHALL rest on a tool output of the current session, cited in the task's
+  `Verification`; an unconfirmed fact is written "not verified" (session MIG, PLAN-MIG-010).
