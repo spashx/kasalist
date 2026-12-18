@@ -1,0 +1,148 @@
+# ADR-OCR-001: Item data recognition pipeline
+
+## Status
+Proposed
+
+## Context
+Motivating requirements: RQ-OCR-001 (document text recognition), RQ-OCR-002 (photo text recognition), RQ-OCR-003
+(barcode serial number reading), RQ-OCR-004 (item field value extraction), RQ-OCR-005 (candidate review before
+application), RQ-OCR-006 (empty result notification), RQ-OCR-007 (recognition action absence outside Android),
+RQ-OCR-008 (recognised data confinement), RQ-OCR-009 (recognition response time). Builds on ADR-MED-001 (media
+acquisition), ADR-MED-002 (encrypted media store, DEC-MED-007, DEC-MED-011), ADR-OBJ-002 (item edit interface),
+ADR-LNG-001 (localisation) and the design system ADR-DSN-001 (RQ-DSN-001) for the review screen.
+
+Forces, verified in session OCR:
+- Primary platforms are Windows and Android (RQ-NFR-001). The application declares no INTERNET permission
+  (`android/app/src/main/AndroidManifest.xml`) and keeps every media file encrypted (RQ-SEC-003, RQ-SEC-004).
+- pub.dev, 2026-12-18: `google_mlkit_text_recognition` 1.0.3 and `google_mlkit_barcode_scanning` 1.0.3 declare the
+  platforms android and ios only, and require Dart ^3.12.0 and Flutter >= 3.44.0; the project declares Dart ^3.11.3.
+  Their Android build files depend on `com.google.mlkit:text-recognition:16.0.1` and
+  `com.google.mlkit:barcode-scanning:17.3.0`, the artifacts that bundle the model in the APK (Latin script only by
+  default, per the plugin README).
+- `google_mlkit_image_labeling` 1.0.3 depends on `com.google.mlkit:linkfirebase` (its Android build file).
+- `InputImage.fromBitmap` (google_mlkit_commons) takes raw pixels in memory; `InputImage.fromFilePath` takes a file.
+- `pdfx` 2.11.1 declares android and windows, opens a document from bytes (`PdfDocument.openData`) and renders a
+  page to image bytes (`page.render`).
+- Item categories proposed by the form are `predefinedCategories(l10n)` (12 localised entries,
+  `lib/presentation/common/enum_labels.dart`) plus the categories already used in the inventory.
+
+## Decision
+
+### DEC-OCR-001: ML Kit bundled text recognizer
+- **Statement**: The recognition service SHALL use the `google_mlkit_text_recognition` plugin with its bundled Latin script model for on-device text recognition (RQ-OCR-001, RQ-OCR-002, RQ-OCR-008).
+- **Rationale**: Only mature Flutter text recognition plugin found that works offline with a model shipped in the APK; Latin script covers French and English invoices. Evidence: pub.dev metadata and plugin build file read in session OCR.
+
+### DEC-OCR-002: ML Kit bundled barcode scanner
+- **Statement**: The recognition service SHALL use the `google_mlkit_barcode_scanning` plugin, all formats enabled, for on-device barcode decoding of a still photo (RQ-OCR-003, RQ-OCR-008).
+- **Rationale**: Same toolkit and input type as DEC-OCR-001; a still photo avoids a live camera screen and a camera plugin (user answer of session OCR). Evidence: plugin build file read in session OCR.
+
+### DEC-OCR-003: Platform-gated recognition interfaces
+- **Statement**: The domain layer SHALL expose `TextRecognitionService` and `BarcodeReadingService` interfaces with an `isAvailable` flag, bound through Riverpod to the ML Kit implementations on Android and to unavailable implementations elsewhere, for platform gating of every recognition action (RQ-OCR-007).
+- **Rationale**: Keeps ML Kit out of the domain and of the Windows build path; widgets read `isAvailable` instead of testing the platform; tests inject fakes (DEC-NFR-007).
+
+### DEC-OCR-004: In-memory bitmap recognition input
+- **Statement**: The recognition service SHALL decode the decrypted media bytes read from `MediaStore.read` into raw pixels in memory and SHALL pass them through `InputImage.fromBitmap`, for recognition without any decrypted file on disk (RQ-OCR-008, RQ-SEC-004).
+- **Rationale**: `exportToTemp` copies (DEC-MED-011) would leave a plaintext file until deletion; memory input removes it. A photo just taken for recognition is read from the picker file, which is deleted after the recognition. Not verified yet: the pixel order expected by `fromBitmap` on Android (the plugin comment says BGRA while its example uses RGBA); TASK-OCR-002 verifies it.
+
+### DEC-OCR-005: First-pages PDF rasterisation
+- **Statement**: The recognition service SHALL render with `pdfx` the first 3 pages of a PDF document, longest edge 2000 px, as the recognition input of a PDF (RQ-OCR-001, RQ-OCR-009).
+- **Rationale**: One recognition path for scanned and digital PDFs; invoices hold the purchase data on their first pages; the page and size limits bound the time of RQ-OCR-009. The limits are a proposal of session OCR, to confirm by the device measurement of TASK-OCR-009.
+
+### DEC-OCR-006: Rule-based field extractor
+- **Statement**: The domain layer SHALL expose a pure-Dart `ItemFieldExtractor` applying labelled-line patterns, date and amount parsing and a per-category keyword table bound to the predefined categories, for candidate value derivation from a recognised text (RQ-OCR-004).
+- **Rationale**: Deterministic, offline and unit-testable without a device; French and English labels (marque, brand, modèle, model, S/N, n° de série, total TTC, garantie...) cover the expected documents. A category candidate is produced only from the keyword table or an exact name match with a proposed category.
+
+### DEC-OCR-007: Candidate review sheet
+- **Statement**: The item form SHALL present recognition candidates in a modal review sheet built from design-system tokens, and SHALL apply the confirmed values through one `ItemFormController.applyRecognisedValues` call, for user-controlled pre-filling (RQ-OCR-005, RQ-OCR-006).
+- **Rationale**: The form keeps its single source of state (ADR-OBJ-002); values are only drafted, so discard and save keep their current behaviour (RQ-OBJ-013).
+
+### DEC-OCR-008: Dart SDK constraint raise
+- **Statement**: The project SHALL declare the Dart SDK constraint ^3.12.0, Flutter 3.44 or later, for compatibility with the ML Kit plugins (DEC-OCR-001, DEC-OCR-002).
+- **Rationale**: Required by the plugin constraints read on pub.dev; no earlier plugin version accepts Dart 3.11 (versions 0.16.0 to 1.0.3 read in session OCR).
+
+## Consequences
+- Easier: recognition works offline, keeps the encryption guarantees, and its extraction rules are unit-tested.
+- Harder: Windows users get no recognition until a second engine is chosen in a later ADR; the APK grows by the
+  bundled models (size not measured yet).
+- Constrained: the Flutter toolchain of every developer moves to 3.44 or later. Each ML Kit library may declare
+  network permissions in its own manifest: TASK-OCR-001 inspects the merged manifest and removes them if present
+  (not verified yet).
+- New dependencies: `google_mlkit_text_recognition`, `google_mlkit_barcode_scanning`, `pdfx`.
+
+## Alternatives Considered
+- Cloud OCR (Google Cloud Vision, Azure): better accuracy, rejected by the user (session OCR): network access, API
+  key, invoices sent to a third party.
+- Tesseract through FFI: also covers Windows, rejected for this version: native build per platform and trained data
+  files to ship, unproven Flutter integration.
+- `google_mlkit_image_labeling` for the product type: rejected by the user (session OCR): generic English labels and
+  a Firebase dependency.
+- `mobile_scanner` live scanning: rejected by the user (session OCR): new camera screen and plugin.
+- PDF text layer extraction (`pdfrx`): rejected: requires Flutter >= 3.50 in its latest version and a second path
+  for scanned PDFs.
+- `exportToTemp` file input: rejected by DEC-OCR-004.
+
+## Diagram
+
+```mermaid
+classDiagram
+    class TextRecognitionService {
+        <<interface>>
+        +bool isAvailable
+        +recogniseImage(bytes) RecognisedText
+        +recognisePdf(bytes) RecognisedText
+    }
+    class BarcodeReadingService {
+        <<interface>>
+        +bool isAvailable
+        +readBarcodes(bytes) List~String~
+    }
+    class MlKitTextRecognitionService
+    class MlKitBarcodeReadingService
+    class UnavailableRecognitionServices
+    class ItemFieldExtractor {
+        +extract(text, categories) List~FieldCandidate~
+    }
+    class FieldCandidate {
+        +RecognisedField field
+        +String value
+    }
+    class MediaStore {
+        <<interface>>
+        +read(storageKey) bytes
+    }
+    class ItemFormController {
+        +applyRecognisedValues(candidates)
+    }
+    TextRecognitionService <|.. MlKitTextRecognitionService
+    TextRecognitionService <|.. UnavailableRecognitionServices
+    BarcodeReadingService <|.. MlKitBarcodeReadingService
+    BarcodeReadingService <|.. UnavailableRecognitionServices
+    ItemFieldExtractor --> FieldCandidate
+    MlKitTextRecognitionService ..> MediaStore : bytes
+    ItemFormController ..> FieldCandidate
+```
+
+```mermaid
+sequenceDiagram
+    actor User
+    participant Form as Item form
+    participant Store as MediaStore
+    participant OCR as TextRecognitionService
+    participant Ext as ItemFieldExtractor
+    participant Sheet as Review sheet
+    participant Ctrl as ItemFormController
+    User->>Form: Recognise document
+    Form->>Store: read(storageKey)
+    Store-->>Form: decrypted bytes (memory)
+    Form->>OCR: recognisePdf / recogniseImage
+    OCR-->>Form: recognised text
+    Form->>Ext: extract(text, categories)
+    Ext-->>Form: candidates
+    alt no candidate or failure
+        Form-->>User: No value found message
+    else candidates
+        Form->>Sheet: show(candidates, current values)
+        User->>Sheet: select, correct, confirm
+        Sheet->>Ctrl: applyRecognisedValues(selected)
+    end
+```
