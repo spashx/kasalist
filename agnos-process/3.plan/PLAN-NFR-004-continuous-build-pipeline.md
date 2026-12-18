@@ -47,3 +47,18 @@ This plan implements the tasks in the format specified below.
 - **Assignee**: AI
 - **Verification**: N/A (Tier S)
 - **Assumptions**: None
+
+### TASK-NFR-011: Fix Windows build on VS 18
+- **Tier**: S
+- **Status**: Done
+- **Description**: Define `_SILENCE_EXPERIMENTAL_COROUTINE_DEPRECATION_WARNINGS` in the standard settings applied to the Windows plugins, so that `local_auth_windows` builds with Visual Studio 18 (MSVC 14.52) of the `windows-latest` runner.
+- **Requirement refs**: RQ-NFR-001
+- **ADR refs**: None
+- **Acceptance Criteria**:
+  - Given the GitHub `windows-latest` runner
+  - When the Flutter build workflow runs
+  - Then the Windows job succeeds and uploads `flutins-windows-x64`
+- **Dependencies**: TASK-NFR-009
+- **Assignee**: AI
+- **Verification**: N/A (Tier S)
+- **Assumptions**: None
