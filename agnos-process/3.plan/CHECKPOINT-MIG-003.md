@@ -48,10 +48,11 @@ grammar `dart`) and Flutter 3.41.9, both in a scratch folder outside the project
 | `flutter test` passed / skipped / failed | 546 / 0 / 0 | 546 / 0 / 0 |
 
 ## Open
-- Inherited references are coarse: a member inherits all RQs of its class or file header (stakeholder choice);
-  a finer per-declaration pass remains possible.
-- Off-scale spacing steps 6 and 10 kept (stakeholder decision); 38 compound RQ statements kept (stakeholder decision).
-- Release APK not installed on a device (no device in the container); signed with the debug certificate.
+- Release APK 3.0.1 not installed on a device (no device in the container).
+- Watch: the Windows build silences MSVC STL1011 for `local_auth_windows`; update the plugin when a version without
+  `<experimental/coroutine>` is available.
+- Kept by stakeholder decision (2026-12-18), not open: coarse inherited RQ references, debug-signed release APK,
+  off-scale spacing steps 6 and 10, 38 compound RQ statements.
 - RQ-MED-003 initial directory of the document picker not verifiable in the container (no initialDirectory passed).
 
 ## Blockers
