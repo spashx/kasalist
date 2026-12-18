@@ -1,4 +1,4 @@
-# Checkpoint — session MIG (end of PLAN-MIG-003 to PLAN-MIG-009 and PLAN-NFR-003)
+# Checkpoint — session MIG (end of PLAN-MIG-003 to PLAN-MIG-011 and PLAN-NFR-003)
 
 Date: 2026-12-17. Branch: feature/MIG (pushed). Tools: tree-sitter (`tree-sitter`, `tree-sitter-language-pack`,
 grammar `dart`) and Flutter 3.41.9, both in a scratch folder outside the project.
@@ -24,8 +24,12 @@ grammar `dart`) and Flutter 3.41.9, both in a scratch folder outside the project
   -> WHILE; 8 code-derived RQs now cited in code and tests, 2 tests added).
 - PLAN-NFR-003 retargeted to release 3.0.1+4: TASK-NFR-003..008 Done (README, REQUIREMENT-STATUS.md, version,
   release APK debug-signed with the 3.0.0 certificate, 3 full-app smoke tests, delivery in `livraison/`).
-- Final figures: `flutter analyze` 0 issue; `flutter test` 581 passed, 0 skipped, 0 failed; tree-sitter audit
-  0 declaration without RQ, 0 legacy ID in Dart files; 101 of 104 product RQs cited by code and tests.
+- PLAN-MIG-010 Process rule improvement: TASK-MIG-047..049 Done; project-rules.md gains "Verification of claims",
+  "File editing" (line endings) and "Failure diagnosis" (40 of 100 lines).
+- PLAN-MIG-011 Missing requirement tests: TASK-MIG-050..052 Done; RQ-MED-004 aligned with the coded per-media
+  deletion (DEC-MED-006 already superseded by DEC-SCR-010) and tested; RQ-TAG-003 impact counts tested.
+- Final figures: `flutter analyze` 0 issue; `flutter test` 586 passed, 0 skipped, 0 failed; tree-sitter audit
+  0 declaration without RQ, 0 legacy ID in Dart files; 103 of 103 product RQs cited by code and tests.
 
 ## Traceability audit (tree-sitter, `lib/` and `test/`, generated files excluded)
 
@@ -44,7 +48,6 @@ grammar `dart`) and Flutter 3.41.9, both in a scratch folder outside the project
 - Inherited references are coarse: a member inherits all RQs of its class or file header (stakeholder choice);
   a finer per-declaration pass remains possible.
 - Off-scale spacing steps 6 and 10 kept (stakeholder decision); 38 compound RQ statements kept (stakeholder decision).
-- RQ-MED-004 and RQ-TAG-003 implemented but cited by no test.
 - Release APK not installed on a device (no device in the container); signed with the debug certificate.
 - RQ-MED-003 initial directory of the document picker not verifiable in the container (no initialDirectory passed).
 

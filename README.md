@@ -11,7 +11,7 @@ Built entirely by AI (Claude Opus 4.6) following a reproducible, human-defined e
 | **Architecture** | Domain-driven, 3-layer (Domain / Data / Presentation) |
 | **State Management** | Riverpod with code generation |
 | **Database** | Drift ORM + SQLCipher (AES-256 encryption) |
-| **Tests** | v1.0: 140 tests -- v3.0.1: 581 unit, widget and smoke tests, all green |
+| **Tests** | v1.0: 140 tests -- v3.0.1: 586 unit, widget and smoke tests, all green |
 | **ADRs** | v1.0: 15 ADRs / 65 decisions -- v3.0.1: 26 ADRs / 123 decisions (AGNOS IDs) |
 | **Process** | AGNOS: 17 features, 112 requirements, plans and tasks in `agnos-process/` |
 

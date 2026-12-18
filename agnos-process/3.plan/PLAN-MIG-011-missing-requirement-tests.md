@@ -52,7 +52,7 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-MIG-052: Update session checkpoint
 - **Tier**: S
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Update CHECKPOINT-MIG-003 with PLAN-MIG-010 and PLAN-MIG-011, and delete it if no open point remains.
 - **Requirement refs**: RQ-MIG-008
 - **ADR refs**: None
