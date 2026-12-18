@@ -26,3 +26,9 @@ Project-specific rules added to the AGNOS process. This file is the improvement 
 - **Code claims need evidence**: a fact about the code (value, call, default, user setting, file location)
   written into an `agnos-process/` artifact SHALL rest on a tool output of the current session, cited in the task's
   `Verification`; an unconfirmed fact is written "not verified" (session MIG, PLAN-MIG-010).
+
+## File editing
+
+- **Line endings kept**: a scripted edit SHALL write files in binary mode (or with `newline=''`) so that a CRLF file
+  stays CRLF, and before each commit the agent SHALL compare the carriage-return count of every edited file with
+  its last committed version (session MIG: 2 files lost CRLF, PLAN-MIG-010).
