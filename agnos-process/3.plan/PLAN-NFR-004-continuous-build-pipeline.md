@@ -35,7 +35,7 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-NFR-010: Document continuous build
 - **Tier**: S
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Describe in the README build section the two workflows and where to download the built binaries.
 - **Requirement refs**: RQ-NFR-001
 - **ADR refs**: None

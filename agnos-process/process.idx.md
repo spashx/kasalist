@@ -501,7 +501,7 @@ TASK-NFR-008|97-110|Done|Assemble delivery bundle
 @agnos-process/3.plan/PLAN-NFR-004-continuous-build-pipeline.md
 PLAN-NFR-004|1-49||Continuous build pipeline
 TASK-NFR-009|19-35|Done|Write GitHub build workflow
-TASK-NFR-010|36-49|Not Started|Document continuous build
+TASK-NFR-010|36-49|Done|Document continuous build
 @agnos-process/3.plan/PLAN-OBJ-001-item-creation-screen.md
 PLAN-OBJ-001|1-29||Item creation screen
 TASK-OBJ-001|16-29|Done|Implement item creation interface

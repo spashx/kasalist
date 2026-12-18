@@ -82,6 +82,12 @@ flutter build apk          # Android
 flutter build windows      # on a Windows machine with Visual Studio
 ```
 
+Continuous integration (GitHub Actions): `.github/workflows/flutter-build.yaml` runs `flutter analyze` and
+`flutter test`, then builds the release Android APK and the release Windows application on every push, pull
+request, `v*` tag or manual start; the binaries are attached to the run as the artifacts `flutins-android-apk`
+and `flutins-windows-x64` (Actions tab, run page). `.github/workflows/build.yaml` runs the tests with coverage and
+the SonarQube scan on `main` and on pull requests.
+
 The Android build needs an Android SDK (platform 36). Generated sources (`*.g.dart`, `lib/l10n/generated/`) are committed; regenerate with
 `dart run build_runner build --delete-conflicting-outputs` and `flutter gen-l10n`.
 
