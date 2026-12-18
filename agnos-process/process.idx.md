@@ -561,7 +561,7 @@ PLAN-OCR-001|1-207||Item form recognition pre-fill
 TASK-OCR-001|18-37|Done|Add recognition dependencies
 TASK-OCR-002|38-56|Not Started|Implement text recognition service
 TASK-OCR-003|57-74|Not Started|Implement barcode reading service
-TASK-OCR-004|75-99|Not Started|Implement item field extractor
+TASK-OCR-004|75-99|Done|Implement item field extractor
 TASK-OCR-005|100-115|Not Started|Implement recognised value application
 TASK-OCR-006|116-137|Not Started|Implement candidate review sheet
 TASK-OCR-007|138-156|Not Started|Add document recognition action

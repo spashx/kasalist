@@ -74,7 +74,7 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-OCR-004: Implement item field extractor
 - **Tier**: M
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Add the `RecognitionLanguageRules` interface, its English and French rule sets, the `RecognitionLanguages` registry and the pure-Dart `ItemFieldExtractor` deriving name, category, brand, model, serial number, purchase place, purchase price, purchase date and warranty end date candidates from a recognised text with one rule set.
 - **Requirement refs**: RQ-OCR-004, RQ-OCR-012
 - **ADR refs**: ADR-OCR-001 (DEC-OCR-006, DEC-OCR-009)
@@ -94,8 +94,8 @@ This plan implements the tasks in the format specified below.
   - Then the English rules are in effect
 - **Dependencies**: None
 - **Assignee**: AI
-- **Verification**:
-- **Assumptions**:
+- **Verification**: `flutter test test/domain/recognition/`: 13 passed, 0 failed, 0 skipped (French invoice: 9 fields; English label: model, serial, no place; English invoice: price 1249.50, dates 2026-12-03 / 2028-12-03; no category on unrelated text; custom category by name; "12/03/2026" fr 12 March / en 3 December; impossible 31/02 ignored; third-language rule set applied; registry codes [en, fr]; setting, application language and English fallback). `flutter analyze`: No issues found. Full suite: 599 passed.
+- **Assumptions**: Category searched in the name candidate first, then in the whole text; without a name label, the name is "brand model"; the seller is taken from the first plain line only when a price or a date was found; amounts need two decimals; brand on a photo is found only after a brand label (no brand dictionary).
 
 ### TASK-OCR-005: Implement recognised value application
 - **Tier**: M
