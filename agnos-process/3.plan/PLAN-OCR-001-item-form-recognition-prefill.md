@@ -18,16 +18,18 @@ This plan implements the tasks in the format specified below.
 ### TASK-OCR-001: Add recognition dependencies
 - **Tier**: L
 - **Status**: Not Started
-- **Description**: Raise the Dart SDK constraint to ^3.12.0 and add `google_mlkit_text_recognition`, `google_mlkit_barcode_scanning` and `pdfx`; check that the merged Android manifest holds no network permission.
+- **Description**: Raise the Dart SDK constraint to ^3.12.0 and add `google_mlkit_text_recognition`, `google_mlkit_barcode_scanning` and `pdfx`; remove from the Android manifest the `INTERNET` and `ACCESS_NETWORK_STATE` permissions merged from the ML Kit dependencies.
 - **Requirement refs**: RQ-OCR-001, RQ-OCR-002, RQ-OCR-003, RQ-OCR-008
-- **ADR refs**: ADR-OCR-001 (DEC-OCR-001, DEC-OCR-002, DEC-OCR-005, DEC-OCR-008)
+- **ADR refs**: ADR-OCR-001 (DEC-OCR-001, DEC-OCR-002, DEC-OCR-005, DEC-OCR-008, DEC-OCR-011)
 - **Acceptance Criteria**:
   - Given the updated pubspec
   - When `flutter pub get` and `flutter analyze` run
   - Then both succeed and the existing test suite passes
   - Given the Android debug build
   - When its merged manifest is inspected
-  - Then it declares no INTERNET permission
+  - Then it declares neither the INTERNET nor the ACCESS_NETWORK_STATE permission
+  - Given the Android manifest source
+  - Then it holds a `tools:node="remove"` entry for each of these permissions
 - **Dependencies**: None
 - **Assignee**: AI (Android build: Human if no Android SDK is available to the agent)
 - **Verification**:

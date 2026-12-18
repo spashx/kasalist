@@ -1,7 +1,7 @@
 # ADR-OCR-001: Item data recognition pipeline
 
 ## Status
-Proposed
+Accepted
 
 ## Context
 Motivating requirements: RQ-OCR-001 (document text recognition), RQ-OCR-002 (photo text recognition), RQ-OCR-003
@@ -22,6 +22,13 @@ Forces, verified in session OCR:
   default, per the plugin README).
 - `google_mlkit_image_labeling` 1.0.3 depends on `com.google.mlkit:linkfirebase` (its Android build file).
 - `InputImage.fromBitmap` (google_mlkit_commons) takes raw pixels in memory; `InputImage.fromFilePath` takes a file.
+- maven.google.com, inspected in session OCR: the `text-recognition` 16.0.1 archive holds its models
+  (`assets/mlkit-google-ocr-models/.../Latn_ctc/...`) and `barcode-scanning` 17.3.0 holds its models
+  (`assets/mlkit_barcode_models/*.tflite`); neither manifest declares a permission. Their transitive dependency
+  `com.google.mlkit:common` 18.11.0 pulls `com.google.android.datatransport:transport-backend-cct` 2.3.3, whose
+  manifest declares `INTERNET` and `ACCESS_NETWORK_STATE`, and `transport-runtime` 2.2.6, which declares
+  `ACCESS_NETWORK_STATE`. Purpose of this transport (usage logging to Google): not verified, Google documentation
+  not reachable from the session.
 - `pdfx` 2.11.1 declares android and windows, opens a document from bytes (`PdfDocument.openData`) and renders a
   page to image bytes (`page.render`).
 - Item categories proposed by the form are `predefinedCategories(l10n)` (12 localised entries,
@@ -70,6 +77,10 @@ Forces, verified in session OCR:
 - **Statement**: The `AppSettings` entity SHALL hold a nullable `recognitionLanguageCode`, null meaning the application language, persisted as one row of the settings store, for the recognition language choice (RQ-OCR-010).
 - **Rationale**: Same pattern as `languageCode`; no database migration (DEC-DAT-013); the setting travels in the backup. The language in effect is the setting when it names a registered language, else the resolved application language, else English when the application language has no rule set.
 
+### DEC-OCR-011: Network permission removal
+- **Statement**: The Android application manifest SHALL remove with `tools:node="remove"` the `INTERNET` and `ACCESS_NETWORK_STATE` permissions merged from the ML Kit dependencies, for recognised data confinement (RQ-OCR-008).
+- **Rationale**: The models are bundled, so the recognition needs no network; without the permission the operating system blocks any socket of the application, whatever a library attempts. Evidence: dependency manifests read on maven.google.com in session OCR. Not verified yet: that the recognition still runs without the permission; TASK-OCR-009 checks it on a device.
+
 ### DEC-OCR-008: Dart SDK constraint raise
 - **Statement**: The project SHALL declare the Dart SDK constraint ^3.12.0, Flutter 3.44 or later, for compatibility with the ML Kit plugins (DEC-OCR-001, DEC-OCR-002).
 - **Rationale**: Required by the plugin constraints read on pub.dev; no earlier plugin version accepts Dart 3.11 (versions 0.16.0 to 1.0.3 read in session OCR).
@@ -78,9 +89,8 @@ Forces, verified in session OCR:
 - Easier: recognition works offline, keeps the encryption guarantees, and its extraction rules are unit-tested.
 - Harder: Windows users get no recognition until a second engine is chosen in a later ADR; the APK grows by the
   bundled models (size not measured yet).
-- Constrained: the Flutter toolchain of every developer moves to 3.44 or later. Each ML Kit library may declare
-  network permissions in its own manifest: TASK-OCR-001 inspects the merged manifest and removes them if present
-  (not verified yet).
+- Constrained: the Flutter toolchain of every developer moves to 3.44 or later.
+- Constrained: the ML Kit libraries add a network permission to the application (DEC-OCR-011).
 - Constrained: no code outside `RecognitionLanguages` may list the recognition languages (RQ-OCR-012).
 - New dependencies: `google_mlkit_text_recognition`, `google_mlkit_barcode_scanning`, `pdfx`.
 
