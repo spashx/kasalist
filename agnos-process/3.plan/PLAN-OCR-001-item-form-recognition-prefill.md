@@ -102,7 +102,7 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-OCR-005: Implement recognised value application
 - **Tier**: M
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Add `ItemFormController.applyRecognisedValues`, copying confirmed candidates into the form draft fields without saving.
 - **Requirement refs**: RQ-OCR-005
 - **ADR refs**: ADR-OCR-001 (DEC-OCR-007), ADR-OBJ-002
@@ -113,8 +113,8 @@ This plan implements the tasks in the format specified below.
   - And the item repository received no save
 - **Dependencies**: TASK-OCR-004
 - **Assignee**: AI
-- **Verification**:
-- **Assumptions**:
+- **Verification**: `flutter test test/presentation/item_form/item_form_recognition_test.dart`: 2 passed, 0 failed, 0 skipped (brand Samsung kept, serial SN-42 and price 1299.99 applied, repository `watchItems` empty; all 7 other fields applied, purchase date to `acquisitionDate`). `flutter analyze`: No issues found. Full suite: 613 passed.
+- **Assumptions**: The purchase date candidate fills `acquisitionDate`; the method copies every candidate it receives (the selection is made by the review sheet, TASK-OCR-006); the form text fields own controllers initialised once, so the visible refresh after application is handled by the integration (TASK-OCR-007). `item_form_controller.g.dart` regenerated (provider hash, doc comment IDs refreshed by the generator).
 
 ### TASK-OCR-006: Implement candidate review sheet
 - **Tier**: M

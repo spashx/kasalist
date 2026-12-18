@@ -563,7 +563,7 @@ TASK-OCR-001|18-37|Done|Add recognition dependencies
 TASK-OCR-002|38-59|Done|Implement text recognition service
 TASK-OCR-003|60-77|Done|Implement barcode reading service
 TASK-OCR-004|78-102|Done|Implement item field extractor
-TASK-OCR-005|103-118|Not Started|Implement recognised value application
+TASK-OCR-005|103-118|Done|Implement recognised value application
 TASK-OCR-006|119-140|Not Started|Implement candidate review sheet
 TASK-OCR-007|141-159|Not Started|Add document recognition action
 TASK-OCR-008|160-177|Not Started|Add photo recognition actions

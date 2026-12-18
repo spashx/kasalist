@@ -7,7 +7,7 @@ part of 'item_form_controller.dart';
 // **************************************************************************
 
 String _$itemFormControllerHash() =>
-    r'8f94aa837a89c27bcdce473b67cf472db0ce33c0';
+    r'686bf58ec3cb997434e25bb65b1e7c505389677b';
 
 /// Copied from Dart SDK
 class _SystemHash {
@@ -37,7 +37,7 @@ abstract class _$ItemFormController
   FutureOr<ItemFormState> build({String? itemId});
 }
 
-/// Manages the mutable draft [ItemFormState] during item create/edit -- D-22 / D-24.
+/// Manages the mutable draft [ItemFormState] during item create/edit -- DEC-OBJ-003 / DEC-OBJ-005.
 ///
 /// Parameterised by [itemId]:
 /// - `null` (create mode): build returns a blank [ItemFormState].
@@ -50,7 +50,7 @@ abstract class _$ItemFormController
 @ProviderFor(ItemFormController)
 const itemFormControllerProvider = ItemFormControllerFamily();
 
-/// Manages the mutable draft [ItemFormState] during item create/edit -- D-22 / D-24.
+/// Manages the mutable draft [ItemFormState] during item create/edit -- DEC-OBJ-003 / DEC-OBJ-005.
 ///
 /// Parameterised by [itemId]:
 /// - `null` (create mode): build returns a blank [ItemFormState].
@@ -61,7 +61,7 @@ const itemFormControllerProvider = ItemFormControllerFamily();
 ///
 /// Copied from [ItemFormController].
 class ItemFormControllerFamily extends Family<AsyncValue<ItemFormState>> {
-  /// Manages the mutable draft [ItemFormState] during item create/edit -- D-22 / D-24.
+  /// Manages the mutable draft [ItemFormState] during item create/edit -- DEC-OBJ-003 / DEC-OBJ-005.
   ///
   /// Parameterised by [itemId]:
   /// - `null` (create mode): build returns a blank [ItemFormState].
@@ -73,7 +73,7 @@ class ItemFormControllerFamily extends Family<AsyncValue<ItemFormState>> {
   /// Copied from [ItemFormController].
   const ItemFormControllerFamily();
 
-  /// Manages the mutable draft [ItemFormState] during item create/edit -- D-22 / D-24.
+  /// Manages the mutable draft [ItemFormState] during item create/edit -- DEC-OBJ-003 / DEC-OBJ-005.
   ///
   /// Parameterised by [itemId]:
   /// - `null` (create mode): build returns a blank [ItemFormState].
@@ -109,7 +109,7 @@ class ItemFormControllerFamily extends Family<AsyncValue<ItemFormState>> {
   String? get name => r'itemFormControllerProvider';
 }
 
-/// Manages the mutable draft [ItemFormState] during item create/edit -- D-22 / D-24.
+/// Manages the mutable draft [ItemFormState] during item create/edit -- DEC-OBJ-003 / DEC-OBJ-005.
 ///
 /// Parameterised by [itemId]:
 /// - `null` (create mode): build returns a blank [ItemFormState].
@@ -125,7 +125,7 @@ class ItemFormControllerProvider
           ItemFormController,
           ItemFormState
         > {
-  /// Manages the mutable draft [ItemFormState] during item create/edit -- D-22 / D-24.
+  /// Manages the mutable draft [ItemFormState] during item create/edit -- DEC-OBJ-003 / DEC-OBJ-005.
   ///
   /// Parameterised by [itemId]:
   /// - `null` (create mode): build returns a blank [ItemFormState].

@@ -1,6 +1,6 @@
 // RQ-OBJ-005 / RQ-OBJ-006 / RQ-OBJ-008 / RQ-OBJ-009 / RQ-OBJ-012 / RQ-OBJ-013
 // RQ-OBJ-014 / RQ-OBJ-015 / RQ-OBJ-018 / RQ-OBJ-019 / RQ-MED-006 / RQ-MED-009
-// RQ-MED-010 / DEC-OBJ-003 / DEC-OBJ-005 / DEC-OBJ-006 / DEC-LNG-003 / DEC-MED-010 / DEC-SCR-010
+// RQ-MED-010 / DEC-OBJ-003 / DEC-OBJ-005 / DEC-OBJ-006 / DEC-LNG-003 / DEC-MED-010 / DEC-SCR-010 / RQ-OCR-005 / DEC-OCR-007
 // Riverpod AsyncNotifier family managing the mutable draft state for the item
 // create/edit form: v2 fields, dirty tracking, touched-field validation display,
 // media and custom-property editing, and save.
@@ -15,6 +15,8 @@ import '../../domain/entities/item.dart';
 import '../../domain/entities/item_condition.dart';
 import '../../domain/entities/media_attachment.dart';
 import '../../domain/repositories/item_repository.dart';
+import '../../domain/recognition/field_candidate.dart';
+import '../../domain/recognition/recognised_field.dart';
 import '../../domain/validation/item_validation.dart';
 import '../../domain/value_objects/money.dart';
 import 'media_edit_session.dart';
@@ -467,6 +469,33 @@ class ItemFormController extends _$ItemFormController {
 
   // RQ-OBJ-009
   void setNotes(String? value) => _update((s) => s.copyWith(notes: value));
+
+  /// Copies confirmed recognition values into the draft, without saving --
+  /// RQ-OCR-005 / DEC-OCR-007. Fields without a candidate are unchanged; a
+  /// date candidate without a date is ignored.
+  void applyRecognisedValues(List<FieldCandidate> candidates) {
+    _update((current) {
+      var s = current;
+      for (final c in candidates) {
+        s = switch (c.field) {
+          RecognisedField.name => s.copyWith(name: c.value),
+          RecognisedField.category => s.copyWith(category: c.value),
+          RecognisedField.brand => s.copyWith(brand: c.value),
+          RecognisedField.model => s.copyWith(model: c.value),
+          RecognisedField.serialNumber => s.copyWith(serialNumber: c.value),
+          RecognisedField.purchasePlace => s.copyWith(purchasePlace: c.value),
+          RecognisedField.purchasePrice => s.copyWith(
+            purchasePriceText: c.value,
+          ),
+          RecognisedField.purchaseDate =>
+            c.date == null ? s : s.copyWith(acquisitionDate: c.date),
+          RecognisedField.warrantyEndDate =>
+            c.date == null ? s : s.copyWith(warrantyEndDate: c.date),
+        };
+      }
+      return s;
+    });
+  }
 
   // -------------------------------------------------------------------------
   // Tag mutations -- RQ-OBJ-008
