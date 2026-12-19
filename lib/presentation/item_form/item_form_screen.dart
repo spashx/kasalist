@@ -2,6 +2,7 @@
 // RQ-OBJ-015 / RQ-MED-001 / RQ-MED-002 / RQ-MED-008 / DEC-OBJ-007 / DEC-SCR-010
 // RQ-OCR-001 / RQ-OCR-002 / RQ-OCR-003 / RQ-OCR-005 / RQ-OCR-007 / DEC-OCR-007 / RQ-OBJ-021 / DEC-OBJ-009
 // RQ-NFR-007 / DEC-DET-008
+// RQ-INV-001 / RQ-INV-002 / RQ-INV-003 / DEC-INV-001 / DEC-INV-002 / DEC-INV-003 / DEC-INV-004 / RQ-DSN-001
 // Item create / edit form screen (v2): sectioned Material 3 cards, always
 // enabled Save, error display after touch or submit, discard confirmation,
 // and capture-first photo prompt in create mode.
@@ -13,10 +14,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/constants/app_constants.dart';
 import '../../core/constants/app_shortcuts.dart';
 import '../../core/formatting/app_formatters.dart';
+import '../../core/theme/design_tokens.dart';
 import '../../data/providers/recognition_providers.dart';
 import '../../data/providers/repository_providers.dart';
 import '../../domain/entities/app_settings.dart';
+import '../../domain/entities/item.dart';
 import '../../domain/entities/media_attachment.dart';
+import '../../domain/inventory/room_inventory.dart';
 import '../common/l10n_extension.dart';
 import 'item_form_controller.dart';
 import 'recognition/item_recognition_flow.dart';
@@ -29,16 +33,22 @@ import 'widgets/notes_section.dart';
 import 'widgets/photo_source_sheet.dart';
 import 'widgets/photos_section.dart';
 import 'widgets/purchase_section.dart';
+import 'widgets/room_inventory_summary_dialog.dart';
 
 /// Item creation / edit form screen -- RQ-OBJ-005 / RQ-OBJ-009 / DEC-SCR-010.
 ///
 /// When [itemId] is null the screen operates in create mode (RQ-OBJ-005),
-/// otherwise in edit mode (RQ-OBJ-009).
+/// otherwise in edit mode (RQ-OBJ-009). In create mode, a non-null
+/// [inventoryRoom] runs a room inventory (RQ-INV-001 / DEC-INV-002).
 class ItemFormScreen extends ConsumerStatefulWidget {
-  const ItemFormScreen({super.key, this.itemId});
+  const ItemFormScreen({super.key, this.itemId, this.inventoryRoom});
 
   /// The id of the item to edit, or null for create mode.
   final String? itemId;
+
+  /// Room of the room inventory, or null outside an inventory
+  /// (RQ-INV-001 / DEC-INV-002).
+  final String? inventoryRoom;
 
   // RQ-OBJ-009 / RQ-OBJ-005
   @override
@@ -48,7 +58,13 @@ class ItemFormScreen extends ConsumerStatefulWidget {
 // RQ-OBJ-005 / RQ-OBJ-006 / RQ-OBJ-007 / RQ-OBJ-009 / RQ-OBJ-012 / RQ-OBJ-013
 // RQ-OBJ-015 / RQ-MED-001 / RQ-MED-002 / RQ-MED-008
 class _ItemFormScreenState extends ConsumerState<ItemFormScreen> {
-  final _propertiesKey = GlobalKey<CustomPropertiesSectionState>();
+  /// Recreated for each inventory draft so no pending row survives
+  /// (DEC-INV-003).
+  var _propertiesKey = GlobalKey<CustomPropertiesSectionState>();
+
+  /// Items saved during the room inventory; null outside an inventory
+  /// (RQ-INV-002 / DEC-INV-001).
+  RoomInventorySession? _inventory;
 
   /// Capture-first prompt is shown at most once -- RQ-MED-002.
   bool _capturePrompted = false;
@@ -62,12 +78,22 @@ class _ItemFormScreenState extends ConsumerState<ItemFormScreen> {
 
   // RQ-OBJ-005 / RQ-OBJ-006 / RQ-OBJ-007 / RQ-OBJ-009 / RQ-OBJ-012 / RQ-OBJ-013
   // RQ-OBJ-015 / RQ-MED-001 / RQ-MED-002 / RQ-MED-008
-  ItemFormControllerProvider get _provider =>
-      itemFormControllerProvider(itemId: widget.itemId);
+  ItemFormControllerProvider get _provider => itemFormControllerProvider(
+    itemId: widget.itemId,
+    initialRoom: _isEdit ? null : widget.inventoryRoom,
+  );
 
   // RQ-OBJ-005 / RQ-OBJ-006 / RQ-OBJ-007 / RQ-OBJ-009 / RQ-OBJ-012 / RQ-OBJ-013
   // RQ-OBJ-015 / RQ-MED-001 / RQ-MED-002 / RQ-MED-008
   bool get _isEdit => widget.itemId != null;
+
+  // RQ-INV-001 / DEC-INV-001
+  @override
+  void initState() {
+    super.initState();
+    final room = widget.inventoryRoom;
+    if (!_isEdit && room != null) _inventory = RoomInventorySession(room);
+  }
 
   // RQ-OBJ-005 / RQ-OBJ-006 / RQ-OBJ-007 / RQ-OBJ-009 / RQ-OBJ-012 / RQ-OBJ-013
   // RQ-OBJ-015 / RQ-MED-001 / RQ-MED-002 / RQ-MED-008
@@ -77,11 +103,18 @@ class _ItemFormScreenState extends ConsumerState<ItemFormScreen> {
     final asyncState = ref.watch(_provider);
     final notifier = ref.read(_provider.notifier);
     final dirty = asyncState.hasValue && notifier.isDirty;
+    final inventory = _inventory;
 
     return PopScope(
-      canPop: !dirty,
+      // RQ-INV-003 / DEC-INV-004: in inventory mode, leaving ends the
+      // inventory through the summary.
+      canPop: inventory == null && !dirty,
       onPopInvokedWithResult: (didPop, _) async {
         if (didPop) return;
+        if (inventory != null) {
+          await _finishInventory(context);
+          return;
+        }
         final discard = await _confirmDiscard(context);
         if (discard && context.mounted) Navigator.of(context).pop();
       },
@@ -98,7 +131,11 @@ class _ItemFormScreenState extends ConsumerState<ItemFormScreen> {
               // button on narrow phones (UI review of the v2 captures).
               centerTitle: false,
               title: Text(
-                _isEdit ? l10n.itemFormTitleEdit : l10n.itemFormTitleCreate,
+                inventory != null
+                    ? l10n.roomInventoryTitle(inventory.room)
+                    : _isEdit
+                    ? l10n.itemFormTitleEdit
+                    : l10n.itemFormTitleCreate,
                 overflow: TextOverflow.ellipsis,
               ),
               actions: [
@@ -119,6 +156,12 @@ class _ItemFormScreenState extends ConsumerState<ItemFormScreen> {
                   Center(child: Text(l10n.itemFormLoadError('$err'))),
               data: (formState) => _buildForm(context, formState, notifier),
             ),
+            bottomNavigationBar: inventory == null
+                ? null
+                : _InventoryBar(
+                    onFinish: () => _finishInventory(context),
+                    onSaveAndNext: () => _onSaveAndNext(context),
+                  ),
           ),
         ),
       ),
@@ -153,7 +196,10 @@ class _ItemFormScreenState extends ConsumerState<ItemFormScreen> {
       onApplied: () => setState(() => _recognitionRevision++),
     );
 
+    // DEC-INV-003: keyed on the draft id, so the next inventory draft
+    // rebuilds every field and the scroll position.
     return SingleChildScrollView(
+      key: ValueKey(formState.id),
       padding: const EdgeInsets.all(AppConstants.formPadding),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -250,25 +296,88 @@ class _ItemFormScreenState extends ConsumerState<ItemFormScreen> {
 
   // RQ-OBJ-005 / RQ-OBJ-006 / RQ-OBJ-007 / RQ-OBJ-009 / RQ-OBJ-012 / RQ-OBJ-013
   // RQ-OBJ-015 / RQ-MED-001 / RQ-MED-002 / RQ-MED-008
+  // RQ-INV-003 / DEC-INV-004: in inventory mode, Save saves the last item
+  // and ends the inventory.
   Future<void> _onSave(BuildContext context) async {
+    final navigator = Navigator.of(context);
+    final saved = await _save(context);
+    if (saved == null || !mounted) return;
+    if (_inventory == null) {
+      navigator.pop();
+      return;
+    }
+    _inventory = _inventory!.record(saved);
+    // ignore: use_build_context_synchronously
+    await _finishInventory(context, guardUnsaved: false);
+  }
+
+  /// Saves the draft and records it, then starts the next draft of the same
+  /// room -- RQ-INV-002 / DEC-INV-003.
+  Future<void> _onSaveAndNext(BuildContext context) async {
+    final messenger = ScaffoldMessenger.of(context);
+    final l10n = context.l10n;
+    final saved = await _save(context);
+    if (saved == null || !mounted) return;
+    ref.read(_provider.notifier).startNextDraft();
+    setState(() {
+      _inventory = _inventory!.record(saved);
+      _propertiesKey = GlobalKey<CustomPropertiesSectionState>();
+      _capturePrompted = false;
+      _recognitionRevision = 0;
+    });
+    messenger.showSnackBar(
+      SnackBar(content: Text(l10n.roomInventoryItemSaved(saved.name))),
+    );
+  }
+
+  /// Ends the room inventory: asks the discard confirmation when
+  /// [guardUnsaved] and the draft has unsaved input (RQ-OBJ-013), shows the
+  /// summary, then returns to the main screen -- RQ-INV-003 / DEC-INV-004.
+  Future<void> _finishInventory(
+    BuildContext context, {
+    bool guardUnsaved = true,
+  }) async {
+    final navigator = Navigator.of(context);
+    final notifier = ref.read(_provider.notifier);
+    if (guardUnsaved && notifier.isDirty && !await _confirmDiscard(context)) {
+      return;
+    }
+    if (!mounted) return;
+    final currency =
+        ref.read(appSettingsProvider).value?.currencyCode ??
+        SupportedCurrencies.defaultCode;
+    // ignore: use_build_context_synchronously
+    final formatters = AppFormatters(context.l10n.localeName, currency);
+    await showRoomInventorySummaryDialog(
+      // ignore: use_build_context_synchronously
+      context,
+      session: _inventory!,
+      formatters: formatters,
+    );
+    if (mounted) navigator.pop();
+  }
+
+  /// Commits pending property rows and saves the draft; returns the saved
+  /// item, or null after showing why it was not saved -- RQ-OBJ-005 /
+  /// RQ-OBJ-015 / RQ-INV-002.
+  Future<Item?> _save(BuildContext context) async {
     final notifier = ref.read(_provider.notifier);
     final l10n = context.l10n;
     final messenger = ScaffoldMessenger.of(context);
-    final navigator = Navigator.of(context);
 
     // RQ-OBJ-015: commit pending custom-property rows first.
     final propertiesOk = _propertiesKey.currentState?.commitPending() ?? true;
     if (!propertiesOk) {
       notifier.markSubmitAttempted();
       messenger.showSnackBar(SnackBar(content: Text(l10n.itemFormFixErrors)));
-      return;
+      return null;
     }
 
     final result = await notifier.save();
-    if (!mounted) return;
+    if (!mounted) return null;
     switch (result) {
-      case ItemSaveSuccess():
-        navigator.pop();
+      case ItemSaveSuccess(:final savedItem):
+        return savedItem;
       case ItemSaveFailure(:final errors):
         messenger.showSnackBar(
           SnackBar(
@@ -277,6 +386,47 @@ class _ItemFormScreenState extends ConsumerState<ItemFormScreen> {
             ),
           ),
         );
+        return null;
     }
+  }
+}
+
+/// Bottom bar of the item form in room inventory mode: Finish and the primary
+/// "Save and next" -- RQ-INV-002 / RQ-INV-003 / DEC-INV-003 / DEC-INV-004 /
+/// RQ-DSN-001.
+class _InventoryBar extends StatelessWidget {
+  const _InventoryBar({required this.onFinish, required this.onSaveAndNext});
+
+  final VoidCallback onFinish;
+  final VoidCallback onSaveAndNext;
+
+  static const double _padding = SemanticTokens.spaceDefault;
+  static const double _gap = SemanticTokens.spaceMedium;
+
+  // RQ-INV-002 / RQ-INV-003
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return SafeArea(
+      child: Padding(
+        padding: const EdgeInsets.all(_padding),
+        child: Row(
+          children: [
+            OutlinedButton(
+              onPressed: onFinish,
+              child: Text(l10n.roomInventoryFinish),
+            ),
+            const SizedBox(width: _gap),
+            Expanded(
+              child: FilledButton.icon(
+                onPressed: onSaveAndNext,
+                icon: const Icon(Icons.playlist_add),
+                label: Text(l10n.roomInventorySaveAndNext),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 }

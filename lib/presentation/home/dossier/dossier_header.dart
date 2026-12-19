@@ -1,4 +1,5 @@
 // RQ-DOS-002 / RQ-DOS-003 / RQ-DOS-004 / RQ-SCR-011 / RQ-NFR-006 / DEC-DOS-002 / DEC-DOS-004 / RQ-DSN-001
+// RQ-INV-001 / DEC-INV-005: "Inventory this room" button of the room cards.
 // Dashboard shown above the collection: greeting, progress ring, proof
 // figures, next action, warranty alert and "By room" cards.
 // Generated with Claude Code
@@ -116,6 +117,8 @@ class DossierHeader extends ConsumerWidget {
                   onTap: () => ref
                       .read(inventoryFiltersNotifierProvider.notifier)
                       .setRooms({rooms[i].room}),
+                  onInventory: () =>
+                      context.push(AppRoutes.roomInventoryOf(rooms[i].room)),
                 ),
               ),
             ),
@@ -341,17 +344,22 @@ class _WarrantyAlertCard extends StatelessWidget {
   }
 }
 
-/// One room card: overlapping thumbnails, name, count and value (RQ-SCR-011).
+/// One room card: overlapping thumbnails, name, count and value (RQ-SCR-011),
+/// with an "Inventory this room" button (RQ-INV-001 / DEC-INV-005).
 class _RoomCard extends StatelessWidget {
   const _RoomCard({
     required this.room,
     required this.formatters,
     required this.onTap,
+    required this.onInventory,
   });
 
   final RoomSummary room;
   final AppFormatters formatters;
   final VoidCallback onTap;
+
+  /// Starts the room inventory of [room] -- RQ-INV-001 / DEC-INV-005.
+  final VoidCallback onInventory;
 
   // RQ-SCR-011
   @override
@@ -364,71 +372,92 @@ class _RoomCard extends StatelessWidget {
         key: ValueKey('room-card-${room.room}'),
         margin: EdgeInsets.zero,
         clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: onTap,
-          child: Padding(
-            padding: const EdgeInsets.all(_Layout.gap),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                SizedBox(
-                  height: _Layout.thumbSize,
-                  child: Stack(
-                    children: [
-                      for (var i = 0; i < room.thumbnails.length; i++)
-                        Positioned(
-                          left: i * (_Layout.thumbSize - _Layout.thumbOverlap),
-                          child: Container(
-                            width: _Layout.thumbSize,
-                            height: _Layout.thumbSize,
-                            decoration: BoxDecoration(
-                              color: cardColor,
-                              borderRadius: BorderRadius.circular(
-                                _Layout.thumbRadius,
-                              ),
-                              border: Border.all(
-                                color: cardColor,
-                                width: _Layout.thumbBorder,
-                              ),
-                            ),
-                            child: ClipRRect(
-                              borderRadius: BorderRadius.circular(
-                                _Layout.thumbRadius - _Layout.thumbBorder,
-                              ),
-                              child: MediaImage(
-                                storageKey:
-                                    room.thumbnails[i].mainPhoto!.storageKey,
-                                thumbnail: true,
-                              ),
-                            ),
+        child: Stack(
+          children: [
+            Positioned.fill(child: _buildContent(context, theme, cardColor)),
+            // RQ-INV-001 / DEC-INV-005
+            Positioned(
+              top: SemanticTokens.spaceNone,
+              right: SemanticTokens.spaceNone,
+              child: IconButton(
+                tooltip: context.l10n.roomInventoryCardAction,
+                visualDensity: VisualDensity.compact,
+                iconSize: _Layout.iconSize,
+                icon: const Icon(Icons.playlist_add),
+                onPressed: onInventory,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  /// Tappable card body (RQ-SCR-011).
+  Widget _buildContent(BuildContext context, ThemeData theme, Color cardColor) {
+    return InkWell(
+      onTap: onTap,
+      child: Padding(
+        padding: const EdgeInsets.all(_Layout.gap),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            SizedBox(
+              height: _Layout.thumbSize,
+              child: Stack(
+                children: [
+                  for (var i = 0; i < room.thumbnails.length; i++)
+                    Positioned(
+                      left: i * (_Layout.thumbSize - _Layout.thumbOverlap),
+                      child: Container(
+                        width: _Layout.thumbSize,
+                        height: _Layout.thumbSize,
+                        decoration: BoxDecoration(
+                          color: cardColor,
+                          borderRadius: BorderRadius.circular(
+                            _Layout.thumbRadius,
+                          ),
+                          border: Border.all(
+                            color: cardColor,
+                            width: _Layout.thumbBorder,
                           ),
                         ),
-                    ],
-                  ),
-                ),
-                const Spacer(),
-                Text(
-                  room.room,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: theme.textTheme.titleSmall?.copyWith(
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-                Text(
-                  context.l10n.dossierRoomCard(
-                    room.itemCount,
-                    formatters.money(room.totalValue),
-                  ),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: theme.textTheme.bodySmall?.copyWith(
-                    color: theme.colorScheme.onSurfaceVariant,
-                  ),
-                ),
-              ],
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(
+                            _Layout.thumbRadius - _Layout.thumbBorder,
+                          ),
+                          child: MediaImage(
+                            storageKey:
+                                room.thumbnails[i].mainPhoto!.storageKey,
+                            thumbnail: true,
+                          ),
+                        ),
+                      ),
+                    ),
+                ],
+              ),
             ),
-          ),
+            const Spacer(),
+            Text(
+              room.room,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: theme.textTheme.titleSmall?.copyWith(
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+            Text(
+              context.l10n.dossierRoomCard(
+                room.itemCount,
+                formatters.money(room.totalValue),
+              ),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+            ),
+          ],
         ),
       ),
     );

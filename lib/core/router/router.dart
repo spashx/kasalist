@@ -1,6 +1,7 @@
 // RQ-NFR-001 / RQ-OBJ-009 / RQ-DET-001 / RQ-DET-002 / RQ-SET-001 / RQ-BCK-001 / DEC-NFR-008 / DEC-OBJ-008 / DEC-SCR-004
 // Declarative navigation graph for the application.
 // All routes reference AppRoutes constants -- no inline path strings.
+// RQ-INV-001 / DEC-INV-002: room inventory route.
 // Generated with Claude Code (v2.0 changes)
 
 import 'package:flutter/material.dart';
@@ -31,6 +32,18 @@ final GoRouter appRouter = GoRouter(
       name: 'itemCreate',
       builder: (BuildContext context, GoRouterState state) =>
           const ItemFormScreen(),
+    ),
+    // RQ-INV-001 / DEC-INV-002: creation form in room inventory mode; a
+    // missing or blank room opens the normal creation form.
+    GoRoute(
+      path: AppRoutes.roomInventory,
+      name: 'roomInventory',
+      builder: (BuildContext context, GoRouterState state) {
+        final room = state.uri.queryParameters[AppRoutes.roomParam]?.trim();
+        return ItemFormScreen(
+          inventoryRoom: room == null || room.isEmpty ? null : room,
+        );
+      },
     ),
     // v2.0 (DEC-SCR-004): read-only detail view (RQ-DET-001).
     GoRoute(

@@ -1,6 +1,7 @@
 // RQ-OBJ-005 / RQ-OBJ-006 / RQ-OBJ-008 / RQ-OBJ-009 / RQ-OBJ-012 / RQ-OBJ-013
 // RQ-OBJ-014 / RQ-OBJ-015 / RQ-OBJ-018 / RQ-OBJ-019 / RQ-MED-006 / RQ-MED-009
 // RQ-MED-010 / DEC-OBJ-003 / DEC-OBJ-005 / DEC-OBJ-006 / DEC-LNG-003 / DEC-MED-010 / DEC-SCR-010 / RQ-OCR-005 / DEC-OCR-007
+// RQ-INV-001 / RQ-INV-002 / DEC-INV-003
 // Riverpod AsyncNotifier family managing the mutable draft state for the item
 // create/edit form: v2 fields, dirty tracking, touched-field validation display,
 // media and custom-property editing, and save.
@@ -318,7 +319,8 @@ const _sentinel = Object();
 /// Manages the mutable draft [ItemFormState] during item create/edit -- DEC-OBJ-003 / DEC-OBJ-005.
 ///
 /// Parameterised by [itemId]:
-/// - `null` (create mode): build returns a blank [ItemFormState].
+/// - `null` (create mode): build returns a blank [ItemFormState], whose room is
+///   [initialRoom] in room inventory mode (RQ-INV-001 / DEC-INV-003).
 /// - non-null (edit mode -- RQ-OBJ-009): build loads the item from the
 ///   repository and returns [ItemFormState.fromItem].
 ///
@@ -340,22 +342,19 @@ class ItemFormController extends _$ItemFormController {
   /// Distinct, sorted rooms already used by items -- RQ-OBJ-018.
   List<String> get existingRooms => _rooms;
 
-  // RQ-OBJ-009
+  // RQ-OBJ-009 / RQ-INV-001 / DEC-INV-003
   @override
-  Future<ItemFormState> build({String? itemId}) async {
+  Future<ItemFormState> build({String? itemId, String? initialRoom}) async {
     final session = MediaEditSession(ref.read(mediaStoreProvider));
     _session = session;
-    // RQ-MED-006: leaving the form without saving discards imported files.
-    ref.onDispose(session.discard);
+    // RQ-MED-006: leaving the form without saving discards imported files;
+    // DEC-INV-003: of the current session, replaced by startNextDraft.
+    ref.onDispose(() => _session?.discard());
 
     final ItemRepository repo = ref.read(itemRepositoryProvider);
     await _loadSuggestions(repo);
 
-    if (itemId == null) {
-      final fresh = ItemFormState();
-      _initial = fresh;
-      return fresh;
-    }
+    if (itemId == null) return _freshDraft();
 
     final item = await repo.getItemById(itemId);
     if (item == null) {
@@ -365,6 +364,22 @@ class ItemFormController extends _$ItemFormController {
     final loaded = ItemFormState.fromItem(item);
     _initial = loaded;
     return loaded;
+  }
+
+  /// Blank draft pre-filled with [initialRoom], also taken as the
+  /// unsaved-changes snapshot (RQ-OBJ-013) -- RQ-OBJ-005 / RQ-INV-001 / DEC-INV-003.
+  ItemFormState _freshDraft() {
+    final fresh = ItemFormState(room: initialRoom);
+    _initial = fresh;
+    return fresh;
+  }
+
+  /// After a successful save in room inventory mode: replaces the draft by a
+  /// fresh one (new id, same room) with a new media session -- RQ-INV-002 /
+  /// DEC-INV-003.
+  void startNextDraft() {
+    _session = MediaEditSession(ref.read(mediaStoreProvider));
+    state = AsyncData(_freshDraft());
   }
 
   // RQ-OBJ-009

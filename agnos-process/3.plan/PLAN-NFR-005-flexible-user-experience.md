@@ -152,18 +152,18 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-INV-001: Implement guided room inventory
 - **Tier**: M
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Add the room inventory start, the "Save and next" chaining with the room pre-filled, and the closing summary.
 - **Requirement refs**: RQ-INV-001, RQ-INV-002, RQ-INV-003
-- **ADR refs**: ADR-INV-001
+- **ADR refs**: ADR-INV-001 (DEC-INV-001 to DEC-INV-005), ADR-DSN-001
 - **Acceptance Criteria**:
   - Given a room inventory of "Kitchen"
   - When the user saves three items with "Save and next" then ends the inventory
   - Then the three items have the room "Kitchen" and the summary shows their count, incomplete count and total value
 - **Dependencies**: TASK-OBJ-019
 - **Assignee**: AI
-- **Verification**: Pending
-- **Assumptions**: Pending
+- **Verification**: room_inventory_flow_test.dart 9/9 passed (form opens with "Kitchen" pre-filled and title "Inventory: Kitchen"; normal create route shows no inventory control and an empty room; room "Garage / Atelier" pre-filled verbatim; "Save and next" persists "Kettle" with room Kitchen and shows an empty form keeping the room; empty name saves nothing; 3 items via "Save and next" then Finish: summary "3 items saved", "3 incomplete", "Total value: €50.00", all rooms Kitchen, OK returns to the main screen; Save ends the inventory with 2 items; unsaved input asks Keep editing / Discard before the summary; back without input shows "No item saved" then the main screen). room_inventory_session_test.dart 5/5 passed (3 items, 1 incomplete, 20 + 30 EUR = 50 EUR; replacement value first). item_form_controller_inventory_test.dart 4/4 passed (pre-filled room not dirty; no initial room unchanged; startNextDraft new id, same room, not dirty; next-draft photo deleted on dispose). dossier_header_test.dart room card button opens the inventory of "Bureau" (1 new, group passed); home_screen_test.dart overflow "Inventory a room" with suggestions opens "Living", cancel opens nothing (2 new, passed). flutter analyze: No issues found. Full flutter test: 744 passed, 0 skipped, 0 failed (723 + 21 new).
+- **Assumptions**: Inventory session held by the form screen state instead of a provider, and "Save and next" resets the draft in place instead of replacing the route (DEC-INV-001, DEC-INV-003); total = sum of Item.value (replacement value, else purchase price, DEC-NFR-018); Save and the back gesture also end the inventory with the summary; the summary is shown even with 0 saved items; Ctrl+S keeps running Save (DEC-DET-008).
 
 ### TASK-MED-014: Implement external file intake
 - **Tier**: L

@@ -1,4 +1,5 @@
 // RQ-SEL-006 / DEC-SEL-006 / RQ-OBJ-018 / RQ-OBJ-008 / RQ-DSN-001
+// RQ-INV-001 / DEC-INV-005: value dialog reused to choose the inventoried room.
 // Dialogs choosing the room, category or tag assigned to the selection.
 // Generated with Claude Code
 
@@ -12,12 +13,14 @@ import '../../item_form/widgets/tag_picker.dart';
 /// returns the trimmed value, or null when cancelled -- RQ-SEL-006 / DEC-SEL-006.
 ///
 /// Apply stays disabled while the value is blank (RQ-OBJ-001: the category is
-/// mandatory; an empty room is not an assignment).
+/// mandatory; an empty room is not an assignment). [confirmLabel] replaces
+/// "Apply" (RQ-INV-001 / DEC-INV-005).
 Future<String?> showAssignValueDialog(
   BuildContext context, {
   required String title,
   required String label,
   required List<String> options,
+  String? confirmLabel,
 }) {
   return showDialog<String>(
     context: context,
@@ -44,7 +47,7 @@ Future<String?> showAssignValueDialog(
                 onPressed: trimmed.isEmpty
                     ? null
                     : () => Navigator.of(dialogContext).pop(trimmed),
-                child: Text(context.l10n.selectionApply),
+                child: Text(confirmLabel ?? context.l10n.selectionApply),
               ),
             ],
           );

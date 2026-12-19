@@ -25,6 +25,7 @@ import '../../../helpers/fake_media_store.dart';
 import '../../../helpers/item_factory.dart';
 
 const String _editScreen = 'edit-screen';
+const String _inventoryScreen = 'inventory-screen:';
 final DateTime _now = DateTime(2026, 12, 13);
 
 // RQ-DOS-002 / RQ-DOS-003 / RQ-DOS-004 / RQ-SCR-011
@@ -94,6 +95,13 @@ Future<List<String>> _pump(
       GoRoute(
         path: AppRoutes.itemEdit,
         builder: (_, _) => const Text(_editScreen),
+      ),
+      // RQ-INV-001 / DEC-INV-005: target of the room card action.
+      GoRoute(
+        path: AppRoutes.roomInventory,
+        builder: (_, state) => Text(
+          '$_inventoryScreen${state.uri.queryParameters[AppRoutes.roomParam]}',
+        ),
       ),
     ],
   );
@@ -204,6 +212,22 @@ void main() {
       expect(container.read(inventoryFiltersNotifierProvider).rooms, {
         'Bureau',
       });
+    });
+
+    // RQ-INV-001 / DEC-INV-005
+    testWidgets('Given the room card "Bureau", When its "Inventory this room" '
+        'button is tapped, Then the room inventory of "Bureau" opens', (
+      tester,
+    ) async {
+      await _pump(tester, [_justified(), _screen(), _cheap()]);
+      await tester.tap(
+        find.descendant(
+          of: find.byKey(const ValueKey('room-card-Bureau')),
+          matching: find.byTooltip('Inventory this room'),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('${_inventoryScreen}Bureau'), findsOneWidget);
     });
   });
 

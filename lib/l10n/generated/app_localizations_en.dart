@@ -1074,4 +1074,63 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get detailNextItem => 'Next item';
+
+  @override
+  String get roomInventoryMenu => 'Inventory a room';
+
+  @override
+  String get roomInventoryStart => 'Start';
+
+  @override
+  String get roomInventoryCardAction => 'Inventory this room';
+
+  @override
+  String roomInventoryTitle(String room) {
+    return 'Inventory: $room';
+  }
+
+  @override
+  String get roomInventorySaveAndNext => 'Save and next';
+
+  @override
+  String get roomInventoryFinish => 'Finish';
+
+  @override
+  String roomInventoryItemSaved(String name) {
+    return '$name saved';
+  }
+
+  @override
+  String roomInventorySummaryTitle(String room) {
+    return 'Inventory of $room finished';
+  }
+
+  @override
+  String roomInventorySummaryItems(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items saved',
+      one: '1 item saved',
+      zero: 'No item saved',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String roomInventorySummaryIncomplete(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count incomplete',
+      one: '1 incomplete',
+      zero: 'None incomplete',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String roomInventorySummaryTotal(String total) {
+    return 'Total value: $total';
+  }
 }

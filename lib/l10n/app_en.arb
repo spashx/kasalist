@@ -1390,5 +1390,79 @@
   "detailNextItem": "Next item",
   "@detailNextItem": {
     "description": "RQ-DET-007 / DEC-DET-006 -- tooltip of the next item control"
+  },
+  "roomInventoryMenu": "Inventory a room",
+  "@roomInventoryMenu": {
+    "description": "RQ-INV-001 / DEC-INV-005 -- overflow menu entry and start dialog title"
+  },
+  "roomInventoryStart": "Start",
+  "@roomInventoryStart": {
+    "description": "RQ-INV-001 / DEC-INV-005 -- confirm button of the start dialog"
+  },
+  "roomInventoryCardAction": "Inventory this room",
+  "@roomInventoryCardAction": {
+    "description": "RQ-INV-001 / DEC-INV-005 -- tooltip of the room card button"
+  },
+  "roomInventoryTitle": "Inventory: {room}",
+  "@roomInventoryTitle": {
+    "description": "RQ-INV-001 / DEC-INV-002 -- item form title in inventory mode",
+    "placeholders": {
+      "room": {
+        "type": "String"
+      }
+    }
+  },
+  "roomInventorySaveAndNext": "Save and next",
+  "@roomInventorySaveAndNext": {
+    "description": "RQ-INV-002 / DEC-INV-003 -- button saving the item and opening the next form"
+  },
+  "roomInventoryFinish": "Finish",
+  "@roomInventoryFinish": {
+    "description": "RQ-INV-003 / DEC-INV-004 -- button ending the room inventory"
+  },
+  "roomInventoryItemSaved": "{name} saved",
+  "@roomInventoryItemSaved": {
+    "description": "RQ-INV-002 / DEC-INV-003 -- confirmation after Save and next",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "roomInventorySummaryTitle": "Inventory of {room} finished",
+  "@roomInventorySummaryTitle": {
+    "description": "RQ-INV-003 / DEC-INV-004 -- summary dialog title",
+    "placeholders": {
+      "room": {
+        "type": "String"
+      }
+    }
+  },
+  "roomInventorySummaryItems": "{count, plural, =0{No item saved} =1{1 item saved} other{{count} items saved}}",
+  "@roomInventorySummaryItems": {
+    "description": "RQ-INV-003 / DEC-INV-004 -- number of saved items",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "roomInventorySummaryIncomplete": "{count, plural, =0{None incomplete} =1{1 incomplete} other{{count} incomplete}}",
+  "@roomInventorySummaryIncomplete": {
+    "description": "RQ-INV-003 / DEC-INV-004 -- number of incomplete items (RQ-OBJ-021)",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "roomInventorySummaryTotal": "Total value: {total}",
+  "@roomInventorySummaryTotal": {
+    "description": "RQ-INV-003 / DEC-INV-004 -- total declared value",
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
   }
 }

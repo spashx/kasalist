@@ -1,6 +1,7 @@
 // RQ-ABT-001 / RQ-SET-001 / RQ-TAG-001 / DEC-ABT-001 / DEC-ABT-003 / RQ-EXP-009 / DEC-SCR-018
-// Overflow menu of the home app bar: Export displayed items, Tags, Settings,
-// About.
+// RQ-INV-001 / DEC-INV-005
+// Overflow menu of the home app bar: Export displayed items, Inventory a room,
+// Tags, Settings, About.
 // Generated with Claude Code
 
 import 'package:flutter/material.dart';
@@ -13,6 +14,7 @@ import '../../../data/providers/package_info_provider.dart';
 import '../../common/l10n_extension.dart';
 import '../../export/export_flow.dart';
 import '../displayed_items_provider.dart';
+import 'room_inventory_start.dart';
 
 /// Non-translatable About dialog facts (RQ-ABT-001).
 abstract final class _AboutInfo {
@@ -22,12 +24,12 @@ abstract final class _AboutInfo {
   static const String licence = 'GPL-3.0';
 }
 
-// RQ-ABT-001 / RQ-SET-001 / RQ-TAG-001 / RQ-EXP-009
-enum _Entry { exportDisplayed, tags, settings, about }
+// RQ-ABT-001 / RQ-SET-001 / RQ-TAG-001 / RQ-EXP-009 / RQ-INV-001
+enum _Entry { exportDisplayed, roomInventory, tags, settings, about }
 
-/// Overflow menu with Export displayed items, Tags, Settings and About
-/// entries.
-/// RQ-ABT-001 / RQ-SET-001 / RQ-TAG-001 / RQ-EXP-009
+/// Overflow menu with Export displayed items, Inventory a room, Tags,
+/// Settings and About entries.
+/// RQ-ABT-001 / RQ-SET-001 / RQ-TAG-001 / RQ-EXP-009 / RQ-INV-001 / DEC-INV-005
 class HomeOverflowMenu extends ConsumerWidget {
   const HomeOverflowMenu({super.key});
 
@@ -44,6 +46,8 @@ class HomeOverflowMenu extends ConsumerWidget {
         switch (entry) {
           case _Entry.exportDisplayed:
             startExportFlow(context, ref, [for (final i in displayed) i.id]);
+          case _Entry.roomInventory:
+            startRoomInventory(context, ref);
           case _Entry.tags:
             context.push(AppRoutes.tagManagement);
           case _Entry.settings:
@@ -73,6 +77,14 @@ class HomeOverflowMenu extends ConsumerWidget {
             leading: const Icon(Icons.ios_share_outlined),
             title: Text(l10n.homeExportDisplayed),
             enabled: displayed.isNotEmpty,
+          ),
+        ),
+        // RQ-INV-001 / DEC-INV-005
+        PopupMenuItem(
+          value: _Entry.roomInventory,
+          child: ListTile(
+            leading: const Icon(Icons.playlist_add),
+            title: Text(l10n.roomInventoryMenu),
           ),
         ),
         PopupMenuItem(

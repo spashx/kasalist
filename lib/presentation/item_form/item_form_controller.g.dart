@@ -7,7 +7,7 @@ part of 'item_form_controller.dart';
 // **************************************************************************
 
 String _$itemFormControllerHash() =>
-    r'fd2aae6e8f8ee7d48762469bda502205945b40a9';
+    r'7eb087b6e25306a6fee02498e5e08b4e37f740bc';
 
 /// Copied from Dart SDK
 class _SystemHash {
@@ -33,14 +33,16 @@ class _SystemHash {
 abstract class _$ItemFormController
     extends BuildlessAutoDisposeAsyncNotifier<ItemFormState> {
   late final String? itemId;
+  late final String? initialRoom;
 
-  FutureOr<ItemFormState> build({String? itemId});
+  FutureOr<ItemFormState> build({String? itemId, String? initialRoom});
 }
 
 /// Manages the mutable draft [ItemFormState] during item create/edit -- DEC-OBJ-003 / DEC-OBJ-005.
 ///
 /// Parameterised by [itemId]:
-/// - `null` (create mode): build returns a blank [ItemFormState].
+/// - `null` (create mode): build returns a blank [ItemFormState], whose room is
+///   [initialRoom] in room inventory mode (RQ-INV-001 / DEC-INV-003).
 /// - non-null (edit mode -- RQ-OBJ-009): build loads the item from the
 ///   repository and returns [ItemFormState.fromItem].
 ///
@@ -53,7 +55,8 @@ const itemFormControllerProvider = ItemFormControllerFamily();
 /// Manages the mutable draft [ItemFormState] during item create/edit -- DEC-OBJ-003 / DEC-OBJ-005.
 ///
 /// Parameterised by [itemId]:
-/// - `null` (create mode): build returns a blank [ItemFormState].
+/// - `null` (create mode): build returns a blank [ItemFormState], whose room is
+///   [initialRoom] in room inventory mode (RQ-INV-001 / DEC-INV-003).
 /// - non-null (edit mode -- RQ-OBJ-009): build loads the item from the
 ///   repository and returns [ItemFormState.fromItem].
 ///
@@ -64,7 +67,8 @@ class ItemFormControllerFamily extends Family<AsyncValue<ItemFormState>> {
   /// Manages the mutable draft [ItemFormState] during item create/edit -- DEC-OBJ-003 / DEC-OBJ-005.
   ///
   /// Parameterised by [itemId]:
-  /// - `null` (create mode): build returns a blank [ItemFormState].
+  /// - `null` (create mode): build returns a blank [ItemFormState], whose room is
+  ///   [initialRoom] in room inventory mode (RQ-INV-001 / DEC-INV-003).
   /// - non-null (edit mode -- RQ-OBJ-009): build loads the item from the
   ///   repository and returns [ItemFormState.fromItem].
   ///
@@ -76,22 +80,23 @@ class ItemFormControllerFamily extends Family<AsyncValue<ItemFormState>> {
   /// Manages the mutable draft [ItemFormState] during item create/edit -- DEC-OBJ-003 / DEC-OBJ-005.
   ///
   /// Parameterised by [itemId]:
-  /// - `null` (create mode): build returns a blank [ItemFormState].
+  /// - `null` (create mode): build returns a blank [ItemFormState], whose room is
+  ///   [initialRoom] in room inventory mode (RQ-INV-001 / DEC-INV-003).
   /// - non-null (edit mode -- RQ-OBJ-009): build loads the item from the
   ///   repository and returns [ItemFormState.fromItem].
   ///
   /// Auto-disposed: each form navigation gets a fresh draft; no stale data leaks.
   ///
   /// Copied from [ItemFormController].
-  ItemFormControllerProvider call({String? itemId}) {
-    return ItemFormControllerProvider(itemId: itemId);
+  ItemFormControllerProvider call({String? itemId, String? initialRoom}) {
+    return ItemFormControllerProvider(itemId: itemId, initialRoom: initialRoom);
   }
 
   @override
   ItemFormControllerProvider getProviderOverride(
     covariant ItemFormControllerProvider provider,
   ) {
-    return call(itemId: provider.itemId);
+    return call(itemId: provider.itemId, initialRoom: provider.initialRoom);
   }
 
   static const Iterable<ProviderOrFamily>? _dependencies = null;
@@ -112,7 +117,8 @@ class ItemFormControllerFamily extends Family<AsyncValue<ItemFormState>> {
 /// Manages the mutable draft [ItemFormState] during item create/edit -- DEC-OBJ-003 / DEC-OBJ-005.
 ///
 /// Parameterised by [itemId]:
-/// - `null` (create mode): build returns a blank [ItemFormState].
+/// - `null` (create mode): build returns a blank [ItemFormState], whose room is
+///   [initialRoom] in room inventory mode (RQ-INV-001 / DEC-INV-003).
 /// - non-null (edit mode -- RQ-OBJ-009): build loads the item from the
 ///   repository and returns [ItemFormState.fromItem].
 ///
@@ -128,16 +134,19 @@ class ItemFormControllerProvider
   /// Manages the mutable draft [ItemFormState] during item create/edit -- DEC-OBJ-003 / DEC-OBJ-005.
   ///
   /// Parameterised by [itemId]:
-  /// - `null` (create mode): build returns a blank [ItemFormState].
+  /// - `null` (create mode): build returns a blank [ItemFormState], whose room is
+  ///   [initialRoom] in room inventory mode (RQ-INV-001 / DEC-INV-003).
   /// - non-null (edit mode -- RQ-OBJ-009): build loads the item from the
   ///   repository and returns [ItemFormState.fromItem].
   ///
   /// Auto-disposed: each form navigation gets a fresh draft; no stale data leaks.
   ///
   /// Copied from [ItemFormController].
-  ItemFormControllerProvider({String? itemId})
+  ItemFormControllerProvider({String? itemId, String? initialRoom})
     : this._internal(
-        () => ItemFormController()..itemId = itemId,
+        () => ItemFormController()
+          ..itemId = itemId
+          ..initialRoom = initialRoom,
         from: itemFormControllerProvider,
         name: r'itemFormControllerProvider',
         debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
@@ -147,6 +156,7 @@ class ItemFormControllerProvider
         allTransitiveDependencies:
             ItemFormControllerFamily._allTransitiveDependencies,
         itemId: itemId,
+        initialRoom: initialRoom,
       );
 
   ItemFormControllerProvider._internal(
@@ -157,15 +167,17 @@ class ItemFormControllerProvider
     required super.debugGetCreateSourceHash,
     required super.from,
     required this.itemId,
+    required this.initialRoom,
   }) : super.internal();
 
   final String? itemId;
+  final String? initialRoom;
 
   @override
   FutureOr<ItemFormState> runNotifierBuild(
     covariant ItemFormController notifier,
   ) {
-    return notifier.build(itemId: itemId);
+    return notifier.build(itemId: itemId, initialRoom: initialRoom);
   }
 
   @override
@@ -173,13 +185,16 @@ class ItemFormControllerProvider
     return ProviderOverride(
       origin: this,
       override: ItemFormControllerProvider._internal(
-        () => create()..itemId = itemId,
+        () => create()
+          ..itemId = itemId
+          ..initialRoom = initialRoom,
         from: from,
         name: null,
         dependencies: null,
         allTransitiveDependencies: null,
         debugGetCreateSourceHash: null,
         itemId: itemId,
+        initialRoom: initialRoom,
       ),
     );
   }
@@ -192,13 +207,16 @@ class ItemFormControllerProvider
 
   @override
   bool operator ==(Object other) {
-    return other is ItemFormControllerProvider && other.itemId == itemId;
+    return other is ItemFormControllerProvider &&
+        other.itemId == itemId &&
+        other.initialRoom == initialRoom;
   }
 
   @override
   int get hashCode {
     var hash = _SystemHash.combine(0, runtimeType.hashCode);
     hash = _SystemHash.combine(hash, itemId.hashCode);
+    hash = _SystemHash.combine(hash, initialRoom.hashCode);
 
     return _SystemHash.finish(hash);
   }
@@ -210,6 +228,9 @@ mixin ItemFormControllerRef
     on AutoDisposeAsyncNotifierProviderRef<ItemFormState> {
   /// The parameter `itemId` of this provider.
   String? get itemId;
+
+  /// The parameter `initialRoom` of this provider.
+  String? get initialRoom;
 }
 
 class _ItemFormControllerProviderElement
@@ -223,6 +244,8 @@ class _ItemFormControllerProviderElement
 
   @override
   String? get itemId => (origin as ItemFormControllerProvider).itemId;
+  @override
+  String? get initialRoom => (origin as ItemFormControllerProvider).initialRoom;
 }
 
 // ignore_for_file: type=lint

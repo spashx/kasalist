@@ -4,11 +4,13 @@
 // RQ-OBJ-021 / RQ-OBJ-022 / DEC-OBJ-011 / DEC-OBJ-012 / DEC-OBJ-013 / DEC-OBJ-014
 // RQ-SCR-013 / RQ-SCR-014 / RQ-EXP-009 / DEC-SCR-013 / DEC-SCR-017 / DEC-SCR-018
 // RQ-DET-007 / RQ-NFR-007 / DEC-DET-005 / DEC-DET-006 / DEC-DET-008
+// RQ-INV-001 / DEC-INV-005
 // Widget tests of the v2 home screen.
 // Generated with Claude Code
 
 import 'dart:async';
 
+import 'package:flutins/core/router/app_routes.dart';
 import 'package:flutins/data/providers/media_providers.dart';
 import 'package:flutins/data/providers/repository_providers.dart';
 import 'package:flutins/domain/entities/app_settings.dart';
@@ -38,6 +40,7 @@ import '../../helpers/item_factory.dart';
 
 const String _newScreen = 'NEW-SCREEN';
 const String _detailScreen = 'DETAIL-SCREEN';
+const String _inventoryScreen = 'INVENTORY-SCREEN:';
 
 // RQ-SCR-002 / RQ-SCR-005 / RQ-SCR-006 / RQ-SCR-007 / RQ-SCR-008 / RQ-SCR-009
 // RQ-SEL-001 / RQ-SEL-003 / RQ-SEL-004 / RQ-NFR-003 / RQ-NFR-004 / RQ-BCK-004
@@ -166,6 +169,16 @@ void main() {
         GoRoute(
           path: '/item/:id',
           builder: (_, _) => const Scaffold(body: Text(_detailScreen)),
+        ),
+        // RQ-INV-001 / DEC-INV-005
+        GoRoute(
+          path: AppRoutes.roomInventory,
+          builder: (_, state) => Scaffold(
+            body: Text(
+              '$_inventoryScreen'
+              '${state.uri.queryParameters[AppRoutes.roomParam]}',
+            ),
+          ),
         ),
       ],
     );
@@ -386,6 +399,53 @@ void main() {
       await tester.tap(tile, warnIfMissed: false);
       await tester.pumpAndSettle();
       expect(find.textContaining('Export 1 item'), findsNothing);
+    });
+  });
+
+  // RQ-INV-001 / DEC-INV-005
+  group('RQ-INV-001 room inventory from the overflow menu', () {
+    testWidgets('Given rooms "Living" and "Office", When "Inventory a room" is '
+        'chosen and "Living" is picked from the suggestions, Then the room '
+        'inventory of "Living" opens', (tester) async {
+      await pump(tester, [_laptop, _sofa, _lamp]);
+      await tester.tap(find.byTooltip('Show menu'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Inventory a room'));
+      await tester.pumpAndSettle();
+
+      final field = find.descendant(
+        of: find.byType(AlertDialog),
+        matching: find.byType(TextField),
+      );
+      await tester.tap(field);
+      await tester.pumpAndSettle();
+      expect(find.widgetWithText(ListTile, 'Office'), findsOneWidget);
+      await tester.tap(find.widgetWithText(ListTile, 'Living'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Start'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('${_inventoryScreen}Living'), findsOneWidget);
+    });
+
+    testWidgets('Given the start dialog, When a new room is typed then '
+        'cancelled, Then no inventory opens', (tester) async {
+      await pump(tester, [_laptop]);
+      await tester.tap(find.byTooltip('Show menu'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Inventory a room'));
+      await tester.pumpAndSettle();
+      await tester.enterText(
+        find.descendant(
+          of: find.byType(AlertDialog),
+          matching: find.byType(TextField),
+        ),
+        'Attic',
+      );
+      await tester.tap(find.text('Cancel'));
+      await tester.pumpAndSettle();
+
+      expect(find.textContaining(_inventoryScreen), findsNothing);
     });
   });
 

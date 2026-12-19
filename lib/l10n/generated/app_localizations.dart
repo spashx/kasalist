@@ -1855,6 +1855,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Next item'**
   String get detailNextItem;
+
+  /// RQ-INV-001 / DEC-INV-005 -- overflow menu entry and start dialog title
+  ///
+  /// In en, this message translates to:
+  /// **'Inventory a room'**
+  String get roomInventoryMenu;
+
+  /// RQ-INV-001 / DEC-INV-005 -- confirm button of the start dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get roomInventoryStart;
+
+  /// RQ-INV-001 / DEC-INV-005 -- tooltip of the room card button
+  ///
+  /// In en, this message translates to:
+  /// **'Inventory this room'**
+  String get roomInventoryCardAction;
+
+  /// RQ-INV-001 / DEC-INV-002 -- item form title in inventory mode
+  ///
+  /// In en, this message translates to:
+  /// **'Inventory: {room}'**
+  String roomInventoryTitle(String room);
+
+  /// RQ-INV-002 / DEC-INV-003 -- button saving the item and opening the next form
+  ///
+  /// In en, this message translates to:
+  /// **'Save and next'**
+  String get roomInventorySaveAndNext;
+
+  /// RQ-INV-003 / DEC-INV-004 -- button ending the room inventory
+  ///
+  /// In en, this message translates to:
+  /// **'Finish'**
+  String get roomInventoryFinish;
+
+  /// RQ-INV-002 / DEC-INV-003 -- confirmation after Save and next
+  ///
+  /// In en, this message translates to:
+  /// **'{name} saved'**
+  String roomInventoryItemSaved(String name);
+
+  /// RQ-INV-003 / DEC-INV-004 -- summary dialog title
+  ///
+  /// In en, this message translates to:
+  /// **'Inventory of {room} finished'**
+  String roomInventorySummaryTitle(String room);
+
+  /// RQ-INV-003 / DEC-INV-004 -- number of saved items
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No item saved} =1{1 item saved} other{{count} items saved}}'**
+  String roomInventorySummaryItems(int count);
+
+  /// RQ-INV-003 / DEC-INV-004 -- number of incomplete items (RQ-OBJ-021)
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{None incomplete} =1{1 incomplete} other{{count} incomplete}}'**
+  String roomInventorySummaryIncomplete(int count);
+
+  /// RQ-INV-003 / DEC-INV-004 -- total declared value
+  ///
+  /// In en, this message translates to:
+  /// **'Total value: {total}'**
+  String roomInventorySummaryTotal(String total);
 }
 
 class _AppLocalizationsDelegate
