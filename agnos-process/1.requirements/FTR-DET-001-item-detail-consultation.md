@@ -4,7 +4,7 @@
 Read-only consultation of one item: detail view with its properties, tags, photos and documents and the
 actions Edit, Duplicate, Export and Delete, full-screen photo viewer, opening of documents with the operating
 system application, and the responsive corrections of the detail app bar and main photo. Covers RQ-DET-001
-to RQ-DET-005. The Delete and Duplicate behaviors are in FTR-OBJ-001 (RQ-OBJ-016, RQ-OBJ-017).
+to RQ-DET-007, including the navigation to the adjacent items. The Delete and Duplicate behaviors are in FTR-OBJ-001 (RQ-OBJ-016, RQ-OBJ-017).
 
 Legacy: top-level-requirements-ai-reviewed.md v3.0 section 4.5 ([v2.1] for RQ-DET-004, RQ-DET-005); features-v2.md FEAT-14, FEAT-20; functional-analysis-v1.fr.md section 3 item 7, section 4 (Galerie); implementation status UI-1..3
 
@@ -93,6 +93,22 @@ Legacy: top-level-requirements-ai-reviewed.md v3.0 section 4.5 ([v2.1] for RQ-DE
   - When the user taps the item "Camera"
   - Then the detail view of "Camera" is displayed as a separate screen
 - **Dependencies**: RQ-DET-001, RQ-NFR-003, RQ-MIG-008, ADR-SCR-002, RQ-DSN-001, ADR-DSN-001
+
+---
+
+### RQ-DET-007: Adjacent item navigation
+- **Category**: Functional
+- **EARS Type**: Event-driven
+- **Statement**: WHEN the user, in the detail view, swipes horizontally or activates the previous or next control, the system SHALL display the detail view of the previous or next item in the order of the displayed list (search, filters and sort applied).
+- **Rationale**: Returning to the list to open each item in turn slows down the review of an inventory (UX proposal 5, session YOL).
+- **Priority**: Should
+- **Acceptance Criteria**:
+  - Given the displayed list sorted by name "Camera", "Drill", "Lamp" and the detail view of "Drill"
+  - When the user activates the next control
+  - Then the detail view of "Lamp" is displayed
+  - And when the user swipes towards the previous item twice
+  - Then the detail view of "Camera" is displayed and the previous control is disabled
+- **Dependencies**: RQ-DET-001, RQ-SCR-002, RQ-SCR-004, RQ-SCR-007, RQ-NFR-003, RQ-NFR-002, RQ-NFR-006, RQ-DSN-001, ADR-DSN-001
 
 ---
 

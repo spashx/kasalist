@@ -1,0 +1,183 @@
+# PLAN-NFR-005: Flexible user experience
+
+## Overview
+Delivery of the 11 user experience proposals retained by the stakeholder in session YOL (proposal 10,
+warranty notifications, excluded): quicker capture, undo, batch editing, dossier filters, saved searches,
+export of the displayed items, adjacent navigation, extra shortcuts, external file intake and guided room
+inventory. Tasks are implemented one area at a time by specialised agents and reviewed by the lead agent.
+
+## References
+- **Requirements**: RQ-OBJ-006, RQ-OBJ-021, RQ-OBJ-022, RQ-SEL-006, RQ-SCR-013, RQ-SCR-014, RQ-EXP-009, RQ-DET-007, RQ-NFR-007, RQ-MED-013, RQ-MED-014, RQ-INV-001, RQ-INV-002, RQ-INV-003
+- **ADRs**: ADR-OBJ-003, ADR-SCR-003, ADR-SEL-002, ADR-DET-002, ADR-INV-001, ADR-MED-003, ADR-DSN-001
+
+This plan implements the tasks in the format specified below.
+---
+
+## Tasks
+
+### TASK-NFR-012: Specify flexible user experience
+- **Tier**: S
+- **Status**: Done
+- **Description**: Write the requirements of the 11 UX proposals retained by the stakeholder (proposal 10, warranty notifications, excluded) and amend RQ-OBJ-006.
+- **Requirement refs**: RQ-OBJ-006, RQ-OBJ-021, RQ-OBJ-022, RQ-SEL-006, RQ-SCR-013, RQ-SCR-014, RQ-EXP-009, RQ-DET-007, RQ-NFR-007, RQ-MED-013, RQ-MED-014, RQ-INV-001, RQ-INV-002, RQ-INV-003
+- **ADR refs**: None
+- **Acceptance Criteria**:
+  - Given the 11 retained UX proposals
+  - When the requirements are written
+  - Then each proposal is covered by at least one EARS requirement with Gherkin acceptance criteria
+- **Dependencies**: None
+- **Assignee**: AI
+- **Verification**: N/A (Tier S)
+- **Assumptions**: Stakeholder gave full autonomy (session YOL): priorities set to Should; 5-second undo delay, shortcut keys and filter set chosen by the agent
+
+### TASK-OBJ-019: Implement incomplete item saving
+- **Tier**: L
+- **Status**: Not Started
+- **Description**: Allow saving an item with only a name and an acquisition date, and show an incomplete indicator in the list, the grid and the detail view.
+- **Requirement refs**: RQ-OBJ-006, RQ-OBJ-021
+- **ADR refs**: ADR-OBJ-003
+- **Acceptance Criteria**:
+  - Given the item form with the name "Drill" only
+  - When the user saves
+  - Then the item is persisted and shown with the incomplete indicator until a category and a main photo are set
+- **Dependencies**: TASK-NFR-012
+- **Assignee**: AI
+- **Verification**: Pending
+- **Assumptions**: Pending
+
+### TASK-OBJ-020: Implement item deletion undo
+- **Tier**: M
+- **Status**: Not Started
+- **Description**: Offer a 5-second Undo after a confirmed deletion from the main screen or the detail view, restoring the items with their tags and media.
+- **Requirement refs**: RQ-OBJ-022
+- **ADR refs**: ADR-OBJ-003
+- **Acceptance Criteria**:
+  - Given the item "Camera" deleted after confirmation
+  - When the user activates Undo within 5 seconds
+  - Then "Camera" is restored with its photos and tags, and without Undo it is permanently deleted
+- **Dependencies**: TASK-NFR-012
+- **Assignee**: AI
+- **Verification**: Pending
+- **Assumptions**: Pending
+
+### TASK-SCR-012: Implement dossier status filters
+- **Tier**: M
+- **Status**: Not Started
+- **Description**: Add the not justified, warranty, without value and incomplete filters to the main screen filters.
+- **Requirement refs**: RQ-SCR-013
+- **ADR refs**: ADR-SCR-003
+- **Acceptance Criteria**:
+  - Given items with various dossier states
+  - When the user applies a dossier status filter
+  - Then only the matching items are displayed, combined with the other filters and the search
+- **Dependencies**: TASK-OBJ-019
+- **Assignee**: AI
+- **Verification**: Pending
+- **Assumptions**: Pending
+
+### TASK-SCR-013: Implement saved searches
+- **Tier**: M
+- **Status**: Not Started
+- **Description**: Save, list, apply and delete named combinations of search text and filters, persisted in the encrypted settings.
+- **Requirement refs**: RQ-SCR-014
+- **ADR refs**: ADR-SCR-003
+- **Acceptance Criteria**:
+  - Given a search text and filters saved under a name
+  - When the user selects the saved search after a restart
+  - Then its search text and filters are applied
+- **Dependencies**: TASK-SCR-012
+- **Assignee**: AI
+- **Verification**: Pending
+- **Assumptions**: Pending
+
+### TASK-EXP-009: Implement displayed items export
+- **Tier**: M
+- **Status**: Not Started
+- **Description**: Add a main screen action exporting all the currently displayed items through the existing export flow.
+- **Requirement refs**: RQ-EXP-009
+- **ADR refs**: ADR-SCR-003
+- **Acceptance Criteria**:
+  - Given a filter displaying three items
+  - When the user requests the export of the displayed items
+  - Then the export flow starts with these three items
+- **Dependencies**: TASK-SCR-012
+- **Assignee**: AI
+- **Verification**: Pending
+- **Assumptions**: Pending
+
+### TASK-SEL-002: Implement batch attribute assignment
+- **Tier**: M
+- **Status**: Not Started
+- **Description**: Add selection actions assigning a room, a category or a tag to every selected item.
+- **Requirement refs**: RQ-SEL-006
+- **ADR refs**: ADR-SEL-002
+- **Acceptance Criteria**:
+  - Given three selected items
+  - When the user assigns the room "Office"
+  - Then the three items have that room and their other properties unchanged
+- **Dependencies**: TASK-NFR-012
+- **Assignee**: AI
+- **Verification**: Pending
+- **Assumptions**: Pending
+
+### TASK-DET-011: Implement adjacent item navigation
+- **Tier**: M
+- **Status**: Not Started
+- **Description**: Add previous and next controls and horizontal swipe to the detail view, following the displayed list order.
+- **Requirement refs**: RQ-DET-007
+- **ADR refs**: ADR-DET-002
+- **Acceptance Criteria**:
+  - Given the detail view of "Drill" between "Camera" and "Lamp"
+  - When the user activates next
+  - Then the detail view of "Lamp" is displayed
+- **Dependencies**: TASK-NFR-012
+- **Assignee**: AI
+- **Verification**: Pending
+- **Assumptions**: Pending
+
+### TASK-NFR-013: Implement detail and form shortcuts
+- **Tier**: M
+- **Status**: Not Started
+- **Description**: Bind Ctrl+S on the item form, Ctrl+E, Ctrl+D, Alt+Left and Alt+Right on the detail view.
+- **Requirement refs**: RQ-NFR-007
+- **ADR refs**: ADR-DET-002
+- **Acceptance Criteria**:
+  - Given the detail view with a physical keyboard
+  - When the user presses Ctrl+E, Ctrl+D or Alt+Right
+  - Then the item is edited, duplicated or the next item is displayed
+- **Dependencies**: TASK-DET-011
+- **Assignee**: AI
+- **Verification**: Pending
+- **Assumptions**: Pending
+
+### TASK-INV-001: Implement guided room inventory
+- **Tier**: M
+- **Status**: Not Started
+- **Description**: Add the room inventory start, the "Save and next" chaining with the room pre-filled, and the closing summary.
+- **Requirement refs**: RQ-INV-001, RQ-INV-002, RQ-INV-003
+- **ADR refs**: ADR-INV-001
+- **Acceptance Criteria**:
+  - Given a room inventory of "Kitchen"
+  - When the user saves three items with "Save and next" then ends the inventory
+  - Then the three items have the room "Kitchen" and the summary shows their count, incomplete count and total value
+- **Dependencies**: TASK-OBJ-019
+- **Assignee**: AI
+- **Verification**: Pending
+- **Assumptions**: Pending
+
+### TASK-MED-014: Implement external file intake
+- **Tier**: L
+- **Status**: Not Started
+- **Description**: Receive images and PDF files shared from other Android applications and accept files dropped onto the item form on Windows.
+- **Requirement refs**: RQ-MED-013, RQ-MED-014
+- **ADR refs**: ADR-MED-003
+- **Acceptance Criteria**:
+  - Given a PDF shared from another Android application
+  - When the user chooses a new item
+  - Then the creation form opens with the PDF attached
+  - Given files dropped onto the item form on Windows
+  - Then images become photos and other files documents
+- **Dependencies**: TASK-NFR-012
+- **Assignee**: AI
+- **Verification**: Pending
+- **Assumptions**: Pending

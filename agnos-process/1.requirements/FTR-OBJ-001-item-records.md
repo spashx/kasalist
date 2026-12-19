@@ -3,7 +3,7 @@
 ## Overview
 Item records of the asset inventory used to justify the condition of the user's possessions to insurance
 providers: the item property model (mandatory, optional, insurance-oriented and per-item custom properties),
-tag association, item creation, editing, validation, duplication and deletion. Covers RQ-OBJ-001 to RQ-OBJ-020.
+tag association, item creation, editing, validation, duplication and deletion. Covers RQ-OBJ-001 to RQ-OBJ-022.
 Selection of several items is in FTR-SEL-001, the read-only detail view in FTR-DET-001, media handling in
 FTR-MED-001.
 
@@ -82,7 +82,7 @@ Legacy: top-level-requirements-ai-reviewed.md v3.0 sections 2.1, 2.3, 2.4, 2.5, 
 ### RQ-OBJ-006: Mandatory property check before persistence
 - **Category**: Functional
 - **EARS Type**: Event-driven
-- **Statement**: WHEN the user attempts to save a new item, the system SHALL require all mandatory properties to be filled in before persisting the item.
+- **Statement**: WHEN the user attempts to save a new item, the system SHALL require the name and the acquisition date to be filled in before persisting the item; a missing category or main photo does not prevent persistence and makes the item incomplete (RQ-OBJ-021).
 - **Rationale**: Prevents incomplete records that could not justify an asset.
 - **Priority**: Must
 - **Acceptance Criteria**:
@@ -270,6 +270,42 @@ Legacy: top-level-requirements-ai-reviewed.md v3.0 sections 2.1, 2.3, 2.4, 2.5, 
   - Then items A and B show the warranty indicator in the list and in their detail view
   - And item C shows no warranty indicator
 - **Dependencies**: RQ-OBJ-001, RQ-DET-001, RQ-NFR-002, RQ-NFR-006, ADR-SCR-002, ADR-NFR-003, ADR-DOS-001, DEC-DOS-004, RQ-DSN-001, ADR-DSN-001
+
+---
+
+### RQ-OBJ-021: Incomplete item saving
+- **Category**: Functional
+- **EARS Type**: Event-driven
+- **Statement**: WHEN the user saves an item whose name is filled in but whose category or main photo is missing, the system SHALL persist the item and SHALL display an incomplete indicator on that item in the list and in the detail view until its category and main photo are filled in.
+- **Rationale**: Requiring a category and a photo at once blocks the quick capture of an item away from its documents (UX proposal 1, session YOL).
+- **Priority**: Should
+- **Acceptance Criteria**:
+  - Given the item form with the name "Drill", no category and no main photo
+  - When the user saves the item
+  - Then the item "Drill" is persisted and shown with the incomplete indicator in the list and in its detail view
+  - And when the user later fills in a category and a main photo and saves
+  - Then the incomplete indicator is no longer shown
+  - Given the item form with an empty name
+  - When the user attempts to save
+  - Then the item is not persisted (RQ-OBJ-006)
+- **Dependencies**: RQ-OBJ-005, RQ-OBJ-006, RQ-OBJ-012, RQ-SCR-001, RQ-DET-001, RQ-NFR-002, RQ-NFR-006, RQ-DSN-001, ADR-DSN-001
+
+---
+
+### RQ-OBJ-022: Item deletion undo
+- **Category**: Functional
+- **EARS Type**: Complex
+- **Statement**: WHEN items have been deleted after confirmation (RQ-OBJ-011, RQ-OBJ-016), the system SHALL offer an Undo action for 5 seconds, and WHEN the user activates Undo within that delay, the system SHALL restore the deleted items with all their properties, tags and media attachments.
+- **Rationale**: A confirmation dialog alone gives no way back from a mistaken deletion (UX proposal 2, session YOL).
+- **Priority**: Should
+- **Acceptance Criteria**:
+  - Given the item "Camera" with two photos and the tag "Office"
+  - When the user deletes "Camera", confirms, then activates Undo within 5 seconds
+  - Then "Camera" is displayed again with its two photos and the tag "Office"
+  - Given the item "Lamp" deleted after confirmation
+  - When 5 seconds elapse without Undo
+  - Then "Lamp" and its media files are permanently deleted (RQ-MED-005)
+- **Dependencies**: RQ-OBJ-010, RQ-OBJ-011, RQ-OBJ-016, RQ-MED-005, RQ-NFR-002, RQ-NFR-006, RQ-DSN-001, ADR-DSN-001
 
 ---
 

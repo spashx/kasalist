@@ -3,7 +3,7 @@
 ## Overview
 Quality attributes that apply to the whole application: target platforms and implementation framework
 (RQ-NFR-001), visual theme (RQ-NFR-002) and "Sérénité" visual identity (RQ-NFR-006), desktop adaptation by
-an adaptive master-detail layout (RQ-NFR-003) and keyboard shortcuts (RQ-NFR-004), and preservation of the
+an adaptive master-detail layout (RQ-NFR-003) and keyboard shortcuts (RQ-NFR-004, RQ-NFR-007), and preservation of the
 user data across schema upgrades (RQ-NFR-005).
 Legacy: top-level-requirements-ai-reviewed.md v3.0 sections 3.1, 3.4, 4.1, 4.10, 5.3; top-level-requirements.draft.md section 3 item 1; features-v2.md FEAT-01, FEAT-17, FEAT-21; top-level-requirements-ai-reviewed-implementation-status.md "Appendix B" and "v2.0 status".
 
@@ -129,3 +129,22 @@ None
   - When its shape is measured
   - Then its corner radius is between 20 and 24 logical pixels
 - **Dependencies**: RQ-NFR-002, ADR-DOS-001 (DEC-DOS-004), RQ-DSN-001, ADR-DSN-001
+
+### RQ-NFR-007: Detail and form shortcut coverage
+- **Category**: Non-Functional
+- **NFR Type**: Usability
+- **EARS Type**: State-driven
+- **Statement**: WHILE a physical keyboard is available, on any platform, the application SHALL support, in addition to RQ-NFR-004, the keyboard shortcuts Ctrl+S (save the item form), Ctrl+E (edit the displayed item), Ctrl+D (duplicate the displayed item), Alt+Left and Alt+Right (previous and next item in the detail view, RQ-DET-007).
+- **Metric**: 5 of 5 listed shortcuts trigger their action with a physical keyboard.
+- **Measurement Method**: Widget tests sending each key combination to the item form and to the detail view.
+- **Priority**: Should
+- **Acceptance Criteria**:
+  - Given the item form with valid input and a physical keyboard
+  - When the user presses Ctrl+S
+  - Then the item is saved
+  - Given the detail view of "Drill" with a physical keyboard
+  - When the user presses Ctrl+E
+  - Then the edit form of "Drill" opens
+  - And when the user presses Ctrl+D on the detail view, a copy of "Drill" is created
+  - And when the user presses Alt+Right, the detail view of the next displayed item is shown
+- **Dependencies**: RQ-NFR-004, RQ-DET-007, RQ-OBJ-017, RQ-OBJ-009

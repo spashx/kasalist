@@ -3,7 +3,7 @@
 ## Overview
 Export of a selection of items as a PDF report or as a ZIP archive holding the report and the media
 files, choice of the format, save location, native sharing and opening of the generated file, and the
-content and rendering of the insurance-grade PDF report. Requirements RQ-EXP-001 to RQ-EXP-008.
+content and rendering of the insurance-grade PDF report. Requirements RQ-EXP-001 to RQ-EXP-009, including the export of the displayed items.
 Decrypted copies written for export are covered by RQ-SEC-004 (FTR-SEC-001).
 Legacy: top-level-requirements-ai-reviewed.md v3.0 §2.8, §4.8; features-v2.md FEAT-18, FEAT-19; top-level-requirements-ai-reviewed-implementation-status.md Appendix B, Appendix C ISS-004; functional-analysis-v1.fr.md §1.7, §3.14, B5, B13, B15
 
@@ -121,6 +121,23 @@ Legacy: top-level-requirements-ai-reviewed.md v3.0 §2.8, §4.8; features-v2.md 
   - And the PDF embeds a Unicode font that renders "€" and "œ"
   - And the longest edge of the embedded photo is at most 1600 pixels
 - **Dependencies**: RQ-EXP-001, RQ-LNG-001, ADR-EXP-003
+
+---
+
+### RQ-EXP-009: Displayed items export
+- **Category**: Functional
+- **EARS Type**: Event-driven
+- **Statement**: WHEN the user requests the export of the displayed items from the main screen, the application SHALL start the export flow (RQ-EXP-004) with all the items currently displayed after search and filters, without requiring multi-selection mode.
+- **Rationale**: Exporting a filtered view required entering selection mode and selecting all (UX proposal 12, session YOL).
+- **Priority**: Should
+- **Acceptance Criteria**:
+  - Given ten items and the room filter "Kitchen" displaying three of them
+  - When the user requests the export of the displayed items
+  - Then the export flow starts with exactly these three items
+  - Given no displayed item
+  - When the main screen is shown
+  - Then the export of the displayed items is unavailable
+- **Dependencies**: RQ-EXP-004, RQ-SCR-004, RQ-SCR-007, RQ-SCR-013, RQ-SEL-004, RQ-NFR-002, RQ-NFR-006, RQ-DSN-001, ADR-DSN-001
 
 ---
 

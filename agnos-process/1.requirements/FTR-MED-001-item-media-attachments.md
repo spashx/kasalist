@@ -4,7 +4,7 @@
 Acquisition, storage and lifecycle of the photos and documents attached to an inventory item: photo and
 document picking (camera or file system, single or multiple files), gallery edition, main photo choice,
 typed proof documents, photo normalisation on import and deletion of the stored files that are no longer
-referenced. Requirements RQ-MED-001 to RQ-MED-010. Encryption of the stored files is covered by FTR-SEC-001.
+referenced. Requirements RQ-MED-001 to RQ-MED-014, including the reception of files shared by other applications and the file drop on Windows. Encryption of the stored files is covered by FTR-SEC-001.
 Legacy: top-level-requirements-ai-reviewed.md v3.0 §2.4, §4.6; top-level-requirements.draft.md §2.4; features-v2.md FEAT-05, FEAT-10, FEAT-15; top-level-requirements-ai-reviewed-implementation-status.md Appendix B, Appendix C ISS-001, ISS-002, ISS-006; functional-analysis-v1.fr.md §1.5, B3, B12
 
 ## Stakeholders
@@ -178,6 +178,37 @@ Legacy: top-level-requirements-ai-reviewed.md v3.0 §2.4, §4.6; top-level-requi
   - When the user imports it
   - Then a JPEG thumbnail of 320 x 240 pixels encoded with quality 80 is stored with the photo
 - **Dependencies**: RQ-MED-007, RQ-MIG-008, ADR-MED-002
+
+---
+
+### RQ-MED-013: Shared file reception
+- **Category**: Functional
+- **EARS Type**: Complex
+- **Statement**: WHILE the application runs on Android, WHEN the user shares image or PDF files to the application from another application, the system SHALL, after access unlocking when the lock is enabled (RQ-SEC-005), let the user choose between a new item and an existing item, and SHALL attach the shared images as photos (RQ-MED-007) and the shared PDF files as documents to that item.
+- **Rationale**: Moving an invoice received by e-mail into an item needs several steps through the file system (UX proposal 6, session YOL).
+- **Priority**: Should
+- **Acceptance Criteria**:
+  - Given the application installed on Android and an invoice PDF opened in another application
+  - When the user shares the PDF to the application and chooses a new item
+  - Then the item creation form opens with the PDF attached as a document
+  - Given a shared photo
+  - When the user chooses the existing item "Camera"
+  - Then the photo is added to the photos of "Camera"
+- **Dependencies**: RQ-MED-001, RQ-MED-003, RQ-MED-007, RQ-MED-008, RQ-SEC-005, RQ-NFR-001, RQ-NFR-002, RQ-NFR-006, RQ-DSN-001, ADR-DSN-001
+
+---
+
+### RQ-MED-014: File drop attachment
+- **Category**: Functional
+- **EARS Type**: Event-driven
+- **Statement**: WHILE the application runs on Windows, WHEN the user drops files onto the item form, the system SHALL attach the dropped image files as photos (RQ-MED-007) and the other dropped files as documents to the item being edited.
+- **Rationale**: Dragging files from the file explorer is the natural way to attach files on a desktop (UX proposal 7, session YOL).
+- **Priority**: Should
+- **Acceptance Criteria**:
+  - Given the item form open on Windows
+  - When the user drops the files "invoice.pdf" and "front.jpg" onto the form
+  - Then "front.jpg" is added to the photos and "invoice.pdf" to the documents of the item
+- **Dependencies**: RQ-MED-001, RQ-MED-003, RQ-MED-007, RQ-MED-008, RQ-NFR-001, RQ-NFR-002, RQ-NFR-006, RQ-DSN-001, ADR-DSN-001
 
 ---
 

@@ -3,7 +3,7 @@
 ## Overview
 Multi-selection of items on the main screen, used to delete (FTR-OBJ-001) or export (FTR-EXP-001) several
 items at once: entry by long press or right click, cancellation, and batch selection by criteria applied to
-the displayed items. Covers RQ-SEL-001 to RQ-SEL-005.
+the displayed items, and batch assignment of a room, a category or a tag. Covers RQ-SEL-001 to RQ-SEL-006.
 
 Legacy: top-level-requirements-ai-reviewed.md v3.0 sections 2.6, 4.3; top-level-requirements.draft.md section 2.6; features-v2.md FEAT-08, FEAT-17; functional-analysis-v1.fr.md B14, section 4 (Desktop)
 
@@ -75,6 +75,22 @@ Legacy: top-level-requirements-ai-reviewed.md v3.0 sections 2.6, 4.3; top-level-
   - When the user right-clicks "Camera"
   - Then multi-selection mode is active and "Camera" is marked as selected
 - **Dependencies**: RQ-SEL-001, RQ-NFR-001, ADR-SCR-002, RQ-DSN-001, ADR-DSN-001
+
+---
+
+### RQ-SEL-006: Batch attribute assignment
+- **Category**: Functional
+- **EARS Type**: Event-driven
+- **Statement**: WHEN the user, in multi-selection mode, assigns a room, a category or a tag to the selection, the system SHALL apply that value to every selected item, SHALL add an assigned tag to the existing tags of each item, and SHALL keep the other properties of the selected items unchanged.
+- **Rationale**: Editing items one by one to set a common room or tag is slow (UX proposal 3, session YOL).
+- **Priority**: Should
+- **Acceptance Criteria**:
+  - Given three selected items, one of them in the room "Garage" with the tag "Gift"
+  - When the user assigns the room "Office" to the selection
+  - Then the three items have the room "Office" and their other properties unchanged
+  - And when the user assigns the tag "Insured" to the selection
+  - Then each selected item has the tag "Insured" and the item tagged "Gift" keeps it
+- **Dependencies**: RQ-SEL-001, RQ-SEL-003, RQ-OBJ-001, RQ-OBJ-002, RQ-NFR-002, RQ-NFR-006, RQ-DSN-001, ADR-DSN-001
 
 ---
 

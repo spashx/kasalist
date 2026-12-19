@@ -3,7 +3,7 @@
 ## Overview
 Main screen of the asset inventory: display of the item collection as a list or a photo grid, sorting, text
 search, filters, the summary of displayed values, the empty state and the "By room" section. Covers
-RQ-SCR-001 to RQ-SCR-012. Multi-selection is in FTR-SEL-001 and the dossier dashboard in FTR-DOS-001.
+RQ-SCR-001 to RQ-SCR-014, including the dossier status filters and the saved searches. Multi-selection is in FTR-SEL-001 and the dossier dashboard in FTR-DOS-001.
 
 Legacy: top-level-requirements-ai-reviewed.md v3.0 sections 2.2 (incl. [v2.0] amendment of RQ-SCR-002), 4.3 (incl. [v3.0] amendment of RQ-SCR-006), 5.2; top-level-requirements.draft.md section 2.2; features-v2.md FEAT-04, FEAT-16, FEAT-20, FEAT-21; functional-analysis-v1.fr.md B1, B2, sections 3 and 4
 
@@ -171,6 +171,38 @@ Legacy: top-level-requirements-ai-reviewed.md v3.0 sections 2.2 (incl. [v2.0] am
   - Then each card shows a square photo with the item value overlaid, followed by the item name
   - And only the card of item A shows the warranty indicator on the top of the photo
 - **Dependencies**: RQ-SCR-006, RQ-SCR-008, RQ-OBJ-020, RQ-NFR-002, RQ-NFR-006, ADR-DOS-001, ADR-NFR-003, DEC-DOS-004, RQ-DSN-001, ADR-DSN-001
+
+---
+
+### RQ-SCR-013: Dossier status filtering
+- **Category**: Functional
+- **EARS Type**: Ubiquitous
+- **Statement**: The system SHALL provide list filters restricting the displayed items to the items not justified (RQ-DOS-001), the items showing the warranty indicator (RQ-OBJ-020), the items without declared value (RQ-OBJ-019) or the incomplete items (RQ-OBJ-021), combinable with the attribute filters (RQ-SCR-007) and the text search (RQ-SCR-004).
+- **Rationale**: The dashboard shows what is missing but the list cannot show only the items to complete (UX proposal 4, session YOL).
+- **Priority**: Should
+- **Acceptance Criteria**:
+  - Given item A justified, item B without document, item C without declared value and item D incomplete
+  - When the user applies the "not justified" filter
+  - Then items B, C and D are displayed and item A is not
+  - And when the user applies the "without value" filter with the room filter "Office" and C is in "Office"
+  - Then only item C is displayed
+- **Dependencies**: RQ-SCR-004, RQ-SCR-007, RQ-DOS-001, RQ-OBJ-019, RQ-OBJ-020, RQ-OBJ-021, RQ-NFR-002, RQ-NFR-006, RQ-DSN-001, ADR-DSN-001
+
+---
+
+### RQ-SCR-014: Saved search recall
+- **Category**: Functional
+- **EARS Type**: Complex
+- **Statement**: WHEN the user saves the current search text and filters under a name, the system SHALL store them in the encrypted settings (RQ-SET-003) and list them on the main screen, and WHEN the user selects a saved search, the system SHALL apply its search text and filters.
+- **Rationale**: Re-entering the same search and filters for recurring checks is tedious (UX proposal 11, session YOL).
+- **Priority**: Should
+- **Acceptance Criteria**:
+  - Given the search text "sony" and the room filter "Office"
+  - When the user saves them as "Office electronics", clears the search and filters, then selects "Office electronics"
+  - Then the search text "sony" and the room filter "Office" are applied
+  - And the saved search is still listed after an application restart
+  - And when the user deletes "Office electronics", it is no longer listed
+- **Dependencies**: RQ-SCR-004, RQ-SCR-007, RQ-SCR-013, RQ-SET-003, RQ-NFR-002, RQ-NFR-006, RQ-DSN-001, ADR-DSN-001
 
 ---
 
