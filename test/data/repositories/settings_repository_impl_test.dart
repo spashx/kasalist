@@ -1,4 +1,4 @@
-// RQ-SET-003 / RQ-SCR-005 / RQ-SCR-008 / DEC-DAT-013
+// RQ-SET-003 / RQ-SCR-005 / RQ-SCR-008 / DEC-DAT-013 / RQ-SCR-014 / DEC-SCR-014
 // Unit tests for SettingsRepositoryImpl (encoding, decoding, persistence).
 // Generated with Claude Code
 
@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:flutins/data/database/app_database.dart';
 import 'package:flutins/data/repositories/settings_repository_impl.dart';
 import 'package:flutins/domain/entities/app_settings.dart';
+import 'package:flutins/domain/value_objects/saved_search.dart';
 import 'package:flutins/domain/value_objects/sort_option.dart';
 
 import '../../helpers/test_database.dart';
@@ -31,6 +32,10 @@ final AppSettings _full = AppSettings(
   listLayout: ListLayout.grid,
   appLockEnabled: true,
   lastBackupAt: DateTime.fromMillisecondsSinceEpoch(_backupMillis, isUtc: true),
+  // RQ-SCR-014 / DEC-SCR-014
+  savedSearches: const [
+    SavedSearch(name: 'Office', rooms: {'Office'}),
+  ],
 );
 
 // RQ-SET-003 / RQ-SCR-005 / RQ-SCR-008
@@ -50,6 +55,8 @@ void main() {
       expect(encoded.containsKey(SettingsKeys.ownerName), isFalse);
       expect(encoded.containsKey(SettingsKeys.languageCode), isFalse);
       expect(encoded.containsKey(SettingsKeys.lastBackupAt), isFalse);
+      // RQ-SCR-014 / DEC-SCR-014: no saved search, no row.
+      expect(encoded.containsKey(SettingsKeys.savedSearches), isFalse);
       expect(encoded[SettingsKeys.currencyCode], 'EUR');
     });
 
@@ -118,6 +125,15 @@ void main() {
         expect(loaded.ownerAddress, _address);
       },
     );
+
+    test('Given saved searches, When another setting is saved, Then the '
+        'saved searches are kept -- RQ-SCR-014 / DEC-SCR-014', () async {
+      await repo.save(_full);
+      final current = await repo.load();
+      await repo.save(current.copyWith(listLayout: ListLayout.list));
+
+      expect((await repo.load()).savedSearches, _full.savedSearches);
+    });
 
     test('Given a watcher, When saved, Then updates are emitted', () async {
       final emitted = <AppSettings>[];

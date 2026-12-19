@@ -1006,4 +1006,40 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get commonUndo => 'Undo';
+
+  @override
+  String get homeFilterDossier => 'Dossier';
+
+  @override
+  String get dossierFilterNotJustified => 'Not justified';
+
+  @override
+  String get dossierFilterWarranty => 'Warranty alert';
+
+  @override
+  String get dossierFilterWithoutValue => 'Without value';
+
+  @override
+  String get dossierFilterIncomplete => 'Incomplete';
+
+  @override
+  String get savedSearchesTitle => 'Saved searches';
+
+  @override
+  String get savedSearchesSaveCurrent => 'Save current view';
+
+  @override
+  String get savedSearchesEmpty => 'No saved search yet.';
+
+  @override
+  String get savedSearchesDelete => 'Delete saved search';
+
+  @override
+  String get savedSearchesSaveTitle => 'Save search';
+
+  @override
+  String get savedSearchesNameLabel => 'Name';
+
+  @override
+  String get homeExportDisplayed => 'Export displayed items';
 }

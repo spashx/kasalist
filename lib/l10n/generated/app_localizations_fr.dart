@@ -1014,4 +1014,40 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get commonUndo => 'Annuler';
+
+  @override
+  String get homeFilterDossier => 'Dossier';
+
+  @override
+  String get dossierFilterNotJustified => 'Non justifié';
+
+  @override
+  String get dossierFilterWarranty => 'Alerte garantie';
+
+  @override
+  String get dossierFilterWithoutValue => 'Sans valeur';
+
+  @override
+  String get dossierFilterIncomplete => 'Incomplet';
+
+  @override
+  String get savedSearchesTitle => 'Recherches enregistrées';
+
+  @override
+  String get savedSearchesSaveCurrent => 'Enregistrer la vue actuelle';
+
+  @override
+  String get savedSearchesEmpty => 'Aucune recherche enregistrée.';
+
+  @override
+  String get savedSearchesDelete => 'Supprimer la recherche enregistrée';
+
+  @override
+  String get savedSearchesSaveTitle => 'Enregistrer la recherche';
+
+  @override
+  String get savedSearchesNameLabel => 'Nom';
+
+  @override
+  String get homeExportDisplayed => 'Exporter les objets affichés';
 }

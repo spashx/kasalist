@@ -2,6 +2,7 @@
 // RQ-SEL-001 / RQ-SEL-003 / RQ-SEL-004 / RQ-NFR-003 / RQ-NFR-004 / RQ-BCK-004
 // RQ-OBJ-020 / DEC-SCR-005 / DEC-SCR-007 / DEC-SCR-011
 // RQ-OBJ-021 / RQ-OBJ-022 / DEC-OBJ-011 / DEC-OBJ-012 / DEC-OBJ-013 / DEC-OBJ-014
+// RQ-SCR-013 / RQ-SCR-014 / RQ-EXP-009 / DEC-SCR-013 / DEC-SCR-017 / DEC-SCR-018
 // Widget tests of the v2 home screen.
 // Generated with Claude Code
 
@@ -128,6 +129,10 @@ final Item _lamp = makeItem(
   room: 'Office',
 ).copyWith(warrantyEndDate: DateTime(2020));
 
+/// Window tall enough for the three items below the filter chips, which wrap
+/// on two rows since the dossier chip was added (RQ-SCR-013 / DEC-SCR-013).
+const Size _tallWindow = Size(600, 1100);
+
 /// Scroll step used to reach items below the dossier dashboard (DEC-DOS-002).
 const double _scrollStep = 200;
 
@@ -227,7 +232,7 @@ void main() {
   group('RQ-SCR-002 / RQ-SCR-005 sort', () {
     testWidgets('Given the default sort, When Category is chosen, Then the '
         'order changes and is persisted', (tester) async {
-      await pump(tester, [_laptop, _sofa, _lamp]);
+      await pump(tester, [_laptop, _sofa, _lamp], size: _tallWindow);
       expect(top(tester, 'Lamp'), lessThan(top(tester, 'Laptop')));
       await tester.tap(find.byTooltip('Sort'));
       await tester.pumpAndSettle();
@@ -249,7 +254,7 @@ void main() {
   group('RQ-SCR-007 filters', () {
     testWidgets('Given a category filter, When chosen, Then the list and the '
         'summary narrow and can be cleared', (tester) async {
-      await pump(tester, [_laptop, _sofa, _lamp]);
+      await pump(tester, [_laptop, _sofa, _lamp], size: _tallWindow);
       await tester.tap(find.widgetWithText(FilterChip, 'Category'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Electronics').last);
@@ -276,6 +281,109 @@ void main() {
       await tester.tap(find.widgetWithText(OutlinedButton, 'Clear filters'));
       await tester.pumpAndSettle();
       expect(find.text('Laptop'), findsOneWidget);
+    });
+  });
+
+  // RQ-SCR-013 / DEC-SCR-013
+  group('RQ-SCR-013 dossier status filter', () {
+    testWidgets('Given items with and without value, When "Without value" '
+        'is chosen in the dossier chip, Then only the item without value is '
+        'displayed', (tester) async {
+      await pump(tester, [_laptop, _sofa, _lamp]);
+      await tester.tap(find.widgetWithText(FilterChip, 'Dossier'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Without value').last);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Done'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Lamp'), findsOneWidget);
+      expect(find.text('Laptop'), findsNothing);
+      expect(find.text('Sofa'), findsNothing);
+      expect(find.text('Dossier (1)'), findsOneWidget);
+    });
+  });
+
+  // RQ-SCR-014 / DEC-SCR-017
+  group('RQ-SCR-014 saved searches', () {
+    Future<void> openSheet(WidgetTester tester) async {
+      await tester.tap(find.byTooltip('Saved searches'));
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('Given the search "so", When saved as "Seats", cleared, then '
+        'applied and finally deleted, Then the view is restored and the '
+        'entry disappears', (tester) async {
+      await pump(tester, [_laptop, _sofa, _lamp]);
+      await openSheet(tester);
+      final saveTile = find.widgetWithText(ListTile, 'Save current view');
+      expect(tester.widget<ListTile>(saveTile).enabled, isFalse);
+      await tester.tapAt(const Offset(1, 1));
+      await tester.pumpAndSettle();
+
+      await tester.enterText(find.byType(TextField), 'so');
+      await tester.pumpAndSettle();
+      await openSheet(tester);
+      await tester.tap(find.text('Save current view'));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField).last, 'Seats');
+      await tester.pump();
+      await tester.tap(find.widgetWithText(TextButton, 'Save'));
+      await tester.pumpAndSettle();
+      expect(settings.current.savedSearches.single.query, 'so');
+
+      await tester.enterText(find.byType(TextField), '');
+      await tester.pumpAndSettle();
+      expect(find.text('Laptop'), findsOneWidget);
+
+      await openSheet(tester);
+      await tester.tap(find.text('Seats'));
+      await tester.pumpAndSettle();
+      expect(find.text('Laptop'), findsNothing);
+      expect(find.text('Sofa'), findsOneWidget);
+
+      await openSheet(tester);
+      await tester.tap(find.byTooltip('Delete saved search'));
+      await tester.pumpAndSettle();
+      expect(find.text('Seats'), findsNothing);
+      expect(settings.current.savedSearches, isEmpty);
+    });
+  });
+
+  // RQ-EXP-009 / DEC-SCR-018
+  group('RQ-EXP-009 displayed items export', () {
+    testWidgets('Given a category filter displaying two of three items, When '
+        '"Export displayed items" is chosen, Then the export flow starts with '
+        'these two items', (tester) async {
+      await pump(tester, [_laptop, _sofa, _lamp]);
+      await tester.tap(find.widgetWithText(FilterChip, 'Category'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Furniture').last);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Done'));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byTooltip('Show menu'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Export displayed items'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Export 2 items'), findsOneWidget);
+    });
+
+    testWidgets('Given no displayed item, When the menu is opened, Then the '
+        'export of the displayed items is unavailable', (tester) async {
+      await pump(tester, [_laptop]);
+      await tester.enterText(find.byType(TextField), 'zzz');
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byTooltip('Show menu'));
+      await tester.pumpAndSettle();
+      final tile = find.widgetWithText(ListTile, 'Export displayed items');
+      expect(tester.widget<ListTile>(tile).enabled, isFalse);
+      await tester.tap(tile, warnIfMissed: false);
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Export 1 item'), findsNothing);
     });
   });
 

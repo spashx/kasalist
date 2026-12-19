@@ -9,6 +9,7 @@ part of 'app_lock_controller.dart';
 String _$appLockClockHash() => r'41bfbf68fae8f2e3341a1494506bdb6a4b20a5fa';
 
 /// Clock used to measure the time spent in background (injectable in tests).
+/// RQ-SEC-005 / RQ-SEC-001
 ///
 /// Copied from [appLockClock].
 @ProviderFor(appLockClock)
@@ -27,7 +28,7 @@ final appLockClockProvider = Provider<DateTime Function()>.internal(
 typedef AppLockClockRef = ProviderRef<DateTime Function()>;
 String _$appLockControllerHash() => r'8f3823e10c636d55c1005bf9b0391c19a6ea1f5e';
 
-/// App lock state machine -- RQ-SEC-005 / D-97.
+/// App lock state machine -- RQ-SEC-005 / DEC-SEC-002.
 ///
 /// Starts `pending` (opaque, no prompt) until the settings are known (safe default), then follows
 /// `AppSettings.appLockEnabled`.

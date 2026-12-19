@@ -28,7 +28,7 @@ final inventoryItemCountProvider = AutoDisposeStreamProvider<int>.internal(
 typedef InventoryItemCountRef = AutoDisposeStreamProviderRef<int>;
 String _$backupReminderDueHash() => r'08cb2717fd974ed79f5b33d3c61987809079f2d1';
 
-/// True when the backup reminder should be offered -- RQ-BCK-004 / D-95.
+/// True when the backup reminder should be offered -- RQ-BCK-004 / DEC-BCK-005.
 ///
 /// Does not account for the session dismissal: combine with
 /// [backupReminderDismissedProvider].
@@ -52,7 +52,7 @@ String _$backupReminderDismissedHash() =>
     r'b24425703f196060c6a286bec2f7eceb01c424b9';
 
 /// Whether the user dismissed the reminder during this session (not
-/// persisted) -- RQ-BCK-004 / D-95.
+/// persisted, so hidden until restart) -- RQ-BCK-004 / RQ-BCK-005 / DEC-BCK-005.
 ///
 /// Copied from [BackupReminderDismissed].
 @ProviderFor(BackupReminderDismissed)

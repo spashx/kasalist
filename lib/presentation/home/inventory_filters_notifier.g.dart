@@ -7,7 +7,7 @@ part of 'inventory_filters_notifier.dart';
 // **************************************************************************
 
 String _$inventoryFiltersNotifierHash() =>
-    r'a10615bcaedeefb3fd3d820e8f2f881c9c9c9573';
+    r'94085eacd4ffc38c49adc9ea823d1bcd831a0af8';
 
 /// Active inventory filters of the main screen -- RQ-SCR-007.
 ///

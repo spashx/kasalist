@@ -1,8 +1,10 @@
 // RQ-SET-002 / RQ-SET-003 / RQ-SCR-005 / RQ-SCR-008 / RQ-SEC-005 / RQ-BCK-004 / DEC-DAT-013 / RQ-OCR-010 / DEC-OCR-010
+// RQ-SCR-014 / DEC-SCR-014
 // Immutable user settings persisted in the encrypted database.
 // Pure Dart -- no dependency on Flutter or any infrastructure package.
 // Generated with Claude Code
 
+import '../value_objects/saved_search.dart';
 import '../value_objects/sort_option.dart';
 
 /// Layout of the main screen item list -- RQ-SCR-008.
@@ -54,6 +56,7 @@ class AppSettings {
     this.appLockEnabled = false,
     this.lastBackupAt,
     this.recognitionLanguageCode,
+    this.savedSearches = const [],
   });
 
   /// Default settings used before anything is saved.
@@ -87,6 +90,10 @@ class AppSettings {
   /// (RQ-OCR-010 / DEC-OCR-010).
   final String? recognitionLanguageCode;
 
+  /// Named searches recalled on the main screen, in insertion order
+  /// (RQ-SCR-014 / DEC-SCR-014).
+  final List<SavedSearch> savedSearches;
+
   static const Object _keep = Object();
 
   /// Returns a copy with the given fields replaced; nullable fields can be
@@ -104,6 +111,7 @@ class AppSettings {
     bool? appLockEnabled,
     Object? lastBackupAt = _keep,
     Object? recognitionLanguageCode = _keep,
+    List<SavedSearch>? savedSearches,
   }) {
     T? pick<T>(Object? candidate, T? current) =>
         identical(candidate, _keep) ? current : candidate as T?;
@@ -123,6 +131,7 @@ class AppSettings {
         recognitionLanguageCode,
         this.recognitionLanguageCode,
       ),
+      savedSearches: savedSearches ?? this.savedSearches,
     );
   }
 
@@ -140,7 +149,17 @@ class AppSettings {
           listLayout == other.listLayout &&
           appLockEnabled == other.appLockEnabled &&
           lastBackupAt == other.lastBackupAt &&
-          recognitionLanguageCode == other.recognitionLanguageCode;
+          recognitionLanguageCode == other.recognitionLanguageCode &&
+          _sameList(savedSearches, other.savedSearches);
+
+  /// Element-wise list equality (RQ-SCR-014 / DEC-SCR-014).
+  static bool _sameList<T>(List<T> a, List<T> b) {
+    if (a.length != b.length) return false;
+    for (var i = 0; i < a.length; i++) {
+      if (a[i] != b[i]) return false;
+    }
+    return true;
+  }
 
   // RQ-SET-003
   @override
@@ -156,5 +175,6 @@ class AppSettings {
     appLockEnabled,
     lastBackupAt,
     recognitionLanguageCode,
+    Object.hashAll(savedSearches),
   );
 }

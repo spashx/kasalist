@@ -1,4 +1,5 @@
 // RQ-SET-003 / RQ-SCR-005 / RQ-SCR-008 / DEC-DAT-013 / RQ-OCR-010 / DEC-OCR-010
+// RQ-SCR-014 / DEC-SCR-014
 // Drift-backed implementation of SettingsRepository (key/value encoding).
 // Generated with Claude Code
 
@@ -7,6 +8,7 @@ import '../../domain/recognition/recognition_languages.dart';
 import '../../domain/repositories/settings_repository.dart';
 import '../../domain/value_objects/sort_option.dart';
 import '../database/app_database.dart';
+import 'saved_search_codec.dart';
 
 /// Storage keys of the `app_settings` table -- DEC-DAT-013.
 ///
@@ -28,6 +30,8 @@ abstract final class SettingsKeys {
   static const String lastBackupAt = 'last_backup_at';
   // RQ-OCR-010 / DEC-OCR-010
   static const String recognitionLanguageCode = 'recognition_language_code';
+  // RQ-SCR-014 / DEC-SCR-014: JSON array of saved searches.
+  static const String savedSearches = 'saved_searches';
 
   /// Id of the last committed restore (RQ-BCK-003 / DEC-BCK-004); never decoded
   /// into [AppSettings].
@@ -84,6 +88,12 @@ class SettingsRepositoryImpl implements SettingsRepository {
     putText(SettingsKeys.ownerAddress, s.ownerAddress);
     putText(SettingsKeys.insurerName, s.insurerName);
     putText(SettingsKeys.policyNumber, s.policyNumber);
+    // RQ-SCR-014 / DEC-SCR-014: an empty list deletes the row.
+    if (s.savedSearches.isNotEmpty) {
+      values[SettingsKeys.savedSearches] = SavedSearchCodec.encode(
+        s.savedSearches,
+      );
+    }
     if (s.lastBackupAt != null) {
       values[SettingsKeys.lastBackupAt] = s.lastBackupAt!
           .toUtc()
@@ -134,6 +144,10 @@ class SettingsRepositoryImpl implements SettingsRepository {
           RecognitionLanguages.standard.byCode(recognitionLanguage) == null
           ? null
           : recognitionLanguage,
+      // RQ-SCR-014 / DEC-SCR-014 / DEC-SCR-016
+      savedSearches: SavedSearchCodec.decode(
+        values[SettingsKeys.savedSearches],
+      ),
     );
   }
 }

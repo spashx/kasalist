@@ -1,10 +1,11 @@
-// RQ-SET-002 / RQ-SET-003 / RQ-SCR-005 / RQ-SCR-008 / DEC-DAT-013
+// RQ-SET-002 / RQ-SET-003 / RQ-SCR-005 / RQ-SCR-008 / DEC-DAT-013 / RQ-SCR-014 / DEC-SCR-014
 // Unit tests for AppSettings defaults, copyWith and equality.
 // Generated with Claude Code
 
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:flutins/domain/entities/app_settings.dart';
+import 'package:flutins/domain/value_objects/saved_search.dart';
 import 'package:flutins/domain/value_objects/sort_option.dart';
 
 const String _owner = 'Jane';
@@ -100,6 +101,26 @@ void main() {
       expect(
         const AppSettings(ownerName: _owner),
         isNot(const AppSettings(ownerName: 'Bob')),
+      );
+    });
+  });
+
+  group('AppSettings saved searches -- RQ-SCR-014 / DEC-SCR-014', () {
+    const search = SavedSearch(name: 'Office', rooms: {'Office'});
+
+    test('Given defaults, When copied with a saved search, Then only the '
+        'saved searches change and equality compares them', () {
+      const settings = AppSettings(ownerName: _owner);
+      final next = settings.copyWith(savedSearches: const [search]);
+
+      expect(AppSettings.defaults.savedSearches, isEmpty);
+      expect(next.savedSearches, const [search]);
+      expect(next.ownerName, _owner);
+      expect(next, isNot(settings));
+      expect(next, settings.copyWith(savedSearches: const [search]));
+      expect(
+        next.hashCode,
+        settings.copyWith(savedSearches: const [search]).hashCode,
       );
     });
   });

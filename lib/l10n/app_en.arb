@@ -1305,5 +1305,53 @@
   "commonUndo": "Undo",
   "@commonUndo": {
     "description": "RQ-OBJ-022 / DEC-OBJ-014 -- undo action of the deletion snack bar"
+  },
+  "homeFilterDossier": "Dossier",
+  "@homeFilterDossier": {
+    "description": "RQ-SCR-013 / DEC-SCR-013 -- dossier status filter chip"
+  },
+  "dossierFilterNotJustified": "Not justified",
+  "@dossierFilterNotJustified": {
+    "description": "RQ-SCR-013 / DEC-SCR-013 -- filter option: items not justified"
+  },
+  "dossierFilterWarranty": "Warranty alert",
+  "@dossierFilterWarranty": {
+    "description": "RQ-SCR-013 / DEC-SCR-013 -- filter option: items showing the warranty indicator"
+  },
+  "dossierFilterWithoutValue": "Without value",
+  "@dossierFilterWithoutValue": {
+    "description": "RQ-SCR-013 / DEC-SCR-013 -- filter option: items without declared value"
+  },
+  "dossierFilterIncomplete": "Incomplete",
+  "@dossierFilterIncomplete": {
+    "description": "RQ-SCR-013 / DEC-SCR-013 -- filter option: incomplete items"
+  },
+  "savedSearchesTitle": "Saved searches",
+  "@savedSearchesTitle": {
+    "description": "RQ-SCR-014 / DEC-SCR-017 -- saved searches chip and sheet title"
+  },
+  "savedSearchesSaveCurrent": "Save current view",
+  "@savedSearchesSaveCurrent": {
+    "description": "RQ-SCR-014 / DEC-SCR-017 -- saves the current search text and filters"
+  },
+  "savedSearchesEmpty": "No saved search yet.",
+  "@savedSearchesEmpty": {
+    "description": "RQ-SCR-014 / DEC-SCR-017 -- empty saved searches list"
+  },
+  "savedSearchesDelete": "Delete saved search",
+  "@savedSearchesDelete": {
+    "description": "RQ-SCR-014 / DEC-SCR-017 -- delete button tooltip"
+  },
+  "savedSearchesSaveTitle": "Save search",
+  "@savedSearchesSaveTitle": {
+    "description": "RQ-SCR-014 / DEC-SCR-017 -- save dialog title"
+  },
+  "savedSearchesNameLabel": "Name",
+  "@savedSearchesNameLabel": {
+    "description": "RQ-SCR-014 / DEC-SCR-015 -- saved search name field; an existing name is replaced"
+  },
+  "homeExportDisplayed": "Export displayed items",
+  "@homeExportDisplayed": {
+    "description": "RQ-EXP-009 / DEC-SCR-018 -- overflow menu entry exporting the displayed items"
   }
 }

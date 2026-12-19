@@ -1,8 +1,10 @@
-// RQ-SCR-007 / RQ-SCR-004 / RQ-SCR-006 / DEC-NFR-018 / DEC-SCR-006
+// RQ-SCR-007 / RQ-SCR-004 / RQ-SCR-006 / DEC-NFR-018 / DEC-SCR-006 / RQ-SCR-013 / DEC-SCR-013
 // Unit tests of the pure filter function and the summary total.
 // Generated with Claude Code
 
+import 'package:flutins/domain/dossier/dossier_status_filter.dart';
 import 'package:flutins/domain/entities/item.dart';
+import 'package:flutins/domain/entities/media_attachment.dart';
 import 'package:flutins/domain/value_objects/money.dart';
 import 'package:flutins/presentation/home/inventory_filter.dart';
 import 'package:flutins/presentation/home/inventory_summary.dart';
@@ -100,6 +102,120 @@ void main() {
         tagNames,
       );
       expect(inventoryTotal(shown), const Money(50000));
+    });
+  });
+
+  // RQ-SCR-013 / DEC-SCR-013: acceptance criteria items A (justified),
+  // B (no document), C (no declared value, in Office), D (incomplete).
+  group('dossier status filters -- RQ-SCR-013 / DEC-SCR-013', () {
+    final now = DateTime(2026, 6);
+    final photo = makeAttachment(id: 'p', isMainPhoto: true);
+    final invoice = makeAttachment(
+      id: 'i',
+      type: MediaType.document,
+      documentType: DocumentType.invoice,
+    );
+    const value = Money(1000);
+    final a = makeItem(
+      id: 'A',
+      name: 'Alpha',
+      room: 'Office',
+      purchasePrice: value,
+      mediaAttachments: [photo, invoice],
+    ).copyWith(warrantyEndDate: DateTime(2026, 6, 10));
+    final b = makeItem(
+      id: 'B',
+      name: 'Bravo',
+      room: 'Living',
+      purchasePrice: value,
+      mediaAttachments: [photo],
+    );
+    final c = makeItem(
+      id: 'C',
+      name: 'Charlie',
+      room: 'Office',
+      mediaAttachments: [photo, invoice],
+    );
+    final d = makeItem(id: 'D', name: 'Delta', room: 'Living');
+    final dossierItems = [a, b, c, d];
+
+    List<String> dossierIds(InventoryFilters f, [String q = '']) =>
+        applyInventoryFilters(
+          dossierItems,
+          q,
+          f,
+          const {},
+          now: now,
+        ).map((i) => i.id).toList();
+
+    test('Given items A justified, B without document, C without value and '
+        'D incomplete, When "not justified" is applied, Then B, C and D are '
+        'displayed and A is not', () {
+      expect(
+        dossierIds(
+          const InventoryFilters(
+            dossierStatuses: {DossierStatusFilter.notJustified},
+          ),
+        ),
+        ['B', 'C', 'D'],
+      );
+    });
+
+    test('Given "without value" and the room filter "Office", When applied, '
+        'Then only C is displayed', () {
+      expect(
+        dossierIds(
+          const InventoryFilters(
+            rooms: {'Office'},
+            dossierStatuses: {DossierStatusFilter.withoutValue},
+          ),
+        ),
+        ['C'],
+      );
+    });
+
+    test('Given "incomplete" or "warranty" chosen together, When applied, '
+        'Then the values are OR-ed inside the criterion (DEC-SCR-006)', () {
+      expect(
+        dossierIds(
+          const InventoryFilters(
+            dossierStatuses: {
+              DossierStatusFilter.incomplete,
+              DossierStatusFilter.warranty,
+            },
+          ),
+        ),
+        ['A', 'D'],
+      );
+    });
+
+    test('Given "not justified" and the text query "char", When applied, '
+        'Then only C is displayed (search AND dossier filter)', () {
+      expect(
+        dossierIds(
+          const InventoryFilters(
+            dossierStatuses: {DossierStatusFilter.notJustified},
+          ),
+          'char',
+        ),
+        ['C'],
+      );
+    });
+
+    test('Given only a dossier status, When isActive is read, Then it is '
+        'true; copyWith keeps the other criteria', () {
+      const filters = InventoryFilters(rooms: {'Office'});
+      final next = filters.copyWith(
+        dossierStatuses: {DossierStatusFilter.incomplete},
+      );
+      expect(
+        const InventoryFilters(
+          dossierStatuses: {DossierStatusFilter.incomplete},
+        ).isActive,
+        isTrue,
+      );
+      expect(next.rooms, {'Office'});
+      expect(next.dossierStatuses, {DossierStatusFilter.incomplete});
     });
   });
 }

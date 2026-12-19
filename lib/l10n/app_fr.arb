@@ -272,5 +272,17 @@
   "incompleteMissingMainPhoto": "Ajoutez une photo principale pour compléter cet objet",
   "incompleteMissingBoth": "Ajoutez une catégorie et une photo principale pour compléter cet objet",
   "itemsDeletedMessage": "{count, plural, =1{Objet supprimé} other{{count} objets supprimés}}",
-  "commonUndo": "Annuler"
+  "commonUndo": "Annuler",
+  "homeFilterDossier": "Dossier",
+  "dossierFilterNotJustified": "Non justifié",
+  "dossierFilterWarranty": "Alerte garantie",
+  "dossierFilterWithoutValue": "Sans valeur",
+  "dossierFilterIncomplete": "Incomplet",
+  "savedSearchesTitle": "Recherches enregistrées",
+  "savedSearchesSaveCurrent": "Enregistrer la vue actuelle",
+  "savedSearchesEmpty": "Aucune recherche enregistrée.",
+  "savedSearchesDelete": "Supprimer la recherche enregistrée",
+  "savedSearchesSaveTitle": "Enregistrer la recherche",
+  "savedSearchesNameLabel": "Nom",
+  "homeExportDisplayed": "Exporter les objets affichés"
 }

@@ -10,7 +10,7 @@ String _$tagListHash() => r'20829631ac0608f758126563a204c508cfd8301f';
 
 /// Reactive tag list -- streams the full set of [Tag] entities from the
 /// repository. Rebuilds automatically when tags are added, renamed, or
-/// deleted -- D-34 / RQ-SCR-004.
+/// deleted -- DEC-SCR-003 / RQ-SCR-004.
 ///
 /// Copied from [tagList].
 @ProviderFor(tagList)
@@ -30,7 +30,7 @@ typedef TagListRef = AutoDisposeStreamProviderRef<List<Tag>>;
 String _$tagUsageHash() => r'738b72a18e1eb0461e91817411c52b4e2ac70f16';
 
 /// Reactive tag usage counts (tagId -> item count); absent tag = 0 --
-/// RQ-TAG-006 / D-108.
+/// RQ-TAG-006 / DEC-SCR-012.
 ///
 /// Copied from [tagUsage].
 @ProviderFor(tagUsage)

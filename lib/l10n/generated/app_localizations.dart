@@ -1735,6 +1735,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Undo'**
   String get commonUndo;
+
+  /// RQ-SCR-013 / DEC-SCR-013 -- dossier status filter chip
+  ///
+  /// In en, this message translates to:
+  /// **'Dossier'**
+  String get homeFilterDossier;
+
+  /// RQ-SCR-013 / DEC-SCR-013 -- filter option: items not justified
+  ///
+  /// In en, this message translates to:
+  /// **'Not justified'**
+  String get dossierFilterNotJustified;
+
+  /// RQ-SCR-013 / DEC-SCR-013 -- filter option: items showing the warranty indicator
+  ///
+  /// In en, this message translates to:
+  /// **'Warranty alert'**
+  String get dossierFilterWarranty;
+
+  /// RQ-SCR-013 / DEC-SCR-013 -- filter option: items without declared value
+  ///
+  /// In en, this message translates to:
+  /// **'Without value'**
+  String get dossierFilterWithoutValue;
+
+  /// RQ-SCR-013 / DEC-SCR-013 -- filter option: incomplete items
+  ///
+  /// In en, this message translates to:
+  /// **'Incomplete'**
+  String get dossierFilterIncomplete;
+
+  /// RQ-SCR-014 / DEC-SCR-017 -- saved searches chip and sheet title
+  ///
+  /// In en, this message translates to:
+  /// **'Saved searches'**
+  String get savedSearchesTitle;
+
+  /// RQ-SCR-014 / DEC-SCR-017 -- saves the current search text and filters
+  ///
+  /// In en, this message translates to:
+  /// **'Save current view'**
+  String get savedSearchesSaveCurrent;
+
+  /// RQ-SCR-014 / DEC-SCR-017 -- empty saved searches list
+  ///
+  /// In en, this message translates to:
+  /// **'No saved search yet.'**
+  String get savedSearchesEmpty;
+
+  /// RQ-SCR-014 / DEC-SCR-017 -- delete button tooltip
+  ///
+  /// In en, this message translates to:
+  /// **'Delete saved search'**
+  String get savedSearchesDelete;
+
+  /// RQ-SCR-014 / DEC-SCR-017 -- save dialog title
+  ///
+  /// In en, this message translates to:
+  /// **'Save search'**
+  String get savedSearchesSaveTitle;
+
+  /// RQ-SCR-014 / DEC-SCR-015 -- saved search name field; an existing name is replaced
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get savedSearchesNameLabel;
+
+  /// RQ-EXP-009 / DEC-SCR-018 -- overflow menu entry exporting the displayed items
+  ///
+  /// In en, this message translates to:
+  /// **'Export displayed items'**
+  String get homeExportDisplayed;
 }
 
 class _AppLocalizationsDelegate

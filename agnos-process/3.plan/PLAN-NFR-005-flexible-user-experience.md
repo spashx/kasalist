@@ -62,7 +62,7 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-SCR-012: Implement dossier status filters
 - **Tier**: M
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Add the not justified, warranty, without value and incomplete filters to the main screen filters.
 - **Requirement refs**: RQ-SCR-013
 - **ADR refs**: ADR-SCR-003
@@ -72,12 +72,12 @@ This plan implements the tasks in the format specified below.
   - Then only the matching items are displayed, combined with the other filters and the search
 - **Dependencies**: TASK-OBJ-019
 - **Assignee**: AI
-- **Verification**: Pending
-- **Assumptions**: Pending
+- **Verification**: `flutter analyze`: No issues found. Full `flutter test`: 696 passed, 0 skipped, 0 failed (665 before, +31). Dossier filters (ADR-SCR-003 DEC-SCR-013): dossier_status_filter_test 5 pass (not justified, without value, incomplete, warranty expiring/expired vs valid/none, fromName); inventory_filter_test dossier group 5 pass (A/B/C/D: not justified = B,C,D; without value + room Office = C; OR inside criterion; AND with search; isActive/copyWith); home_screen_test dossier chip "Without value" shows only Lamp, chip "Dossier (1)" 1 pass; saved_search_controller_test notifier setDossierStatuses/replace 1 pass.
+- **Assumptions**: Dossier statuses OR-ed inside the criterion like DEC-SCR-006; warranty filter = badge statuses expired or expiring soon; two existing home_screen_test cases (sort, category filter) now pump a 600x1100 window because the four chips wrap on two rows in the 600 px test window (test geometry only, assertions unchanged).
 
 ### TASK-SCR-013: Implement saved searches
 - **Tier**: M
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Save, list, apply and delete named combinations of search text and filters, persisted in the encrypted settings.
 - **Requirement refs**: RQ-SCR-014
 - **ADR refs**: ADR-SCR-003
@@ -87,12 +87,12 @@ This plan implements the tasks in the format specified below.
   - Then its search text and filters are applied
 - **Dependencies**: TASK-SCR-012
 - **Assignee**: AI
-- **Verification**: Pending
-- **Assumptions**: Pending
+- **Verification**: `flutter analyze`: No issues found. Full `flutter test`: 696 passed, 0 skipped, 0 failed (665 before, +31). Saved searches (DEC-SCR-014..017): saved_search_controller_test 8 pass (save "Office electronics" with "sony" + Office, clear, apply restores; still listed after container restart on the same encrypted DB; delete; same name ignoring case replaces at same position; blank name refused; deleted tag applied unchanged; mapping and upsert); saved_search_codec_test 3 pass (round trip, malformed -> empty, invalid entries/unknown status skipped); saved_search_test 3 pass; app_settings_test 1 pass; settings_repository_impl_test saved searches kept after another setting saved, no row when empty; home_screen_test save/clear/apply/delete through the sheet 1 pass.
+- **Assumptions**: Duplicate name replaces (case and padding ignored); stale tag/room applied unchanged (matches nothing); entry point is an icon button after the search field instead of a fifth chip (DEC-SCR-017); saved searches travel with backups like other settings rows.
 
 ### TASK-EXP-009: Implement displayed items export
 - **Tier**: M
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Add a main screen action exporting all the currently displayed items through the existing export flow.
 - **Requirement refs**: RQ-EXP-009
 - **ADR refs**: ADR-SCR-003
@@ -102,8 +102,8 @@ This plan implements the tasks in the format specified below.
   - Then the export flow starts with these three items
 - **Dependencies**: TASK-SCR-012
 - **Assignee**: AI
-- **Verification**: Pending
-- **Assumptions**: Pending
+- **Verification**: `flutter analyze`: No issues found. Full `flutter test`: 696 passed, 0 skipped, 0 failed (665 before, +31). Displayed items export (DEC-SCR-018): home_screen_test 2 pass (category filter Furniture shows 2 of 3 items, overflow "Export displayed items" opens the format sheet "Export 2 items"; with no displayed item the entry ListTile is disabled and tapping it opens no export sheet).
+- **Assumptions**: Entry placed in the home overflow menu; ids taken from displayedItemsProvider, which already excludes items pending deletion (DEC-OBJ-013); export generation itself unchanged and not re-run here.
 
 ### TASK-SEL-002: Implement batch attribute assignment
 - **Tier**: M
