@@ -284,5 +284,13 @@
   "savedSearchesDelete": "Supprimer la recherche enregistrée",
   "savedSearchesSaveTitle": "Enregistrer la recherche",
   "savedSearchesNameLabel": "Nom",
-  "homeExportDisplayed": "Exporter les objets affichés"
+  "homeExportDisplayed": "Exporter les objets affichés",
+  "selectionEditMenu": "Modifier la sélection",
+  "selectionAssignRoom": "Attribuer une pièce",
+  "selectionAssignCategory": "Attribuer une catégorie",
+  "selectionAddTag": "Ajouter un tag",
+  "selectionApply": "Appliquer",
+  "selectionItemsUpdated": "{count, plural, =1{1 objet modifié} other{{count} objets modifiés}}",
+  "detailPreviousItem": "Objet précédent",
+  "detailNextItem": "Objet suivant"
 }

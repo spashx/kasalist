@@ -107,48 +107,48 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-SEL-002: Implement batch attribute assignment
 - **Tier**: M
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Add selection actions assigning a room, a category or a tag to every selected item.
 - **Requirement refs**: RQ-SEL-006
-- **ADR refs**: ADR-SEL-002
+- **ADR refs**: ADR-SEL-002 (DEC-SEL-005, DEC-SEL-006), ADR-DSN-001
 - **Acceptance Criteria**:
   - Given three selected items
   - When the user assigns the room "Office"
   - Then the three items have that room and their other properties unchanged
 - **Dependencies**: TASK-NFR-012
 - **Assignee**: AI
-- **Verification**: Pending
-- **Assumptions**: Pending
+- **Verification**: assign_items_attribute_use_case_test.dart 6/6 passed (room "Office" on 3 items, other properties and createdAt kept, updatedAt refreshed; tag added, "Gift" kept, no duplicate; category; unknown id skipped); batch_edit_test.dart 4/4 passed (Edit selection > Assign a room / category / Add a tag applied to 3 items, selection mode left, snackbar "3 items updated"; blank value keeps Apply disabled). flutter analyze: No issues found. Full flutter test: 723 passed, 0 skipped, 0 failed.
+- **Assumptions**: Assignment loops the existing saveItem (no batch repository API, DEC-SEL-005); a blank room or category is not an assignment (Apply disabled); a menu entry "Edit selection" rather than three app bar icons.
 
 ### TASK-DET-011: Implement adjacent item navigation
 - **Tier**: M
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Add previous and next controls and horizontal swipe to the detail view, following the displayed list order.
 - **Requirement refs**: RQ-DET-007
-- **ADR refs**: ADR-DET-002
+- **ADR refs**: ADR-DET-002 (DEC-DET-004 to DEC-DET-007), ADR-DSN-001
 - **Acceptance Criteria**:
   - Given the detail view of "Drill" between "Camera" and "Lamp"
   - When the user activates next
   - Then the detail view of "Lamp" is displayed
 - **Dependencies**: TASK-NFR-012
 - **Assignee**: AI
-- **Verification**: Pending
-- **Assumptions**: Pending
+- **Verification**: adjacent_item_navigation_test.dart: 3 neighbour unit tests passed; narrow screen 3/3 passed (Next from "Drill" shows "Lamp" and disables next; two swipes towards previous from "Lamp" show "Camera", previous disabled, Back returns to the list (route replaced); swipe towards next); wide pane 2/2 passed (previous/next ask the host for "Camera"/"Lamp"; no controls without host); home_screen_test.dart wide group: Previous item button updates the selected item. Existing item_detail tests 25/25 unchanged and passing. flutter analyze: No issues found. Full flutter test: 723 passed, 0 skipped, 0 failed.
+- **Assumptions**: Narrow controls in a bottom bar (keeps the two-line title of RQ-DET-004); navigation disabled when the item is not in the displayed list; fling threshold kMinFlingVelocity.
 
 ### TASK-NFR-013: Implement detail and form shortcuts
 - **Tier**: M
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Bind Ctrl+S on the item form, Ctrl+E, Ctrl+D, Alt+Left and Alt+Right on the detail view.
 - **Requirement refs**: RQ-NFR-007
-- **ADR refs**: ADR-DET-002
+- **ADR refs**: ADR-DET-002 (DEC-DET-008)
 - **Acceptance Criteria**:
   - Given the detail view with a physical keyboard
   - When the user presses Ctrl+E, Ctrl+D or Alt+Right
   - Then the item is edited, duplicated or the next item is displayed
 - **Dependencies**: TASK-DET-011
 - **Assignee**: AI
-- **Verification**: Pending
-- **Assumptions**: Pending
+- **Verification**: item_form_shortcut_test.dart 3/3 passed (Ctrl+S with a valid name saves and closes; empty form shows "Name is required." and saves nothing; edit form with no focused field saves). adjacent_item_navigation_test.dart shortcuts 4/4 passed on the narrow screen (Alt+Right / Alt+Left, Ctrl+E opens the edit form of "Drill", Ctrl+D saves "Drill (copy)" and opens its form, Alt+Right at the end keeps "Lamp"). home_screen_test.dart wide group 2/2 passed (Alt+Right / Alt+Left move the pane; ignored while the search field has the focus). 5 of 5 shortcuts covered. flutter analyze: No issues found. Full flutter test: 723 passed, 0 skipped, 0 failed.
+- **Assumptions**: Control-only activators like RQ-NFR-004 (no Meta variant); Alt+arrows ignored while a text field has the focus, Ctrl+E / Ctrl+D not (as Ctrl+N); the form autofocuses its shortcut node in edit mode only, so the name field keeps its create-mode autofocus.
 
 ### TASK-INV-001: Implement guided room inventory
 - **Tier**: M

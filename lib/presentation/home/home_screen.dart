@@ -1,6 +1,7 @@
 // RQ-DOS-002 / RQ-SCR-011 / RQ-SCR-001 / RQ-SCR-002 / RQ-SCR-006 / RQ-SCR-007 / RQ-SCR-008 / RQ-SCR-009 / RQ-DSN-001 / RQ-DET-006
 // RQ-SEL-001 / RQ-SEL-004 / RQ-NFR-003 / RQ-NFR-004 / RQ-OBJ-005 / RQ-BCK-004
 // RQ-ABT-001 / DEC-SCR-005 / DEC-SCR-006 / DEC-SCR-007 / DEC-SCR-011
+// RQ-DET-007 / RQ-NFR-007 / DEC-DET-005 / DEC-DET-008
 // Home screen v2: adaptive master-detail, sort, filters, summary, list/grid,
 // selection, backup reminder and keyboard shortcuts, composed of small widgets.
 // Generated with Claude Code (v2.0 changes)
@@ -18,6 +19,7 @@ import '../../data/providers/repository_providers.dart';
 import '../../domain/entities/app_settings.dart';
 import '../common/l10n_extension.dart';
 import '../item_detail/item_detail_pane.dart';
+import '../item_detail/item_detail_shortcuts.dart';
 import 'displayed_items_provider.dart';
 import 'inventory_filters_notifier.dart';
 import 'item_list_provider.dart';
@@ -82,6 +84,13 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   // RQ-DOS-002 / RQ-SCR-011 / RQ-SCR-001 / RQ-SCR-002 / RQ-SCR-006 / RQ-SCR-007
   // RQ-SCR-008 / RQ-SCR-009 / RQ-SEL-001 / RQ-SEL-004 / RQ-NFR-003 / RQ-NFR-004
   // RQ-OBJ-005 / RQ-BCK-004 / RQ-ABT-001
+  /// Shows the adjacent item [id] in the wide detail pane -- RQ-DET-007 / DEC-DET-005.
+  void _showItem(String id) =>
+      ref.read(selectedItemIdProvider.notifier).select(id);
+
+  // RQ-DOS-002 / RQ-SCR-011 / RQ-SCR-001 / RQ-SCR-002 / RQ-SCR-006 / RQ-SCR-007
+  // RQ-SCR-008 / RQ-SCR-009 / RQ-SEL-001 / RQ-SEL-004 / RQ-NFR-003 / RQ-NFR-004
+  // RQ-OBJ-005 / RQ-BCK-004 / RQ-ABT-001
   void _clearFiltersAndSearch() {
     ref.read(inventoryFiltersNotifierProvider.notifier).clear();
     ref.read(searchNotifierProvider.notifier).clear();
@@ -96,6 +105,11 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     final layout =
         ref.watch(appSettingsProvider).valueOrNull?.listLayout ??
         ListLayout.list;
+    // RQ-NFR-007 / DEC-DET-008: detail shortcuts act on the wide pane only.
+    final paneItemId =
+        MediaQuery.sizeOf(context).width >= AppBreakpoints.masterDetail
+        ? ref.watch(selectedItemIdProvider)
+        : null;
 
     return CallbackShortcuts(
       bindings: {
@@ -112,51 +126,55 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           }
         },
       },
-      child: Focus(
-        autofocus: true,
-        child: LayoutBuilder(
-          builder: (context, constraints) {
-            final wide = constraints.maxWidth >= AppBreakpoints.masterDetail;
-            return Scaffold(
-              appBar: selection.isActive
-                  ? const SelectionAppBar()
-                  : AppBar(
-                      title: const Text(AppConstants.appName),
-                      actions: [
-                        const SortMenuButton(),
-                        LayoutToggleButton(layout: layout),
-                        const HomeOverflowMenu(),
-                      ],
-                    ),
-              body: wide
-                  ? Row(
-                      children: [
-                        Expanded(
-                          flex: _listFlex,
-                          child: _listPane(layout, true),
-                        ),
-                        const VerticalDivider(
-                          width: SemanticTokens.strokeHairline,
-                        ),
-                        Expanded(flex: _detailFlex, child: _detailPane()),
-                      ],
-                    )
-                  : _listPane(layout, false),
-              floatingActionButton: selection.isActive
-                  ? null
-                  : wide
-                  ? FloatingActionButton(
-                      tooltip: context.l10n.homeAddItem,
-                      onPressed: _createItem,
-                      child: const Icon(Icons.add),
-                    )
-                  : FloatingActionButton.extended(
-                      onPressed: _createItem,
-                      icon: const Icon(Icons.add),
-                      label: Text(context.l10n.homeAddItem),
-                    ),
-            );
-          },
+      child: ItemDetailShortcuts(
+        itemId: paneItemId,
+        onNavigate: _showItem,
+        child: Focus(
+          autofocus: true,
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              final wide = constraints.maxWidth >= AppBreakpoints.masterDetail;
+              return Scaffold(
+                appBar: selection.isActive
+                    ? const SelectionAppBar()
+                    : AppBar(
+                        title: const Text(AppConstants.appName),
+                        actions: [
+                          const SortMenuButton(),
+                          LayoutToggleButton(layout: layout),
+                          const HomeOverflowMenu(),
+                        ],
+                      ),
+                body: wide
+                    ? Row(
+                        children: [
+                          Expanded(
+                            flex: _listFlex,
+                            child: _listPane(layout, true),
+                          ),
+                          const VerticalDivider(
+                            width: SemanticTokens.strokeHairline,
+                          ),
+                          Expanded(flex: _detailFlex, child: _detailPane()),
+                        ],
+                      )
+                    : _listPane(layout, false),
+                floatingActionButton: selection.isActive
+                    ? null
+                    : wide
+                    ? FloatingActionButton(
+                        tooltip: context.l10n.homeAddItem,
+                        onPressed: _createItem,
+                        child: const Icon(Icons.add),
+                      )
+                    : FloatingActionButton.extended(
+                        onPressed: _createItem,
+                        icon: const Icon(Icons.add),
+                        label: Text(context.l10n.homeAddItem),
+                      ),
+              );
+            },
+          ),
         ),
       ),
     );
@@ -175,6 +193,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       itemId: id,
       showActions: true,
       onDeleted: () => ref.read(selectedItemIdProvider.notifier).clear(),
+      // RQ-DET-007 / DEC-DET-005: adjacent items replace the pane content.
+      onNavigate: _showItem,
     );
   }
 

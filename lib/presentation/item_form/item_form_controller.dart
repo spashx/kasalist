@@ -371,15 +371,16 @@ class ItemFormController extends _$ItemFormController {
   Future<void> _loadSuggestions(ItemRepository repo) async {
     try {
       final items = await repo.watchItems().first;
-      _categories = _distinctSorted(items.map((i) => i.category));
-      _rooms = _distinctSorted(items.map((i) => i.room ?? ''));
+      _categories = distinctSorted(items.map((i) => i.category));
+      _rooms = distinctSorted(items.map((i) => i.room ?? ''));
     } catch (_) {
       // Suggestions are a convenience; the form works without them.
     }
   }
 
-  // RQ-OBJ-009
-  static List<String> _distinctSorted(Iterable<String> values) {
+  /// Distinct (case-insensitive), trimmed, sorted non-empty values; shared
+  /// with the batch assignment dialogs -- RQ-OBJ-009 / RQ-OBJ-018 / RQ-SEL-006 / DEC-SEL-006.
+  static List<String> distinctSorted(Iterable<String> values) {
     final byLower = <String, String>{};
     for (final v in values) {
       final t = v.trim();

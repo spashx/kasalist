@@ -3,6 +3,7 @@
 // RQ-OBJ-020 / DEC-SCR-005 / DEC-SCR-007 / DEC-SCR-011
 // RQ-OBJ-021 / RQ-OBJ-022 / DEC-OBJ-011 / DEC-OBJ-012 / DEC-OBJ-013 / DEC-OBJ-014
 // RQ-SCR-013 / RQ-SCR-014 / RQ-EXP-009 / DEC-SCR-013 / DEC-SCR-017 / DEC-SCR-018
+// RQ-DET-007 / RQ-NFR-007 / DEC-DET-005 / DEC-DET-006 / DEC-DET-008
 // Widget tests of the v2 home screen.
 // Generated with Claude Code
 
@@ -21,6 +22,7 @@ import 'package:flutins/l10n/generated/app_localizations.dart';
 import 'package:flutins/presentation/backup/backup_reminder_provider.dart';
 import 'package:flutins/presentation/common/incomplete_badge.dart';
 import 'package:flutins/presentation/home/home_screen.dart';
+import 'package:flutins/presentation/home/selected_item_provider.dart';
 import 'package:flutins/presentation/home/widgets/item_collection_view.dart';
 import 'package:flutins/presentation/home/widgets/item_grid_card.dart';
 import 'package:flutins/presentation/home/tag_list_provider.dart';
@@ -663,6 +665,52 @@ void main() {
       expect(find.widgetWithText(TextButton, 'Delete'), findsNothing);
       expect(repo.deleted, isEmpty);
       expect(find.text('1 selected'), findsOneWidget);
+    });
+  });
+
+  group('RQ-DET-007 / RQ-NFR-007 wide detail navigation (DEC-DET-005 / '
+      'DEC-DET-006 / DEC-DET-008)', () {
+    ProviderContainer containerOf(WidgetTester tester) =>
+        ProviderScope.containerOf(tester.element(find.byType(HomeScreen)));
+
+    Future<void> pressAlt(WidgetTester tester, LogicalKeyboardKey key) async {
+      await tester.sendKeyDownEvent(LogicalKeyboardKey.altLeft);
+      await tester.sendKeyEvent(key);
+      await tester.sendKeyUpEvent(LogicalKeyboardKey.altLeft);
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('Given the wide pane showing "Laptop" between "Lamp" and '
+        '"Sofa", When Alt+Right, previous and Alt+Left are used, Then the '
+        'pane shows "Sofa", "Laptop", then "Lamp"', (tester) async {
+      await pump(tester, [_laptop, _sofa, _lamp], size: const Size(1280, 800));
+      final container = containerOf(tester);
+      container.read(selectedItemIdProvider.notifier).select(_laptop.id);
+      await tester.pumpAndSettle();
+
+      await pressAlt(tester, LogicalKeyboardKey.arrowRight);
+      expect(container.read(selectedItemIdProvider), _sofa.id);
+      await tester.tap(find.byTooltip('Previous item'));
+      await tester.pumpAndSettle();
+      expect(container.read(selectedItemIdProvider), _laptop.id);
+      await pressAlt(tester, LogicalKeyboardKey.arrowLeft);
+      expect(container.read(selectedItemIdProvider), _lamp.id);
+    });
+
+    testWidgets('Given the wide pane and the search field focused, When '
+        'Alt+Right is pressed, Then the displayed item does not change', (
+      tester,
+    ) async {
+      await pump(tester, [_laptop, _sofa, _lamp], size: const Size(1280, 800));
+      final container = containerOf(tester);
+      container.read(selectedItemIdProvider.notifier).select(_laptop.id);
+      await tester.pumpAndSettle();
+      await tester.tap(find.byType(TextField).first);
+      await tester.pumpAndSettle();
+
+      await pressAlt(tester, LogicalKeyboardKey.arrowRight);
+
+      expect(container.read(selectedItemIdProvider), _laptop.id);
     });
   });
 }

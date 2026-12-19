@@ -1,5 +1,5 @@
 // RQ-OBJ-009 / RQ-OBJ-016 / RQ-OBJ-017 / RQ-DET-001 / RQ-DET-003 / RQ-DET-004 / DEC-SCR-004 / DEC-SCR-005 / DEC-NFR-021 / DEC-DET-001
-// RQ-OBJ-022 / DEC-OBJ-014
+// RQ-OBJ-022 / DEC-OBJ-014 / RQ-NFR-007 / DEC-DET-008
 // Actions of the detail view: edit, duplicate, export, delete, open document.
 // Generated with Claude Code
 
@@ -55,7 +55,7 @@ class ItemDetailActions extends ConsumerWidget {
           PopupMenuButton<_DetailAction>(
             tooltip: l10n.commonMore,
             onSelected: (action) => switch (action) {
-              _DetailAction.duplicate => _duplicate(context, ref),
+              _DetailAction.duplicate => duplicateItem(context, ref, item),
               _DetailAction.export => startExportFlow(context, ref, [item.id]),
               _DetailAction.delete => _delete(context, ref),
             },
@@ -84,7 +84,7 @@ class ItemDetailActions extends ConsumerWidget {
         IconButton(
           icon: const Icon(Icons.copy_outlined),
           tooltip: l10n.detailDuplicate,
-          onPressed: () => _duplicate(context, ref),
+          onPressed: () => duplicateItem(context, ref, item),
         ),
         IconButton(
           icon: const Icon(Icons.ios_share),
@@ -100,23 +100,6 @@ class ItemDetailActions extends ConsumerWidget {
     );
   }
 
-  /// RQ-OBJ-017: copy the item, then edit the copy.
-  Future<void> _duplicate(BuildContext context, WidgetRef ref) async {
-    final l10n = context.l10n;
-    final messenger = ScaffoldMessenger.of(context);
-    try {
-      final copy = await ref
-          .read(duplicateItemUseCaseProvider)
-          .call(item, copyName: l10n.itemFormCopyName(item.name));
-      if (!context.mounted) return;
-      await context.push(AppRoutes.itemEditOf(copy.id));
-    } catch (error) {
-      messenger.showSnackBar(
-        SnackBar(content: Text(l10n.commonError(error.toString()))),
-      );
-    }
-  }
-
   /// RQ-OBJ-016 / RQ-OBJ-022: confirm, schedule the undoable deletion of the
   /// item and its media (DEC-OBJ-014), then notify so the detail closes.
   Future<void> _delete(BuildContext context, WidgetRef ref) async {
@@ -124,6 +107,28 @@ class ItemDetailActions extends ConsumerWidget {
     if (confirmed != true || !context.mounted) return;
     scheduleUndoableDeletion(context, ref, [item.id]);
     onDeleted?.call();
+  }
+}
+
+/// RQ-OBJ-017: copies [item], then opens the edit form of the copy; shared by
+/// the Duplicate action and the Ctrl+D shortcut (RQ-NFR-007 / DEC-DET-008).
+Future<void> duplicateItem(
+  BuildContext context,
+  WidgetRef ref,
+  Item item,
+) async {
+  final l10n = context.l10n;
+  final messenger = ScaffoldMessenger.of(context);
+  try {
+    final copy = await ref
+        .read(duplicateItemUseCaseProvider)
+        .call(item, copyName: l10n.itemFormCopyName(item.name));
+    if (!context.mounted) return;
+    await context.push(AppRoutes.itemEditOf(copy.id));
+  } catch (error) {
+    messenger.showSnackBar(
+      SnackBar(content: Text(l10n.commonError(error.toString()))),
+    );
   }
 }
 

@@ -1807,6 +1807,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Export displayed items'**
   String get homeExportDisplayed;
+
+  /// RQ-SEL-006 / DEC-SEL-006 -- selection app bar menu of batch attribute edits
+  ///
+  /// In en, this message translates to:
+  /// **'Edit selection'**
+  String get selectionEditMenu;
+
+  /// RQ-SEL-006 / DEC-SEL-006 -- menu entry and dialog title
+  ///
+  /// In en, this message translates to:
+  /// **'Assign a room'**
+  String get selectionAssignRoom;
+
+  /// RQ-SEL-006 / DEC-SEL-006 -- menu entry and dialog title
+  ///
+  /// In en, this message translates to:
+  /// **'Assign a category'**
+  String get selectionAssignCategory;
+
+  /// RQ-SEL-006 / DEC-SEL-006 -- menu entry and dialog title
+  ///
+  /// In en, this message translates to:
+  /// **'Add a tag'**
+  String get selectionAddTag;
+
+  /// RQ-SEL-006 / DEC-SEL-006 -- confirm button of the batch assignment dialogs
+  ///
+  /// In en, this message translates to:
+  /// **'Apply'**
+  String get selectionApply;
+
+  /// RQ-SEL-006 / DEC-SEL-006 -- confirmation snackbar after a batch assignment
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 item updated} other{{count} items updated}}'**
+  String selectionItemsUpdated(int count);
+
+  /// RQ-DET-007 / DEC-DET-006 -- tooltip of the previous item control
+  ///
+  /// In en, this message translates to:
+  /// **'Previous item'**
+  String get detailPreviousItem;
+
+  /// RQ-DET-007 / DEC-DET-006 -- tooltip of the next item control
+  ///
+  /// In en, this message translates to:
+  /// **'Next item'**
+  String get detailNextItem;
 }
 
 class _AppLocalizationsDelegate

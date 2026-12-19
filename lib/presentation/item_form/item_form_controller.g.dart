@@ -7,7 +7,7 @@ part of 'item_form_controller.dart';
 // **************************************************************************
 
 String _$itemFormControllerHash() =>
-    r'686bf58ec3cb997434e25bb65b1e7c505389677b';
+    r'fd2aae6e8f8ee7d48762469bda502205945b40a9';
 
 /// Copied from Dart SDK
 class _SystemHash {

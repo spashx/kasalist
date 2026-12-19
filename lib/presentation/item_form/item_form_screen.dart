@@ -1,6 +1,7 @@
 // RQ-OBJ-005 / RQ-OBJ-006 / RQ-OBJ-007 / RQ-OBJ-009 / RQ-OBJ-012 / RQ-OBJ-013
 // RQ-OBJ-015 / RQ-MED-001 / RQ-MED-002 / RQ-MED-008 / DEC-OBJ-007 / DEC-SCR-010
 // RQ-OCR-001 / RQ-OCR-002 / RQ-OCR-003 / RQ-OCR-005 / RQ-OCR-007 / DEC-OCR-007 / RQ-OBJ-021 / DEC-OBJ-009
+// RQ-NFR-007 / DEC-DET-008
 // Item create / edit form screen (v2): sectioned Material 3 cards, always
 // enabled Save, error display after touch or submit, discard confirmation,
 // and capture-first photo prompt in create mode.
@@ -10,6 +11,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/constants/app_constants.dart';
+import '../../core/constants/app_shortcuts.dart';
 import '../../core/formatting/app_formatters.dart';
 import '../../data/providers/recognition_providers.dart';
 import '../../data/providers/repository_providers.dart';
@@ -83,30 +85,41 @@ class _ItemFormScreenState extends ConsumerState<ItemFormScreen> {
         final discard = await _confirmDiscard(context);
         if (discard && context.mounted) Navigator.of(context).pop();
       },
-      child: Scaffold(
-        appBar: AppBar(
-          // Left-aligned title: a centred title collides with the Save
-          // button on narrow phones (UI review of the v2 captures).
-          centerTitle: false,
-          title: Text(
-            _isEdit ? l10n.itemFormTitleEdit : l10n.itemFormTitleCreate,
-            overflow: TextOverflow.ellipsis,
-          ),
-          actions: [
-            Padding(
-              padding: const EdgeInsets.only(right: AppConstants.formPadding),
-              child: FilledButton(
-                onPressed: () => _onSave(context),
-                child: Text(l10n.commonSave),
+      // RQ-NFR-007 / DEC-DET-008: Ctrl+S runs the Save button's handler. The
+      // focus node is autofocused in edit mode only: in create mode the name
+      // field takes the focus (autofocusName).
+      child: CallbackShortcuts(
+        bindings: {AppShortcuts.saveItem: () => _onSave(context)},
+        child: Focus(
+          autofocus: _isEdit,
+          child: Scaffold(
+            appBar: AppBar(
+              // Left-aligned title: a centred title collides with the Save
+              // button on narrow phones (UI review of the v2 captures).
+              centerTitle: false,
+              title: Text(
+                _isEdit ? l10n.itemFormTitleEdit : l10n.itemFormTitleCreate,
+                overflow: TextOverflow.ellipsis,
               ),
+              actions: [
+                Padding(
+                  padding: const EdgeInsets.only(
+                    right: AppConstants.formPadding,
+                  ),
+                  child: FilledButton(
+                    onPressed: () => _onSave(context),
+                    child: Text(l10n.commonSave),
+                  ),
+                ),
+              ],
             ),
-          ],
-        ),
-        body: asyncState.when(
-          loading: () => const Center(child: CircularProgressIndicator()),
-          error: (err, _) =>
-              Center(child: Text(l10n.itemFormLoadError('$err'))),
-          data: (formState) => _buildForm(context, formState, notifier),
+            body: asyncState.when(
+              loading: () => const Center(child: CircularProgressIndicator()),
+              error: (err, _) =>
+                  Center(child: Text(l10n.itemFormLoadError('$err'))),
+              data: (formState) => _buildForm(context, formState, notifier),
+            ),
+          ),
         ),
       ),
     );

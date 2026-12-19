@@ -108,5 +108,27 @@ final appSettingsProvider = StreamProvider<AppSettings>.internal(
 @Deprecated('Will be removed in 3.0. Use Ref instead')
 // ignore: unused_element
 typedef AppSettingsRef = StreamProviderRef<AppSettings>;
+String _$assignItemsAttributeUseCaseHash() =>
+    r'08e745054b29d67d0d1d90b6d6877ef587679431';
+
+/// Batch room / category / tag assignment -- RQ-SEL-006 / DEC-SEL-005.
+///
+/// Copied from [assignItemsAttributeUseCase].
+@ProviderFor(assignItemsAttributeUseCase)
+final assignItemsAttributeUseCaseProvider =
+    Provider<AssignItemsAttributeUseCase>.internal(
+      assignItemsAttributeUseCase,
+      name: r'assignItemsAttributeUseCaseProvider',
+      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+          ? null
+          : _$assignItemsAttributeUseCaseHash,
+      dependencies: null,
+      allTransitiveDependencies: null,
+    );
+
+@Deprecated('Will be removed in 3.0. Use Ref instead')
+// ignore: unused_element
+typedef AssignItemsAttributeUseCaseRef =
+    ProviderRef<AssignItemsAttributeUseCase>;
 // ignore_for_file: type=lint
 // ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package

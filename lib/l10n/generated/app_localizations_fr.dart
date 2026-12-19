@@ -1050,4 +1050,36 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get homeExportDisplayed => 'Exporter les objets affichés';
+
+  @override
+  String get selectionEditMenu => 'Modifier la sélection';
+
+  @override
+  String get selectionAssignRoom => 'Attribuer une pièce';
+
+  @override
+  String get selectionAssignCategory => 'Attribuer une catégorie';
+
+  @override
+  String get selectionAddTag => 'Ajouter un tag';
+
+  @override
+  String get selectionApply => 'Appliquer';
+
+  @override
+  String selectionItemsUpdated(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count objets modifiés',
+      one: '1 objet modifié',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get detailPreviousItem => 'Objet précédent';
+
+  @override
+  String get detailNextItem => 'Objet suivant';
 }

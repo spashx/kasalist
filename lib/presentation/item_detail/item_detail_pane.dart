@@ -1,5 +1,5 @@
 // RQ-OBJ-009 / RQ-DET-001 / RQ-DET-002 / RQ-DET-003 / RQ-DET-005 / RQ-OBJ-020 / DEC-SCR-004 / DEC-SCR-009 / DEC-DET-002 / RQ-DSN-001
-// RQ-OBJ-021 / DEC-OBJ-011 / RQ-OBJ-022 / DEC-OBJ-012
+// RQ-OBJ-021 / DEC-OBJ-011 / RQ-OBJ-022 / DEC-OBJ-012 / RQ-DET-007 / DEC-DET-006 / DEC-DET-007
 // Reusable read-only body of the item detail view (screen and master-detail).
 // Generated with Claude Code
 
@@ -22,6 +22,7 @@ import '../common/incomplete_badge.dart';
 import '../common/l10n_extension.dart';
 import '../common/warranty_badge.dart';
 import '../home/tag_list_provider.dart';
+import 'adjacent_item_navigation.dart';
 import 'item_detail_actions.dart';
 import 'item_detail_provider.dart';
 import 'item_photos.dart';
@@ -51,18 +52,25 @@ abstract final class _Layout {
 /// Empty fields and sections are omitted. When [showActions] is true a row of
 /// Edit / Duplicate / Export / Delete buttons heads the pane (used by the
 /// master-detail layout); [onDeleted] runs after the item was deleted
-/// (RQ-OBJ-016).
+/// (RQ-OBJ-016). When [onNavigate] is given, a horizontal fling moves to the
+/// previous or next displayed item and, with [showActions], previous / next
+/// buttons head the pane (RQ-DET-007 / DEC-DET-006 / DEC-DET-007).
 class ItemDetailPane extends ConsumerWidget {
   const ItemDetailPane({
     super.key,
     required this.itemId,
     this.onDeleted,
     this.showActions = false,
+    this.onNavigate,
   });
 
   final String itemId;
   final VoidCallback? onDeleted;
   final bool showActions;
+
+  /// Moves the host to an adjacent item (DEC-DET-005); null disables
+  /// adjacent navigation.
+  final ValueChanged<String>? onNavigate;
 
   // RQ-OBJ-016 / RQ-DET-001
   @override
@@ -75,10 +83,19 @@ class ItemDetailPane extends ConsumerWidget {
           Center(child: Text(l10n.itemFormLoadError(error.toString()))),
       data: (item) {
         if (item == null) return Center(child: Text(l10n.detailNotFound));
-        return _ItemBody(
+        final body = _ItemBody(
           item: item,
           showActions: showActions,
           onDeleted: onDeleted,
+          onNavigate: onNavigate,
+        );
+        final navigate = onNavigate;
+        if (navigate == null) return body;
+        // RQ-DET-007 / DEC-DET-007: swipe to the previous / next item.
+        return AdjacentItemSwipe(
+          itemId: item.id,
+          onNavigate: navigate,
+          child: body,
         );
       },
     );
@@ -91,11 +108,13 @@ class _ItemBody extends ConsumerWidget {
     required this.item,
     required this.showActions,
     required this.onDeleted,
+    required this.onNavigate,
   });
 
   final Item item;
   final bool showActions;
   final VoidCallback? onDeleted;
+  final ValueChanged<String>? onNavigate;
 
   // RQ-OBJ-009 / RQ-DET-001 / RQ-DET-002 / RQ-DET-003 / RQ-DET-005 / RQ-OBJ-020 / RQ-OBJ-021
   @override
@@ -149,9 +168,17 @@ class _ItemBody extends ConsumerWidget {
           padding: const EdgeInsets.all(_Layout.padding),
           children: [
             if (showActions)
-              Align(
-                alignment: Alignment.centerRight,
-                child: ItemDetailActions(item: item, onDeleted: onDeleted),
+              // RQ-DET-007 / DEC-DET-006: previous / next on the left.
+              Row(
+                children: [
+                  if (onNavigate != null)
+                    AdjacentItemButtons(
+                      itemId: item.id,
+                      onNavigate: onNavigate!,
+                    ),
+                  const Spacer(),
+                  ItemDetailActions(item: item, onDeleted: onDeleted),
+                ],
               ),
             // RQ-OBJ-021 / DEC-OBJ-011: shown until category and main photo
             // are set; renders nothing for a complete item.

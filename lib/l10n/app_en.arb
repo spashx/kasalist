@@ -1353,5 +1353,42 @@
   "homeExportDisplayed": "Export displayed items",
   "@homeExportDisplayed": {
     "description": "RQ-EXP-009 / DEC-SCR-018 -- overflow menu entry exporting the displayed items"
+  },
+  "selectionEditMenu": "Edit selection",
+  "@selectionEditMenu": {
+    "description": "RQ-SEL-006 / DEC-SEL-006 -- selection app bar menu of batch attribute edits"
+  },
+  "selectionAssignRoom": "Assign a room",
+  "@selectionAssignRoom": {
+    "description": "RQ-SEL-006 / DEC-SEL-006 -- menu entry and dialog title"
+  },
+  "selectionAssignCategory": "Assign a category",
+  "@selectionAssignCategory": {
+    "description": "RQ-SEL-006 / DEC-SEL-006 -- menu entry and dialog title"
+  },
+  "selectionAddTag": "Add a tag",
+  "@selectionAddTag": {
+    "description": "RQ-SEL-006 / DEC-SEL-006 -- menu entry and dialog title"
+  },
+  "selectionApply": "Apply",
+  "@selectionApply": {
+    "description": "RQ-SEL-006 / DEC-SEL-006 -- confirm button of the batch assignment dialogs"
+  },
+  "selectionItemsUpdated": "{count, plural, =1{1 item updated} other{{count} items updated}}",
+  "@selectionItemsUpdated": {
+    "description": "RQ-SEL-006 / DEC-SEL-006 -- confirmation snackbar after a batch assignment",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "detailPreviousItem": "Previous item",
+  "@detailPreviousItem": {
+    "description": "RQ-DET-007 / DEC-DET-006 -- tooltip of the previous item control"
+  },
+  "detailNextItem": "Next item",
+  "@detailNextItem": {
+    "description": "RQ-DET-007 / DEC-DET-006 -- tooltip of the next item control"
   }
 }

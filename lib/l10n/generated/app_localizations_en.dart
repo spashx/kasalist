@@ -1042,4 +1042,36 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeExportDisplayed => 'Export displayed items';
+
+  @override
+  String get selectionEditMenu => 'Edit selection';
+
+  @override
+  String get selectionAssignRoom => 'Assign a room';
+
+  @override
+  String get selectionAssignCategory => 'Assign a category';
+
+  @override
+  String get selectionAddTag => 'Add a tag';
+
+  @override
+  String get selectionApply => 'Apply';
+
+  @override
+  String selectionItemsUpdated(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items updated',
+      one: '1 item updated',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get detailPreviousItem => 'Previous item';
+
+  @override
+  String get detailNextItem => 'Next item';
 }

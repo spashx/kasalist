@@ -1,4 +1,5 @@
 // RQ-OBJ-001 / RQ-TAG-001 / RQ-MED-001 / RQ-SET-003 / DEC-NFR-007 / DEC-DAT-005 / DEC-DAT-013
+// RQ-SEL-006 / DEC-SEL-005
 // Riverpod providers for the three domain repository implementations.
 // Each provider is keepAlive -- repositories are app-lifetime singletons.
 
@@ -10,6 +11,7 @@ import '../../domain/entities/app_settings.dart';
 import '../../domain/repositories/media_repository.dart';
 import '../../domain/repositories/settings_repository.dart';
 import '../../domain/repositories/tag_repository.dart';
+import '../../domain/usecases/assign_items_attribute_use_case.dart';
 import '../providers/database_providers.dart';
 import '../repositories/item_repository_impl.dart';
 import '../repositories/media_repository_impl.dart';
@@ -56,3 +58,8 @@ SettingsRepository settingsRepository(Ref ref) {
 @Riverpod(keepAlive: true)
 Stream<AppSettings> appSettings(Ref ref) =>
     ref.watch(settingsRepositoryProvider).watch();
+
+/// Batch room / category / tag assignment -- RQ-SEL-006 / DEC-SEL-005.
+@Riverpod(keepAlive: true)
+AssignItemsAttributeUseCase assignItemsAttributeUseCase(Ref ref) =>
+    AssignItemsAttributeUseCase(ref.watch(itemRepositoryProvider));
