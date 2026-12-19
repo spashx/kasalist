@@ -9,7 +9,7 @@ part of 'device_auth_providers.dart';
 String _$deviceAuthenticatorHash() =>
     r'b8a84a3a0d8ce9db8ca168dd234b1092bdfa1ff9';
 
-/// Device authenticator -- RQ-SEC-005 / D-96.
+/// Device authenticator -- RQ-SEC-005 / DEC-SEC-001.
 ///
 /// Copied from [deviceAuthenticator].
 @ProviderFor(deviceAuthenticator)
@@ -29,7 +29,7 @@ typedef DeviceAuthenticatorRef = ProviderRef<DeviceAuthenticator>;
 String _$deviceAuthSupportedHash() =>
     r'9792b7149b6c8612a798ba174b1eb1f68af3f82a';
 
-/// Whether device authentication is available -- RQ-SEC-005 / D-99.
+/// Whether device authentication is available -- RQ-SEC-005 / DEC-SEC-004.
 ///
 /// Copied from [deviceAuthSupported].
 @ProviderFor(deviceAuthSupported)

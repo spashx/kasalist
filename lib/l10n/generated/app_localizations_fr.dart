@@ -1141,4 +1141,33 @@ class AppLocalizationsFr extends AppLocalizations {
   String roomInventorySummaryTotal(String total) {
     return 'Valeur totale : $total';
   }
+
+  @override
+  String get sharedFilesTargetTitle => 'Ajouter les fichiers partagés à';
+
+  @override
+  String get sharedFilesNewItem => 'Nouvel objet';
+
+  @override
+  String get sharedFilesExistingItem => 'Objet existant';
+
+  @override
+  String get sharedFilesPickItemTitle => 'Choisir un objet';
+
+  @override
+  String get sharedFilesSearchHint => 'Rechercher un objet';
+
+  @override
+  String get sharedFilesNoItem => 'Aucun objet correspondant';
+
+  @override
+  String externalFilesIgnored(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count fichiers non pris en charge ignorés',
+      one: '1 fichier non pris en charge ignoré',
+    );
+    return '$_temp0';
+  }
 }

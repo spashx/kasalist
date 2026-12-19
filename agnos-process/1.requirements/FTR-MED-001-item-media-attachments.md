@@ -194,7 +194,7 @@ Legacy: top-level-requirements-ai-reviewed.md v3.0 §2.4, §4.6; top-level-requi
   - Given a shared photo
   - When the user chooses the existing item "Camera"
   - Then the photo is added to the photos of "Camera"
-- **Dependencies**: RQ-MED-001, RQ-MED-003, RQ-MED-007, RQ-MED-008, RQ-SEC-005, RQ-NFR-001, RQ-NFR-002, RQ-NFR-006, RQ-DSN-001, ADR-DSN-001
+- **Dependencies**: RQ-MED-001, RQ-MED-003, RQ-MED-007, RQ-MED-008, RQ-SEC-005, RQ-NFR-001, RQ-NFR-002, RQ-NFR-006, RQ-DSN-001, ADR-DSN-001, ADR-MED-003
 
 ---
 
@@ -208,7 +208,7 @@ Legacy: top-level-requirements-ai-reviewed.md v3.0 §2.4, §4.6; top-level-requi
   - Given the item form open on Windows
   - When the user drops the files "invoice.pdf" and "front.jpg" onto the form
   - Then "front.jpg" is added to the photos and "invoice.pdf" to the documents of the item
-- **Dependencies**: RQ-MED-001, RQ-MED-003, RQ-MED-007, RQ-MED-008, RQ-NFR-001, RQ-NFR-002, RQ-NFR-006, RQ-DSN-001, ADR-DSN-001
+- **Dependencies**: RQ-MED-001, RQ-MED-003, RQ-MED-007, RQ-MED-008, RQ-NFR-001, RQ-NFR-002, RQ-NFR-006, RQ-DSN-001, ADR-DSN-001, ADR-MED-003
 
 ---
 

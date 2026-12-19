@@ -303,5 +303,12 @@
   "roomInventorySummaryTitle": "Inventaire de {room} terminé",
   "roomInventorySummaryItems": "{count, plural, =0{Aucun objet enregistré} =1{1 objet enregistré} other{{count} objets enregistrés}}",
   "roomInventorySummaryIncomplete": "{count, plural, =0{Aucun incomplet} =1{1 incomplet} other{{count} incomplets}}",
-  "roomInventorySummaryTotal": "Valeur totale : {total}"
+  "roomInventorySummaryTotal": "Valeur totale : {total}",
+  "sharedFilesTargetTitle": "Ajouter les fichiers partagés à",
+  "sharedFilesNewItem": "Nouvel objet",
+  "sharedFilesExistingItem": "Objet existant",
+  "sharedFilesPickItemTitle": "Choisir un objet",
+  "sharedFilesSearchHint": "Rechercher un objet",
+  "sharedFilesNoItem": "Aucun objet correspondant",
+  "externalFilesIgnored": "{count, plural, =1{1 fichier non pris en charge ignoré} other{{count} fichiers non pris en charge ignorés}}"
 }

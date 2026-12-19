@@ -1464,5 +1464,38 @@
         "type": "String"
       }
     }
+  },
+  "sharedFilesTargetTitle": "Add the shared files to",
+  "@sharedFilesTargetTitle": {
+    "description": "RQ-MED-013 / DEC-MED-015"
+  },
+  "sharedFilesNewItem": "New item",
+  "@sharedFilesNewItem": {
+    "description": "RQ-MED-013 / DEC-MED-015"
+  },
+  "sharedFilesExistingItem": "Existing item",
+  "@sharedFilesExistingItem": {
+    "description": "RQ-MED-013 / DEC-MED-015"
+  },
+  "sharedFilesPickItemTitle": "Choose an item",
+  "@sharedFilesPickItemTitle": {
+    "description": "RQ-MED-013 / DEC-MED-015"
+  },
+  "sharedFilesSearchHint": "Search items",
+  "@sharedFilesSearchHint": {
+    "description": "RQ-MED-013 / DEC-MED-015"
+  },
+  "sharedFilesNoItem": "No matching item",
+  "@sharedFilesNoItem": {
+    "description": "RQ-MED-013 / DEC-MED-015"
+  },
+  "externalFilesIgnored": "{count, plural, =1{1 unsupported file ignored} other{{count} unsupported files ignored}}",
+  "@externalFilesIgnored": {
+    "description": "RQ-MED-013 / DEC-MED-016",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

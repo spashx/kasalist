@@ -3,6 +3,7 @@
 // RQ-OCR-001 / RQ-OCR-002 / RQ-OCR-003 / RQ-OCR-005 / RQ-OCR-007 / DEC-OCR-007 / RQ-OBJ-021 / DEC-OBJ-009
 // RQ-NFR-007 / DEC-DET-008
 // RQ-INV-001 / RQ-INV-002 / RQ-INV-003 / DEC-INV-001 / DEC-INV-002 / DEC-INV-003 / DEC-INV-004 / RQ-DSN-001
+// RQ-MED-013 / RQ-MED-014 / DEC-MED-016 / DEC-MED-017
 // Item create / edit form screen (v2): sectioned Material 3 cards, always
 // enabled Save, error display after touch or submit, discard confirmation,
 // and capture-first photo prompt in create mode.
@@ -15,19 +16,23 @@ import '../../core/constants/app_constants.dart';
 import '../../core/constants/app_shortcuts.dart';
 import '../../core/formatting/app_formatters.dart';
 import '../../core/theme/design_tokens.dart';
+import '../../data/providers/external_file_providers.dart';
 import '../../data/providers/recognition_providers.dart';
 import '../../data/providers/repository_providers.dart';
 import '../../domain/entities/app_settings.dart';
 import '../../domain/entities/item.dart';
 import '../../domain/entities/media_attachment.dart';
 import '../../domain/inventory/room_inventory.dart';
+import '../../domain/value_objects/external_file_batch.dart';
 import '../common/l10n_extension.dart';
 import 'item_form_controller.dart';
 import 'recognition/item_recognition_flow.dart';
 import 'services/media_picker_service.dart';
 import 'widgets/custom_properties_section.dart';
 import 'widgets/documents_section.dart';
+import 'widgets/file_drop_zone.dart';
 import 'widgets/identification_section.dart';
+import 'widgets/import_guard.dart';
 import 'widgets/location_section.dart';
 import 'widgets/notes_section.dart';
 import 'widgets/photo_source_sheet.dart';
@@ -40,8 +45,15 @@ import 'widgets/room_inventory_summary_dialog.dart';
 /// When [itemId] is null the screen operates in create mode (RQ-OBJ-005),
 /// otherwise in edit mode (RQ-OBJ-009). In create mode, a non-null
 /// [inventoryRoom] runs a room inventory (RQ-INV-001 / DEC-INV-002).
+/// Non-null [externalFiles] are attached when the form opens (RQ-MED-013 /
+/// DEC-MED-016).
 class ItemFormScreen extends ConsumerStatefulWidget {
-  const ItemFormScreen({super.key, this.itemId, this.inventoryRoom});
+  const ItemFormScreen({
+    super.key,
+    this.itemId,
+    this.inventoryRoom,
+    this.externalFiles,
+  });
 
   /// The id of the item to edit, or null for create mode.
   final String? itemId;
@@ -49,6 +61,10 @@ class ItemFormScreen extends ConsumerStatefulWidget {
   /// Room of the room inventory, or null outside an inventory
   /// (RQ-INV-001 / DEC-INV-002).
   final String? inventoryRoom;
+
+  /// Files shared from another application, attached when the form opens,
+  /// or null -- RQ-MED-013 / DEC-MED-016.
+  final ExternalFileBatch? externalFiles;
 
   // RQ-OBJ-009 / RQ-OBJ-005
   @override
@@ -68,6 +84,10 @@ class _ItemFormScreenState extends ConsumerState<ItemFormScreen> {
 
   /// Capture-first prompt is shown at most once -- RQ-MED-002.
   bool _capturePrompted = false;
+
+  /// The [ItemFormScreen.externalFiles] are imported at most once --
+  /// RQ-MED-013 / DEC-MED-016.
+  bool _externalFilesImported = false;
 
   /// Incremented when recognised values are applied, so that the sections
   /// owning text controllers are rebuilt from the state -- RQ-OCR-005.
@@ -175,6 +195,7 @@ class _ItemFormScreenState extends ConsumerState<ItemFormScreen> {
     ItemFormState formState,
     ItemFormController notifier,
   ) {
+    _scheduleExternalImport(notifier);
     _scheduleCapturePrompt(notifier);
     final errors = notifier.visibleErrors;
     final currency =
@@ -198,61 +219,82 @@ class _ItemFormScreenState extends ConsumerState<ItemFormScreen> {
 
     // DEC-INV-003: keyed on the draft id, so the next inventory draft
     // rebuilds every field and the scroll position.
-    return SingleChildScrollView(
-      key: ValueKey(formState.id),
-      padding: const EdgeInsets.all(AppConstants.formPadding),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          PhotosSection(
-            attachments: formState.mediaAttachments,
-            notifier: notifier,
-            pickerService: picker,
-          ),
-          IdentificationSection(
-            key: ValueKey('$_identificationKey$_recognitionRevision'),
-            state: formState,
-            notifier: notifier,
-            errors: errors,
-            autofocusName: !_isEdit && _recognitionRevision == 0,
-            onRecognisePhoto: recognitionAvailable
-                ? () => flow.recognisePhotoText(context)
-                : null,
-            onReadBarcode: barcodeAvailable
-                ? () => flow.readBarcode(context)
-                : null,
-          ),
-          PurchaseSection(
-            key: ValueKey('$_purchaseKey$_recognitionRevision'),
-            state: formState,
-            notifier: notifier,
-            errors: errors,
-            formatters: formatters,
-          ),
-          LocationSection(state: formState, notifier: notifier),
-          DocumentsSection(
-            attachments: formState.mediaAttachments,
-            notifier: notifier,
-            pickerService: picker,
-            onRecognise: recognitionAvailable
-                ? (doc) => flow.recogniseDocument(context, doc)
-                : null,
-          ),
-          CustomPropertiesSection(
-            key: _propertiesKey,
-            properties: formState.customProperties,
-            notifier: notifier,
-          ),
-          NotesSection(state: formState, notifier: notifier),
-        ],
+    // RQ-MED-014 / DEC-MED-017: files dropped onto the form (Windows).
+    return FileDropZone(
+      onFiles: (batch) =>
+          guardImport(context, () => notifier.attachExternalFiles(batch)),
+      child: SingleChildScrollView(
+        key: ValueKey(formState.id),
+        padding: const EdgeInsets.all(AppConstants.formPadding),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            PhotosSection(
+              attachments: formState.mediaAttachments,
+              notifier: notifier,
+              pickerService: picker,
+            ),
+            IdentificationSection(
+              key: ValueKey('$_identificationKey$_recognitionRevision'),
+              state: formState,
+              notifier: notifier,
+              errors: errors,
+              autofocusName: !_isEdit && _recognitionRevision == 0,
+              onRecognisePhoto: recognitionAvailable
+                  ? () => flow.recognisePhotoText(context)
+                  : null,
+              onReadBarcode: barcodeAvailable
+                  ? () => flow.readBarcode(context)
+                  : null,
+            ),
+            PurchaseSection(
+              key: ValueKey('$_purchaseKey$_recognitionRevision'),
+              state: formState,
+              notifier: notifier,
+              errors: errors,
+              formatters: formatters,
+            ),
+            LocationSection(state: formState, notifier: notifier),
+            DocumentsSection(
+              attachments: formState.mediaAttachments,
+              notifier: notifier,
+              pickerService: picker,
+              onRecognise: recognitionAvailable
+                  ? (doc) => flow.recogniseDocument(context, doc)
+                  : null,
+            ),
+            CustomPropertiesSection(
+              key: _propertiesKey,
+              properties: formState.customProperties,
+              notifier: notifier,
+            ),
+            NotesSection(state: formState, notifier: notifier),
+          ],
+        ),
       ),
     );
+  }
+
+  /// Attaches the shared files once the form is shown, then releases their
+  /// temporary copies -- RQ-MED-013 / DEC-MED-016 / DEC-MED-013.
+  void _scheduleExternalImport(ItemFormController notifier) {
+    final batch = widget.externalFiles;
+    if (batch == null || _externalFilesImported) return;
+    _externalFilesImported = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      if (!mounted) return;
+      final source = ref.read(sharedFileSourceProvider);
+      await guardImport(context, () => notifier.attachExternalFiles(batch));
+      await source.release(batch.allPaths);
+    });
   }
 
   /// Capture-first: in create mode, offer the camera once -- RQ-MED-002.
   void _scheduleCapturePrompt(ItemFormController notifier) {
     if (_isEdit || _capturePrompted) return;
     _capturePrompted = true;
+    // RQ-MED-013 / DEC-MED-016: the user arrived with files to attach.
+    if (widget.externalFiles?.isEmpty == false) return;
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       if (!mounted) return;
       final picker = ref.read(mediaPickerServiceProvider);

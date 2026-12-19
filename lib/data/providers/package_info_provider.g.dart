@@ -9,7 +9,7 @@ part of 'package_info_provider.dart';
 String _$packageInfoHash() => r'f7bd90882137aac7a9f28e9d10eae6efeee8c9d0';
 
 /// Provides [PackageInfo] with app name, version, and package identifier
-/// resolved at runtime from the platform -- D-63 / RQ-ABT-001.
+/// resolved at runtime from the platform -- DEC-ABT-002 / RQ-ABT-001.
 ///
 /// Copied from [packageInfo].
 @ProviderFor(packageInfo)

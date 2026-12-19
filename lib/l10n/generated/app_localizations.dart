@@ -1921,6 +1921,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Total value: {total}'**
   String roomInventorySummaryTotal(String total);
+
+  /// RQ-MED-013 / DEC-MED-015
+  ///
+  /// In en, this message translates to:
+  /// **'Add the shared files to'**
+  String get sharedFilesTargetTitle;
+
+  /// RQ-MED-013 / DEC-MED-015
+  ///
+  /// In en, this message translates to:
+  /// **'New item'**
+  String get sharedFilesNewItem;
+
+  /// RQ-MED-013 / DEC-MED-015
+  ///
+  /// In en, this message translates to:
+  /// **'Existing item'**
+  String get sharedFilesExistingItem;
+
+  /// RQ-MED-013 / DEC-MED-015
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an item'**
+  String get sharedFilesPickItemTitle;
+
+  /// RQ-MED-013 / DEC-MED-015
+  ///
+  /// In en, this message translates to:
+  /// **'Search items'**
+  String get sharedFilesSearchHint;
+
+  /// RQ-MED-013 / DEC-MED-015
+  ///
+  /// In en, this message translates to:
+  /// **'No matching item'**
+  String get sharedFilesNoItem;
+
+  /// RQ-MED-013 / DEC-MED-016
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 unsupported file ignored} other{{count} unsupported files ignored}}'**
+  String externalFilesIgnored(int count);
 }
 
 class _AppLocalizationsDelegate

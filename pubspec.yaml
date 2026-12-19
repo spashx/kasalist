@@ -108,6 +108,11 @@ dependencies:
   # DEC-SEC-001: device authentication for the optional app lock (RQ-SEC-005)
   local_auth: ^3.0.2
 
+  # DEC-MED-013: reception of the files shared by other Android applications (RQ-MED-013)
+  receive_sharing_intent: ^1.9.0 # DEC-MED-013 (RQ-MED-013)
+  # DEC-MED-017: file drop onto the item form on Windows; 0.9.x needs Flutter >=3.47.7 (RQ-MED-014)
+  desktop_drop: ^0.8.4 # DEC-MED-017 (RQ-MED-014)
+
 dev_dependencies:
   flutter_test:
     sdk: flutter

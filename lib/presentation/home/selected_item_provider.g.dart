@@ -8,7 +8,8 @@ part of 'selected_item_provider.dart';
 
 String _$selectedItemIdHash() => r'74cf64b5382ccb9a54b7fbfb02664b1709373a94';
 
-/// Item currently displayed in the detail pane (wide layout) -- D-101.
+/// Item currently displayed in the detail pane (wide layout) -- DEC-SCR-005.
+/// RQ-NFR-003
 ///
 /// Copied from [SelectedItemId].
 @ProviderFor(SelectedItemId)

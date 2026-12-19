@@ -2,12 +2,16 @@
 // Declarative navigation graph for the application.
 // All routes reference AppRoutes constants -- no inline path strings.
 // RQ-INV-001 / DEC-INV-002: room inventory route.
+// RQ-MED-013 / DEC-MED-015: shared file intake host above home; shared files
+// passed to the item form as route extra.
 // Generated with Claude Code (v2.0 changes)
 
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../domain/value_objects/external_file_batch.dart';
 import '../../presentation/backup/backup_screen.dart';
+import '../../presentation/external_files/shared_file_intake_host.dart';
 import '../../presentation/home/home_screen.dart';
 import '../../presentation/item_detail/item_detail_screen.dart';
 import '../../presentation/item_detail/photo_viewer_screen.dart';
@@ -16,6 +20,12 @@ import '../../presentation/settings/settings_screen.dart';
 import '../../presentation/tag_management/tag_management_screen.dart';
 import 'app_routes.dart';
 
+/// Shared files carried by a route extra, or null -- RQ-MED-013 / DEC-MED-015.
+ExternalFileBatch? _externalFilesOf(GoRouterState state) {
+  final extra = state.extra;
+  return extra is ExternalFileBatch ? extra : null;
+}
+
 /// Application router singleton.
 final GoRouter appRouter = GoRouter(
   initialLocation: AppRoutes.home,
@@ -23,15 +33,16 @@ final GoRouter appRouter = GoRouter(
     GoRoute(
       path: AppRoutes.home,
       name: 'home',
+      // RQ-MED-013 / DEC-MED-015: home is the root of every stack.
       builder: (BuildContext context, GoRouterState state) =>
-          const HomeScreen(),
+          const SharedFileIntakeHost(child: HomeScreen()),
     ),
     // itemCreate MUST precede itemEdit to prevent 'new' being captured as :id.
     GoRoute(
       path: AppRoutes.itemCreate,
       name: 'itemCreate',
       builder: (BuildContext context, GoRouterState state) =>
-          const ItemFormScreen(),
+          ItemFormScreen(externalFiles: _externalFilesOf(state)),
     ),
     // RQ-INV-001 / DEC-INV-002: creation form in room inventory mode; a
     // missing or blank room opens the normal creation form.
@@ -70,7 +81,10 @@ final GoRouter appRouter = GoRouter(
       name: 'itemEdit',
       builder: (BuildContext context, GoRouterState state) {
         final itemId = state.pathParameters[AppRoutes.idParam]!;
-        return ItemFormScreen(itemId: itemId);
+        return ItemFormScreen(
+          itemId: itemId,
+          externalFiles: _externalFilesOf(state),
+        );
       },
     ),
     GoRoute(

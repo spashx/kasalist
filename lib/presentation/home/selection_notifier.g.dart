@@ -8,11 +8,11 @@ part of 'selection_notifier.dart';
 
 String _$selectionNotifierHash() => r'8b6c9f1e8e6960c07b99530e3cfa031486a45ff0';
 
-/// Manages multi-selection mode for the home screen item list -- D-28.
+/// Manages multi-selection mode for the home screen item list -- DEC-SEL-001.
 ///
 /// - [enterSelectionMode]: activates selection and marks the first item (RQ-SEL-001).
 /// - [toggleItem]: adds or removes an item; exits if selection becomes empty.
-/// - [selectAll]: ADDS the given ids to the current selection (RQ-SEL-003 / D-103).
+/// - [selectAll]: ADDS the given ids to the current selection (RQ-SEL-003 / DEC-SCR-007).
 /// - [cancel]: clears all selections and exits selection mode (RQ-SEL-002).
 ///
 /// Copied from [SelectionNotifier].

@@ -167,7 +167,7 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-MED-014: Implement external file intake
 - **Tier**: L
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Receive images and PDF files shared from other Android applications and accept files dropped onto the item form on Windows.
 - **Requirement refs**: RQ-MED-013, RQ-MED-014
 - **ADR refs**: ADR-MED-003
@@ -179,5 +179,5 @@ This plan implements the tasks in the format specified below.
   - Then images become photos and other files documents
 - **Dependencies**: TASK-NFR-012
 - **Assignee**: AI
-- **Verification**: Pending
-- **Assumptions**: Pending
+- **Verification**: AC1 (share, new item): `shared_file_intake_host_test.dart` "Given the application started by sharing an invoice PDF..." passed (creation route receives docs=[/cache/invoice.pdf]); `item_form_external_files_test.dart` "Given a shared PDF and photo..." passed (PDF document, photo main, copies released); existing item, lock gating (RQ-SEC-005), dismissal, unsupported files: 4 more host tests passed. AC2 (drop): `item_form_external_files_test.dart` "Given the form on Windows, When invoice.pdf and front.jpg are dropped..." passed (front.jpg photo, invoice.pdf document), highlight and non-Windows tests passed. Classification, Android source (fake plugin), providers, controller import: 12 tests passed. `flutter analyze`: No issues found. `flutter test`: 765 passed, 0 skipped, 0 failed (744 + 21 new). `flutter build apk --debug`: Built app-debug.apk after the compileSdk override (first build failed: android-37 target); APK manifest (aapt2): launchMode=2 (singleTask), SEND / SEND_MULTIPLE image/* + application/pdf. Windows build not runnable in the Linux container (Dart code analysed only).
+- **Assumptions**: Choosing an existing item opens its edit form with the files attached; they are stored when the user taps Save (DEC-MED-015). The first shared or dropped image becomes the main photo when the item has none (RQ-OBJ-012). The capture-first camera prompt is skipped when the form opens with shared files. Image extensions are those decoded by the photo normalisation (jpg, jpeg, png, gif, bmp, webp, tif, tiff); a mixed image + PDF share sent with MIME type */* does not list the application.

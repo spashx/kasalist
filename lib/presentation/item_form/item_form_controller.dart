@@ -2,11 +2,13 @@
 // RQ-OBJ-014 / RQ-OBJ-015 / RQ-OBJ-018 / RQ-OBJ-019 / RQ-MED-006 / RQ-MED-009
 // RQ-MED-010 / DEC-OBJ-003 / DEC-OBJ-005 / DEC-OBJ-006 / DEC-LNG-003 / DEC-MED-010 / DEC-SCR-010 / RQ-OCR-005 / DEC-OCR-007
 // RQ-INV-001 / RQ-INV-002 / DEC-INV-003
+// RQ-MED-013 / RQ-MED-014 / DEC-MED-016
 // Riverpod AsyncNotifier family managing the mutable draft state for the item
 // create/edit form: v2 fields, dirty tracking, touched-field validation display,
 // media and custom-property editing, and save.
 // Generated with Claude Code (v2.0 changes)
 
+import 'package:path/path.dart' as p;
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:uuid/uuid.dart';
 
@@ -19,6 +21,7 @@ import '../../domain/repositories/item_repository.dart';
 import '../../domain/recognition/field_candidate.dart';
 import '../../domain/recognition/recognised_field.dart';
 import '../../domain/validation/item_validation.dart';
+import '../../domain/value_objects/external_file_batch.dart';
 import '../../domain/value_objects/money.dart';
 import 'media_edit_session.dart';
 import 'services/media_picker_service.dart';
@@ -430,6 +433,41 @@ class ItemFormController extends _$ItemFormController {
           ? DocumentType.defaultType
           : null,
     );
+  }
+
+  /// Imports the files of [batch] through [importPickedMedia]: photos first,
+  /// the first one becoming the main photo when the draft has none, then
+  /// documents. A failed file does not stop the others; the first failure is
+  /// rethrown at the end -- RQ-MED-013 / RQ-MED-014 / RQ-MED-007 / DEC-MED-016.
+  Future<void> attachExternalFiles(ExternalFileBatch batch) async {
+    Object? firstError;
+    StackTrace? firstStack;
+    Future<void> attach(String path, MediaType type) async {
+      try {
+        final hasMain = state.requireValue.mediaAttachments.any(
+          (a) => a.isMainPhoto && a.type == MediaType.photo,
+        );
+        final asMain = type == MediaType.photo && !hasMain;
+        final attachment = await importPickedMedia(
+          PickedFile(fileName: p.basename(path), filePath: path),
+          type,
+          isMainPhoto: asMain,
+        );
+        asMain ? replaceMainPhoto(attachment) : addMediaAttachment(attachment);
+      } on Object catch (error, stack) {
+        firstError ??= error;
+        firstStack ??= stack;
+      }
+    }
+
+    for (final path in batch.photoPaths) {
+      await attach(path, MediaType.photo);
+    }
+    for (final path in batch.documentPaths) {
+      await attach(path, MediaType.document);
+    }
+    final error = firstError;
+    if (error != null) Error.throwWithStackTrace(error, firstStack!);
   }
 
   // RQ-OBJ-009

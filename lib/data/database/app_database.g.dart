@@ -421,19 +421,21 @@ class ItemRow extends DataClass implements Insertable<ItemRow> {
   final String? serialNumber;
 
   /// Milliseconds since epoch (UTC).
+  /// RQ-OBJ-001
   final int createdAt;
   final String? brand;
   final String? model;
 
-  /// Purchase price in minor units (RQ-OBJ-019 / D-66).
+  /// Purchase price in minor units (RQ-OBJ-019 / DEC-NFR-016).
   final int? purchasePriceCents;
 
-  /// Replacement value in minor units (RQ-OBJ-019 / D-66).
+  /// Replacement value in minor units (RQ-OBJ-019 / DEC-NFR-016).
   final int? replacementValueCents;
   final String? purchasePlace;
   final String? room;
 
-  /// ItemCondition.name (D-80).
+  /// ItemCondition.name (DEC-DAT-014).
+  /// RQ-OBJ-001
   final String? itemCondition;
 
   /// Milliseconds since epoch (UTC) -- RQ-OBJ-020.
@@ -441,6 +443,7 @@ class ItemRow extends DataClass implements Insertable<ItemRow> {
   final String? notes;
 
   /// Milliseconds since epoch (UTC).
+  /// RQ-OBJ-001
   final int updatedAt;
   const ItemRow({
     required this.id,
@@ -1505,9 +1508,11 @@ class ItemCustomProperty extends DataClass
   final String itemId;
 
   /// Arbitrary property name chosen by the user for this specific item.
+  /// RQ-OBJ-010 / RQ-OBJ-003
   final String key;
 
   /// Value for this property.
+  /// RQ-OBJ-010 / RQ-OBJ-003
   final String value;
   const ItemCustomProperty({
     required this.id,
@@ -1953,20 +1958,23 @@ class MediaAttachmentRow extends DataClass
   final String type;
   final String fileName;
 
-  /// Storage key relative to the media root since schema v2 (D-77); absolute
-  /// path in v1 databases until the legacy migration (D-78) rewrites it.
+  /// Storage key relative to the media root since schema v2 (DEC-DAT-011); absolute
+  /// path in v1 databases until the legacy migration (DEC-DAT-012) rewrites it.
+  /// RQ-MED-001 / RQ-MED-003
   final String filePath;
 
   /// True only for the mandatory primary photo (RQ-OBJ-001).
   final bool isMainPhoto;
 
   /// Milliseconds since epoch (UTC).
+  /// RQ-MED-001 / RQ-MED-003
   final int createdAt;
 
-  /// DocumentType.name for documents, null for photos (RQ-MED-010 / D-76).
+  /// DocumentType.name for documents, null for photos (RQ-MED-010 / DEC-DAT-010).
   final String? documentType;
 
-  /// Display order in the gallery (D-76).
+  /// Display order in the gallery (DEC-DAT-010).
+  /// RQ-MED-001 / RQ-MED-003
   final int sortOrder;
   const MediaAttachmentRow({
     required this.id,
