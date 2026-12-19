@@ -3,7 +3,8 @@
 ## Overview
 Export of a selection of items as a PDF report or as a ZIP archive holding the report and the media
 files, choice of the format, save location, native sharing and opening of the generated file, and the
-content and rendering of the insurance-grade PDF report. Requirements RQ-EXP-001 to RQ-EXP-009, including the export of the displayed items.
+content and rendering of the insurance-grade PDF report. Requirements RQ-EXP-001 to RQ-EXP-014, including the export of the displayed items, the professional report
+layout, the invoice annexes and the room valuation summary.
 Decrypted copies written for export are covered by RQ-SEC-004 (FTR-SEC-001).
 Legacy: top-level-requirements-ai-reviewed.md v3.0 §2.8, §4.8; features-v2.md FEAT-18, FEAT-19; top-level-requirements-ai-reviewed-implementation-status.md Appendix B, Appendix C ISS-004; functional-analysis-v1.fr.md §1.7, §3.14, B5, B13, B15
 
@@ -138,6 +139,84 @@ Legacy: top-level-requirements-ai-reviewed.md v3.0 §2.8, §4.8; features-v2.md 
   - When the main screen is shown
   - Then the export of the displayed items is unavailable
 - **Dependencies**: RQ-EXP-004, RQ-SCR-004, RQ-SCR-007, RQ-SCR-013, RQ-SEL-004, RQ-NFR-002, RQ-NFR-006, RQ-DSN-001, ADR-DSN-001
+
+---
+
+### RQ-EXP-010: Professional report layout
+- **Category**: Functional
+- **EARS Type**: Ubiquitous
+- **Statement**: The application SHALL lay out the PDF report with a cover page, a table of contents, a running header holding the report title and the owner name on every page after the cover, a footer holding the page number out of the total page count, and the palette and typeface of the visual identity (RQ-NFR-006).
+- **Rationale**: The stakeholder asked for an extremely professional report to hand to an insurer (session YOL).
+- **Priority**: Must
+- **Acceptance Criteria**:
+  - Given a report of three items generated with the owner "Camille Durand"
+  - When the PDF is generated
+  - Then page 1 is a cover page and a table of contents lists the sections with their page numbers
+  - And every page after the cover shows the report title and "Camille Durand" in its header and "Page n / N" in its footer
+  - And the headings use the visual identity typeface and accent colour
+- **Dependencies**: RQ-EXP-001, RQ-EXP-007, RQ-EXP-008, RQ-NFR-006, RQ-SET-002, RQ-DSN-001, ADR-DSN-001
+
+---
+
+### RQ-EXP-011: Invoice annexes
+- **Category**: Functional
+- **EARS Type**: Event-driven
+- **Statement**: WHEN the PDF report includes items with documents of type invoice (RQ-MED-010), the application SHALL append every such invoice at the end of the report as a numbered annex (A1, A2, ...), each annex opening with the annex number, the item name and the document name, followed by every page of a PDF invoice or by the image of an image invoice.
+- **Rationale**: The insurer needs the proofs of purchase inside the report, not only their file names (session YOL).
+- **Priority**: Must
+- **Acceptance Criteria**:
+  - Given item "Laptop" with the two-page invoice "invoice.pdf" and item "Bike" with the image invoice "receipt.jpg"
+  - When the PDF report is generated
+  - Then the report ends with annex A1 holding the two pages of "invoice.pdf" under a heading naming "Laptop"
+  - And annex A2 holding the image of "receipt.jpg" under a heading naming "Bike"
+  - And documents of another type are not appended
+- **Dependencies**: RQ-EXP-001, RQ-EXP-007, RQ-MED-003, RQ-MED-010, RQ-SEC-004
+
+---
+
+### RQ-EXP-012: Annex cross-references
+- **Category**: Functional
+- **EARS Type**: Ubiquitous
+- **Statement**: The application SHALL reference each annex of the PDF report (RQ-EXP-011) by its number and its first page number in the document list of the item page and in the table of contents.
+- **Rationale**: A reader of the item page must find its proof without browsing the annexes.
+- **Priority**: Must
+- **Acceptance Criteria**:
+  - Given item "Laptop" whose invoice is annex A1 starting on page 9
+  - When the PDF report is generated
+  - Then the document list of the "Laptop" page shows "invoice.pdf - Annex A1, page 9"
+  - And the table of contents lists annex A1 with page 9
+- **Dependencies**: RQ-EXP-010, RQ-EXP-011
+
+---
+
+### RQ-EXP-013: Room valuation summary
+- **Category**: Functional
+- **EARS Type**: Event-driven
+- **Statement**: WHEN the PDF report is generated, the application SHALL insert after the item pages and before the annexes a table grouping the items by room, items without room being grouped last under "No room", listing each item with its declared value (replacement value, else purchase price), a subtotal per room and the grand total of the report.
+- **Rationale**: The insurer assesses the cover room by room (session YOL).
+- **Priority**: Must
+- **Acceptance Criteria**:
+  - Given "Laptop" (Office, replacement value 1650 EUR), "Desk" (Office, purchase price 300 EUR), "Sofa" (Living room, purchase price 1240 EUR) and "Bike" without room (replacement value 2299 EUR)
+  - When the PDF report is generated
+  - Then the room summary lists Office with Laptop 1650 EUR, Desk 300 EUR and a subtotal of 1950 EUR, Living room with Sofa 1240 EUR and a subtotal of 1240 EUR, then No room with Bike 2299 EUR and a subtotal of 2299 EUR
+  - And the grand total is 5489 EUR
+  - And the room summary is placed after the last item page and before annex A1
+- **Dependencies**: RQ-EXP-007, RQ-EXP-010, RQ-OBJ-019, RQ-SCR-006, RQ-LNG-002
+
+---
+
+### RQ-EXP-014: Unreadable invoice annex
+- **Category**: Functional
+- **EARS Type**: Unwanted-behavior
+- **Statement**: IF an invoice cannot be read or rendered while the PDF report is generated, THEN the application SHALL still produce the report and SHALL state in the corresponding annex that the document could not be included.
+- **Rationale**: One damaged file must not prevent the user from sending the report.
+- **Priority**: Must
+- **Acceptance Criteria**:
+  - Given item "Laptop" whose invoice file is corrupted
+  - When the PDF report is generated
+  - Then the report is produced
+  - And annex A1 names "Laptop" and states that the document could not be included
+- **Dependencies**: RQ-EXP-011, RQ-EXP-008
 
 ---
 
