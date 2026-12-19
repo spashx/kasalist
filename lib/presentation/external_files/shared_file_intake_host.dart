@@ -1,4 +1,4 @@
-// RQ-MED-013 / RQ-SEC-005 / DEC-MED-015 / DEC-MED-016 / DEC-MED-013
+// RQ-MED-013 / RQ-SEC-005 / DEC-MED-015 / DEC-MED-016 / DEC-MED-013 / RQ-OBJ-022 / DEC-OBJ-013
 // Receives the files shared by other applications (cold start and while
 // running), waits for the app lock to be open, asks the destination and opens
 // the item form with the files.
@@ -18,6 +18,7 @@ import '../../domain/services/shared_file_source.dart';
 import '../../domain/value_objects/external_file_batch.dart';
 import '../app_lock/app_lock_controller.dart';
 import '../common/l10n_extension.dart';
+import '../home/pending_deletion_notifier.dart';
 import 'item_picker_dialog.dart';
 import 'shared_file_target_sheet.dart';
 
@@ -112,15 +113,26 @@ class _SharedFileIntakeHostState extends ConsumerState<SharedFileIntakeHost> {
     unawaited(context.push(location, extra: batch));
   }
 
-  /// Route of the chosen destination, or null when cancelled -- RQ-MED-013.
+  /// Route of the chosen destination, or null when cancelled; items pending
+  /// deletion are not offered -- RQ-MED-013 / RQ-OBJ-022 / DEC-OBJ-013.
   Future<String?> _chooseLocation() async {
     final target = await showSharedFileTargetSheet(context);
     switch (target) {
       case SharedFileTarget.newItem:
         return AppRoutes.itemCreate;
       case SharedFileTarget.existingItem:
-        final items = await ref.read(itemRepositoryProvider).watchItems().first;
+        final stored = await ref
+            .read(itemRepositoryProvider)
+            .watchItems()
+            .first;
         if (!mounted) return null;
+        // RQ-OBJ-022 / DEC-OBJ-013: items pending deletion are not offered;
+        // their media folder is about to be deleted.
+        final pending = ref.read(pendingDeletionNotifierProvider);
+        final items = [
+          for (final item in stored)
+            if (!pending.contains(item.id)) item,
+        ];
         final id = await showItemPickerDialog(context, items);
         return id == null ? null : AppRoutes.itemEditOf(id);
       case null:

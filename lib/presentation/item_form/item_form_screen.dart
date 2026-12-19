@@ -89,6 +89,12 @@ class _ItemFormScreenState extends ConsumerState<ItemFormScreen> {
   /// RQ-MED-013 / DEC-MED-016.
   bool _externalFilesImported = false;
 
+  /// True while a save runs, and once a successful Save closes the form, so
+  /// that a repeated activation (double tap, held Ctrl+S) neither saves nor
+  /// records the item twice -- RQ-OBJ-005 / RQ-INV-002 / RQ-NFR-007 /
+  /// DEC-INV-003 / DEC-DET-008.
+  bool _saving = false;
+
   /// Incremented when recognised values are applied, so that the sections
   /// owning text controllers are rebuilt from the state -- RQ-OCR-005.
   int _recognitionRevision = 0;
@@ -344,6 +350,8 @@ class _ItemFormScreenState extends ConsumerState<ItemFormScreen> {
     final navigator = Navigator.of(context);
     final saved = await _save(context);
     if (saved == null || !mounted) return;
+    // The form is closing: ignore any further activation.
+    _saving = true;
     if (_inventory == null) {
       navigator.pop();
       return;
@@ -400,9 +408,21 @@ class _ItemFormScreenState extends ConsumerState<ItemFormScreen> {
   }
 
   /// Commits pending property rows and saves the draft; returns the saved
-  /// item, or null after showing why it was not saved -- RQ-OBJ-005 /
-  /// RQ-OBJ-015 / RQ-INV-002.
+  /// item, or null after showing why it was not saved, or at once while
+  /// another save runs (DEC-INV-003 / DEC-DET-008) -- RQ-OBJ-005 /
+  /// RQ-OBJ-015 / RQ-INV-002 / RQ-NFR-007.
   Future<Item?> _save(BuildContext context) async {
+    if (_saving) return null;
+    _saving = true;
+    try {
+      return await _saveDraft(context);
+    } finally {
+      _saving = false;
+    }
+  }
+
+  /// Body of [_save] -- RQ-OBJ-005 / RQ-OBJ-015 / RQ-INV-002.
+  Future<Item?> _saveDraft(BuildContext context) async {
     final notifier = ref.read(_provider.notifier);
     final l10n = context.l10n;
     final messenger = ScaffoldMessenger.of(context);

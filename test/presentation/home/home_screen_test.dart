@@ -287,6 +287,18 @@ void main() {
       expect(find.text('Sofa'), findsOneWidget);
     });
 
+    // RQ-SCR-007 / RQ-OBJ-021: an incomplete item without category must not
+    // add a blank option to the category filter.
+    testWidgets('Given an item without category, When the Category filter '
+        'opens, Then only the filled categories are offered', (tester) async {
+      final drill = makeItem(id: 'd', name: 'Drill', category: '');
+      await pump(tester, [_laptop, _sofa, drill], size: _tallWindow);
+      await tester.tap(find.widgetWithText(FilterChip, 'Category'));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(CheckboxListTile), findsNWidgets(2));
+    });
+
     testWidgets('Given filters hiding everything, When shown, Then the no '
         'results state offers to clear', (tester) async {
       await pump(tester, [_laptop]);

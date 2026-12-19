@@ -123,5 +123,30 @@ void main() {
       expect(saved!.updatedAt.isAfter(testDate), isTrue);
       await unmount(tester);
     });
+    // RQ-NFR-007 / RQ-OBJ-005 / DEC-DET-008: a held Ctrl+S repeats the key;
+    // the form must save and close once, leaving the screen below it.
+    testWidgets('Given the item form with a valid name, When Ctrl+S is held '
+        '(key repeat), Then the form closes once and the previous screen '
+        'stays shown', (tester) async {
+      await pumpForm(tester);
+      await tester.enterText(
+        find.widgetWithText(TextField, 'Name *'),
+        'Camera',
+      );
+      await tester.pump();
+
+      await tester.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);
+      await tester.sendKeyDownEvent(LogicalKeyboardKey.keyS);
+      await tester.sendKeyRepeatEvent(LogicalKeyboardKey.keyS);
+      await tester.sendKeyRepeatEvent(LogicalKeyboardKey.keyS);
+      await tester.sendKeyUpEvent(LogicalKeyboardKey.keyS);
+      await tester.sendKeyUpEvent(LogicalKeyboardKey.controlLeft);
+      await tester.pumpAndSettle();
+
+      expect(find.byType(ItemFormScreen), findsNothing);
+      expect(find.text(_open), findsOneWidget);
+      expect(await ItemRepositoryImpl(db).watchItems().first, hasLength(1));
+      await unmount(tester);
+    });
   });
 }

@@ -11,6 +11,7 @@ import 'package:flutins/domain/value_objects/external_file_batch.dart';
 import 'package:flutins/l10n/generated/app_localizations.dart';
 import 'package:flutins/presentation/app_lock/app_lock_controller.dart';
 import 'package:flutins/presentation/external_files/shared_file_intake_host.dart';
+import 'package:flutins/presentation/home/pending_deletion_notifier.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -146,6 +147,34 @@ void main() {
       find.text('edit cam photos=[/cache/photo.jpg] docs=[]'),
       findsOneWidget,
     );
+    await unmount(tester);
+  });
+
+  // RQ-MED-013 / RQ-OBJ-022 / DEC-OBJ-013: an item whose deletion is
+  // pending (undo delay) is hidden everywhere, the item picker included.
+  testWidgets('Given "Laptop" deleted and still undoable, When a shared photo '
+      'is sent to an existing item, Then "Laptop" is not offered', (
+    tester,
+  ) async {
+    await pumpHost(tester);
+    final container = ProviderScope.containerOf(
+      tester.element(find.text('home')),
+    );
+    final repo = container.read(itemRepositoryProvider);
+    await tester.runAsync(() async {
+      await repo.saveItem(makeItem(id: 'cam', name: 'Camera'));
+      await repo.saveItem(makeItem(id: 'lap', name: 'Laptop'));
+    });
+    container.read(pendingDeletionNotifierProvider.notifier).schedule(['lap']);
+
+    source.share(['/cache/photo.jpg']);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Existing item'));
+    await tester.runAsync(() => Future<void>.delayed(Duration.zero));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Camera'), findsOneWidget);
+    expect(find.text('Laptop'), findsNothing);
     await unmount(tester);
   });
 

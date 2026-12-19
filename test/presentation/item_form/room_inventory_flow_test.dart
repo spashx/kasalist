@@ -173,6 +173,24 @@ void main() {
       expect(await ItemRepositoryImpl(db).watchItems().first, isEmpty);
       await unmount(tester);
     });
+    // RQ-INV-002 / RQ-INV-003 / DEC-INV-001 / DEC-INV-003: a second
+    // activation while a save runs must not record the same item twice.
+    testWidgets('Given the name "Kettle" typed, When "Save and next" is '
+        'activated twice in a row, Then one item is saved and the summary '
+        'counts 1 item', (tester) async {
+      await pumpAt(tester, AppRoutes.roomInventoryOf(_kitchen));
+      await typeName(tester, 'Kettle');
+
+      await tester.tap(find.text(_saveAndNext));
+      await tester.tap(find.text(_saveAndNext));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(_finish));
+      await tester.pumpAndSettle();
+
+      expect(find.text('1 item saved'), findsOneWidget);
+      expect(await ItemRepositoryImpl(db).watchItems().first, hasLength(1));
+      await unmount(tester);
+    });
   });
 
   group('RQ-INV-003 inventory summary', () {

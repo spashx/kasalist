@@ -181,3 +181,18 @@ This plan implements the tasks in the format specified below.
 - **Assignee**: AI
 - **Verification**: AC1 (share, new item): `shared_file_intake_host_test.dart` "Given the application started by sharing an invoice PDF..." passed (creation route receives docs=[/cache/invoice.pdf]); `item_form_external_files_test.dart` "Given a shared PDF and photo..." passed (PDF document, photo main, copies released); existing item, lock gating (RQ-SEC-005), dismissal, unsupported files: 4 more host tests passed. AC2 (drop): `item_form_external_files_test.dart` "Given the form on Windows, When invoice.pdf and front.jpg are dropped..." passed (front.jpg photo, invoice.pdf document), highlight and non-Windows tests passed. Classification, Android source (fake plugin), providers, controller import: 12 tests passed. `flutter analyze`: No issues found. `flutter test`: 765 passed, 0 skipped, 0 failed (744 + 21 new). `flutter build apk --debug`: Built app-debug.apk after the compileSdk override (first build failed: android-37 target); APK manifest (aapt2): launchMode=2 (singleTask), SEND / SEND_MULTIPLE image/* + application/pdf. Windows build not runnable in the Linux container (Dart code analysed only).
 - **Assumptions**: Choosing an existing item opens its edit form with the files attached; they are stored when the user taps Save (DEC-MED-015). The first shared or dropped image becomes the main photo when the item has none (RQ-OBJ-012). The capture-first camera prompt is skipped when the form opens with shared files. Image extensions are those decoded by the photo normalisation (jpg, jpeg, png, gif, bmp, webp, tif, tiff); a mixed image + PDF share sent with MIME type */* does not list the application.
+
+### TASK-NFR-014: Fix session review findings
+- **Tier**: M
+- **Status**: Done
+- **Description**: Fix the defects confirmed by the independent review of the session diff: repeated save on held Ctrl+S or double "Save and next", blank category offered as a filter option, item pending deletion offered as a shared-file target.
+- **Requirement refs**: RQ-NFR-007, RQ-INV-002, RQ-INV-003, RQ-OBJ-021, RQ-SCR-007, RQ-MED-013, RQ-OBJ-022
+- **ADR refs**: ADR-DET-002, ADR-INV-001, ADR-OBJ-003, ADR-MED-003
+- **Acceptance Criteria**:
+  - Given the item form, When Ctrl+S is held or "Save and next" is activated twice in a row, Then the item is saved once
+  - Given an item without category, When the Category filter opens, Then no blank option is offered
+  - Given an item deleted and still undoable, When shared files are sent to an existing item, Then that item is not offered
+- **Dependencies**: TASK-OBJ-019, TASK-OBJ-020, TASK-NFR-013, TASK-INV-001, TASK-MED-014
+- **Assignee**: AI
+- **Verification**: 4 new tests, each failing before its fix; `flutter analyze` No issues found; `flutter test` 769 passed, 0 skipped, 0 failed (lead re-run).
+- **Assumptions**: Open low-severity points left unfixed and listed in CHECKPOINT-YOL-001

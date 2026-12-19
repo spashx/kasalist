@@ -1,4 +1,4 @@
-// RQ-SCR-007 / DEC-SCR-006 / RQ-DSN-001 / RQ-SCR-013 / DEC-SCR-013
+// RQ-SCR-007 / DEC-SCR-006 / RQ-DSN-001 / RQ-SCR-013 / DEC-SCR-013 / RQ-OBJ-021
 // Category / Room / Tag / Dossier filter chips below the search field.
 // Generated with Claude Code
 
@@ -40,7 +40,12 @@ class FilterChipsBar extends ConsumerWidget {
     final items = ref.watch(itemListNotifierProvider).valueOrNull?.items ?? [];
     final tags = ref.watch(tagListProvider).valueOrNull ?? const [];
 
-    final categories = {for (final i in items) i.category}.toList()..sort();
+    // RQ-OBJ-021: an incomplete item may have a blank category, which is not
+    // a filter value (the dossier "incomplete" status covers it).
+    final categories = {
+      for (final i in items)
+        if (i.category.trim().isNotEmpty) i.category,
+    }.toList()..sort();
     final rooms = {
       for (final i in items)
         if (i.room != null && i.room!.trim().isNotEmpty) i.room!,
