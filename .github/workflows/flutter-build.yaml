@@ -1,4 +1,5 @@
 # RQ-NFR-001 / ADR-NFR-002 / PLAN-NFR-004 / TASK-NFR-009
+# RQ-WEB-003 / ADR-WEB-001 / DEC-WEB-005 / TASK-WEB-002: release job publishing the binaries on v* tags.
 # Continuous build: analyse and test, then build the release Android APK and
 # the release Windows application (RQ-NFR-001 platforms) and publish them as
 # workflow artifacts. The SonarQube scan stays in build.yaml.
@@ -89,3 +90,38 @@ jobs:
           name: flutins-windows-x64
           path: build/windows/x64/runner/Release/
           if-no-files-found: error
+
+  # RQ-WEB-003 / DEC-WEB-005: on a pushed v* tag, publish a GitHub release holding the
+  # release APK and the zipped Windows application (the download links of docs/index.html,
+  # RQ-WEB-002, point to the latest release). Write permission is granted to this job only.
+  release:
+    name: GitHub release
+    needs: [android, windows]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: flutins-android-apk
+          path: dist/android
+      - uses: actions/download-artifact@v4
+        with:
+          name: flutins-windows-x64
+          path: dist/windows/flutins
+      - name: Package release assets
+        run: |
+          mkdir -p release
+          cp dist/android/app-release.apk "release/flutins-${GITHUB_REF_NAME}-android.apk"
+          (cd dist/windows && zip -r -q "../../release/flutins-${GITHUB_REF_NAME}-windows-x64.zip" flutins)
+          ls -l release
+      - uses: softprops/action-gh-release@v2
+        with:
+          name: Flutins ${{ github.ref_name }}
+          generate_release_notes: true
+          fail_on_unmatched_files: true
+          files: |
+            release/flutins-${{ github.ref_name }}-android.apk
+            release/flutins-${{ github.ref_name }}-windows-x64.zip
