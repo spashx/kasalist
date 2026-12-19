@@ -1484,6 +1484,144 @@ abstract class AppLocalizations {
   /// **'Documents'**
   String get pdfDocuments;
 
+  /// RQ-EXP-010
+  ///
+  /// In en, this message translates to:
+  /// **'Report for the insurer'**
+  String get pdfCoverSubtitle;
+
+  /// RQ-EXP-010
+  ///
+  /// In en, this message translates to:
+  /// **'Policyholder'**
+  String get pdfPolicyholder;
+
+  /// RQ-EXP-010
+  ///
+  /// In en, this message translates to:
+  /// **'Insurance contract'**
+  String get pdfContract;
+
+  /// RQ-EXP-011
+  ///
+  /// In en, this message translates to:
+  /// **'Annexed invoices'**
+  String get pdfAnnexCount;
+
+  /// RQ-EXP-013
+  ///
+  /// In en, this message translates to:
+  /// **'Declared value: replacement value, otherwise purchase price.'**
+  String get pdfDeclaredValueNote;
+
+  /// RQ-EXP-010
+  ///
+  /// In en, this message translates to:
+  /// **'Contents'**
+  String get pdfTableOfContents;
+
+  /// RQ-EXP-010
+  ///
+  /// In en, this message translates to:
+  /// **'Item sheets'**
+  String get pdfItemSheets;
+
+  /// RQ-EXP-010
+  ///
+  /// In en, this message translates to:
+  /// **'Item {index} of {count}'**
+  String pdfItemPosition(int index, int count);
+
+  /// RQ-EXP-010
+  ///
+  /// In en, this message translates to:
+  /// **'Properties'**
+  String get pdfProperties;
+
+  /// RQ-EXP-013
+  ///
+  /// In en, this message translates to:
+  /// **'Declared value'**
+  String get pdfDeclaredValue;
+
+  /// RQ-EXP-013
+  ///
+  /// In en, this message translates to:
+  /// **'Valuation by room'**
+  String get pdfRoomSummary;
+
+  /// RQ-EXP-013
+  ///
+  /// In en, this message translates to:
+  /// **'No room'**
+  String get pdfNoRoom;
+
+  /// RQ-EXP-013
+  ///
+  /// In en, this message translates to:
+  /// **'Subtotal'**
+  String get pdfSubtotal;
+
+  /// RQ-EXP-013
+  ///
+  /// In en, this message translates to:
+  /// **'Grand total'**
+  String get pdfGrandTotal;
+
+  /// RQ-EXP-011
+  ///
+  /// In en, this message translates to:
+  /// **'Annexes'**
+  String get pdfAnnexes;
+
+  /// RQ-EXP-011
+  ///
+  /// In en, this message translates to:
+  /// **'A{number}'**
+  String pdfAnnexCode(int number);
+
+  /// RQ-EXP-011
+  ///
+  /// In en, this message translates to:
+  /// **'Annex {code}'**
+  String pdfAnnexTitle(String code);
+
+  /// RQ-EXP-012
+  ///
+  /// In en, this message translates to:
+  /// **'Annex {code}: {document} ({item})'**
+  String pdfAnnexEntry(String code, String document, String item);
+
+  /// RQ-EXP-012
+  ///
+  /// In en, this message translates to:
+  /// **'{file} - Annex {code}, page {page}'**
+  String pdfDocumentAnnexReference(String file, String code, int page);
+
+  /// RQ-EXP-011
+  ///
+  /// In en, this message translates to:
+  /// **'Item'**
+  String get pdfAnnexItem;
+
+  /// RQ-EXP-011
+  ///
+  /// In en, this message translates to:
+  /// **'Document'**
+  String get pdfAnnexDocument;
+
+  /// RQ-EXP-011
+  ///
+  /// In en, this message translates to:
+  /// **'Document page {page} of {total}'**
+  String pdfAnnexDocumentPage(int page, int total);
+
+  /// RQ-EXP-014
+  ///
+  /// In en, this message translates to:
+  /// **'This document could not be included in the report.'**
+  String get pdfAnnexUnreadable;
+
   /// RQ-EXP-006
   ///
   /// In en, this message translates to:

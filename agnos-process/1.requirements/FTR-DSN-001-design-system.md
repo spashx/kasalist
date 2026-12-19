@@ -175,6 +175,11 @@ are fields of `SemanticColors.light` / `SemanticColors.dark`, every other semant
 - **Type scale**: Material 3 text theme roles (`displayLarge` .. `labelSmall`) with the Manrope family;
   app bar title: `SemanticTokens.textAppBarTitleSize` (22) and `textAppBarTitleWeight` (w800).
 - **Dynamic-fit bounds**: no text is programmatically shrunk; long text is ellipsised by max-lines constants.
+- **Printed report type scale** (PDF points, Manrope 400/700/800 embedded, RQ-EXP-010, DEC-EXP-017): globals
+  `fontSize8`, `fontSize9`, `fontSize10`, `fontSize12`, `fontSize18`, `fontSize30` (new, report only) and
+  `fontSize22`; semantic `reportTextCaption` 8, `reportTextTable` 9, `reportTextBody` 10, `reportTextSubtitle` 12,
+  `reportTextHeading` 18, `reportTextFigure` 22, `reportTextDisplay` 30. Rationale: an A4 document read on paper
+  or full-screen needs its own point scale; the Material text theme does not apply to the `pdf` package.
 
 ### 2.3 Spacing & Layout Grid
 
@@ -192,6 +197,9 @@ are fields of `SemanticColors.light` / `SemanticColors.dark`, every other semant
 - **Media and indicator boxes** (`SemanticTokens`): `indicatorSmall` 20, `iconBox` 36, `thumbnailSmall` 40,
   `thumbnailMedium` 56, `thumbnailLarge` 72, `indicatorRing` 76, `mediaPlaceholderHeight` 160,
   `mediaPreviewMaxHeight` 360.
+- **Printed report boxes** (`SemanticTokens`, PDF points, RQ-EXP-010): `reportPageMargin` 40 (size40),
+  `reportPhotoFrameWidth` 240 (size240), `reportPhotoFrameHeight` 220 (size220), `reportPhotoTileHeight` 124
+  (size124); existing globals reused, no new value.
 
 ### 2.4 Geometry
 
@@ -279,6 +287,14 @@ rule) through local alias constants.
 | Tokens used | `indicatorRing` (box), `strokeRing` (arc), `accentDefault` (value) |
 | Behaviour owner | RQ-DOS-002 |
 
+### Printed report (PDF)
+| Field | Value |
+|---|---|
+| Anatomy | cover band, info cards, key figures, running header, footer, section title, table (header row, zebra rows, subtotal and total rows), property grid, photo frame and tiles, annex badge and framed invoice page |
+| States implemented | Idle (print) |
+| Tokens used | `SemanticColors.light` roles only (`accentDefault` band, header rows, grand total, rules; `textOnAccent`; `surfaceBase` zebra rows, cards, frames; `borderDefault` rules and subtotal rows; `textPrimary`; `textSecondary` labels), report type scale and boxes (§2.2, §2.3), `spaceHairline`..`spaceLoose`, `radiusSmall`, `strokeHairline`, `strokeEmphasis`, `iconBox` (annex badge, page number column) |
+| Behaviour owner | RQ-EXP-010, RQ-EXP-011, RQ-EXP-013 (DEC-EXP-018) |
+
 ### Grid card chip (home)
 | Field | Value |
 |---|---|
@@ -342,8 +358,8 @@ deviation, reviewed at each UI task (DoD item "UI change consumes design-system 
 ## 10. Non-Goals
 
 - Does not define application behaviour, owned by the functional requirements.
-- Does not cover the PDF report layout (`lib/data/services/pdf_export_service_impl.dart` uses `PdfColors`,
-  a separate rendering stack).
+- Does not define the PDF report layout (owned by RQ-EXP-010 and ADR-EXP-004); since DEC-EXP-018 the report
+  (`lib/data/services/report/`) consumes the §2 tokens and its files are in the scope of the check test.
 - Does not define the localised texts (FTR-LNG-001).
 
 ---

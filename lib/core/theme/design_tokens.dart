@@ -1,4 +1,4 @@
-// RQ-DSN-001 / RQ-DSN-003 / RQ-NFR-006 / DEC-DSN-001 / DEC-DSN-002 / DEC-DOS-004
+// RQ-DSN-001 / RQ-DSN-003 / RQ-NFR-006 / DEC-DSN-001 / DEC-DSN-002 / DEC-DOS-004 / RQ-EXP-010 / DEC-EXP-018
 // Design-system token module (FTR-DSN-001): global, semantic and component
 // tiers. Only GlobalTokens holds raw values; semantic tokens alias global
 // tokens and component tokens alias semantic tokens.
@@ -34,6 +34,14 @@ abstract final class GlobalTokens {
   // Typography (FTR-DSN-001 §2.2).
   static const String fontManrope = 'Manrope';
   static const double fontSize22 = 22;
+
+  // Printed report type scale, in PDF points (FTR-DSN-001 §2.2, RQ-EXP-010).
+  static const double fontSize8 = 8;
+  static const double fontSize9 = 9;
+  static const double fontSize10 = 10;
+  static const double fontSize12 = 12;
+  static const double fontSize18 = 18;
+  static const double fontSize30 = 30;
   static const FontWeight fontWeight800 = FontWeight.w800;
 
   // Corner radii (FTR-DSN-001 §2.4).
@@ -254,6 +262,42 @@ abstract final class SemanticTokens {
 
   // Motion.
   static const Duration motionPage = GlobalTokens.duration250;
+
+  // Printed report, in PDF points (FTR-DSN-001 §4 Printed report,
+  // RQ-EXP-010 / DEC-EXP-018). Print always uses SemanticColors.light.
+
+  /// Running header, footer, table notes and field labels.
+  static const double reportTextCaption = GlobalTokens.fontSize8;
+
+  /// Table cells.
+  static const double reportTextTable = GlobalTokens.fontSize9;
+
+  /// Property values and paragraphs.
+  static const double reportTextBody = GlobalTokens.fontSize10;
+
+  /// Sub-section titles (photos, documents) and cover subtitle.
+  static const double reportTextSubtitle = GlobalTokens.fontSize12;
+
+  /// Section and item titles.
+  static const double reportTextHeading = GlobalTokens.fontSize18;
+
+  /// Key figures of the cover and of the item sheet.
+  static const double reportTextFigure = GlobalTokens.fontSize22;
+
+  /// Cover title.
+  static const double reportTextDisplay = GlobalTokens.fontSize30;
+
+  /// Page margin of every report page except the full-bleed cover.
+  static const double reportPageMargin = GlobalTokens.size40;
+
+  /// Width of the main photo frame of an item sheet.
+  static const double reportPhotoFrameWidth = GlobalTokens.size240;
+
+  /// Height of the main photo frame of an item sheet.
+  static const double reportPhotoFrameHeight = GlobalTokens.size220;
+
+  /// Height of an additional photo tile of an item sheet.
+  static const double reportPhotoTileHeight = GlobalTokens.size124;
 }
 
 /// Component tier: usages inside one component's anatomy (FTR-DSN-001 §4).

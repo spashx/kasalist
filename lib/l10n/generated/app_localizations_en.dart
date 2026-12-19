@@ -827,6 +827,89 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pdfDocuments => 'Documents';
 
   @override
+  String get pdfCoverSubtitle => 'Report for the insurer';
+
+  @override
+  String get pdfPolicyholder => 'Policyholder';
+
+  @override
+  String get pdfContract => 'Insurance contract';
+
+  @override
+  String get pdfAnnexCount => 'Annexed invoices';
+
+  @override
+  String get pdfDeclaredValueNote =>
+      'Declared value: replacement value, otherwise purchase price.';
+
+  @override
+  String get pdfTableOfContents => 'Contents';
+
+  @override
+  String get pdfItemSheets => 'Item sheets';
+
+  @override
+  String pdfItemPosition(int index, int count) {
+    return 'Item $index of $count';
+  }
+
+  @override
+  String get pdfProperties => 'Properties';
+
+  @override
+  String get pdfDeclaredValue => 'Declared value';
+
+  @override
+  String get pdfRoomSummary => 'Valuation by room';
+
+  @override
+  String get pdfNoRoom => 'No room';
+
+  @override
+  String get pdfSubtotal => 'Subtotal';
+
+  @override
+  String get pdfGrandTotal => 'Grand total';
+
+  @override
+  String get pdfAnnexes => 'Annexes';
+
+  @override
+  String pdfAnnexCode(int number) {
+    return 'A$number';
+  }
+
+  @override
+  String pdfAnnexTitle(String code) {
+    return 'Annex $code';
+  }
+
+  @override
+  String pdfAnnexEntry(String code, String document, String item) {
+    return 'Annex $code: $document ($item)';
+  }
+
+  @override
+  String pdfDocumentAnnexReference(String file, String code, int page) {
+    return '$file - Annex $code, page $page';
+  }
+
+  @override
+  String get pdfAnnexItem => 'Item';
+
+  @override
+  String get pdfAnnexDocument => 'Document';
+
+  @override
+  String pdfAnnexDocumentPage(int page, int total) {
+    return 'Document page $page of $total';
+  }
+
+  @override
+  String get pdfAnnexUnreadable =>
+      'This document could not be included in the report.';
+
+  @override
   String get exportNoItemsFound => 'No items found for the export.';
 
   @override

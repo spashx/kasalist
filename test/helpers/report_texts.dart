@@ -1,4 +1,4 @@
-// RQ-EXP-007 / DEC-EXP-014
+// RQ-EXP-007 / RQ-EXP-010 / RQ-EXP-011 / RQ-EXP-012 / RQ-EXP-013 / RQ-EXP-014 / DEC-EXP-014
 // Test helper: ReportTexts with recognisable (partly French) strings.
 // Generated with Claude Code
 
@@ -45,4 +45,29 @@ ReportTexts makeReportTexts({String localeName = 'en'}) => ReportTexts(
   documentTypeLabels: {
     for (final d in DocumentType.values) d: 'Type ${d.name}',
   },
+  appName: 'Flutins',
+  coverSubtitle: 'Rapport destiné à l\'assureur',
+  policyholder: 'Assuré',
+  contract: 'Contrat d\'assurance',
+  annexCount: 'Factures annexées',
+  declaredValueNote: 'Valeur déclarée : valeur de remplacement.',
+  tableOfContents: 'Sommaire',
+  itemSheets: 'Fiches des biens',
+  itemPosition: (index, count) => 'Bien $index sur $count',
+  properties: 'Caractéristiques',
+  declaredValue: 'Valeur déclarée',
+  roomSummary: 'Valorisation par pièce',
+  noRoom: 'Sans pièce',
+  subtotal: 'Sous-total',
+  grandTotal: 'Total général',
+  annexes: 'Annexes',
+  annexCode: (number) => 'A$number',
+  annexTitle: (code) => 'Annexe $code',
+  annexEntry: (code, document, item) => 'Annexe $code : $document ($item)',
+  documentAnnexReference: (file, code, page) =>
+      '$file - Annexe $code, page $page',
+  annexItem: 'Bien',
+  annexDocument: 'Document',
+  annexDocumentPage: (page, total) => 'Page $page sur $total du document',
+  annexUnreadable: 'Ce document n\'a pas pu être inclus dans le rapport.',
 );

@@ -1,4 +1,4 @@
-// RQ-EXP-001 / RQ-EXP-007 / DEC-EXP-012 / DEC-EXP-014
+// RQ-EXP-001 / RQ-EXP-007 / RQ-EXP-010 / RQ-EXP-011 / RQ-EXP-012 / RQ-EXP-013 / RQ-EXP-014 / DEC-EXP-014 / DEC-EXP-015
 // Input of the PDF report: items, tag names, settings and localized texts.
 // Pure Dart -- no dependency on Flutter or AppLocalizations.
 // Generated with Claude Code
@@ -9,7 +9,8 @@ import '../entities/item_condition.dart';
 import '../entities/media_attachment.dart';
 
 /// Localized strings of the report, resolved by the presentation layer
-/// -- RQ-EXP-007 / DEC-EXP-014.
+/// -- RQ-EXP-007 / RQ-EXP-010 / RQ-EXP-011 / RQ-EXP-012 / RQ-EXP-013 /
+/// RQ-EXP-014 / DEC-EXP-014.
 class ReportTexts {
   const ReportTexts({
     required this.localeName,
@@ -43,6 +44,30 @@ class ReportTexts {
     required this.fieldTags,
     required this.conditionLabels,
     required this.documentTypeLabels,
+    required this.appName,
+    required this.coverSubtitle,
+    required this.policyholder,
+    required this.contract,
+    required this.annexCount,
+    required this.declaredValueNote,
+    required this.tableOfContents,
+    required this.itemSheets,
+    required this.itemPosition,
+    required this.properties,
+    required this.declaredValue,
+    required this.roomSummary,
+    required this.noRoom,
+    required this.subtotal,
+    required this.grandTotal,
+    required this.annexes,
+    required this.annexCode,
+    required this.annexTitle,
+    required this.annexEntry,
+    required this.documentAnnexReference,
+    required this.annexItem,
+    required this.annexDocument,
+    required this.annexDocumentPage,
+    required this.annexUnreadable,
   });
 
   /// Locale identifier such as `fr` for dates and amounts (RQ-LNG-002).
@@ -84,6 +109,59 @@ class ReportTexts {
 
   final Map<ItemCondition, String> conditionLabels;
   final Map<DocumentType, String> documentTypeLabels;
+
+  // Professional layout -- RQ-EXP-010 / DEC-EXP-015.
+
+  /// Application name printed in the cover band.
+  final String appName;
+  final String coverSubtitle;
+
+  /// Cover block titles.
+  final String policyholder;
+  final String contract;
+  final String tableOfContents;
+  final String itemSheets;
+
+  /// "Item {index} of {count}".
+  final String Function(int index, int count) itemPosition;
+  final String properties;
+
+  // Room valuation -- RQ-EXP-013 / DEC-EXP-019.
+  final String declaredValue;
+
+  /// Explains the declared value (replacement value, else purchase price).
+  final String declaredValueNote;
+  final String roomSummary;
+
+  /// Group of the items without room, listed last.
+  final String noRoom;
+  final String subtotal;
+  final String grandTotal;
+
+  // Invoice annexes -- RQ-EXP-011 / RQ-EXP-012 / RQ-EXP-014 / DEC-EXP-020.
+  final String annexCount;
+  final String annexes;
+
+  /// Annex code from its number, "A{number}".
+  final String Function(int number) annexCode;
+
+  /// "Annex {code}".
+  final String Function(String code) annexTitle;
+
+  /// Table of contents entry "Annex {code}: {document} ({item})".
+  final String Function(String code, String document, String item) annexEntry;
+
+  /// Item page document line "{file} - Annex {code}, page {page}".
+  final String Function(String file, String code, int page)
+  documentAnnexReference;
+  final String annexItem;
+  final String annexDocument;
+
+  /// "Document page {page} of {total}".
+  final String Function(int page, int total) annexDocumentPage;
+
+  /// Placeholder of an invoice that could not be read (RQ-EXP-014).
+  final String annexUnreadable;
 }
 
 /// Everything the PDF service needs to build a report -- RQ-EXP-001 / DEC-EXP-014.

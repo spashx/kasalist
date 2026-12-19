@@ -833,6 +833,89 @@ class AppLocalizationsFr extends AppLocalizations {
   String get pdfDocuments => 'Documents';
 
   @override
+  String get pdfCoverSubtitle => 'Rapport destiné à l\'assureur';
+
+  @override
+  String get pdfPolicyholder => 'Assuré';
+
+  @override
+  String get pdfContract => 'Contrat d\'assurance';
+
+  @override
+  String get pdfAnnexCount => 'Factures annexées';
+
+  @override
+  String get pdfDeclaredValueNote =>
+      'Valeur déclarée : valeur de remplacement, à défaut prix d\'achat.';
+
+  @override
+  String get pdfTableOfContents => 'Sommaire';
+
+  @override
+  String get pdfItemSheets => 'Fiches des biens';
+
+  @override
+  String pdfItemPosition(int index, int count) {
+    return 'Bien $index sur $count';
+  }
+
+  @override
+  String get pdfProperties => 'Caractéristiques';
+
+  @override
+  String get pdfDeclaredValue => 'Valeur déclarée';
+
+  @override
+  String get pdfRoomSummary => 'Valorisation par pièce';
+
+  @override
+  String get pdfNoRoom => 'Sans pièce';
+
+  @override
+  String get pdfSubtotal => 'Sous-total';
+
+  @override
+  String get pdfGrandTotal => 'Total général';
+
+  @override
+  String get pdfAnnexes => 'Annexes';
+
+  @override
+  String pdfAnnexCode(int number) {
+    return 'A$number';
+  }
+
+  @override
+  String pdfAnnexTitle(String code) {
+    return 'Annexe $code';
+  }
+
+  @override
+  String pdfAnnexEntry(String code, String document, String item) {
+    return 'Annexe $code : $document ($item)';
+  }
+
+  @override
+  String pdfDocumentAnnexReference(String file, String code, int page) {
+    return '$file - Annexe $code, page $page';
+  }
+
+  @override
+  String get pdfAnnexItem => 'Bien';
+
+  @override
+  String get pdfAnnexDocument => 'Document';
+
+  @override
+  String pdfAnnexDocumentPage(int page, int total) {
+    return 'Page $page sur $total du document';
+  }
+
+  @override
+  String get pdfAnnexUnreadable =>
+      'Ce document n\'a pas pu être inclus dans le rapport.';
+
+  @override
   String get exportNoItemsFound => 'Aucun objet à exporter.';
 
   @override

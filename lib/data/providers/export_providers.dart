@@ -1,4 +1,4 @@
-// RQ-EXP-001 / RQ-EXP-002 / RQ-EXP-003 / RQ-EXP-004 / DEC-EXP-003 / DEC-EXP-013
+// RQ-EXP-001 / RQ-EXP-002 / RQ-EXP-003 / RQ-EXP-004 / RQ-EXP-010 / RQ-EXP-011 / DEC-EXP-003 / DEC-EXP-017 / DEC-EXP-020
 // Riverpod providers for export services.
 // Generated with Claude Code (v2.0 changes)
 
@@ -11,6 +11,7 @@ import '../../domain/services/save_location_service.dart';
 import '../../domain/services/share_service.dart';
 import '../../domain/services/zip_export_service.dart';
 import '../../domain/services/document_opener.dart';
+import '../recognition/pdf_page_rasteriser.dart';
 import '../services/document_opener_impl.dart';
 import '../services/pdf_export_service_impl.dart';
 import '../services/save_location_service_impl.dart';
@@ -20,26 +21,35 @@ import 'media_providers.dart';
 
 part 'export_providers.g.dart';
 
-/// Loads the embedded Roboto fonts -- RQ-EXP-008 / DEC-EXP-013.
+/// Loads the embedded Manrope fonts and their Roboto fallback
+/// -- RQ-EXP-008 / RQ-EXP-010 / DEC-EXP-017.
 Future<PdfFontData> _loadReportFonts() async => PdfFontData(
   regular: await rootBundle.load(_ReportFontAssets.regular),
   bold: await rootBundle.load(_ReportFontAssets.bold),
+  heading: await rootBundle.load(_ReportFontAssets.heading),
+  fallbackRegular: await rootBundle.load(_ReportFontAssets.fallbackRegular),
+  fallbackBold: await rootBundle.load(_ReportFontAssets.fallbackBold),
 );
 
-// RQ-EXP-001 / RQ-EXP-002 / RQ-EXP-003 / RQ-EXP-004
+// RQ-EXP-008 / RQ-EXP-010 / DEC-EXP-017
 abstract final class _ReportFontAssets {
   _ReportFontAssets._();
 
-  static const String regular = 'assets/fonts/Roboto-Regular.ttf';
-  static const String bold = 'assets/fonts/Roboto-Bold.ttf';
+  static const String regular = 'assets/fonts/Manrope-400.ttf';
+  static const String bold = 'assets/fonts/Manrope-700.ttf';
+  static const String heading = 'assets/fonts/Manrope-800.ttf';
+  static const String fallbackRegular = 'assets/fonts/Roboto-Regular.ttf';
+  static const String fallbackBold = 'assets/fonts/Roboto-Bold.ttf';
 }
 
 /// Provides the singleton [PdfExportService] backed by [PdfExportServiceImpl]
-/// -- DEC-EXP-003 / RQ-EXP-001.
+/// -- DEC-EXP-003 / RQ-EXP-001; invoices are rasterised by pdfx
+/// (RQ-EXP-011 / DEC-EXP-020).
 @Riverpod(keepAlive: true)
 PdfExportService pdfExportService(PdfExportServiceRef ref) {
   return PdfExportServiceImpl(
     ref.watch(mediaStoreProvider),
+    rasteriser: PdfxPageRasteriser(),
     fontLoader: _loadReportFonts,
   );
 }

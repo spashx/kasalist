@@ -39,6 +39,10 @@ input) were not rendered. It had no owner information and no totals, the two thi
   are read through a `MediaStore` injected into `PdfExportServiceImpl` instead of a loader function in the request.
   Fonts are supplied by an injectable `fontLoader` (standard fonts in tests).
 - Supersedes the v1.0 report layout of DEC-EXP-002 (ADR-EXP-001).
+- DEC-EXP-012: superseded by DEC-EXP-015 (ADR-EXP-004): the cover has no footer, and a table of contents, a room
+  valuation and invoice annexes are added, each section starting on a new page with a running header.
+- DEC-EXP-013: superseded by DEC-EXP-017 (ADR-EXP-004): Manrope is the report typeface, Roboto stays as glyph
+  fallback.
 
 ## Alternatives Considered
 - PDF standard Helvetica font: rejected, Latin-1 only (`€`, `œ`, typographic apostrophe missing).

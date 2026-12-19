@@ -1061,6 +1061,146 @@
   "@pdfDocuments": {
     "description": "RQ-EXP-007"
   },
+  "pdfCoverSubtitle": "Report for the insurer",
+  "@pdfCoverSubtitle": {
+    "description": "RQ-EXP-010"
+  },
+  "pdfPolicyholder": "Policyholder",
+  "@pdfPolicyholder": {
+    "description": "RQ-EXP-010"
+  },
+  "pdfContract": "Insurance contract",
+  "@pdfContract": {
+    "description": "RQ-EXP-010"
+  },
+  "pdfAnnexCount": "Annexed invoices",
+  "@pdfAnnexCount": {
+    "description": "RQ-EXP-011"
+  },
+  "pdfDeclaredValueNote": "Declared value: replacement value, otherwise purchase price.",
+  "@pdfDeclaredValueNote": {
+    "description": "RQ-EXP-013"
+  },
+  "pdfTableOfContents": "Contents",
+  "@pdfTableOfContents": {
+    "description": "RQ-EXP-010"
+  },
+  "pdfItemSheets": "Item sheets",
+  "@pdfItemSheets": {
+    "description": "RQ-EXP-010"
+  },
+  "pdfItemPosition": "Item {index} of {count}",
+  "@pdfItemPosition": {
+    "description": "RQ-EXP-010",
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pdfProperties": "Properties",
+  "@pdfProperties": {
+    "description": "RQ-EXP-010"
+  },
+  "pdfDeclaredValue": "Declared value",
+  "@pdfDeclaredValue": {
+    "description": "RQ-EXP-013"
+  },
+  "pdfRoomSummary": "Valuation by room",
+  "@pdfRoomSummary": {
+    "description": "RQ-EXP-013"
+  },
+  "pdfNoRoom": "No room",
+  "@pdfNoRoom": {
+    "description": "RQ-EXP-013"
+  },
+  "pdfSubtotal": "Subtotal",
+  "@pdfSubtotal": {
+    "description": "RQ-EXP-013"
+  },
+  "pdfGrandTotal": "Grand total",
+  "@pdfGrandTotal": {
+    "description": "RQ-EXP-013"
+  },
+  "pdfAnnexes": "Annexes",
+  "@pdfAnnexes": {
+    "description": "RQ-EXP-011"
+  },
+  "pdfAnnexCode": "A{number}",
+  "@pdfAnnexCode": {
+    "description": "RQ-EXP-011",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "pdfAnnexTitle": "Annex {code}",
+  "@pdfAnnexTitle": {
+    "description": "RQ-EXP-011",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "pdfAnnexEntry": "Annex {code}: {document} ({item})",
+  "@pdfAnnexEntry": {
+    "description": "RQ-EXP-012",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      },
+      "document": {
+        "type": "String"
+      },
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "pdfDocumentAnnexReference": "{file} - Annex {code}, page {page}",
+  "@pdfDocumentAnnexReference": {
+    "description": "RQ-EXP-012",
+    "placeholders": {
+      "file": {
+        "type": "String"
+      },
+      "code": {
+        "type": "String"
+      },
+      "page": {
+        "type": "int"
+      }
+    }
+  },
+  "pdfAnnexItem": "Item",
+  "@pdfAnnexItem": {
+    "description": "RQ-EXP-011"
+  },
+  "pdfAnnexDocument": "Document",
+  "@pdfAnnexDocument": {
+    "description": "RQ-EXP-011"
+  },
+  "pdfAnnexDocumentPage": "Document page {page} of {total}",
+  "@pdfAnnexDocumentPage": {
+    "description": "RQ-EXP-011",
+    "placeholders": {
+      "page": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "pdfAnnexUnreadable": "This document could not be included in the report.",
+  "@pdfAnnexUnreadable": {
+    "description": "RQ-EXP-014"
+  },
   "exportNoItemsFound": "No items found for the export.",
   "@exportNoItemsFound": {
     "description": "RQ-EXP-006"

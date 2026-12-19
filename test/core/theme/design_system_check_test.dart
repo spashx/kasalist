@@ -1,4 +1,4 @@
-// RQ-DSN-002 / RQ-DSN-001 / DEC-DSN-003
+// RQ-DSN-002 / RQ-DSN-001 / DEC-DSN-003 / RQ-EXP-010 / DEC-EXP-018
 // Design-system check: no raw visual literal outside lib/core/theme/
 // (FTR-DSN-001 section 0, hard rules 1 and 2).
 // Generated with Claude Code
@@ -7,8 +7,15 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
-/// Source roots checked; extended by each migration task of PLAN-MIG-006.
-const List<String> _scopes = ['lib/core', 'lib/main.dart', 'lib/presentation'];
+/// Source roots checked; extended by each migration task of PLAN-MIG-006 and
+/// by the PDF report files (RQ-EXP-010 / DEC-EXP-018).
+const List<String> _scopes = [
+  'lib/core',
+  'lib/main.dart',
+  'lib/presentation',
+  'lib/data/services/pdf_export_service_impl.dart',
+  'lib/data/services/report',
+];
 
 /// Token module: the only place allowed to hold raw visual values.
 const String _tokenModule = 'lib/core/theme/';
@@ -40,6 +47,10 @@ final List<RegExp> _colourPatterns = [
   RegExp(r'\bColor\(0x'),
   RegExp(r'\bColor\.from(ARGB|RGBO)\('),
   RegExp(r'\bColors\.\w+'),
+  // PDF colours of the report (RQ-EXP-010 / DEC-EXP-018).
+  RegExp(r'\bPdfColors\.\w+'),
+  RegExp(r'\bPdfColor\(0x'),
+  RegExp(r'\bPdfColor\.fromHex\('),
 ];
 
 /// Raw numeric visual arguments (hard rule 2).
@@ -135,6 +146,13 @@ void main() {
       expect(findRawVisualLiterals(path, src), [
         '$path:2: final c = Color(0xFF000000);',
       ]);
+    });
+
+    test('Given a raw PDF colour, When checked, Then its line is reported '
+        '-- RQ-EXP-010 / DEC-EXP-018', () {
+      const src =
+          'a;\nfinal c = PdfColors.grey300;\nfinal d = PdfColor.fromHex("#fff");\n';
+      expect(findRawVisualLiterals(path, src), hasLength(2));
     });
 
     test('Given a raw gap, When checked, Then its line is reported', () {
