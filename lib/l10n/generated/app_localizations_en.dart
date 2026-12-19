@@ -56,12 +56,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get validationNameRequired => 'Name is required.';
 
   @override
-  String get validationCategoryRequired => 'Category is required.';
-
-  @override
-  String get validationMainPhotoRequired => 'A main photo is required.';
-
-  @override
   String get validationInvalidAmount =>
       'Enter a positive amount with at most 2 decimals.';
 
@@ -983,4 +977,33 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsRecognitionLanguage => 'Recognition language';
+
+  @override
+  String get incompleteLabel => 'Incomplete';
+
+  @override
+  String get incompleteMissingCategory =>
+      'Add a category to complete this item';
+
+  @override
+  String get incompleteMissingMainPhoto =>
+      'Add a main photo to complete this item';
+
+  @override
+  String get incompleteMissingBoth =>
+      'Add a category and a main photo to complete this item';
+
+  @override
+  String itemsDeletedMessage(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items deleted',
+      one: 'Item deleted',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get commonUndo => 'Undo';
 }

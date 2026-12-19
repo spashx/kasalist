@@ -1,4 +1,4 @@
-// RQ-OBJ-001 / RQ-OBJ-005 / RQ-OBJ-012 / RQ-OBJ-018 / DEC-SCR-010 / RQ-OCR-002 / RQ-OCR-003 / RQ-OCR-007 / RQ-DSN-001
+// RQ-OBJ-001 / RQ-OBJ-005 / RQ-OBJ-012 / RQ-OBJ-018 / DEC-SCR-010 / RQ-OCR-002 / RQ-OCR-003 / RQ-OCR-007 / RQ-DSN-001 / RQ-OBJ-021 / DEC-OBJ-009
 // Identification card of the item form: name, category, brand, model, serial.
 // Generated with Claude Code
 
@@ -121,11 +121,10 @@ class _IdentificationSectionState extends State<IdentificationSection> {
         ),
         AutocompleteTextField(
           initialText: widget.state.category,
-          label: '${l10n.fieldCategory}$requiredMarker',
+          // RQ-OBJ-021 / DEC-OBJ-009: optional at save time, no marker.
+          label: l10n.fieldCategory,
           options: suggestions,
-          errorText: widget.errors[ItemMandatoryFields.category]?.message(l10n),
           onChanged: notifier.setCategory,
-          onTouched: () => notifier.markTouched(ItemMandatoryFields.category),
         ),
         TextField(
           controller: _brand,

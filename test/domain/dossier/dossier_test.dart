@@ -1,4 +1,4 @@
-// RQ-DOS-001 / RQ-DOS-002 / RQ-DOS-003 / RQ-DOS-004 / RQ-SCR-011 / DEC-DOS-001
+// RQ-DOS-001 / RQ-DOS-002 / RQ-DOS-003 / RQ-DOS-004 / RQ-SCR-011 / DEC-DOS-001 / RQ-OBJ-021
 // Unit tests of the insurance dossier rules.
 // Generated with Claude Code
 
@@ -190,6 +190,27 @@ void main() {
       ]);
       expect(rooms.single.thumbnails.length, roomThumbnailCount);
       expect(rooms.single.thumbnails.any((i) => i.id == 'nophoto'), isFalse);
+    });
+  });
+
+  group('Incomplete items -- RQ-OBJ-021 / DEC-OBJ-010', () {
+    test('Given a justified item without category nor photo and an empty '
+        'one, When the dossier rules run, Then they count both without error '
+        'and the room card has no thumbnail', () {
+      final incomplete = _justified(
+        id: 'drill',
+      ).copyWith(category: '', room: 'Garage');
+      final bare = makeItem(id: 'bare', category: '', room: 'Garage');
+
+      final summary = DossierSummary.of([incomplete, bare]);
+      final rooms = roomSummaries([incomplete, bare]);
+
+      expect(isJustified(incomplete), isTrue);
+      expect(summary.itemCount, 2);
+      expect(summary.justifiedCount, 1);
+      expect(summary.nextAction?.item.id, 'bare');
+      expect(rooms.single.itemCount, 2);
+      expect(rooms.single.thumbnails, isEmpty);
     });
   });
 }

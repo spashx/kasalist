@@ -1,4 +1,5 @@
 // RQ-OBJ-009 / RQ-DET-001 / RQ-DET-002 / RQ-DET-003 / RQ-DET-005 / RQ-OBJ-020 / DEC-SCR-004 / DEC-SCR-009 / DEC-DET-002 / RQ-DSN-001
+// RQ-OBJ-021 / DEC-OBJ-011 / RQ-OBJ-022 / DEC-OBJ-012
 // Reusable read-only body of the item detail view (screen and master-detail).
 // Generated with Claude Code
 
@@ -17,6 +18,7 @@ import '../../domain/entities/item.dart';
 import '../../domain/entities/media_attachment.dart';
 import '../common/encrypted_media_image.dart';
 import '../common/enum_labels.dart';
+import '../common/incomplete_badge.dart';
 import '../common/l10n_extension.dart';
 import '../common/warranty_badge.dart';
 import '../home/tag_list_provider.dart';
@@ -95,7 +97,7 @@ class _ItemBody extends ConsumerWidget {
   final bool showActions;
   final VoidCallback? onDeleted;
 
-  // RQ-OBJ-009 / RQ-DET-001 / RQ-DET-002 / RQ-DET-003 / RQ-DET-005 / RQ-OBJ-020
+  // RQ-OBJ-009 / RQ-DET-001 / RQ-DET-002 / RQ-DET-003 / RQ-DET-005 / RQ-OBJ-020 / RQ-OBJ-021
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
@@ -151,6 +153,12 @@ class _ItemBody extends ConsumerWidget {
                 alignment: Alignment.centerRight,
                 child: ItemDetailActions(item: item, onDeleted: onDeleted),
               ),
+            // RQ-OBJ-021 / DEC-OBJ-011: shown until category and main photo
+            // are set; renders nothing for a complete item.
+            Align(
+              alignment: Alignment.centerLeft,
+              child: IncompleteBadge(item: item),
+            ),
             if (photos.isNotEmpty)
               _PhotoHeader(itemId: item.id, photos: photos),
             _FieldsCard(

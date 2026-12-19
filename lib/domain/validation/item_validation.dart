@@ -1,4 +1,4 @@
-// RQ-OBJ-004 / RQ-OBJ-006 / RQ-OBJ-014 / RQ-OBJ-019 / DEC-LNG-003
+// RQ-OBJ-004 / RQ-OBJ-006 / RQ-OBJ-014 / RQ-OBJ-019 / RQ-OBJ-021 / DEC-LNG-003 / DEC-OBJ-009
 // Domain validation for item mandatory fields.
 // Pure Dart -- no dependency on Flutter, Drift, or any infrastructure package.
 //
@@ -15,7 +15,8 @@ import '../entities/item.dart';
 /// String keys that identify the mandatory item properties -- RQ-OBJ-004.
 ///
 /// These keys are used:
-///  - by [ItemValidator] to report which fields are invalid,
+///  - by [ItemValidator] to report which fields are invalid (only [name] can
+///    block saving since RQ-OBJ-021 / DEC-OBJ-009),
 ///  - by the presentation layer to know which properties must not be deleted.
 abstract final class ItemMandatoryFields {
   ItemMandatoryFields._();
@@ -43,12 +44,6 @@ abstract final class ItemMandatoryFields {
 enum ItemValidationError {
   /// RQ-OBJ-006: name is blank.
   nameRequired,
-
-  /// RQ-OBJ-006: category is blank.
-  categoryRequired,
-
-  /// RQ-OBJ-006: no main photo.
-  mainPhotoRequired,
 
   /// RQ-OBJ-019: amount is not a non-negative number with <= 2 decimals.
   invalidAmount,
@@ -79,7 +74,10 @@ abstract final class ItemValidator {
   ///
   /// Returns an empty map when [item] satisfies all constraints.
   /// Field identifier keys match the constants defined in [ItemMandatoryFields].
-  /// RQ-OBJ-004
+  /// A blank category or a missing main photo does not block saving: it
+  /// makes the item incomplete (RQ-OBJ-021 / DEC-OBJ-009, see
+  /// `item_completeness.dart`).
+  /// RQ-OBJ-004 / RQ-OBJ-006
   static Map<String, ItemValidationError> validate(Item item) {
     final errors = <String, ItemValidationError>{};
 
@@ -87,17 +85,7 @@ abstract final class ItemValidator {
       errors[ItemMandatoryFields.name] = ItemValidationError.nameRequired;
     }
 
-    if (item.category.trim().isEmpty) {
-      errors[ItemMandatoryFields.category] =
-          ItemValidationError.categoryRequired;
-    }
-
     // acquisitionDate is a non-nullable DateTime -- always present by construction.
-
-    if (item.mainPhoto == null) {
-      errors[ItemMandatoryFields.mainPhoto] =
-          ItemValidationError.mainPhotoRequired;
-    }
 
     return errors;
   }

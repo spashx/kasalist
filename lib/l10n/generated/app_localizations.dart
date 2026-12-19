@@ -188,18 +188,6 @@ abstract class AppLocalizations {
   /// **'Name is required.'**
   String get validationNameRequired;
 
-  /// RQ-OBJ-006
-  ///
-  /// In en, this message translates to:
-  /// **'Category is required.'**
-  String get validationCategoryRequired;
-
-  /// RQ-OBJ-006
-  ///
-  /// In en, this message translates to:
-  /// **'A main photo is required.'**
-  String get validationMainPhotoRequired;
-
   /// RQ-OBJ-019
   ///
   /// In en, this message translates to:
@@ -1711,6 +1699,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Recognition language'**
   String get settingsRecognitionLanguage;
+
+  /// RQ-OBJ-021 / DEC-OBJ-011 -- label of the incomplete item indicator
+  ///
+  /// In en, this message translates to:
+  /// **'Incomplete'**
+  String get incompleteLabel;
+
+  /// RQ-OBJ-021 / DEC-OBJ-011 -- tooltip when the category is missing
+  ///
+  /// In en, this message translates to:
+  /// **'Add a category to complete this item'**
+  String get incompleteMissingCategory;
+
+  /// RQ-OBJ-021 / DEC-OBJ-011 -- tooltip when the main photo is missing
+  ///
+  /// In en, this message translates to:
+  /// **'Add a main photo to complete this item'**
+  String get incompleteMissingMainPhoto;
+
+  /// RQ-OBJ-021 / DEC-OBJ-011 -- tooltip when category and main photo are missing
+  ///
+  /// In en, this message translates to:
+  /// **'Add a category and a main photo to complete this item'**
+  String get incompleteMissingBoth;
+
+  /// RQ-OBJ-022 / DEC-OBJ-014 -- snack bar after a confirmed deletion
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Item deleted} other{{count} items deleted}}'**
+  String itemsDeletedMessage(int count);
+
+  /// RQ-OBJ-022 / DEC-OBJ-014 -- undo action of the deletion snack bar
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get commonUndo;
 }
 
 class _AppLocalizationsDelegate

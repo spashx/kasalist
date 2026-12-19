@@ -9,7 +9,7 @@ part of 'export_providers.dart';
 String _$pdfExportServiceHash() => r'f1d40abbd4f6a8ff5d74ad55f9075280faff8ef7';
 
 /// Provides the singleton [PdfExportService] backed by [PdfExportServiceImpl]
-/// -- D-49 / RQ-EXP-001.
+/// -- DEC-EXP-003 / RQ-EXP-001.
 ///
 /// Copied from [pdfExportService].
 @ProviderFor(pdfExportService)
@@ -50,7 +50,7 @@ String _$saveLocationServiceHash() =>
     r'e58ce2a398c582cfa5b7486684f4ced71cd889fe';
 
 /// Provides the singleton [SaveLocationService] backed by
-/// [SaveLocationServiceImpl] -- D-57 / RQ-EXP-002.
+/// [SaveLocationServiceImpl] -- DEC-EXP-011 / RQ-EXP-002.
 ///
 /// Copied from [saveLocationService].
 @ProviderFor(saveLocationService)
@@ -89,7 +89,7 @@ final shareServiceProvider = Provider<ShareService>.internal(
 typedef ShareServiceRef = ProviderRef<ShareService>;
 String _$documentOpenerHash() => r'2bfb577fc2a6a816d301356751c5f355206a93b5';
 
-/// Opens files with the OS default application -- RQ-DET-003 / D-71.
+/// Opens files with the OS default application -- RQ-DET-003 / DEC-NFR-021.
 ///
 /// Copied from [documentOpener].
 @ProviderFor(documentOpener)

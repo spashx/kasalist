@@ -15,8 +15,6 @@
   "commonNone": "Aucun",
   "commonError": "Erreur : {details}",
   "validationNameRequired": "Le nom est obligatoire.",
-  "validationCategoryRequired": "La catégorie est obligatoire.",
-  "validationMainPhotoRequired": "Une photo principale est obligatoire.",
   "validationInvalidAmount": "Saisissez un montant positif avec au plus 2 décimales.",
   "validationPropertyKeyRequired": "Le nom de la propriété est obligatoire.",
   "validationDuplicatePropertyKey": "Ce nom de propriété existe déjà.",
@@ -268,5 +266,11 @@
   "recognitionRecogniseDocument": "Reconnaître le texte",
   "recognitionRecognisePhoto": "Reconnaître le texte d'une photo",
   "recognitionReadBarcode": "Lire un code-barres",
-  "settingsRecognitionLanguage": "Langue de reconnaissance"
+  "settingsRecognitionLanguage": "Langue de reconnaissance",
+  "incompleteLabel": "Incomplet",
+  "incompleteMissingCategory": "Ajoutez une catégorie pour compléter cet objet",
+  "incompleteMissingMainPhoto": "Ajoutez une photo principale pour compléter cet objet",
+  "incompleteMissingBoth": "Ajoutez une catégorie et une photo principale pour compléter cet objet",
+  "itemsDeletedMessage": "{count, plural, =1{Objet supprimé} other{{count} objets supprimés}}",
+  "commonUndo": "Annuler"
 }

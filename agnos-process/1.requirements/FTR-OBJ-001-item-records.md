@@ -90,7 +90,7 @@ Legacy: top-level-requirements-ai-reviewed.md v3.0 sections 2.1, 2.3, 2.4, 2.5, 
   - When the user saves
   - Then the item is not persisted
   - And when the user fills in the acquisition date and saves again, the item is persisted
-- **Dependencies**: RQ-OBJ-001, RQ-OBJ-012, ADR-OBJ-001
+- **Dependencies**: RQ-OBJ-001, RQ-OBJ-012, ADR-OBJ-001, ADR-OBJ-003
 
 ### RQ-OBJ-007: New item sorted insertion
 - **Category**: Functional
@@ -288,7 +288,7 @@ Legacy: top-level-requirements-ai-reviewed.md v3.0 sections 2.1, 2.3, 2.4, 2.5, 
   - Given the item form with an empty name
   - When the user attempts to save
   - Then the item is not persisted (RQ-OBJ-006)
-- **Dependencies**: RQ-OBJ-005, RQ-OBJ-006, RQ-OBJ-012, RQ-SCR-001, RQ-DET-001, RQ-NFR-002, RQ-NFR-006, RQ-DSN-001, ADR-DSN-001
+- **Dependencies**: RQ-OBJ-005, RQ-OBJ-006, RQ-OBJ-012, RQ-SCR-001, RQ-DET-001, RQ-NFR-002, RQ-NFR-006, RQ-DSN-001, ADR-DSN-001, ADR-OBJ-003
 
 ---
 
@@ -305,7 +305,7 @@ Legacy: top-level-requirements-ai-reviewed.md v3.0 sections 2.1, 2.3, 2.4, 2.5, 
   - Given the item "Lamp" deleted after confirmation
   - When 5 seconds elapse without Undo
   - Then "Lamp" and its media files are permanently deleted (RQ-MED-005)
-- **Dependencies**: RQ-OBJ-010, RQ-OBJ-011, RQ-OBJ-016, RQ-MED-005, RQ-NFR-002, RQ-NFR-006, RQ-DSN-001, ADR-DSN-001
+- **Dependencies**: RQ-OBJ-010, RQ-OBJ-011, RQ-OBJ-016, RQ-MED-005, RQ-NFR-002, RQ-NFR-006, RQ-DSN-001, ADR-DSN-001, ADR-OBJ-003
 
 ---
 

@@ -8,10 +8,11 @@ part of 'media_providers.dart';
 
 String _$mediaStoreHash() => r'de896546db1ab98e9a35fd4098217b21df263d39';
 
-/// The encrypted media store -- D-85.
+/// The encrypted media store -- DEC-MED-007.
 ///
 /// Created asynchronously in `main()` (the media key comes from the OS
 /// keystore) and injected with `overrideWithValue`, like the database.
+/// RQ-BCK-001 / RQ-MED-005 / RQ-SEC-003 / RQ-OBJ-017
 ///
 /// Copied from [mediaStore].
 @ProviderFor(mediaStore)
@@ -31,7 +32,7 @@ typedef MediaStoreRef = ProviderRef<MediaStore>;
 String _$mediaPathsHash() => r'212785db18094e88e16e4fa444455ef5c290159c';
 
 /// File-system layout of the media store, shared with the backup service
-/// (RQ-BCK-002 / D-94). Overridden at startup.
+/// (RQ-BCK-002 / DEC-BCK-004). Overridden at startup.
 ///
 /// Copied from [mediaPaths].
 @ProviderFor(mediaPaths)
@@ -50,7 +51,7 @@ final mediaPathsProvider = Provider<MediaPaths>.internal(
 typedef MediaPathsRef = ProviderRef<MediaPaths>;
 String _$mediaCipherHash() => r'beb968f4c043c453cdb98acdd6573079c8840ebe';
 
-/// Device media cipher, shared with the backup service (RQ-BCK-002 / D-86).
+/// Device media cipher, shared with the backup service (RQ-BCK-002 / DEC-MED-008).
 /// Overridden at startup.
 ///
 /// Copied from [mediaCipher].

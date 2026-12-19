@@ -1,4 +1,5 @@
 // RQ-DET-001 / RQ-DET-003 / RQ-OBJ-016 / RQ-OBJ-020 / DEC-SCR-004 / DEC-SCR-005 / DEC-SCR-009
+// RQ-OBJ-021 / RQ-OBJ-022 / DEC-OBJ-011 / DEC-OBJ-012 / DEC-OBJ-014
 // Widget tests for the item detail pane.
 // Generated with Claude Code
 
@@ -14,7 +15,9 @@ import 'package:flutins/domain/entities/media_attachment.dart';
 import 'package:flutins/domain/entities/tag.dart';
 import 'package:flutins/domain/repositories/item_repository.dart';
 import 'package:flutins/domain/services/document_opener.dart';
+import 'package:flutins/domain/usecases/delete_items_use_case.dart';
 import 'package:flutins/domain/value_objects/money.dart';
+import 'package:flutins/presentation/common/incomplete_badge.dart';
 import 'package:flutins/presentation/home/tag_list_provider.dart';
 import 'package:flutins/presentation/item_detail/item_detail_pane.dart';
 import 'package:flutter/material.dart';
@@ -230,11 +233,35 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.text('Delete').last);
       await tester.pumpAndSettle();
+      // RQ-OBJ-022 / DEC-OBJ-012: the detail closes at once, the deletion
+      // itself runs once the undo delay has elapsed.
+      expect(called, isTrue);
+      expect(repo.deleted, isEmpty);
+      await tester.pump(deletionUndoDelay);
+      await tester.pumpAndSettle();
       expect(repo.deleted, [
         ['item-1'],
       ]);
       expect(media.deletedItemFolders, ['item-1']);
-      expect(called, isTrue);
+    });
+
+    // RQ-OBJ-022 / DEC-OBJ-012 / DEC-OBJ-014
+    testWidgets('Given the item deleted from the detail view, When Undo is '
+        'activated within the delay, Then neither the item nor its media '
+        'are deleted', (tester) async {
+      final repo = await pump(tester, _fullItem(), showActions: true);
+      await tester.tap(find.byTooltip('Delete'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Delete').last);
+      await tester.pumpAndSettle();
+      expect(find.text('Item deleted'), findsOneWidget);
+
+      await tester.tap(find.widgetWithText(SnackBarAction, 'Undo'));
+      await tester.pumpAndSettle();
+      await tester.pump(deletionUndoDelay);
+      await tester.pumpAndSettle();
+      expect(repo.deleted, isEmpty);
+      expect(media.deletedItemFolders, isEmpty);
     });
 
     testWidgets('Given the delete dialog, When cancelled, Then nothing is '
@@ -245,6 +272,24 @@ void main() {
       await tester.tap(find.text('Cancel'));
       await tester.pumpAndSettle();
       expect(repo.deleted, isEmpty);
+    });
+  });
+
+  group('ItemDetailPane incomplete indicator -- RQ-OBJ-021 / DEC-OBJ-011', () {
+    testWidgets('Given an item without category nor main photo, When shown, '
+        'Then the incomplete indicator is displayed', (tester) async {
+      await pump(
+        tester,
+        _fullItem().copyWith(category: '', mediaAttachments: const []),
+      );
+      expect(find.byType(IncompleteBadge), findsOneWidget);
+      expect(find.text('Incomplete'), findsOneWidget);
+    });
+
+    testWidgets('Given an item with a category and a main photo, When shown, '
+        'Then no incomplete indicator is displayed', (tester) async {
+      await pump(tester, _fullItem());
+      expect(find.text('Incomplete'), findsNothing);
     });
   });
 }

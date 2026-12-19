@@ -1,6 +1,7 @@
 // RQ-SCR-002 / RQ-SCR-005 / RQ-SCR-006 / RQ-SCR-007 / RQ-SCR-008 / RQ-SCR-009 / RQ-DET-006 / RQ-SEL-005 / RQ-OBJ-011
 // RQ-SEL-001 / RQ-SEL-003 / RQ-SEL-004 / RQ-NFR-003 / RQ-NFR-004 / RQ-BCK-004
 // RQ-OBJ-020 / DEC-SCR-005 / DEC-SCR-007 / DEC-SCR-011
+// RQ-OBJ-021 / RQ-OBJ-022 / DEC-OBJ-011 / DEC-OBJ-012 / DEC-OBJ-013 / DEC-OBJ-014
 // Widget tests of the v2 home screen.
 // Generated with Claude Code
 
@@ -13,9 +14,11 @@ import 'package:flutins/domain/entities/item.dart';
 import 'package:flutins/domain/entities/tag.dart';
 import 'package:flutins/domain/repositories/item_repository.dart';
 import 'package:flutins/domain/repositories/settings_repository.dart';
+import 'package:flutins/domain/usecases/delete_items_use_case.dart';
 import 'package:flutins/domain/value_objects/money.dart';
 import 'package:flutins/l10n/generated/app_localizations.dart';
 import 'package:flutins/presentation/backup/backup_reminder_provider.dart';
+import 'package:flutins/presentation/common/incomplete_badge.dart';
 import 'package:flutins/presentation/home/home_screen.dart';
 import 'package:flutins/presentation/home/widgets/item_collection_view.dart';
 import 'package:flutins/presentation/home/widgets/item_grid_card.dart';
@@ -354,10 +357,130 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.widgetWithText(TextButton, 'Delete'));
       await tester.pumpAndSettle();
+      // RQ-OBJ-022 / DEC-OBJ-012: the deletion runs after the undo delay.
+      await tester.pump(deletionUndoDelay);
+      await tester.pumpAndSettle();
       expect(repo.deleted, [
         ['a'],
       ]);
       expect(find.text('1 selected'), findsNothing);
+    });
+  });
+
+  group('RQ-OBJ-022 deletion undo', () {
+    Future<void> deleteLaptop(WidgetTester tester) async {
+      await pump(tester, [_laptop, _sofa]);
+      await tester.longPress(find.text('Laptop'));
+      await tester.pumpAndSettle();
+      await tester.sendKeyEvent(LogicalKeyboardKey.delete);
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(TextButton, 'Delete'));
+      await tester.pumpAndSettle();
+    }
+
+    // RQ-OBJ-022 / DEC-OBJ-012 / DEC-OBJ-013 / DEC-OBJ-014
+    testWidgets('Given "Laptop" deleted after confirmation, When Undo is '
+        'activated within the delay, Then "Laptop" is shown again and never '
+        'deleted', (tester) async {
+      await deleteLaptop(tester);
+      expect(find.text('Laptop'), findsNothing);
+      expect(find.text('Item deleted'), findsOneWidget);
+
+      await tester.tap(find.widgetWithText(SnackBarAction, 'Undo'));
+      await tester.pumpAndSettle();
+      expect(find.text('Laptop'), findsOneWidget);
+
+      await tester.pump(deletionUndoDelay);
+      await tester.pumpAndSettle();
+      expect(repo.deleted, isEmpty);
+      expect(find.text('Laptop'), findsOneWidget);
+    });
+
+    // RQ-OBJ-022 / DEC-OBJ-012 / DEC-OBJ-014
+    testWidgets('Given "Laptop" deleted after confirmation, When the delay '
+        'elapses without Undo, Then it is permanently deleted and the snack '
+        'bar is gone', (tester) async {
+      await deleteLaptop(tester);
+      expect(repo.deleted, isEmpty);
+
+      await tester.pump(deletionUndoDelay);
+      await tester.pumpAndSettle();
+      expect(repo.deleted, [
+        ['a'],
+      ]);
+      expect(find.text('Item deleted'), findsNothing);
+    });
+  });
+
+  group('RQ-OBJ-021 incomplete indicator', () {
+    final Item complete = makeItem(
+      id: 'd',
+      name: 'Camera',
+      mediaAttachments: [
+        makeAttachment(id: 'm', itemId: 'd', isMainPhoto: true),
+      ],
+    );
+    final Item drill = makeItem(id: 'e', name: 'Drill', category: '');
+    Finder collection() => find
+        .descendant(
+          of: find.byType(ItemCollectionView),
+          matching: find.byType(Scrollable),
+        )
+        .first;
+
+    // RQ-OBJ-021 / DEC-OBJ-011
+    testWidgets('Given a complete and an incomplete item, When the list is '
+        'shown, Then only the incomplete item carries the indicator', (
+      tester,
+    ) async {
+      await pump(tester, [complete, drill]);
+
+      final drillTile = find.byKey(const ValueKey('item-tile-e'));
+      final cameraTile = find.byKey(const ValueKey('item-tile-d'));
+      await tester.scrollUntilVisible(
+        drillTile,
+        _scrollStep,
+        scrollable: collection(),
+      );
+      expect(
+        find.descendant(of: drillTile, matching: find.byType(IncompleteBadge)),
+        findsOneWidget,
+      );
+      expect(
+        find.descendant(of: drillTile, matching: find.text('Incomplete')),
+        findsOneWidget,
+      );
+      await tester.scrollUntilVisible(
+        cameraTile,
+        -_scrollStep,
+        scrollable: collection(),
+      );
+      expect(
+        find.descendant(of: cameraTile, matching: find.text('Incomplete')),
+        findsNothing,
+      );
+    });
+
+    // RQ-OBJ-021 / DEC-OBJ-011
+    testWidgets('Given an incomplete item, When the grid is shown, Then its '
+        'card carries the indicator icon', (tester) async {
+      await pump(tester, [complete, drill]);
+      await tester.tap(find.byTooltip('Grid view'));
+      await tester.pumpAndSettle();
+
+      final drillCard = find.byKey(const ValueKey('item-card-e'));
+      await tester.scrollUntilVisible(
+        drillCard,
+        _scrollStep,
+        scrollable: collection(),
+      );
+      expect(
+        find.descendant(
+          of: drillCard,
+          matching: find.byIcon(IncompleteBadge.icon),
+        ),
+        findsOneWidget,
+      );
     });
   });
 

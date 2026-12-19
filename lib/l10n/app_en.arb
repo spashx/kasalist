@@ -65,14 +65,6 @@
   "@validationNameRequired": {
     "description": "RQ-OBJ-006"
   },
-  "validationCategoryRequired": "Category is required.",
-  "@validationCategoryRequired": {
-    "description": "RQ-OBJ-006"
-  },
-  "validationMainPhotoRequired": "A main photo is required.",
-  "@validationMainPhotoRequired": {
-    "description": "RQ-OBJ-006"
-  },
   "validationInvalidAmount": "Enter a positive amount with at most 2 decimals.",
   "@validationInvalidAmount": {
     "description": "RQ-OBJ-019"
@@ -1284,5 +1276,34 @@
   "settingsRecognitionLanguage": "Recognition language",
   "@settingsRecognitionLanguage": {
     "description": "RQ-OCR-010 -- settings entry of the recognition language"
+  },
+  "incompleteLabel": "Incomplete",
+  "@incompleteLabel": {
+    "description": "RQ-OBJ-021 / DEC-OBJ-011 -- label of the incomplete item indicator"
+  },
+  "incompleteMissingCategory": "Add a category to complete this item",
+  "@incompleteMissingCategory": {
+    "description": "RQ-OBJ-021 / DEC-OBJ-011 -- tooltip when the category is missing"
+  },
+  "incompleteMissingMainPhoto": "Add a main photo to complete this item",
+  "@incompleteMissingMainPhoto": {
+    "description": "RQ-OBJ-021 / DEC-OBJ-011 -- tooltip when the main photo is missing"
+  },
+  "incompleteMissingBoth": "Add a category and a main photo to complete this item",
+  "@incompleteMissingBoth": {
+    "description": "RQ-OBJ-021 / DEC-OBJ-011 -- tooltip when category and main photo are missing"
+  },
+  "itemsDeletedMessage": "{count, plural, =1{Item deleted} other{{count} items deleted}}",
+  "@itemsDeletedMessage": {
+    "description": "RQ-OBJ-022 / DEC-OBJ-014 -- snack bar after a confirmed deletion",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "commonUndo": "Undo",
+  "@commonUndo": {
+    "description": "RQ-OBJ-022 / DEC-OBJ-014 -- undo action of the deletion snack bar"
   }
 }

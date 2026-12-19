@@ -1,10 +1,14 @@
-// RQ-OBJ-010 / RQ-MED-005 / DEC-MED-010
+// RQ-OBJ-010 / RQ-MED-005 / DEC-MED-010 / RQ-OBJ-022 / DEC-OBJ-012
 // Use case: delete items and every media file they own.
 // Pure Dart -- depends only on domain contracts.
 // Generated with Claude Code
 
 import '../repositories/item_repository.dart';
 import '../services/media_store.dart';
+
+/// Delay during which a confirmed deletion can still be undone before this
+/// use case runs -- RQ-OBJ-022 / DEC-OBJ-012.
+const Duration deletionUndoDelay = Duration(seconds: 5);
 
 /// Deletes items, then their media folders -- RQ-OBJ-010 / RQ-MED-005 / DEC-MED-010.
 ///

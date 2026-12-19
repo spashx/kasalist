@@ -32,33 +32,33 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-OBJ-019: Implement incomplete item saving
 - **Tier**: L
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Allow saving an item with only a name and an acquisition date, and show an incomplete indicator in the list, the grid and the detail view.
 - **Requirement refs**: RQ-OBJ-006, RQ-OBJ-021
-- **ADR refs**: ADR-OBJ-003
+- **ADR refs**: ADR-OBJ-003 (DEC-OBJ-009, DEC-OBJ-010, DEC-OBJ-011), ADR-DSN-001
 - **Acceptance Criteria**:
   - Given the item form with the name "Drill" only
   - When the user saves
   - Then the item is persisted and shown with the incomplete indicator until a category and a main photo are set
 - **Dependencies**: TASK-NFR-012
 - **Assignee**: AI
-- **Verification**: Pending
-- **Assumptions**: Pending
+- **Verification**: `flutter analyze`: No issues found. Full `flutter test`: 665 passed, 0 skipped, 0 failed. Save with name only: item_form_controller_test "Given the name "Drill" only ... persisted without category or main photo" pass; empty name still blocked (item_form_screen_test "only the name error" pass); validator reports name only (item_validation_test, 3 new/updated tests pass). Predicate: item_completeness_test 5 pass. Indicator: incomplete_badge_test 5 pass (label, 3 tooltips, compact icon, fr), home_screen_test list tile + grid card 2 pass, item_detail_pane_test shown/hidden 2 pass. Export/dossier cope with empty category and no photo: pdf 1, zip 1, dossier 1 pass; itemSubtitle without category: item_display_test 4 pass. Existing tests updated to the new behaviour (category/photo no longer errors, label "Category" without marker).
+- **Assumptions**: Category and main photo keep their RQ-OBJ-004 non-removable status (`ItemMandatoryFields` unchanged); codes `categoryRequired`/`mainPhotoRequired` and their l10n strings removed; no hint shown in the form for the optional fields; indicator colours = `secondaryContainer`/`onSecondaryContainer`.
 
 ### TASK-OBJ-020: Implement item deletion undo
 - **Tier**: M
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Offer a 5-second Undo after a confirmed deletion from the main screen or the detail view, restoring the items with their tags and media.
 - **Requirement refs**: RQ-OBJ-022
-- **ADR refs**: ADR-OBJ-003
+- **ADR refs**: ADR-OBJ-003 (DEC-OBJ-012, DEC-OBJ-013, DEC-OBJ-014), ADR-DSN-001
 - **Acceptance Criteria**:
   - Given the item "Camera" deleted after confirmation
   - When the user activates Undo within 5 seconds
   - Then "Camera" is restored with its photos and tags, and without Undo it is permanently deleted
 - **Dependencies**: TASK-NFR-012
 - **Assignee**: AI
-- **Verification**: Pending
-- **Assumptions**: Pending
+- **Verification**: `flutter analyze`: No issues found. Full `flutter test`: 665 passed, 0 skipped, 0 failed. Notifier: pending_deletion_notifier_test 6 pass (delay 5 s, commit after delay with media, undo, undo after commit no-op, independent batches, dispose = nothing deleted). Hidden at once / back on undo: item_list_notifier_test 1 pass. Home (selection + Delete key): home_screen_test undo and timeout 2 pass, existing delete test pass after the delay. Detail: item_detail_pane_test closes at once, deletes after delay, undo keeps item and media 2 pass. Confirmation dialog unchanged (cancel tests pass). Restoration of photos and tags holds because nothing is deleted before the delay (rows and media untouched).
+- **Assumptions**: Deferred deletion instead of re-insertion; application closed during the delay keeps the items; an export started during the delay still includes the items; `deletionUndoDelay` lives in the domain use case file (presentation durations are treated as visual by the design-system check).
 
 ### TASK-SCR-012: Implement dossier status filters
 - **Tier**: M

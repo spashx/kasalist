@@ -1,4 +1,5 @@
 // RQ-OBJ-009 / RQ-OBJ-016 / RQ-OBJ-017 / RQ-DET-001 / RQ-DET-003 / RQ-DET-004 / DEC-SCR-004 / DEC-SCR-005 / DEC-NFR-021 / DEC-DET-001
+// RQ-OBJ-022 / DEC-OBJ-014
 // Actions of the detail view: edit, duplicate, export, delete, open document.
 // Generated with Claude Code
 
@@ -14,6 +15,7 @@ import '../../domain/entities/media_attachment.dart';
 import '../common/l10n_extension.dart';
 import '../export/export_flow.dart';
 import '../home/widgets/delete_confirmation_dialog.dart';
+import '../home/widgets/undoable_deletion.dart';
 
 // Actions of the overflow menu in compact mode (RQ-DET-004).
 enum _DetailAction { duplicate, export, delete }
@@ -115,11 +117,12 @@ class ItemDetailActions extends ConsumerWidget {
     }
   }
 
-  /// RQ-OBJ-016: confirm, delete the item and its media, then notify.
+  /// RQ-OBJ-016 / RQ-OBJ-022: confirm, schedule the undoable deletion of the
+  /// item and its media (DEC-OBJ-014), then notify so the detail closes.
   Future<void> _delete(BuildContext context, WidgetRef ref) async {
     final confirmed = await showDeleteConfirmationDialog(context, 1);
-    if (confirmed != true) return;
-    await ref.read(deleteItemsUseCaseProvider).call([item.id]);
+    if (confirmed != true || !context.mounted) return;
+    scheduleUndoableDeletion(context, ref, [item.id]);
     onDeleted?.call();
   }
 }

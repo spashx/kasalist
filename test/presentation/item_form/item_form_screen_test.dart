@@ -1,4 +1,4 @@
-// RQ-OBJ-012 / RQ-OBJ-013 / RQ-OBJ-015 / RQ-OBJ-018 / RQ-OBJ-019 / DEC-SCR-010 / RQ-MED-004
+// RQ-OBJ-012 / RQ-OBJ-013 / RQ-OBJ-015 / RQ-OBJ-018 / RQ-OBJ-019 / DEC-SCR-010 / RQ-MED-004 / RQ-OBJ-021 / DEC-OBJ-009
 // Widget tests for the v2 item form screen.
 // Generated with Claude Code
 
@@ -81,16 +81,17 @@ void main() {
       await unmount(tester);
     });
 
-    testWidgets('Given an invalid form, When Save is tapped, Then errors and '
-        'the fix-errors snackbar are shown', (tester) async {
+    testWidgets('Given an empty form, When Save is tapped, Then only the '
+        'name error and the fix-errors snackbar are shown '
+        '(RQ-OBJ-021 / DEC-OBJ-009)', (tester) async {
       await pumpForm(tester);
 
       await tester.tap(find.byType(FilledButton));
       await tester.pumpAndSettle();
 
       expect(find.text('Name is required.'), findsOneWidget);
-      expect(find.text('Category is required.'), findsOneWidget);
-      expect(find.text('A main photo is required.'), findsOneWidget);
+      expect(find.text('Category is required.'), findsNothing);
+      expect(find.text('A main photo is required.'), findsNothing);
       expect(find.text('Please complete the required fields.'), findsOneWidget);
       await unmount(tester);
     });
@@ -154,7 +155,7 @@ void main() {
         'predefined category is proposed', (tester) async {
       await pumpForm(tester);
 
-      await tester.enterText(field('Category *'), 'Elec');
+      await tester.enterText(field('Category'), 'Elec');
       await tester.pumpAndSettle();
 
       expect(find.text('Electronics'), findsOneWidget);

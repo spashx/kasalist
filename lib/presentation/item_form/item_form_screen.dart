@@ -1,6 +1,6 @@
 // RQ-OBJ-005 / RQ-OBJ-006 / RQ-OBJ-007 / RQ-OBJ-009 / RQ-OBJ-012 / RQ-OBJ-013
 // RQ-OBJ-015 / RQ-MED-001 / RQ-MED-002 / RQ-MED-008 / DEC-OBJ-007 / DEC-SCR-010
-// RQ-OCR-001 / RQ-OCR-002 / RQ-OCR-003 / RQ-OCR-005 / RQ-OCR-007 / DEC-OCR-007
+// RQ-OCR-001 / RQ-OCR-002 / RQ-OCR-003 / RQ-OCR-005 / RQ-OCR-007 / DEC-OCR-007 / RQ-OBJ-021 / DEC-OBJ-009
 // Item create / edit form screen (v2): sectioned Material 3 cards, always
 // enabled Save, error display after touch or submit, discard confirmation,
 // and capture-first photo prompt in create mode.
@@ -15,8 +15,6 @@ import '../../data/providers/recognition_providers.dart';
 import '../../data/providers/repository_providers.dart';
 import '../../domain/entities/app_settings.dart';
 import '../../domain/entities/media_attachment.dart';
-import '../../domain/validation/item_validation.dart';
-import '../common/validation_messages.dart';
 import '../common/l10n_extension.dart';
 import 'item_form_controller.dart';
 import 'recognition/item_recognition_flow.dart';
@@ -151,9 +149,6 @@ class _ItemFormScreenState extends ConsumerState<ItemFormScreen> {
             attachments: formState.mediaAttachments,
             notifier: notifier,
             pickerService: picker,
-            errorText: errors[ItemMandatoryFields.mainPhoto]?.message(
-              context.l10n,
-            ),
           ),
           IdentificationSection(
             key: ValueKey('$_identificationKey$_recognitionRevision'),

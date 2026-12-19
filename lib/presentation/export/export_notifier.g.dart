@@ -8,7 +8,7 @@ part of 'export_notifier.dart';
 
 String _$exportNotifierHash() => r'ca3586f357ba0bda0d968096b3473db417334900';
 
-/// Controller of the export flow -- RQ-EXP-004 / D-104.
+/// Controller of the export flow -- RQ-EXP-004 / DEC-SCR-008.
 ///
 /// Copied from [ExportNotifier].
 @ProviderFor(ExportNotifier)

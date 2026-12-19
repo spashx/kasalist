@@ -1,4 +1,4 @@
-// RQ-OBJ-005 / RQ-OBJ-006 / RQ-OBJ-008 / RQ-OBJ-009 / DEC-OBJ-003 / DEC-OBJ-005
+// RQ-OBJ-005 / RQ-OBJ-006 / RQ-OBJ-008 / RQ-OBJ-009 / RQ-OBJ-021 / DEC-OBJ-003 / DEC-OBJ-005 / DEC-OBJ-009
 // Unit tests for ItemFormController: verifies draft mutations, live validation,
 // save result types, and edit-mode loading.
 // Model: Claude Opus 4.6
@@ -240,29 +240,23 @@ void main() {
         expect(notifier.errors, contains(ItemMandatoryFields.name));
       });
 
-      test('Given blank category in draft, '
+      test('Given blank category and no media attachments in draft, '
           'When errors is accessed, '
-          'Then it contains an error for the category field', () {
-        // When / Then (initial state has blank category)
-        expect(notifier.errors, contains(ItemMandatoryFields.category));
+          'Then neither the category nor the mainPhoto field is in error '
+          '(RQ-OBJ-021 / DEC-OBJ-009)', () {
+        // When / Then (initial state has blank category and no photo)
+        expect(notifier.errors, isNot(contains(ItemMandatoryFields.category)));
+        expect(notifier.errors, isNot(contains(ItemMandatoryFields.mainPhoto)));
       });
 
-      test('Given no media attachments, '
-          'When errors is accessed, '
-          'Then it contains an error for the mainPhoto field', () {
-        // When / Then
-        expect(notifier.errors, contains(ItemMandatoryFields.mainPhoto));
-      });
-
-      test('Given only name and category filled but no main photo, '
+      test('Given only the name filled, without category or main photo, '
           'When isValid is checked, '
-          'Then it is false', () {
+          'Then it is true (RQ-OBJ-021 / DEC-OBJ-009)', () {
         // Given
-        notifier.setName('Camera');
-        notifier.setCategory('Electronics');
+        notifier.setName('Drill');
 
         // When / Then
-        expect(notifier.isValid, isFalse);
+        expect(notifier.isValid, isTrue);
       });
 
       test('Given name, category, and a main photo attachment all set, '
@@ -295,6 +289,24 @@ void main() {
         expect(result, isA<ItemSaveFailure>());
         final failure = result as ItemSaveFailure;
         expect(failure.errors, isNotEmpty);
+      });
+
+      test('Given the name "Drill" only, '
+          'When save is called, '
+          'Then the item is persisted without category or main photo '
+          '(RQ-OBJ-021 / DEC-OBJ-009)', () async {
+        // Given
+        notifier.setName('Drill');
+
+        // When
+        final result = await notifier.save();
+
+        // Then
+        expect(result, isA<ItemSaveSuccess>());
+        final saved = (result as ItemSaveSuccess).savedItem;
+        expect(saved.name, 'Drill');
+        expect(saved.category, isEmpty);
+        expect(saved.mainPhoto, isNull);
       });
 
       test('Given all mandatory fields are satisfied, '

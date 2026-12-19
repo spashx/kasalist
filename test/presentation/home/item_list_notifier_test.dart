@@ -1,4 +1,4 @@
-// RQ-OBJ-007 / RQ-SCR-002 / RQ-SCR-003 / DEC-OBJ-002
+// RQ-OBJ-007 / RQ-SCR-002 / RQ-SCR-003 / DEC-OBJ-002 / RQ-OBJ-022 / DEC-OBJ-013
 // Unit tests for ItemListNotifier: verifies sorted item-list emission,
 // default sort order, and runtime sort changes.
 //
@@ -16,6 +16,7 @@ import 'package:flutins/data/providers/repository_providers.dart';
 import 'package:flutins/domain/entities/item.dart';
 import 'package:flutins/domain/value_objects/sort_option.dart';
 import 'package:flutins/presentation/home/item_list_provider.dart';
+import 'package:flutins/presentation/home/pending_deletion_notifier.dart';
 
 import '../../helpers/test_database.dart';
 
@@ -233,6 +234,51 @@ void main() {
           ]);
         },
       );
+    });
+  });
+
+  // -------------------------------------------------------------------------
+  // RQ-OBJ-022 / DEC-OBJ-013: pending deletions are excluded
+  // -------------------------------------------------------------------------
+
+  group('ItemListNotifier pending deletion -- RQ-OBJ-022 / DEC-OBJ-013', () {
+    late AppDatabase db;
+    late ProviderContainer container;
+
+    setUp(() {
+      db = createTestDatabase();
+      container = _makeContainer(db);
+    });
+
+    tearDown(() async {
+      container.dispose();
+      await db.close();
+    });
+
+    test('Given "Apple" and "Mango" listed, When "Apple" is scheduled for '
+        'deletion then undone, Then it disappears from the list then comes '
+        'back in sorted order', () async {
+      // Given
+      final repo = container.read(itemRepositoryProvider);
+      await repo.saveItem(_makeItem(id: 'a', name: 'Apple'));
+      await repo.saveItem(_makeItem(id: 'm', name: 'Mango'));
+      await _startAndAwaitFirst(container);
+      final pending = container.read(pendingDeletionNotifierProvider.notifier);
+
+      // When
+      final deletion = pending.schedule(const ['a']);
+
+      // Then
+      List<String> names() => container
+          .read(itemListNotifierProvider)
+          .requireValue
+          .items
+          .map((i) => i.name)
+          .toList();
+      expect(names(), ['Mango']);
+
+      pending.undo(deletion);
+      expect(names(), ['Apple', 'Mango']);
     });
   });
 }

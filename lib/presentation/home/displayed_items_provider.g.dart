@@ -10,7 +10,7 @@ String _$displayedItemsHash() => r'26680ceef214928a954d0f5562f3872c334e447c';
 
 /// Sorted items narrowed by query and filters -- RQ-SCR-004 / RQ-SCR-007.
 ///
-/// Summary, selection and "Select by..." all work on this list (D-103).
+/// Summary, selection and "Select by..." all work on this list (DEC-SCR-007).
 ///
 /// Copied from [displayedItems].
 @ProviderFor(displayedItems)

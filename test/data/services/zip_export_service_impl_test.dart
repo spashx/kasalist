@@ -1,4 +1,4 @@
-// RQ-EXP-002 / RQ-EXP-005 / DEC-MED-011
+// RQ-EXP-002 / RQ-EXP-005 / DEC-MED-011 / RQ-OBJ-021
 // Unit tests for ZipExportServiceImpl.uniqueEntryName.
 // Generated with Claude Code
 
@@ -121,6 +121,24 @@ void main() {
       expect(names, contains('media/Lamp/photo (2).jpg'));
       expect(names, contains('media/Desk/photo.jpg'));
       expect(names.toSet(), hasLength(names.length));
+    });
+
+    // RQ-OBJ-021 / DEC-OBJ-010: incomplete items are exportable.
+    test('Given an item without category nor media, When zipped, Then the '
+        'archive holds the PDF only', () async {
+      final pdf = File(p.join(tempDir.path, 'flutins_report_y.pdf'))
+        ..writeAsBytesSync([1, 2, 3]);
+
+      final path = await ZipExportServiceImpl(
+        media,
+      ).exportToZip(pdf.path, [makeItem(id: 'c', name: 'Drill', category: '')]);
+
+      final names = ZipDecoder()
+          .decodeBytes(File(path).readAsBytesSync())
+          .files
+          .map((f) => f.name)
+          .toList();
+      expect(names, ['flutins_report_y.pdf']);
     });
   });
 

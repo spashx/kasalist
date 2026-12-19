@@ -1,4 +1,4 @@
-// RQ-EXP-001 / RQ-EXP-007 / RQ-EXP-008 / RQ-SEC-004 / DEC-EXP-012 / DEC-EXP-014
+// RQ-EXP-001 / RQ-EXP-007 / RQ-EXP-008 / RQ-SEC-004 / DEC-EXP-012 / DEC-EXP-014 / RQ-OBJ-021
 // Unit tests for PdfExportServiceImpl: file location, content and structure.
 // Generated with Claude Code
 
@@ -158,6 +158,23 @@ void main() {
       final path = await service().exportToPdf(request());
 
       expect(File(path).existsSync(), isTrue);
+    });
+
+    // RQ-OBJ-021 / DEC-OBJ-010: incomplete items are exportable.
+    test('Given an item without category nor main photo, When exported, '
+        'Then the report is produced and names the item', () async {
+      final base = request();
+      final path = await service().exportToPdf(
+        PdfReportRequest(
+          items: [makeItem(id: 'item-3', name: 'Perceuse', category: '')],
+          tagNames: base.tagNames,
+          settings: base.settings,
+          texts: base.texts,
+        ),
+      );
+
+      expect(File(path).existsSync(), isTrue);
+      expect(_pdfText(path), contains('Perceuse'));
     });
 
     test('Given empty owner settings, When exported, Then no owner line '
