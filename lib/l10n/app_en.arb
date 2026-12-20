@@ -1037,6 +1037,18 @@
   "@pdfSummary": {
     "description": "RQ-EXP-007"
   },
+  "pdfColumnRoom": "Room",
+  "@pdfColumnRoom": {
+    "description": "RQ-EXP-007 / RQ-EXP-010 (TASK-EXP-012): short summary column label"
+  },
+  "pdfColumnAcquired": "Acquired",
+  "@pdfColumnAcquired": {
+    "description": "RQ-EXP-007 / RQ-EXP-010 (TASK-EXP-012): short summary column label"
+  },
+  "pdfColumnReplacement": "Replacement",
+  "@pdfColumnReplacement": {
+    "description": "RQ-EXP-007 / RQ-EXP-010 (TASK-EXP-012): short summary column label"
+  },
   "pdfTotal": "Total",
   "@pdfTotal": {
     "description": "RQ-EXP-007"

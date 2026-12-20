@@ -43,3 +43,19 @@ This plan implements the tasks in the format specified below.
 - **Assignee**: AI
 - **Verification**: `pdf_export_service_impl_test.dart`: annex A1 (2-page PDF) on pages 8-9 with "Annexe A1", "Laptop", "Page 1 sur 2 du document"; A2 (JPEG) on page 10 naming Bike; A3 (corrupted) on page 11 naming Sofa with "Ce document n'a pas pu être inclus dans le rapport."; sheet lines "invoice.pdf - Annexe A1, page 8", "receipt.jpg - Annexe A2, page 10", "invoice.pdf - Annexe A3, page 11"; manual not annexed; table of contents "Annexe A1 : invoice.pdf (Laptop) 8" .. "(Sofa) 11". `report_annexes_test.dart` 4 passed (numbering, 1600 px rendering, document closed, renderer cache cleaned once, damaged PDF / undecodable / missing file give empty annexes). `report_texts_builder_test.dart` 2 passed ("invoice.pdf - Annex A1, page 9" in English). `flutter test`: 789 passed, 0 skipped, 0 failed.
 - **Assumptions**: A file is rendered as PDF when it starts with `%PDF`, otherwise decoded as an image. The rasteriser cleanup runs once per report, only when a PDF was opened. pdfx rendering on a device (Android, Windows) was not run here: tests use a fake rasteriser and the visual check used pdftoppm.
+
+### TASK-EXP-012: Fit summary table header
+- **Tier**: M
+- **Status**: Done
+- **Description**: Give the summary table short column labels (room, acquisition, replacement) and column widths sized to their content, so that headers and usual item names hold on one line in English and French.
+- **Requirement refs**: RQ-EXP-007, RQ-EXP-010
+- **ADR refs**: ADR-EXP-004
+- **Acceptance Criteria**:
+  - Given a report in English or French
+  - When the summary table is rendered
+  - Then its header shows the short labels "Room", "Acquired", "Purchase price", "Replacement" (fr: "Pièce", "Acquis le", "Prix d'achat", "Remplacement") on one line each
+  - And the dates and an item name of up to about 25 characters hold on one line
+- **Dependencies**: TASK-EXP-010
+- **Assignee**: AI
+- **Verification**: 2 new tests (summary short labels in PDF text; en/fr labels from l10n) failing before the change, then passing; `flutter analyze` No issues found; `flutter test` 791 passed, 0 skipped, 0 failed; visual check of the summary page rendered with pdftoppm in English and French: headers and dates on one line, a 29-character French name wraps.
+- **Assumptions**: Column shares derived from Manrope widths measured with Pillow at 9 pt plus cell padding; "Replacement" / "Remplacement" used as short label, the cover and room valuation notes defining the declared value; full labels kept on the item sheets.

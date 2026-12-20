@@ -59,6 +59,17 @@ abstract final class _Columns {
   _Columns._();
 
   static const double wideFactor = 3;
+
+  /// Summary table column shares, sized from the measured widths of the
+  /// short labels, dates and amounts at the table font size, so that headers
+  /// and usual item names hold on one line -- RQ-EXP-007 / RQ-EXP-010
+  /// (TASK-EXP-012).
+  static const double summaryNameFactor = 139;
+  static const double summaryCategoryFactor = 70;
+  static const double summaryRoomFactor = 65;
+  static const double summaryDateFactor = 76;
+  static const double summaryPurchaseFactor = 82;
+  static const double summaryReplacementFactor = 83;
   static const double normalFactor = 2;
   static const int photoColumns = 3;
   static const int propertyColumns = 2;
@@ -616,7 +627,7 @@ class ReportPages {
   // Summary
   // -----------------------------------------------------------------------
 
-  /// Summary table with totals -- RQ-EXP-007.
+  /// Summary table with totals -- RQ-EXP-007 / RQ-EXP-010 (TASK-EXP-012).
   pw.MultiPage summary() {
     final items = _c.request.items;
     final purchase = items.fold<Money>(
@@ -634,21 +645,21 @@ class ReportPages {
         _sectionTitle(_t.summary, ReportAnchors.summary),
         pw.Table(
           columnWidths: const {
-            0: pw.FlexColumnWidth(_Columns.wideFactor),
-            1: pw.FlexColumnWidth(_Columns.normalFactor),
-            2: pw.FlexColumnWidth(_Columns.normalFactor),
-            3: pw.FlexColumnWidth(_Columns.normalFactor),
-            4: pw.FlexColumnWidth(_Columns.normalFactor),
-            5: pw.FlexColumnWidth(_Columns.normalFactor),
+            0: pw.FlexColumnWidth(_Columns.summaryNameFactor),
+            1: pw.FlexColumnWidth(_Columns.summaryCategoryFactor),
+            2: pw.FlexColumnWidth(_Columns.summaryRoomFactor),
+            3: pw.FlexColumnWidth(_Columns.summaryDateFactor),
+            4: pw.FlexColumnWidth(_Columns.summaryPurchaseFactor),
+            5: pw.FlexColumnWidth(_Columns.summaryReplacementFactor),
           },
           children: [
             _headerRow([
               _t.fieldName,
               _t.fieldCategory,
-              _t.fieldRoom,
-              _t.fieldAcquisitionDate,
+              _t.columnRoom,
+              _t.columnAcquired,
               _t.fieldPurchasePrice,
-              _t.fieldReplacementValue,
+              _t.columnReplacement,
             ], amounts),
             for (var i = 0; i < items.length; i++)
               _bodyRow(

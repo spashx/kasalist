@@ -819,6 +819,15 @@ class AppLocalizationsFr extends AppLocalizations {
   String get pdfSummary => 'Récapitulatif';
 
   @override
+  String get pdfColumnRoom => 'Pièce';
+
+  @override
+  String get pdfColumnAcquired => 'Acquis le';
+
+  @override
+  String get pdfColumnReplacement => 'Remplacement';
+
+  @override
   String get pdfTotal => 'Total';
 
   @override

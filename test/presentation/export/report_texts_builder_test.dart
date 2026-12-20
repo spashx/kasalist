@@ -34,6 +34,21 @@ void main() {
       expect(t.annexUnreadable, contains("n'a pas pu être inclus"));
     });
 
+    test('Given English and French, When the report texts are built, Then '
+        'the short summary column labels are resolved -- TASK-EXP-012', () {
+      final en = buildReportTexts(lookupAppLocalizations(const Locale('en')));
+      final fr = buildReportTexts(lookupAppLocalizations(const Locale('fr')));
+
+      expect(
+        [en.columnRoom, en.columnAcquired, en.columnReplacement],
+        ['Room', 'Acquired', 'Replacement'],
+      );
+      expect(
+        [fr.columnRoom, fr.columnAcquired, fr.columnReplacement],
+        ['Pièce', 'Acquis le', 'Remplacement'],
+      );
+    });
+
     test('Given English, When the report texts are built, Then the RQ-EXP-012 '
         'reference reads "invoice.pdf - Annex A1, page 9"', () {
       final t = buildReportTexts(lookupAppLocalizations(const Locale('en')));

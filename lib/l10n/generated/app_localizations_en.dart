@@ -813,6 +813,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pdfSummary => 'Summary';
 
   @override
+  String get pdfColumnRoom => 'Room';
+
+  @override
+  String get pdfColumnAcquired => 'Acquired';
+
+  @override
+  String get pdfColumnReplacement => 'Replacement';
+
+  @override
   String get pdfTotal => 'Total';
 
   @override

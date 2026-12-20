@@ -158,6 +158,18 @@ void main() {
     );
 
     test(
+      'Given two items, When exported, Then the summary header uses the '
+      'short column labels -- RQ-EXP-007 / RQ-EXP-010 (TASK-EXP-012)',
+      () async {
+        final path = await service().exportToPdf(request());
+        final raw = _pdfText(path);
+
+        expect(raw, contains('Acquis le'));
+        expect(raw, contains('Remplacement'));
+      },
+    );
+
+    test(
       'Given a main photo, When exported, Then an image is embedded',
       () async {
         final path = await service().exportToPdf(request());

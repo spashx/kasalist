@@ -34,6 +34,9 @@ class ReportTexts {
     required this.fieldAcquisitionDate,
     required this.fieldPurchasePrice,
     required this.fieldReplacementValue,
+    required this.columnRoom,
+    required this.columnAcquired,
+    required this.columnReplacement,
     required this.fieldSerialNumber,
     required this.fieldBrand,
     required this.fieldModel,
@@ -98,6 +101,11 @@ class ReportTexts {
   final String fieldAcquisitionDate;
   final String fieldPurchasePrice;
   final String fieldReplacementValue;
+
+  /// Short summary-table column labels -- RQ-EXP-007 / RQ-EXP-010 (TASK-EXP-012).
+  final String columnRoom;
+  final String columnAcquired;
+  final String columnReplacement;
   final String fieldSerialNumber;
   final String fieldBrand;
   final String fieldModel;

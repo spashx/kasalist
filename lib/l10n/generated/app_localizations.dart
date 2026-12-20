@@ -1460,6 +1460,24 @@ abstract class AppLocalizations {
   /// **'Summary'**
   String get pdfSummary;
 
+  /// RQ-EXP-007 / RQ-EXP-010 (TASK-EXP-012): short summary column label
+  ///
+  /// In en, this message translates to:
+  /// **'Room'**
+  String get pdfColumnRoom;
+
+  /// RQ-EXP-007 / RQ-EXP-010 (TASK-EXP-012): short summary column label
+  ///
+  /// In en, this message translates to:
+  /// **'Acquired'**
+  String get pdfColumnAcquired;
+
+  /// RQ-EXP-007 / RQ-EXP-010 (TASK-EXP-012): short summary column label
+  ///
+  /// In en, this message translates to:
+  /// **'Replacement'**
+  String get pdfColumnReplacement;
+
   /// RQ-EXP-007
   ///
   /// In en, this message translates to:
