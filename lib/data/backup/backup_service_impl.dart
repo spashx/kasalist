@@ -48,7 +48,9 @@ abstract final class BackupFormat {
   /// Constant encrypted into the manifest to check the password (DEC-BCK-001).
   static const String verifierText = 'flutins-backup-v1';
 
-  static const String filePrefix = 'flutins-backup-';
+  /// File name prefix of a new backup; restore never reads it, so backups
+  /// named by the former product are restored too (RQ-NFR-008 / DEC-NFR-029).
+  static const String filePrefix = 'kasalist-backup-';
 }
 
 /// JSON field names -- never rename (backups reference them).

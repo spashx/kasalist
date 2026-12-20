@@ -101,7 +101,7 @@ abstract class AppLocalizations {
   /// Application name
   ///
   /// In en, this message translates to:
-  /// **'Flutins'**
+  /// **'KasaList'**
   String get appTitle;
 
   /// Generic cancel
@@ -1073,7 +1073,7 @@ abstract class AppLocalizations {
   /// RQ-EXP-003
   ///
   /// In en, this message translates to:
-  /// **'Flutins -- asset inventory'**
+  /// **'KasaList -- asset inventory'**
   String get exportShareSubject;
 
   /// RQ-DET-003 / RQ-EXP-006
@@ -1253,7 +1253,7 @@ abstract class AppLocalizations {
   /// RQ-SEC-005
   ///
   /// In en, this message translates to:
-  /// **'Flutins is locked'**
+  /// **'KasaList is locked'**
   String get lockTitle;
 
   /// RQ-SEC-005
@@ -1397,7 +1397,7 @@ abstract class AppLocalizations {
   /// RQ-BCK-003
   ///
   /// In en, this message translates to:
-  /// **'This file is not a valid Flutins backup or it is damaged.'**
+  /// **'This file is not a valid KasaList backup or it is damaged.'**
   String get backupInvalidFile;
 
   /// RQ-BCK-003

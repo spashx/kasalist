@@ -48,7 +48,8 @@ ReportTexts makeReportTexts({String localeName = 'en'}) => ReportTexts(
   documentTypeLabels: {
     for (final d in DocumentType.values) d: 'Type ${d.name}',
   },
-  appName: 'Flutins',
+  // RQ-NFR-008: product name KasaList (DEC-NFR-026 / DEC-NFR-029)
+  appName: 'KasaList',
   coverSubtitle: 'Rapport destiné à l\'assureur',
   policyholder: 'Assuré',
   contract: 'Contrat d\'assurance',

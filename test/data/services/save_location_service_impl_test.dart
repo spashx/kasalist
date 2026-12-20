@@ -9,7 +9,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:flutins/data/services/save_location_service_impl.dart';
 import 'package:path/path.dart' as p;
 
-const String _suggested = 'flutins_report.pdf';
+// RQ-NFR-008: product name KasaList (DEC-NFR-026 / DEC-NFR-029)
+const String _suggested = 'kasalist_report.pdf';
 const List<int> _content = [1, 2, 3, 4];
 
 // RQ-EXP-004

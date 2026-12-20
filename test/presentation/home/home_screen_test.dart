@@ -534,7 +534,8 @@ void main() {
       await tester.sendKeyEvent(LogicalKeyboardKey.escape);
       await tester.pumpAndSettle();
       expect(find.text('1 selected'), findsNothing);
-      expect(find.text('Flutins'), findsOneWidget);
+      // RQ-NFR-008: product name KasaList (DEC-NFR-026 / DEC-NFR-029)
+      expect(find.text('KasaList'), findsOneWidget);
     });
 
     // RQ-OBJ-011: deletion runs only after the confirmation dialog.

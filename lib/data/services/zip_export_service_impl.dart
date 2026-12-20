@@ -27,7 +27,8 @@ abstract final class _ZipStrings {
   /// ZIP entry separator on every platform (RQ-EXP-005).
   static const String separator = '/';
 
-  static const String filePrefix = 'flutins_export_';
+  // RQ-NFR-008 / DEC-NFR-029: file name starts with the product name.
+  static const String filePrefix = 'kasalist_export_';
   static const String fileExtension = '.zip';
 }
 

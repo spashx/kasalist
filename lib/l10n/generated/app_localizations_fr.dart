@@ -9,7 +9,7 @@ class AppLocalizationsFr extends AppLocalizations {
   AppLocalizationsFr([String locale = 'fr']) : super(locale);
 
   @override
-  String get appTitle => 'Flutins';
+  String get appTitle => 'KasaList';
 
   @override
   String get commonCancel => 'Annuler';
@@ -603,7 +603,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get exportSaveDialogTitle => 'Enregistrer l\'export';
 
   @override
-  String get exportShareSubject => 'Flutins -- inventaire des biens';
+  String get exportShareSubject => 'KasaList -- inventaire des biens';
 
   @override
   String exportOpenFailed(String details) {
@@ -702,7 +702,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingsNeverBackedUp => 'Aucune sauvegarde';
 
   @override
-  String get lockTitle => 'Flutins est verrouillé';
+  String get lockTitle => 'KasaList est verrouillé';
 
   @override
   String get lockUnlock => 'Déverrouiller';
@@ -782,7 +782,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get backupInvalidFile =>
-      'Ce fichier n\'est pas une sauvegarde Flutins valide ou il est endommagé.';
+      'Ce fichier n\'est pas une sauvegarde KasaList valide ou il est endommagé.';
 
   @override
   String backupFailed(String details) {

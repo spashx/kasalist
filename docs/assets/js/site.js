@@ -11,10 +11,13 @@
   var SUPPORTED_LANGUAGES = ['en', 'fr'];
   var DEFAULT_LANGUAGE = 'en';
   var FRENCH_PREFIX = 'fr';
+  // RQ-NFR-008 / DEC-NFR-028: storage key kept from the former product name so that
+  // a returning visitor keeps the chosen language.
   var STORAGE_KEY = 'flutins.site.language';
+  // RQ-NFR-008 / DEC-NFR-026: page titles name the product KasaList.
   var TITLES = {
-    en: 'Flutins: private home inventory for your insurance dossier',
-    fr: 'Flutins : l\u2019inventaire privé de vos biens pour votre dossier d\u2019assurance'
+    en: 'KasaList: private home inventory for your insurance dossier',
+    fr: 'KasaList : l\u2019inventaire privé de vos biens pour votre dossier d\u2019assurance'
   };
   var ATTRIBUTE_PAIRS = [
     // [data attribute prefix, target attribute]

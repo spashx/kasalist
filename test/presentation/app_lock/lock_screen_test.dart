@@ -56,7 +56,8 @@ void main() {
       'and error displayed',
       (tester) async {
         final auth = await pump(tester, succeeds: false);
-        expect(find.text('Flutins is locked'), findsOneWidget);
+        // RQ-NFR-008: product name KasaList (DEC-NFR-026 / DEC-NFR-029)
+        expect(find.text('KasaList is locked'), findsOneWidget);
         expect(find.text('SECRET'), findsNothing);
         expect(find.text('Authentication failed. Try again.'), findsOneWidget);
         expect(auth.reasons, hasLength(1)); // auto-prompt once
@@ -67,7 +68,8 @@ void main() {
       'Given lock enabled, When authentication succeeds, Then content shown',
       (tester) async {
         await pump(tester, succeeds: true);
-        expect(find.text('Flutins is locked'), findsNothing);
+        // RQ-NFR-008: product name KasaList (DEC-NFR-026 / DEC-NFR-029)
+        expect(find.text('KasaList is locked'), findsNothing);
         expect(find.text('SECRET'), findsOneWidget);
       },
     );

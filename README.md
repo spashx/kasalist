@@ -1,6 +1,12 @@
-# Flutins
+# KasaList
+
+<!-- RQ-NFR-008 / ADR-NFR-005 / DEC-NFR-026 / DEC-NFR-028: product renamed from Flutins to KasaList. -->
 
 **Asset inventory application for insurance justification.**
+
+> KasaList was formerly named Flutins (renamed in December 2026). The repository,
+> the Dart package and the Android application id keep the former technical name `flutins`, so that installed
+> versions upgrade in place and keep their data and backups.
 
 Built entirely by AI (Claude Opus 4.6) following a reproducible, human-defined engineering process -- demonstrating that deterministic results are achievable with Software Generative AI.
 
@@ -84,8 +90,8 @@ flutter build windows      # on a Windows machine with Visual Studio
 
 Continuous integration (GitHub Actions): `.github/workflows/flutter-build.yaml` runs `flutter analyze` and
 `flutter test`, then builds the release Android APK and the release Windows application on every push, pull
-request, `v*` tag or manual start; the binaries are attached to the run as the artifacts `flutins-android-apk`
-and `flutins-windows-x64` (Actions tab, run page). `.github/workflows/build.yaml` runs the tests with coverage and
+request, `v*` tag or manual start; the binaries are attached to the run as the artifacts `kasalist-android-apk`
+and `kasalist-windows-x64` (Actions tab, run page). `.github/workflows/build.yaml` runs the tests with coverage and
 the SonarQube scan on `main` and on pull requests.
 
 The Android build needs an Android SDK (platform 36). Generated sources (`*.g.dart`, `lib/l10n/generated/`) are committed; regenerate with

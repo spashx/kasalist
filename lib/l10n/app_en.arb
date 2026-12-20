@@ -1,6 +1,6 @@
 {
   "@@locale": "en",
-  "appTitle": "Flutins",
+  "appTitle": "KasaList",
   "@appTitle": {
     "description": "Application name"
   },
@@ -744,7 +744,7 @@
   "@exportSaveDialogTitle": {
     "description": "RQ-EXP-006"
   },
-  "exportShareSubject": "Flutins -- asset inventory",
+  "exportShareSubject": "KasaList -- asset inventory",
   "@exportShareSubject": {
     "description": "RQ-EXP-003"
   },
@@ -882,7 +882,7 @@
   "@settingsNeverBackedUp": {
     "description": "RQ-BCK-004"
   },
-  "lockTitle": "Flutins is locked",
+  "lockTitle": "KasaList is locked",
   "@lockTitle": {
     "description": "RQ-SEC-005"
   },
@@ -983,7 +983,7 @@
   "@backupWrongPassword": {
     "description": "RQ-BCK-003"
   },
-  "backupInvalidFile": "This file is not a valid Flutins backup or it is damaged.",
+  "backupInvalidFile": "This file is not a valid KasaList backup or it is damaged.",
   "@backupInvalidFile": {
     "description": "RQ-BCK-003"
   },

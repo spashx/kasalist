@@ -32,7 +32,8 @@ export 'report/report_style.dart' show PdfFontData;
 abstract final class _PdfNames {
   _PdfNames._();
 
-  static const String filePrefix = 'flutins_report_';
+  // RQ-NFR-008 / DEC-NFR-029: file name starts with the product name.
+  static const String filePrefix = 'kasalist_report_';
   static const String fileExtension = '.pdf';
 }
 

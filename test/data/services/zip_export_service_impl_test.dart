@@ -81,7 +81,8 @@ void main() {
     test('Given a PDF and two items with the same photo name, When zipped, '
         'Then the PDF is at the root, media are under media/<item>/ with '
         'unique names, and the archive is in the temp directory', () async {
-      final pdf = File(p.join(tempDir.path, 'flutins_report_x.pdf'))
+      // RQ-NFR-008: product name KasaList (DEC-NFR-026 / DEC-NFR-029)
+      final pdf = File(p.join(tempDir.path, 'kasalist_report_x.pdf'))
         ..writeAsBytesSync([1, 2, 3]);
       media.files['a/1.jpg'] = Uint8List.fromList([9]);
       media.files['b/2.jpg'] = Uint8List.fromList([8]);
@@ -109,14 +110,16 @@ void main() {
       ).exportToZip(pdf.path, items);
 
       expect(p.dirname(path), media.dir);
-      expect(p.basename(path), startsWith('flutins_export_'));
+      // RQ-NFR-008: product name KasaList (DEC-NFR-026 / DEC-NFR-029)
+      expect(p.basename(path), startsWith('kasalist_export_'));
       expect(path, endsWith('.zip'));
       final names = ZipDecoder()
           .decodeBytes(File(path).readAsBytesSync())
           .files
           .map((f) => f.name)
           .toList();
-      expect(names, contains('flutins_report_x.pdf'));
+      // RQ-NFR-008: product name KasaList (DEC-NFR-026 / DEC-NFR-029)
+      expect(names, contains('kasalist_report_x.pdf'));
       expect(names, contains('media/Lamp/photo.jpg'));
       expect(names, contains('media/Lamp/photo (2).jpg'));
       expect(names, contains('media/Desk/photo.jpg'));
@@ -126,7 +129,8 @@ void main() {
     // RQ-OBJ-021 / DEC-OBJ-010: incomplete items are exportable.
     test('Given an item without category nor media, When zipped, Then the '
         'archive holds the PDF only', () async {
-      final pdf = File(p.join(tempDir.path, 'flutins_report_y.pdf'))
+      // RQ-NFR-008: product name KasaList (DEC-NFR-026 / DEC-NFR-029)
+      final pdf = File(p.join(tempDir.path, 'kasalist_report_y.pdf'))
         ..writeAsBytesSync([1, 2, 3]);
 
       final path = await ZipExportServiceImpl(
@@ -138,7 +142,8 @@ void main() {
           .files
           .map((f) => f.name)
           .toList();
-      expect(names, ['flutins_report_y.pdf']);
+      // RQ-NFR-008: product name KasaList (DEC-NFR-026 / DEC-NFR-029)
+      expect(names, ['kasalist_report_y.pdf']);
     });
   });
 

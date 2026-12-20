@@ -4,7 +4,9 @@ project(flutins LANGUAGES CXX)
 
 # The name of the executable created for the application. Change this to change
 # the on-disk name of your application.
-set(BINARY_NAME "flutins")
+# RQ-NFR-008 / DEC-NFR-027: executable named after the product; the data
+# directory comes from CompanyName / ProductName of runner/Runner.rc, not from it.
+set(BINARY_NAME "kasalist")
 
 # Explicitly opt in to modern CMake behaviors to avoid warnings with recent
 # versions of CMake.

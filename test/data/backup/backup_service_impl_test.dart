@@ -343,6 +343,41 @@ void main() {
     );
   });
 
+  // RQ-NFR-008 / DEC-NFR-028 / DEC-NFR-029: a backup named by the version
+  // called "Flutins" is restored by KasaList.
+  group('Backup of the former product name -- RQ-NFR-008 / DEC-NFR-028', () {
+    test(
+      'Given a backup written in the "flutins-backup" format and saved as '
+      '"flutins-backup-<n>.flutinsbackup", When KasaList restores it, Then '
+      'the data are identical',
+      () async {
+        final created = await source.service.createBackup(_password);
+        expect(p.basename(created), startsWith('kasalist-backup-'));
+        final manifest =
+            jsonDecode(
+                  utf8.decode(
+                    ZipDecoder()
+                        .decodeBytes(File(created).readAsBytesSync())
+                        .findFile('manifest.json')!
+                        .readBytes()!,
+                  ),
+                )
+                as Map<String, Object?>;
+        expect(manifest['format'], 'flutins-backup');
+        final legacy = File(created).renameSync(
+          p.join(tmp.path, 'flutins-backup-$_timestamp.flutinsbackup'),
+        );
+
+        await target.service.restore(legacy.path, _password);
+
+        final expected = await source.snapshot();
+        final actual = await target.snapshot();
+        expect(actual['items'], expected['items']);
+        expect(await target.mediaBytes(), await source.mediaBytes());
+      },
+    );
+  });
+
   group('BackupServiceImpl failures -- RQ-BCK-003 / DEC-BCK-004', () {
     test(
       'Given a wrong password, When restoring, Then BackupWrongPasswordException '

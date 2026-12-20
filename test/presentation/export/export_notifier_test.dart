@@ -29,8 +29,10 @@ import '../../helpers/test_database.dart';
 const _itemId = 'item-001';
 const _tagId = 'tag-001';
 const _tagName = 'Valuable';
-const _pdfPath = '/tmp/fake/flutins_report_2026-12-12_090507.pdf';
-const _zipPath = '/tmp/fake/flutins_export_2026-12-12_090507.zip';
+// RQ-NFR-008: product name KasaList (DEC-NFR-026 / DEC-NFR-029)
+const _pdfPath = '/tmp/fake/kasalist_report_2026-12-12_090507.pdf';
+// RQ-NFR-008: product name KasaList (DEC-NFR-026 / DEC-NFR-029)
+const _zipPath = '/tmp/fake/kasalist_export_2026-12-12_090507.zip';
 const _savedPath = '/user/chosen/report.pdf';
 const _failure = 'boom';
 const _subject = 'subject';
@@ -165,7 +167,8 @@ void main() {
       final ready = state() as ExportReady;
       expect(ready.path, _pdfPath);
       expect(ready.format, ExportFormat.pdf);
-      expect(ready.fileName, 'flutins_report_2026-12-12_090507.pdf');
+      // RQ-NFR-008: product name KasaList (DEC-NFR-026 / DEC-NFR-029)
+      expect(ready.fileName, 'kasalist_report_2026-12-12_090507.pdf');
       expect(pdf.request!.items.single.id, _itemId);
       expect(pdf.request!.tagNames, {_tagId: _tagName});
       expect(pdf.request!.texts, same(texts));
@@ -223,7 +226,8 @@ void main() {
 
       expect(saved, _savedPath);
       expect(save.source, _pdfPath);
-      expect(save.name, 'flutins_report_2026-12-12_090507.pdf');
+      // RQ-NFR-008: product name KasaList (DEC-NFR-026 / DEC-NFR-029)
+      expect(save.name, 'kasalist_report_2026-12-12_090507.pdf');
     });
 
     test(

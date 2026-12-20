@@ -28,7 +28,8 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.text('Flutins'), findsOneWidget);
+    // RQ-NFR-008: product name KasaList (DEC-NFR-026 / DEC-NFR-029)
+    expect(find.text('KasaList'), findsOneWidget);
     // Let drift's stream cleanup timers run before the test ends.
     await tester.pumpWidget(const SizedBox.shrink());
     await tester.pump(const Duration(seconds: 1));

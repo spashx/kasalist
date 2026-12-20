@@ -53,7 +53,8 @@ void main() {
         'reference reads "invoice.pdf - Annex A1, page 9"', () {
       final t = buildReportTexts(lookupAppLocalizations(const Locale('en')));
 
-      expect(t.appName, 'Flutins');
+      // RQ-NFR-008: product name KasaList (DEC-NFR-026 / DEC-NFR-029)
+      expect(t.appName, 'KasaList');
       expect(
         t.documentAnnexReference('invoice.pdf', t.annexCode(1), 9),
         'invoice.pdf - Annex A1, page 9',

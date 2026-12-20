@@ -15,7 +15,8 @@ import '../../domain/services/share_service.dart';
 abstract final class _ShareStrings {
   _ShareStrings._();
 
-  static const String defaultSubject = 'Flutins - Asset Inventory Export';
+  // RQ-NFR-008 / DEC-NFR-026: product name KasaList.
+  static const String defaultSubject = 'KasaList - Asset Inventory Export';
 }
 
 // ---------------------------------------------------------------------------

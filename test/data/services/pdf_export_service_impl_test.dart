@@ -25,7 +25,8 @@ import '../../helpers/report_texts.dart';
 const String _ownerName = 'Camille Durand';
 const String _photoKey = 'item-1/main.jpg';
 const String _pdfHeader = '%PDF';
-const String _reportPrefix = 'flutins_report_';
+// RQ-NFR-008: product name KasaList (DEC-NFR-026 / DEC-NFR-029)
+const String _reportPrefix = 'kasalist_report_';
 const String _timestampPattern = r'\d{4}-\d{2}-\d{2}_\d{6}';
 const String _usdTotal = r'$1,500.00';
 const String _usdPurchase = r'$1,200.00';
@@ -118,7 +119,7 @@ void main() {
   group('PdfExportServiceImpl -- RQ-EXP-001 / RQ-SEC-004', () {
     test(
       'Given two items with a photo, When exported, Then a PDF named '
-      'flutins_report_<timestamp>.pdf is written in the temp directory',
+      'kasalist_report_<timestamp>.pdf is written in the temp directory',
       () async {
         final path = await service().exportToPdf(request());
 

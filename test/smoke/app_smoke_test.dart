@@ -19,7 +19,8 @@ import 'package:flutins/presentation/home/widgets/home_overflow_menu.dart';
 import '../helpers/item_factory.dart';
 import '../helpers/test_database.dart';
 
-const String _appName = 'Flutins';
+// RQ-NFR-008: product name KasaList (DEC-NFR-026 / DEC-NFR-029)
+const String _appName = 'KasaList';
 const String _emptyTitle = 'Your inventory is empty';
 const String _itemName = 'Smoke laptop';
 const String _settings = 'Settings';

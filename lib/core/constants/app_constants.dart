@@ -8,7 +8,11 @@ import '../theme/design_tokens.dart';
 abstract final class AppConstants {
   AppConstants._();
 
-  static const String appName = 'Flutins';
+  /// User-visible product name (RQ-NFR-008 / DEC-NFR-026).
+  static const String appName = 'KasaList';
+
+  /// Android application id, kept from the former product name so that
+  /// installed versions upgrade in place (RQ-NFR-008 / DEC-NFR-028).
   static const String packageId = 'com.spashx.flutins';
 
   // -------------------------------------------------------------------------

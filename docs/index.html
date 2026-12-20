@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <!--
   RQ-WEB-001 / RQ-WEB-002 / RQ-WEB-004 / RQ-WEB-005 / RQ-WEB-006 / DEC-WEB-001 / DEC-WEB-003 / DEC-WEB-004
-  Flutins product website: single self-contained page published by GitHub Pages from docs/ (DEC-WEB-001).
+  RQ-NFR-008 / DEC-NFR-026: the product is named KasaList; site and repository URLs keep the former slug (DEC-NFR-028).
+  KasaList product website: single self-contained page published by GitHub Pages from docs/ (DEC-WEB-001).
   Both languages live in the markup (data-lang="en" / data-lang="fr"); assets/js/site.js picks one (DEC-WEB-003).
   Visual values come only from assets/css/tokens.css (DEC-WEB-002, ADR-DSN-001). No external request.
 -->
@@ -9,16 +10,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Flutins: private home inventory for your insurance dossier</title>
-  <meta name="description" content="Flutins is a free, open-source home-inventory app for Android and Windows. Photograph your belongings, attach invoices and export an insurance-grade PDF report. Offline, encrypted, no account."
-        data-content-en="Flutins is a free, open-source home-inventory app for Android and Windows. Photograph your belongings, attach invoices and export an insurance-grade PDF report. Offline, encrypted, no account."
-        data-content-fr="Flutins est une application libre et gratuite d'inventaire de vos biens pour Android et Windows. Photographiez vos objets, joignez les factures et exportez un rapport PDF digne d'un assureur. Hors ligne, chiffrée, sans compte.">
+  <title>KasaList: private home inventory for your insurance dossier</title>
+  <meta name="description" content="KasaList is a free, open-source home-inventory app for Android and Windows. Photograph your belongings, attach invoices and export an insurance-grade PDF report. Offline, encrypted, no account."
+        data-content-en="KasaList is a free, open-source home-inventory app for Android and Windows. Photograph your belongings, attach invoices and export an insurance-grade PDF report. Offline, encrypted, no account."
+        data-content-fr="KasaList est une application libre et gratuite d'inventaire de vos biens pour Android et Windows. Photographiez vos objets, joignez les factures et exportez un rapport PDF digne d'un assureur. Hors ligne, chiffrée, sans compte.">
   <link rel="canonical" href="https://spashx.github.io/flutins/">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <!-- SEO / social meta (RQ-WEB-001) -->
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Flutins">
-  <meta property="og:title" content="Flutins: private home inventory for your insurance dossier">
+  <meta property="og:site_name" content="KasaList">
+  <meta property="og:title" content="KasaList: private home inventory for your insurance dossier">
   <meta property="og:description" content="Photograph your belongings, attach invoices and export an insurance-grade PDF report. Offline, encrypted, no account. Android and Windows.">
   <meta property="og:url" content="https://spashx.github.io/flutins/">
   <meta property="og:image" content="https://spashx.github.io/flutins/assets/img/og-image.jpg">
@@ -92,9 +93,9 @@
 <!-- ===================== Header (RQ-WEB-002, RQ-WEB-004) ===================== -->
 <header class="site-header">
   <div class="container header-inner">
-    <a class="brand" href="#top" aria-label="Flutins">
+    <a class="brand" href="#top" aria-label="KasaList">
       <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect class="brand-bg" width="32" height="32" rx="9"/><path class="brand-fg" d="M8.5 15.5 16 9.2l7.5 6.3V23a1 1 0 0 1-1 1h-13a1 1 0 0 1-1-1z"/><path class="brand-fg" d="m12.7 17.8 2.4 2.4 4.2-4.6"/></svg>
-      <span class="brand-name">Flutins</span>
+      <span class="brand-name">KasaList</span>
     </a>
 
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"
@@ -139,8 +140,8 @@
         <span data-lang="en">Everything you own, <em>documented for your insurer.</em></span>
         <span data-lang="fr" lang="fr">Tous vos biens, <em>documentés pour votre assureur.</em></span>
       </h1>
-      <p class="lead" data-lang="en">Flutins is a private home-inventory app. Photograph your belongings, attach invoices and build an insurance-grade dossier, encrypted on your device, with no account and no cloud.</p>
-      <p class="lead" data-lang="fr" lang="fr">Flutins est une application privée d'inventaire de vos biens. Photographiez vos objets, joignez les factures et constituez un dossier digne d'un assureur, chiffré sur votre appareil, sans compte ni cloud.</p>
+      <p class="lead" data-lang="en">KasaList is a private home-inventory app. Photograph your belongings, attach invoices and build an insurance-grade dossier, encrypted on your device, with no account and no cloud.</p>
+      <p class="lead" data-lang="fr" lang="fr">KasaList est une application privée d'inventaire de vos biens. Photographiez vos objets, joignez les factures et constituez un dossier digne d'un assureur, chiffré sur votre appareil, sans compte ni cloud.</p>
       <div class="cta-row">
         <a class="btn btn-primary" href="#download">
           <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
@@ -166,17 +167,17 @@
     <div class="hero-visual">
       <div class="hero-stage" aria-hidden="true"></div>
       <figure class="window hero-window">
-        <div class="window-bar" aria-hidden="true"><span></span><span></span><span></span><b>Flutins — Windows</b></div>
+        <div class="window-bar" aria-hidden="true"><span></span><span></span><span></span><b>KasaList — Windows</b></div>
         <img src="assets/img/screen-desktop.webp" width="1280" height="800" fetchpriority="high"
-             alt="Flutins on Windows: dossier dashboard with total value, justified items and a two-pane item detail"
-             data-alt-en="Flutins on Windows: dossier dashboard with total value, justified items and a two-pane item detail"
-             data-alt-fr="Flutins sous Windows : tableau de bord du dossier avec valeur totale, biens justifiés et fiche en double volet">
+             alt="KasaList on Windows: dossier dashboard with total value, justified items and a two-pane item detail"
+             data-alt-en="KasaList on Windows: dossier dashboard with total value, justified items and a two-pane item detail"
+             data-alt-fr="KasaList sous Windows : tableau de bord du dossier avec valeur totale, biens justifiés et fiche en double volet">
       </figure>
       <figure class="phone hero-phone">
         <img src="assets/img/screen-grid.webp" width="412" height="915"
-             alt="Flutins on Android: home screen with dossier progress, rooms and photo grid"
-             data-alt-en="Flutins on Android: home screen with dossier progress, rooms and photo grid"
-             data-alt-fr="Flutins sous Android : accueil avec progression du dossier, pièces et grille de photos">
+             alt="KasaList on Android: home screen with dossier progress, rooms and photo grid"
+             data-alt-en="KasaList on Android: home screen with dossier progress, rooms and photo grid"
+             data-alt-fr="KasaList sous Android : accueil avec progression du dossier, pièces et grille de photos">
       </figure>
       <div class="float-card float-a" aria-hidden="true">
         <span class="icon-chip"><svg class="icon"><use href="#i-doc"/></svg></span>
@@ -196,7 +197,7 @@
 <section class="section" id="why" aria-labelledby="why-title">
   <div class="container">
     <div class="section-head">
-      <p class="eyebrow"><span data-lang="en">Why Flutins</span><span data-lang="fr" lang="fr">Pourquoi Flutins</span></p>
+      <p class="eyebrow"><span data-lang="en">Why KasaList</span><span data-lang="fr" lang="fr">Pourquoi KasaList</span></p>
       <h2 id="why-title" class="heading">
         <span data-lang="en">After a loss, proof is what gets you paid.</span>
         <span data-lang="fr" lang="fr">Après un sinistre, ce sont les preuves qui comptent.</span>
@@ -226,7 +227,7 @@
     <div class="promise">
       <div class="promise-copy">
         <h3 class="promise-title">
-          <span data-lang="en">The Flutins promise</span><span data-lang="fr" lang="fr">La promesse Flutins</span>
+          <span data-lang="en">The KasaList promise</span><span data-lang="fr" lang="fr">La promesse KasaList</span>
         </h3>
         <p data-lang="en">An afternoon of photos becomes a dossier you can hand over in minutes: every item described, justified and valued, in one professional report that never left your device.</p>
         <p data-lang="fr" lang="fr">Un après-midi de photos devient un dossier transmissible en quelques minutes : chaque bien décrit, justifié et valorisé, dans un rapport professionnel qui n'a jamais quitté votre appareil.</p>
@@ -429,7 +430,7 @@
       <ul class="feature-list">
         <li class="feature">
           <svg class="icon" aria-hidden="true"><use href="#i-share"/></svg>
-          <div><h4><span data-lang="en">Share into Flutins</span><span data-lang="fr" lang="fr">Partager vers Flutins</span> <span class="pill-platform">Android</span></h4>
+          <div><h4><span data-lang="en">Share into KasaList</span><span data-lang="fr" lang="fr">Partager vers KasaList</span> <span class="pill-platform">Android</span></h4>
           <p data-lang="en">Share photos or PDF files from any app straight into a new or an existing item.</p>
           <p data-lang="fr" lang="fr">Partagez photos ou PDF depuis n'importe quelle application directement vers un bien nouveau ou existant.</p></div>
         </li>
@@ -493,7 +494,7 @@
       </h2>
     </div>
     <figure class="window gallery-window">
-      <div class="window-bar" aria-hidden="true"><span></span><span></span><span></span><b>Flutins — Windows</b></div>
+      <div class="window-bar" aria-hidden="true"><span></span><span></span><span></span><b>KasaList — Windows</b></div>
       <img src="assets/img/screen-desktop.webp" width="1280" height="800" loading="lazy"
            alt="Windows two-pane layout: dossier dashboard and list on the left, item detail on the right"
            data-alt-en="Windows two-pane layout: dossier dashboard and list on the left, item detail on the right"
@@ -585,7 +586,7 @@
              data-alt-en="Sample report cover page with owner, insurer, item count and total value"
              data-alt-fr="Exemple de couverture du rapport avec propriétaire, assureur, nombre de biens et valeur totale">
       </a>
-      <p class="report-note"><span data-lang="en">Sample report generated by Flutins with demo data. Select a page to enlarge it.</span><span data-lang="fr" lang="fr">Exemple de rapport généré par Flutins avec des données de démonstration. Sélectionnez une page pour l'agrandir.</span></p>
+      <p class="report-note"><span data-lang="en">Sample report generated by KasaList with demo data. Select a page to enlarge it.</span><span data-lang="fr" lang="fr">Exemple de rapport généré par KasaList avec des données de démonstration. Sélectionnez une page pour l'agrandir.</span></p>
     </div>
   </div>
 </section>
@@ -599,8 +600,8 @@
         <span data-lang="en">Private by design. Encrypted by default.</span>
         <span data-lang="fr" lang="fr">Privée par conception. Chiffrée par défaut.</span>
       </h2>
-      <p class="section-lead" data-lang="en">Your inventory describes what you own and where it is. Flutins keeps it on your device, encrypted, and under your control.</p>
-      <p class="section-lead" data-lang="fr" lang="fr">Votre inventaire décrit ce que vous possédez et où. Flutins le garde sur votre appareil, chiffré, et sous votre contrôle.</p>
+      <p class="section-lead" data-lang="en">Your inventory describes what you own and where it is. KasaList keeps it on your device, encrypted, and under your control.</p>
+      <p class="section-lead" data-lang="fr" lang="fr">Votre inventaire décrit ce que vous possédez et où. KasaList le garde sur votre appareil, chiffré, et sous votre contrôle.</p>
     </div>
     <div class="security-grid">
       <article class="card security-card">
@@ -628,7 +629,7 @@
         <p data-lang="fr" lang="fr">Sauvegardez tout dans un fichier protégé par mot de passe, conservé où vous voulez. Restaurez sur n'importe quel appareil ; si la restauration échoue, vos données actuelles restent intactes. Un rappel apparaît sans sauvegarde récente.</p>
       </article>
     </div>
-    <ul class="never-list" data-aria-en="What Flutins never does" data-aria-fr="Ce que Flutins ne fait jamais" aria-label="What Flutins never does">
+    <ul class="never-list" data-aria-en="What KasaList never does" data-aria-fr="Ce que KasaList ne fait jamais" aria-label="What KasaList never does">
       <li><svg class="icon" aria-hidden="true"><use href="#i-noaccount"/></svg><span data-lang="en">No account to create</span><span data-lang="fr" lang="fr">Aucun compte à créer</span></li>
       <li><svg class="icon" aria-hidden="true"><use href="#i-offline"/></svg><span data-lang="en">No server, no cloud sync</span><span data-lang="fr" lang="fr">Ni serveur, ni synchronisation cloud</span></li>
       <li><svg class="icon" aria-hidden="true"><use href="#i-scan"/></svg><span data-lang="en">Recognition runs on the device</span><span data-lang="fr" lang="fr">Reconnaissance sur l'appareil</span></li>
@@ -647,8 +648,8 @@
         <span data-lang="en">Every line traces back to a requirement.</span>
         <span data-lang="fr" lang="fr">Chaque ligne remonte à une exigence.</span>
       </h2>
-      <p class="section-lead" data-lang="en">Flutins was built by AI following AGNOS, a reproducible engineering process defined and reviewed by a human. Requirements, architecture decisions, plans and tests are all versioned with the code.</p>
-      <p class="section-lead" data-lang="fr" lang="fr">Flutins a été construit par une IA suivant AGNOS, une méthode d'ingénierie reproductible définie et relue par un humain. Exigences, décisions d'architecture, plans et tests sont versionnés avec le code.</p>
+      <p class="section-lead" data-lang="en">KasaList was built by AI following AGNOS, a reproducible engineering process defined and reviewed by a human. Requirements, architecture decisions, plans and tests are all versioned with the code.</p>
+      <p class="section-lead" data-lang="fr" lang="fr">KasaList a été construit par une IA suivant AGNOS, une méthode d'ingénierie reproductible définie et relue par un humain. Exigences, décisions d'architecture, plans et tests sont versionnés avec le code.</p>
       <a class="text-link" href="https://github.com/spashx/flutins/tree/main/agnos-process">
         <span data-lang="en">Browse the process artifacts</span><span data-lang="fr" lang="fr">Parcourir les artefacts du processus</span>
         <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
@@ -685,9 +686,9 @@
     </div>
     <div class="faq-list">
       <details class="faq">
-        <summary><span data-lang="en">Is Flutins free?</span><span data-lang="fr" lang="fr">Flutins est-il gratuit ?</span><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
-        <p data-lang="en">Yes. Flutins is free and open source under the GNU GPL v3 license, with no ads, no subscription and no in-app purchase.</p>
-        <p data-lang="fr" lang="fr">Oui. Flutins est libre et gratuit sous licence GNU GPL v3, sans publicité, sans abonnement et sans achat intégré.</p>
+        <summary><span data-lang="en">Is KasaList free?</span><span data-lang="fr" lang="fr">KasaList est-il gratuit ?</span><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+        <p data-lang="en">Yes. KasaList is free and open source under the GNU GPL v3 license, with no ads, no subscription and no in-app purchase.</p>
+        <p data-lang="fr" lang="fr">Oui. KasaList est libre et gratuit sous licence GNU GPL v3, sans publicité, sans abonnement et sans achat intégré.</p>
       </details>
       <details class="faq">
         <summary><span data-lang="en">Do I need an internet connection or an account?</span><span data-lang="fr" lang="fr">Faut-il une connexion internet ou un compte ?</span><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
@@ -716,8 +717,8 @@
       </details>
       <details class="faq">
         <summary><span data-lang="en">Is there an iPhone or Mac version?</span><span data-lang="fr" lang="fr">Existe-t-il une version iPhone ou Mac ?</span><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
-        <p data-lang="en">Not at the moment: Flutins targets Android and Windows.</p>
-        <p data-lang="fr" lang="fr">Pas pour le moment : Flutins cible Android et Windows.</p>
+        <p data-lang="en">Not at the moment: KasaList targets Android and Windows.</p>
+        <p data-lang="fr" lang="fr">Pas pour le moment : KasaList cible Android et Windows.</p>
       </details>
     </div>
   </div>
@@ -755,8 +756,8 @@
             <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
             <span data-lang="en">Download the ZIP</span><span data-lang="fr" lang="fr">Télécharger le ZIP</span>
           </a>
-          <p class="hint" data-lang="en">Extract the archive and run flutins.exe. No installer, no administrator rights.</p>
-          <p class="hint" data-lang="fr" lang="fr">Extrayez l'archive et lancez flutins.exe. Pas d'installateur, pas de droits administrateur.</p>
+          <p class="hint" data-lang="en">Extract the archive and run kasalist.exe. No installer, no administrator rights.</p>
+          <p class="hint" data-lang="fr" lang="fr">Extrayez l'archive et lancez kasalist.exe. Pas d'installateur, pas de droits administrateur.</p>
         </article>
       </div>
       <p class="download-foot">
@@ -779,9 +780,9 @@
 <footer class="site-footer">
   <div class="container footer-inner">
     <div class="footer-brand">
-      <a class="brand" href="#top" aria-label="Flutins">
+      <a class="brand" href="#top" aria-label="KasaList">
         <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect class="brand-bg" width="32" height="32" rx="9"/><path class="brand-fg" d="M8.5 15.5 16 9.2l7.5 6.3V23a1 1 0 0 1-1 1h-13a1 1 0 0 1-1-1z"/><path class="brand-fg" d="m12.7 17.8 2.4 2.4 4.2-4.6"/></svg>
-        <span class="brand-name">Flutins</span>
+        <span class="brand-name">KasaList</span>
       </a>
       <p data-lang="en">Private home inventory for your insurance dossier.</p>
       <p data-lang="fr" lang="fr">L'inventaire privé de vos biens pour votre dossier d'assurance.</p>

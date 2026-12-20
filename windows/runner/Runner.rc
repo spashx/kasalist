@@ -89,12 +89,14 @@ BEGIN
     BEGIN
         BLOCK "040904e4"
         BEGIN
+            // RQ-NFR-008 / DEC-NFR-027: CompanyName and ProductName name the data
+            // directory (%APPDATA%\com.spashx\flutins) and stay unchanged.
             VALUE "CompanyName", "com.spashx" "\0"
-            VALUE "FileDescription", "flutins" "\0"
+            VALUE "FileDescription", "KasaList" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
-            VALUE "InternalName", "flutins" "\0"
+            VALUE "InternalName", "kasalist" "\0"
             VALUE "LegalCopyright", "Copyright (C) 2026 com.spashx. All rights reserved." "\0"
-            VALUE "OriginalFilename", "flutins.exe" "\0"
+            VALUE "OriginalFilename", "kasalist.exe" "\0"
             VALUE "ProductName", "flutins" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END

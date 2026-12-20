@@ -27,7 +27,8 @@ import '../../helpers/pump_app.dart';
 import '../../helpers/test_database.dart';
 
 const _itemId = 'item-1';
-const _pdfPath = '/tmp/fake/flutins_report_2026-12-12_090507.pdf';
+// RQ-NFR-008: product name KasaList (DEC-NFR-026 / DEC-NFR-029)
+const _pdfPath = '/tmp/fake/kasalist_report_2026-12-12_090507.pdf';
 const _savedPath = '/user/chosen/report.pdf';
 const _startLabel = 'start';
 
@@ -43,7 +44,7 @@ class _Zip implements ZipExportService {
   // RQ-EXP-004 / RQ-EXP-006 / RQ-SEL-002
   @override
   Future<String> exportToZip(String pdfPath, List<Item> items) async =>
-      '/tmp/fake/flutins_export_x.zip';
+      '/tmp/fake/kasalist_export_x.zip';
 }
 
 // RQ-EXP-004 / RQ-EXP-006 / RQ-SEL-002
@@ -202,7 +203,8 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Export ready'), findsOneWidget);
-      expect(find.text('flutins_report_2026-12-12_090507.pdf'), findsOneWidget);
+      // RQ-NFR-008: product name KasaList (DEC-NFR-026 / DEC-NFR-029)
+      expect(find.text('kasalist_report_2026-12-12_090507.pdf'), findsOneWidget);
       expect(container.read(selectionNotifierProvider).isActive, isFalse);
 
       await tester.tap(find.text('Share'));
