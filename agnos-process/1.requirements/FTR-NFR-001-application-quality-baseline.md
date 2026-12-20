@@ -148,3 +148,23 @@ None
   - And when the user presses Ctrl+D on the detail view, a copy of "Drill" is created
   - And when the user presses Alt+Right, the detail view of the next displayed item is shown
 - **Dependencies**: RQ-NFR-004, RQ-DET-007, RQ-OBJ-017, RQ-OBJ-009
+
+### RQ-NFR-008: Product name consistency
+- **Category**: Non-Functional
+- **NFR Type**: Usability
+- **EARS Type**: Ubiquitous
+- **Statement**: The application SHALL present itself under the product name "KasaList" in every user-visible place (launcher label, window title, in-app title, about dialog, PDF report, exported file names, website, README), while keeping its technical identifiers (Dart package name, Android application id, Windows data directory, database, key and backup format names) unchanged so that existing installations keep their data and backups.
+- **Metric**: 0 occurrence of the former name "Flutins" in user-visible strings; 100 % of data written by a previous version still readable after upgrade.
+- **Measurement Method**: Search of the localisation files, Android manifest, Windows runner resources and window title, report texts, export file names, docs/ and README for the former name; existing persistence, backup and restore tests still passing unchanged.
+- **Priority**: Must
+- **Acceptance Criteria**:
+  - Given the application installed on Android or Windows
+  - When the user looks at the launcher, the window title, the main screen title or the about dialog
+  - Then the name shown is "KasaList"
+  - Given a PDF report or a ZIP archive exported by the application
+  - When the user opens it
+  - Then it names "KasaList" and its file name starts with "kasalist"
+  - Given data and a backup created by the version named "Flutins"
+  - When the application named "KasaList" is installed over it
+  - Then the inventory and the backup are still readable
+- **Dependencies**: RQ-NFR-001, RQ-NFR-005, RQ-NFR-006, RQ-ABT-001, RQ-EXP-001, RQ-BCK-002, RQ-WEB-001, RQ-DSN-001, ADR-DSN-001
