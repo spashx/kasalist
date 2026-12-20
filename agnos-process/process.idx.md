@@ -445,6 +445,7 @@ DEC-WEB-005|46-49||Tag-triggered release job
 @agnos-process/3.plan/CHECKPOINT-MIG-002.md
 @agnos-process/3.plan/CHECKPOINT-MIG-003.md
 @agnos-process/3.plan/CHECKPOINT-YOL-001.md
+@agnos-process/3.plan/CHECKPOINT-YOL-002.md
 @agnos-process/3.plan/PLAN-ABT-001-application-information-dialog.md
 PLAN-ABT-001|1-29||Application information dialog
 TASK-ABT-001|16-29|Done|Implement application information dialog
