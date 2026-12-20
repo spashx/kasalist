@@ -1,4 +1,5 @@
 // RQ-OBJ-005 / RQ-OBJ-006 / RQ-OBJ-008 / RQ-OBJ-009 / RQ-OBJ-021 / DEC-OBJ-003 / DEC-OBJ-005 / DEC-OBJ-009
+// RQ-OBJ-022 / DEC-OBJ-012
 // Unit tests for ItemFormController: verifies draft mutations, live validation,
 // save result types, and edit-mode loading.
 // Model: Claude Opus 4.6
@@ -13,6 +14,7 @@ import 'package:flutins/domain/entities/item.dart';
 import 'package:flutins/domain/entities/media_attachment.dart';
 import 'package:flutins/domain/repositories/media_repository.dart';
 import 'package:flutins/domain/validation/item_validation.dart';
+import 'package:flutins/presentation/home/pending_deletion_notifier.dart';
 import 'package:flutins/presentation/item_form/item_form_controller.dart';
 
 import '../../helpers/fake_media_store.dart';
@@ -432,6 +434,52 @@ void main() {
         container.dispose();
       },
     );
+
+    // RQ-OBJ-022 / RQ-OBJ-009 / DEC-OBJ-012 (TASK-NFR-015)
+    test('Given an item open in edit mode and deleted meanwhile, When save is '
+        'called, Then it returns ItemSaveItemDeleted and the item is not '
+        're-created', () async {
+      final container = _makeContainer(db);
+      final item = await persistSampleItem(container);
+      final editProvider = itemFormControllerProvider(itemId: item.id);
+      container.listen(editProvider, (_, next) {});
+      await container.read(editProvider.future);
+      final notifier = container.read(editProvider.notifier);
+      final repo = container.read(itemRepositoryProvider);
+      await repo.deleteItems([item.id]);
+
+      notifier.setName('Gaming Laptop');
+      final result = await notifier.save();
+
+      expect(result, isA<ItemSaveItemDeleted>());
+      expect(await repo.getItemById(item.id), isNull);
+      container.dispose();
+    });
+
+    // RQ-OBJ-022 / RQ-OBJ-009 / DEC-OBJ-012 (TASK-NFR-015)
+    test('Given an item open in edit mode and pending deletion, When save is '
+        'called, Then it returns ItemSaveItemDeleted and the stored item is '
+        'unchanged', () async {
+      final container = _makeContainer(db);
+      final item = await persistSampleItem(container);
+      final editProvider = itemFormControllerProvider(itemId: item.id);
+      container.listen(editProvider, (_, next) {});
+      await container.read(editProvider.future);
+      final notifier = container.read(editProvider.notifier);
+      container.read(pendingDeletionNotifierProvider.notifier).schedule([
+        item.id,
+      ]);
+
+      notifier.setName('Gaming Laptop');
+      final result = await notifier.save();
+
+      expect(result, isA<ItemSaveItemDeleted>());
+      final stored = await container
+          .read(itemRepositoryProvider)
+          .getItemById(item.id);
+      expect(stored!.name, 'Laptop');
+      container.dispose();
+    });
 
     test('Given a non-existent item id, '
         'When the controller is built, '

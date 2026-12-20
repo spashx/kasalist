@@ -1,4 +1,4 @@
-// RQ-NFR-007 / DEC-DET-008
+// RQ-NFR-007 / DEC-DET-008 / RQ-OBJ-022 / DEC-OBJ-012
 // Widget tests of the Ctrl+S shortcut of the item form.
 // Generated with Claude Code
 
@@ -123,6 +123,28 @@ void main() {
       expect(saved!.updatedAt.isAfter(testDate), isTrue);
       await unmount(tester);
     });
+
+    // RQ-OBJ-022 / RQ-OBJ-009 / DEC-OBJ-012 (TASK-NFR-015): the edit form of
+    // a deleted item must not re-create it.
+    testWidgets('Given the edit form of an item deleted meanwhile, When it is '
+        'saved, Then the item is not re-created, a message is shown and the '
+        'form closes', (tester) async {
+      final repo = ItemRepositoryImpl(db);
+      await repo.saveItem(makeItem(id: 'drill', name: 'Drill'));
+      await pumpForm(tester, itemId: 'drill');
+      await tester.runAsync(() => repo.deleteItems(const ['drill']));
+
+      await pressCtrlS(tester);
+
+      expect(find.byType(ItemFormScreen), findsNothing);
+      expect(
+        find.text('This item has been deleted. Your changes were not saved.'),
+        findsOneWidget,
+      );
+      expect(await tester.runAsync(() => repo.getItemById('drill')), isNull);
+      await unmount(tester);
+    });
+
     // RQ-NFR-007 / RQ-OBJ-005 / DEC-DET-008: a held Ctrl+S repeats the key;
     // the form must save and close once, leaving the screen below it.
     testWidgets('Given the item form with a valid name, When Ctrl+S is held '

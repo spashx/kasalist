@@ -2,9 +2,12 @@
 // RQ-SEL-001 / RQ-SEL-004 / RQ-NFR-003 / RQ-NFR-004 / RQ-OBJ-005 / RQ-BCK-004
 // RQ-ABT-001 / DEC-SCR-005 / DEC-SCR-006 / DEC-SCR-007 / DEC-SCR-011
 // RQ-DET-007 / RQ-NFR-007 / DEC-DET-005 / DEC-DET-008
+// RQ-OBJ-022 / DEC-OBJ-012: reports a failed deferred deletion (TASK-NFR-015).
 // Home screen v2: adaptive master-detail, sort, filters, summary, list/grid,
 // selection, backup reminder and keyboard shortcuts, composed of small widgets.
 // Generated with Claude Code (v2.0 changes)
+
+import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -23,6 +26,7 @@ import '../item_detail/item_detail_shortcuts.dart';
 import 'displayed_items_provider.dart';
 import 'inventory_filters_notifier.dart';
 import 'item_list_provider.dart';
+import 'pending_deletion_notifier.dart';
 import 'search_notifier.dart';
 import 'selected_item_provider.dart';
 import 'selection_notifier.dart';
@@ -57,14 +61,37 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   static const int _detailFlex = 3;
 
   final FocusNode _searchFocus = FocusNode();
+  StreamSubscription<int>? _deletionFailures;
+
+  // RQ-OBJ-022 / DEC-OBJ-012
+  @override
+  void initState() {
+    super.initState();
+    _deletionFailures = ref
+        .read(pendingDeletionNotifierProvider.notifier)
+        .failures
+        .listen(_showDeletionFailure);
+  }
 
   // RQ-DOS-002 / RQ-SCR-011 / RQ-SCR-001 / RQ-SCR-002 / RQ-SCR-006 / RQ-SCR-007
   // RQ-SCR-008 / RQ-SCR-009 / RQ-SEL-001 / RQ-SEL-004 / RQ-NFR-003 / RQ-NFR-004
-  // RQ-OBJ-005 / RQ-BCK-004 / RQ-ABT-001
+  // RQ-OBJ-005 / RQ-BCK-004 / RQ-ABT-001 / RQ-OBJ-022
   @override
   void dispose() {
+    unawaited(_deletionFailures?.cancel());
     _searchFocus.dispose();
     super.dispose();
+  }
+
+  /// Tells the user that [count] items could not be deleted; they are shown
+  /// again by the item list -- RQ-OBJ-022 / DEC-OBJ-012.
+  void _showDeletionFailure(int count) {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(content: Text(context.l10n.itemsDeletionFailed(count))),
+      );
   }
 
   /// True while a text field has the focus: Delete / Escape then belong to

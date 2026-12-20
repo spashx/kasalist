@@ -1,6 +1,8 @@
 // RQ-OBJ-022 / DEC-OBJ-012
 // Deferred deletion of confirmed items: the items are hidden at once and only
-// deleted (rows and media, DEC-MED-010) once the undo delay has elapsed.
+// deleted (rows and media, DEC-MED-010) once the undo delay has elapsed; a
+// failed deletion is reported on [PendingDeletionNotifier.failures]
+// (TASK-NFR-015).
 // Generated with Claude Code
 
 import 'dart:async';
@@ -31,7 +33,12 @@ class PendingDeletion {
 @Riverpod(keepAlive: true)
 class PendingDeletionNotifier extends _$PendingDeletionNotifier {
   final Map<int, (PendingDeletion, Timer)> _batches = {};
+  final StreamController<int> _failures = StreamController<int>.broadcast();
   int _nextId = 0;
+
+  /// Emits the item count of each batch whose deferred deletion failed; the
+  /// items stay stored and are shown again -- RQ-OBJ-022 / DEC-OBJ-012.
+  Stream<int> get failures => _failures.stream;
 
   // RQ-OBJ-022 / DEC-OBJ-012
   @override
@@ -41,6 +48,7 @@ class PendingDeletionNotifier extends _$PendingDeletionNotifier {
         timer.cancel();
       }
       _batches.clear();
+      unawaited(_failures.close());
     });
     return const {};
   }
@@ -65,7 +73,8 @@ class PendingDeletionNotifier extends _$PendingDeletionNotifier {
     return true;
   }
 
-  /// Runs the deletion of batch [id], then forgets its ids
+  /// Runs the deletion of batch [id], then forgets its ids; a failure is
+  /// reported on [failures] instead of escaping the timer callback
   /// -- RQ-OBJ-022 / RQ-MED-005 / DEC-OBJ-012.
   Future<void> _commit(int id) async {
     final batch = _batches.remove(id);
@@ -73,6 +82,8 @@ class PendingDeletionNotifier extends _$PendingDeletionNotifier {
     final ids = batch.$1.itemIds;
     try {
       await ref.read(deleteItemsUseCaseProvider).call(ids);
+    } on Object {
+      if (!_failures.isClosed) _failures.add(ids.length);
     } finally {
       state = state.difference(ids.toSet());
     }

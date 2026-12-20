@@ -1,4 +1,4 @@
-// RQ-MED-013 / RQ-MED-014 / DEC-MED-016
+// RQ-MED-013 / RQ-MED-014 / DEC-MED-016 / RQ-MED-007
 // Unit tests of the classification of external files into photos and documents.
 // Generated with Claude Code
 
@@ -38,6 +38,22 @@ void main() {
 
       expect(batch.isEmpty, isTrue);
       expect(batch.ignoredCount, 2);
+    });
+  });
+
+  // RQ-MED-013 / RQ-MED-007 / DEC-MED-016 (TASK-NFR-015): a HEIC photo is
+  // handed to the photo pipeline, which rejects it with the RQ-MED-007
+  // message, instead of being ignored as unsupported.
+  group('RQ-MED-013 / RQ-MED-007 -- HEIC photos (DEC-MED-016)', () {
+    test('Given shared "IMG_1.HEIC" and "IMG_2.heif", When classified with the '
+        'share policy, Then both are photos and none is ignored', () {
+      final batch = ExternalFileBatch.classify([
+        '/cache/IMG_1.HEIC',
+        '/cache/IMG_2.heif',
+      ], ExternalFileIntakePolicy.share);
+
+      expect(batch.photoPaths, ['/cache/IMG_1.HEIC', '/cache/IMG_2.heif']);
+      expect(batch.ignoredCount, 0);
     });
   });
 

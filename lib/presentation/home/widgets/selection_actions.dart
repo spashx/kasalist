@@ -1,5 +1,5 @@
 // RQ-SEL-004 / RQ-OBJ-010 / RQ-OBJ-011 / DEC-SEL-003 / DEC-SCR-007 / RQ-OBJ-022 / DEC-OBJ-014
-// RQ-SEL-006 / DEC-SEL-005 / DEC-SEL-006
+// RQ-SEL-006 / DEC-SEL-005 / DEC-SEL-006 / DEC-OBJ-012
 // Actions on the multi-selection shared by the app bar and the Delete key.
 // Generated with Claude Code
 
@@ -11,6 +11,7 @@ import '../../../domain/entities/item.dart';
 import '../../../domain/usecases/assign_items_attribute_use_case.dart';
 import '../../common/l10n_extension.dart';
 import '../../item_form/item_form_controller.dart';
+import '../pending_deletion_notifier.dart';
 import '../selected_item_provider.dart';
 import '../selection_notifier.dart';
 import 'batch_edit_dialogs.dart';
@@ -40,8 +41,9 @@ Future<void> deleteSelectedItems(BuildContext context, WidgetRef ref) async {
 enum SelectionEdit { room, category, tag }
 
 /// Asks the value of [edit], applies it to every selected item, leaves
-/// selection mode and confirms the number of updated items -- RQ-SEL-006 /
-/// DEC-SEL-005 / DEC-SEL-006.
+/// selection mode and confirms the number of updated items; items pending
+/// deletion are skipped -- RQ-SEL-006 / DEC-SEL-005 / DEC-SEL-006 /
+/// RQ-OBJ-022 / DEC-OBJ-012.
 Future<void> editSelection(
   BuildContext context,
   WidgetRef ref,
@@ -56,7 +58,12 @@ Future<void> editSelection(
   try {
     final count = await ref
         .read(assignItemsAttributeUseCaseProvider)
-        .call(selection.selectedIds.toList(), assignment);
+        .call(
+          selection.selectedIds.toList(),
+          assignment,
+          isPendingDeletion: (id) =>
+              ref.read(pendingDeletionNotifierProvider).contains(id),
+        );
     ref.read(selectionNotifierProvider.notifier).cancel();
     messenger.showSnackBar(
       SnackBar(content: Text(l10n.selectionItemsUpdated(count))),

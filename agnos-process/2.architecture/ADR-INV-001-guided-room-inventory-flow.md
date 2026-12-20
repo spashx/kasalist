@@ -59,6 +59,7 @@ Requirements motivating the decisions: RQ-INV-001, RQ-INV-002, RQ-INV-003.
 - DEC-INV-001: the session ends with the screen; no state survives an app restart (an interrupted inventory keeps its saved items, only its summary is lost).
 - DEC-INV-002: one more route and one optional screen parameter; the normal create route, its tests and Ctrl+N are unchanged.
 - DEC-INV-003: the controller's `build` registers the dispose clean-up on the current media session rather than the first one; the form's custom-properties key is recreated per draft so no pending row survives.
+- DEC-INV-003 (TASK-NFR-015): `startNextDraft` closes the previous media session; an import still running for the saved item has its file deleted and throws `MediaImportDiscardedException`, which `guardImport` keeps silent; a batch of external files stops at once, so no file is orphaned or attached to the next draft (RQ-MED-006).
 - DEC-INV-004: in inventory mode the back gesture always goes through the summary; Ctrl+S keeps running the Save button handler (DEC-DET-008), which in inventory mode saves the last item and ends the inventory.
 - DEC-INV-005: `showAssignValueDialog` gains an optional confirm label (default "Apply" unchanged).
 

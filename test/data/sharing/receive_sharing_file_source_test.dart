@@ -1,4 +1,4 @@
-// RQ-MED-013 / DEC-MED-013
+// RQ-MED-013 / DEC-MED-013 / DEC-MED-016
 // Unit tests of the Android shared file source over a fake plugin instance.
 // Generated with Claude Code
 
@@ -108,5 +108,79 @@ void main() {
       sourceOf(_FakePlugin(const [])).release([missing]),
       completes,
     );
+  });
+
+  // RQ-MED-013 / DEC-MED-016 (TASK-NFR-015): plugin copies without extension.
+  group('RQ-MED-013 -- shared files cached without extension', () {
+    const List<int> jpegBytes = [0xFF, 0xD8, 0xFF, 0xE0, 0, 0x10, 0, 0, 0, 0];
+    const String pdfText = '%PDF-1.7 body';
+
+    test('Given an image copy without extension and the MIME type '
+        '"image/jpeg", When the share arrives, Then the copy is renamed with '
+        'the "jpg" extension and its new path is returned', () async {
+      final copy = File(p.join(cache.path, 'shared_image'))
+        ..writeAsBytesSync(jpegBytes);
+      final plugin = _FakePlugin([
+        SharedMediaFile(
+          path: copy.path,
+          type: SharedMediaType.image,
+          mimeType: 'image/jpeg',
+        ),
+      ]);
+
+      final files = await sourceOf(plugin).initialFiles();
+
+      expect(files, ['${copy.path}.jpg']);
+      expect(File('${copy.path}.jpg').readAsBytesSync(), jpegBytes);
+      expect(copy.existsSync(), isFalse);
+    });
+
+    test('Given copies without extension and without a usable MIME type, When '
+        'the share arrives, Then their first bytes give "jpg" and "pdf"', () async {
+      final image = File(p.join(cache.path, 'a'))..writeAsBytesSync(jpegBytes);
+      final pdf = File(p.join(cache.path, 'b'))..writeAsStringSync(pdfText);
+      final plugin = _FakePlugin(const []);
+      final source = sourceOf(plugin);
+      final next = source.incomingFiles.first;
+
+      plugin.controller.add([
+        SharedMediaFile(path: image.path, type: SharedMediaType.file),
+        SharedMediaFile(
+          path: pdf.path,
+          type: SharedMediaType.file,
+          mimeType: 'application/octet-stream',
+        ),
+      ]);
+
+      expect(await next, ['${image.path}.jpg', '${pdf.path}.pdf']);
+      await plugin.close();
+    });
+
+    test('Given a copy without extension of unknown content, When the share '
+        'arrives, Then its path is returned unchanged (ignored later)', () async {
+      final other = File(p.join(cache.path, 'c'))..writeAsStringSync('hello');
+      final plugin = _FakePlugin([
+        SharedMediaFile(path: other.path, type: SharedMediaType.file),
+      ]);
+
+      expect(await sourceOf(plugin).initialFiles(), [other.path]);
+      expect(other.existsSync(), isTrue);
+    });
+
+    test('Given a file without extension outside the cache, When the share '
+        'arrives, Then it is never renamed', () async {
+      final original = File(p.join(outside.path, 'photo'))
+        ..writeAsBytesSync(jpegBytes);
+      final plugin = _FakePlugin([
+        SharedMediaFile(
+          path: original.path,
+          type: SharedMediaType.image,
+          mimeType: 'image/jpeg',
+        ),
+      ]);
+
+      expect(await sourceOf(plugin).initialFiles(), [original.path]);
+      expect(original.existsSync(), isTrue);
+    });
   });
 }

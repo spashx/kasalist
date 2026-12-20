@@ -2,11 +2,13 @@
 // RQ-OBJ-014 / RQ-OBJ-015 / RQ-OBJ-018 / RQ-OBJ-019 / RQ-MED-006 / RQ-MED-009
 // RQ-MED-010 / DEC-OBJ-003 / DEC-OBJ-005 / DEC-OBJ-006 / DEC-LNG-003 / DEC-MED-010 / DEC-SCR-010 / RQ-OCR-005 / DEC-OCR-007
 // RQ-INV-001 / RQ-INV-002 / DEC-INV-003
-// RQ-MED-013 / RQ-MED-014 / DEC-MED-016
+// RQ-MED-013 / RQ-MED-014 / DEC-MED-016 / RQ-OBJ-022 / DEC-OBJ-012
 // Riverpod AsyncNotifier family managing the mutable draft state for the item
 // create/edit form: v2 fields, dirty tracking, touched-field validation display,
 // media and custom-property editing, and save.
 // Generated with Claude Code (v2.0 changes)
+
+import 'dart:async';
 
 import 'package:path/path.dart' as p;
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -23,6 +25,7 @@ import '../../domain/recognition/recognised_field.dart';
 import '../../domain/validation/item_validation.dart';
 import '../../domain/value_objects/external_file_batch.dart';
 import '../../domain/value_objects/money.dart';
+import '../home/pending_deletion_notifier.dart';
 import 'media_edit_session.dart';
 import 'services/media_picker_service.dart';
 
@@ -57,6 +60,10 @@ class ItemSaveFailure extends ItemSaveResult {
   /// Field-level validation errors (may be empty when failure is from the repo).
   final Map<String, ItemValidationError> errors;
 }
+
+/// Edit mode: the item was deleted (or its deletion is pending) while the
+/// form was open; nothing was saved -- RQ-OBJ-022 / RQ-OBJ-009 / DEC-OBJ-012.
+class ItemSaveItemDeleted extends ItemSaveResult {}
 
 /// Imports a picked file into the media store and returns the attachment
 /// to add to the draft -- RQ-MED-001 / RQ-MED-003 / DEC-MED-007.
@@ -380,8 +387,14 @@ class ItemFormController extends _$ItemFormController {
   /// After a successful save in room inventory mode: replaces the draft by a
   /// fresh one (new id, same room) with a new media session -- RQ-INV-002 /
   /// DEC-INV-003.
+  ///
+  /// The previous session is closed: an import still running for the saved
+  /// item has its file deleted and throws [MediaImportDiscardedException]
+  /// (RQ-MED-006 / DEC-MED-010, TASK-NFR-015).
   void startNextDraft() {
+    final previous = _session;
     _session = MediaEditSession(ref.read(mediaStoreProvider));
+    unawaited(previous?.discard());
     state = AsyncData(_freshDraft());
   }
 
@@ -410,17 +423,25 @@ class ItemFormController extends _$ItemFormController {
 
   /// Imports [picked] into the encrypted media store and returns the new
   /// attachment (not yet added to the draft) -- RQ-MED-001 / RQ-MED-007.
+  ///
+  /// Throws [MediaImportDiscardedException] when the next inventory draft
+  /// started meanwhile: the file was deleted by the closed session
+  /// (RQ-INV-002 / DEC-INV-003, TASK-NFR-015).
   Future<MediaAttachment> importPickedMedia(
     PickedFile picked,
     MediaType type, {
     required bool isMainPhoto,
   }) async {
     final itemId = state.requireValue.id;
-    final key = await _session!.importFile(
+    final session = _session!;
+    final key = await session.importFile(
       picked.filePath,
       itemId: itemId,
       type: type,
     );
+    if (!identical(session, _session)) {
+      throw const MediaImportDiscardedException();
+    }
     return MediaAttachment(
       id: _uuid.v4(),
       itemId: itemId,
@@ -439,6 +460,8 @@ class ItemFormController extends _$ItemFormController {
   /// the first one becoming the main photo when the draft has none, then
   /// documents. A failed file does not stop the others; the first failure is
   /// rethrown at the end -- RQ-MED-013 / RQ-MED-014 / RQ-MED-007 / DEC-MED-016.
+  /// The start of the next inventory draft stops the batch at once with
+  /// [MediaImportDiscardedException] (RQ-INV-002 / DEC-INV-003, TASK-NFR-015).
   Future<void> attachExternalFiles(ExternalFileBatch batch) async {
     Object? firstError;
     StackTrace? firstStack;
@@ -454,6 +477,8 @@ class ItemFormController extends _$ItemFormController {
           isMainPhoto: asMain,
         );
         asMain ? replaceMainPhoto(attachment) : addMediaAttachment(attachment);
+      } on MediaImportDiscardedException {
+        rethrow;
       } on Object catch (error, stack) {
         firstError ??= error;
         firstStack ??= stack;
@@ -785,7 +810,8 @@ class ItemFormController extends _$ItemFormController {
   // Persistence -- RQ-OBJ-005
   // -------------------------------------------------------------------------
 
-  /// Validates and persists the draft. Returns [ItemSaveSuccess] or [ItemSaveFailure].
+  /// Validates and persists the draft. Returns [ItemSaveSuccess] or [ItemSaveFailure],
+  /// or [ItemSaveItemDeleted] for the edit of a deleted item (RQ-OBJ-022 / DEC-OBJ-012).
   ///
   /// Marks the draft as submitted so every error becomes visible (RQ-OBJ-012).
   /// Does NOT navigate -- the form screen is responsible for navigation after
@@ -800,6 +826,10 @@ class ItemFormController extends _$ItemFormController {
     final item = state.requireValue.toItem();
     final ItemRepository repo = ref.read(itemRepositoryProvider);
     try {
+      // RQ-OBJ-022 / DEC-OBJ-012: an edit must not re-create a deleted item.
+      if (itemId != null && await _isDeleted(repo, item.id)) {
+        return ItemSaveItemDeleted();
+      }
       await repo.saveItem(item);
       // RQ-MED-006: delete files removed or replaced during the session.
       await _session?.commit(item.mediaAttachments.map((a) => a.storageKey));
@@ -807,5 +837,13 @@ class ItemFormController extends _$ItemFormController {
     } catch (_) {
       return ItemSaveFailure(const {});
     }
+  }
+
+  /// Whether the edited item [id] is gone or pending deletion; checked after
+  /// the read so that a deletion still running counts -- RQ-OBJ-022 / DEC-OBJ-012.
+  Future<bool> _isDeleted(ItemRepository repo, String id) async {
+    final stored = await repo.getItemById(id);
+    return stored == null ||
+        ref.read(pendingDeletionNotifierProvider).contains(id);
   }
 }

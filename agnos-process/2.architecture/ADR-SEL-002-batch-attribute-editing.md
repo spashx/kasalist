@@ -31,6 +31,7 @@ Requirements motivating the decisions: RQ-SEL-006, with RQ-SEL-001, RQ-SEL-003, 
 
 ## Consequences
 - DEC-SEL-005: the batch is not atomic: if a save fails mid-way, the items saved before the failure keep the new value and an error snackbar is shown; the item list stream emits once per saved item. An item deleted meanwhile (null from `getItemById`) is skipped and not counted.
+- DEC-SEL-005 (TASK-NFR-015): `AssignItemsAttributeUseCase.call` takes an `isPendingDeletion` predicate (default: none), checked after each read; the selection action passes the ids of `PendingDeletionNotifier` (DEC-OBJ-012), so an item whose deferred deletion is scheduled or running is skipped and never re-inserted by a late save (RQ-OBJ-022).
 - DEC-SEL-005: a tag already present on an item is not added twice; a room or category equal to the current value still refreshes `updatedAt`.
 - DEC-SEL-006: `ItemFormController.distinctSorted` becomes public so the dialogs share the suggestion rule of RQ-OBJ-018; the confirm button stays disabled while the value is blank (the category is mandatory, RQ-OBJ-001).
 

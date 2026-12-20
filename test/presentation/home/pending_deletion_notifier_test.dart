@@ -23,9 +23,16 @@ const Duration _almost = Duration(seconds: 4);
 class _FakeItemRepository implements ItemRepository {
   final List<List<String>> deleted = [];
 
-  // RQ-OBJ-022
+  /// When set, [deleteItems] throws it (storage failure) -- RQ-OBJ-022 / DEC-OBJ-012.
+  Object? failure;
+
+  // RQ-OBJ-022 / DEC-OBJ-012
   @override
-  Future<void> deleteItems(List<String> ids) async => deleted.add(ids);
+  Future<void> deleteItems(List<String> ids) async {
+    final error = failure;
+    if (error != null) throw error;
+    deleted.add(ids);
+  }
 
   // RQ-OBJ-022
   @override
@@ -144,6 +151,43 @@ void main() {
       await tester.pump(deletionUndoDelay);
 
       expect(repo.deleted, isEmpty);
+    });
+
+    // RQ-OBJ-022 / DEC-OBJ-012: a failed deferred delete must not escape the
+    // timer callback (testWidgets fails on an uncaught async error).
+    testWidgets('Given "Lamp" scheduled for deletion and a failing storage, '
+        'When the delay elapses, Then no error escapes, "Lamp" is no longer '
+        'pending and the failure is reported with its item count', (
+      tester,
+    ) async {
+      final notifier = start();
+      repo.failure = StateError('disk full');
+      final reported = <int>[];
+      final subscription = notifier.failures.listen(reported.add);
+      addTearDown(subscription.cancel);
+
+      notifier.schedule(const [_lamp, _sofa]);
+      await tester.pump(deletionUndoDelay);
+      await tester.pump();
+
+      expect(repo.deleted, isEmpty);
+      expect(pending(), isEmpty);
+      expect(reported, [2]);
+    });
+
+    // RQ-OBJ-022 / DEC-OBJ-012
+    testWidgets('Given a successful deferred deletion, When the delay elapses, '
+        'Then no failure is reported', (tester) async {
+      final notifier = start();
+      final reported = <int>[];
+      final subscription = notifier.failures.listen(reported.add);
+      addTearDown(subscription.cancel);
+
+      notifier.schedule(const [_lamp]);
+      await tester.pump(deletionUndoDelay);
+      await tester.pump();
+
+      expect(reported, isEmpty);
     });
   });
 }

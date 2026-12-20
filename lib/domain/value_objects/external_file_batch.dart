@@ -1,4 +1,4 @@
-// RQ-MED-013 / RQ-MED-014 / DEC-MED-016
+// RQ-MED-013 / RQ-MED-014 / DEC-MED-016 / RQ-MED-007
 // Classification of files coming from outside the item form (Android share,
 // Windows drop) into photos and documents.
 // Pure Dart -- no dependency on Flutter, Drift, or Riverpod.
@@ -35,7 +35,8 @@ class ExternalFileBatch {
     var ignored = 0;
     for (final path in paths) {
       final extension = _extensionOf(path);
-      if (imageExtensions.contains(extension)) {
+      if (imageExtensions.contains(extension) ||
+          undecodableImageExtensions.contains(extension)) {
         photos.add(path);
       } else if (policy == ExternalFileIntakePolicy.drop ||
           extension == pdfExtension) {
@@ -62,6 +63,11 @@ class ExternalFileBatch {
     'tif',
     'tiff',
   };
+
+  /// Image extensions the photo normalisation cannot decode: classified as
+  /// photos so that the import rejects them with the RQ-MED-007 message
+  /// instead of ignoring them (DEC-MED-016, TASK-NFR-015).
+  static const Set<String> undecodableImageExtensions = {'heic', 'heif'};
 
   /// Extension of the only document type accepted from a share (RQ-MED-013).
   static const String pdfExtension = 'pdf';

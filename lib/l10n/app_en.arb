@@ -1458,6 +1458,19 @@
   "@commonUndo": {
     "description": "RQ-OBJ-022 / DEC-OBJ-014 -- undo action of the deletion snack bar"
   },
+  "itemsDeletionFailed": "{count, plural, =1{The item could not be deleted} other{{count} items could not be deleted}}",
+  "@itemsDeletionFailed": {
+    "description": "RQ-OBJ-022 / DEC-OBJ-012 -- snack bar when a deferred deletion failed (TASK-NFR-015)",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "itemFormItemDeleted": "This item has been deleted. Your changes were not saved.",
+  "@itemFormItemDeleted": {
+    "description": "RQ-OBJ-022 / RQ-OBJ-009 / DEC-OBJ-012 -- edit form saved after its item was deleted (TASK-NFR-015)"
+  },
   "homeFilterDossier": "Dossier",
   "@homeFilterDossier": {
     "description": "RQ-SCR-013 / DEC-SCR-013 -- dossier status filter chip"

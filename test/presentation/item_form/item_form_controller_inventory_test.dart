@@ -1,14 +1,18 @@
-// RQ-INV-001 / RQ-INV-002 / DEC-INV-003
+// RQ-INV-001 / RQ-INV-002 / DEC-INV-003 / RQ-MED-006 / DEC-MED-010
 // Unit tests of the inventory-mode behaviour of the item form controller:
 // room pre-fill and in-place reset of the next draft.
 // Generated with Claude Code
+
+import 'dart:async';
 
 import 'package:flutins/data/database/app_database.dart';
 import 'package:flutins/data/providers/database_providers.dart';
 import 'package:flutins/data/providers/media_providers.dart';
 import 'package:flutins/data/repositories/item_repository_impl.dart';
 import 'package:flutins/domain/entities/media_attachment.dart';
+import 'package:flutins/domain/value_objects/external_file_batch.dart';
 import 'package:flutins/presentation/item_form/item_form_controller.dart';
+import 'package:flutins/presentation/item_form/media_edit_session.dart';
 import 'package:flutins/presentation/item_form/services/media_picker_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -17,6 +21,25 @@ import '../../helpers/fake_media_store.dart';
 import '../../helpers/test_database.dart';
 
 const String _kitchen = 'Kitchen';
+
+/// Media store whose imports wait for [release] -- RQ-INV-002 / RQ-MED-006.
+class _GatedMediaStore extends FakeMediaStore {
+  final Completer<void> _gate = Completer<void>();
+
+  /// Lets the waiting imports finish -- RQ-INV-002 / RQ-MED-006.
+  void release() => _gate.complete();
+
+  // RQ-INV-002 / RQ-MED-006
+  @override
+  Future<String> importFile(
+    String sourcePath, {
+    required String itemId,
+    required MediaType type,
+  }) async {
+    await _gate.future;
+    return super.importFile(sourcePath, itemId: itemId, type: type);
+  }
+}
 
 // RQ-INV-001 / RQ-INV-002 / DEC-INV-003
 void main() {
@@ -104,6 +127,70 @@ void main() {
 
       expect(store.deletedKeys, contains(photo.storageKey));
       container = ProviderContainer();
+    });
+
+    // RQ-INV-002 / RQ-MED-006 / DEC-INV-003 / DEC-MED-010 (TASK-NFR-015)
+    test('Given a photo import still running, When "Save and next" starts the '
+        'next draft, Then the imported file is deleted, the import reports '
+        'its discard and the next draft has no photo', () async {
+      final gated = _GatedMediaStore();
+      container.dispose();
+      container = ProviderContainer(
+        overrides: [
+          appDatabaseProvider.overrideWithValue(db),
+          mediaStoreProvider.overrideWithValue(gated),
+        ],
+      );
+      final n = await open();
+      n.setName('Kettle');
+      final running = n.importPickedMedia(
+        const PickedFile(filePath: '/tmp/kettle.jpg', fileName: 'kettle.jpg'),
+        MediaType.photo,
+        isMainPhoto: true,
+      );
+      await n.save();
+      n.startNextDraft();
+
+      gated.release();
+      await expectLater(
+        running,
+        throwsA(isA<MediaImportDiscardedException>()),
+      );
+      expect(gated.files, isEmpty);
+      expect(gated.deletedKeys, hasLength(1));
+      expect(current().mediaAttachments, isEmpty);
+    });
+
+    // RQ-INV-002 / RQ-MED-013 / RQ-MED-006 / DEC-INV-003 (TASK-NFR-015)
+    test('Given shared files still being attached, When the next draft '
+        'starts, Then no file is attached to the next draft and none is left '
+        'stored', () async {
+      final gated = _GatedMediaStore();
+      container.dispose();
+      container = ProviderContainer(
+        overrides: [
+          appDatabaseProvider.overrideWithValue(db),
+          mediaStoreProvider.overrideWithValue(gated),
+        ],
+      );
+      final n = await open();
+      n.setName('Kettle');
+      final running = n.attachExternalFiles(
+        const ExternalFileBatch(
+          photoPaths: ['/in/a.jpg', '/in/b.jpg'],
+          documentPaths: ['/in/c.pdf'],
+        ),
+      );
+      await n.save();
+      n.startNextDraft();
+
+      gated.release();
+      await expectLater(
+        running,
+        throwsA(isA<MediaImportDiscardedException>()),
+      );
+      expect(gated.files, isEmpty);
+      expect(current().mediaAttachments, isEmpty);
     });
   });
 }

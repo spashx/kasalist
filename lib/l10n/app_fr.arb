@@ -299,6 +299,8 @@
   "incompleteMissingBoth": "Ajoutez une catégorie et une photo principale pour compléter cet objet",
   "itemsDeletedMessage": "{count, plural, =1{Objet supprimé} other{{count} objets supprimés}}",
   "commonUndo": "Annuler",
+  "itemsDeletionFailed": "{count, plural, =1{L'objet n'a pas pu être supprimé} other{{count} objets n'ont pas pu être supprimés}}",
+  "itemFormItemDeleted": "Cet objet a été supprimé. Vos modifications n'ont pas été enregistrées.",
   "homeFilterDossier": "Dossier",
   "dossierFilterNotJustified": "Non justifié",
   "dossierFilterWarranty": "Alerte garantie",

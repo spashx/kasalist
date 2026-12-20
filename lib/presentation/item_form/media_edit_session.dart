@@ -1,10 +1,17 @@
-// RQ-MED-006 / DEC-MED-010
+// RQ-MED-006 / DEC-MED-010 / RQ-INV-002 / DEC-INV-003
 // Tracks the media files imported and removed while an item form is open,
 // so that unused files are deleted on save and on discard.
 // Generated with Claude Code
 
 import '../../domain/entities/media_attachment.dart';
 import '../../domain/services/media_store.dart';
+
+/// Thrown by an import whose editing session was replaced (next room
+/// inventory draft) while it ran; its file is already deleted -- RQ-INV-002 /
+/// RQ-MED-006 / DEC-INV-003 / DEC-MED-010.
+class MediaImportDiscardedException implements Exception {
+  const MediaImportDiscardedException();
+}
 
 /// File bookkeeping for one editing session -- RQ-MED-006 / DEC-MED-010.
 class MediaEditSession {

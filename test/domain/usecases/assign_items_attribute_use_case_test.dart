@@ -1,4 +1,4 @@
-// RQ-SEL-006 / DEC-SEL-005
+// RQ-SEL-006 / DEC-SEL-005 / RQ-OBJ-022 / DEC-OBJ-012
 // Unit tests for AssignItemsAttributeUseCase with an in-memory database.
 // Generated with Claude Code
 
@@ -18,6 +18,23 @@ final DateTime _fixedNow = DateTime.utc(2026, 12, 19, 10);
 const String _office = 'Office';
 const String _gift = 'gift';
 const String _insured = 'insured';
+
+/// Repository whose read of [deletedOnRead] lets a deferred deletion commit
+/// right after it (the deletion lands between the read and the save)
+/// -- RQ-SEL-006 / RQ-OBJ-022 / DEC-OBJ-012.
+class _DeletingOnReadRepository extends ItemRepositoryImpl {
+  _DeletingOnReadRepository(super.db, this.deletedOnRead);
+
+  final String deletedOnRead;
+
+  // RQ-SEL-006 / RQ-OBJ-022
+  @override
+  Future<Item?> getItemById(String id) async {
+    final item = await super.getItemById(id);
+    if (id == deletedOnRead) await deleteItems([id]);
+    return item;
+  }
+}
 
 // RQ-SEL-006 / DEC-SEL-005
 void main() {
@@ -49,6 +66,40 @@ void main() {
   });
 
   tearDown(() => db.close());
+
+  group('RQ-SEL-006 / RQ-OBJ-022 items pending deletion (TASK-NFR-015)', () {
+    test('Given "Lamp" pending deletion, When the room "Office" is assigned to '
+        'the three items, Then "Lamp" is skipped and the two others are '
+        'updated (DEC-OBJ-012)', () async {
+      final count = await useCase.call(
+        const ['camera', 'drill', 'lamp'],
+        const RoomAssignment(_office),
+        isPendingDeletion: (id) => id == lamp.id,
+      );
+
+      expect(count, 2);
+      expect((await repo.getItemById('camera'))!.room, _office);
+      expect((await repo.getItemById('lamp'))!.room, lamp.room);
+    });
+
+    test('Given the deletion of "Lamp" committing between its read and its '
+        'save, When a room is assigned, Then "Lamp" is not re-inserted '
+        '(DEC-OBJ-012)', () async {
+      final racing = _DeletingOnReadRepository(db, lamp.id);
+      final count = await AssignItemsAttributeUseCase(
+        racing,
+        now: () => _fixedNow,
+      ).call(
+        const ['drill', 'lamp'],
+        const RoomAssignment(_office),
+        // Still pending until the deletion has completed (DEC-OBJ-012).
+        isPendingDeletion: (id) => id == lamp.id,
+      );
+
+      expect(count, 1);
+      expect(await repo.getItemById('lamp'), isNull);
+    });
+  });
 
   group('RQ-SEL-006 batch attribute assignment', () {
     test('Given three items, one in "Garage" tagged "Gift", When the room '

@@ -1,4 +1,4 @@
-// RQ-SEL-006 / DEC-SEL-005
+// RQ-SEL-006 / DEC-SEL-005 / RQ-OBJ-022 / DEC-OBJ-012
 // Use case: assign a room, a category or a tag to several items at once.
 // Pure Dart -- depends only on domain contracts.
 // Generated with Claude Code
@@ -54,7 +54,8 @@ final class TagAssignment extends ItemAttributeAssignment {
 /// regular [ItemRepository.saveItem] path -- RQ-SEL-006 / DEC-SEL-005.
 ///
 /// `updatedAt` is refreshed as for a form save (DEC-OBJ-006); unknown ids
-/// (item deleted meanwhile) are skipped.
+/// (item deleted meanwhile) and ids pending deletion are skipped, so that a
+/// late save never re-inserts a deleted item (RQ-OBJ-022 / DEC-OBJ-012).
 class AssignItemsAttributeUseCase {
   AssignItemsAttributeUseCase(this._items, {DateTime Function()? now})
     : _now = now ?? DateTime.now;
@@ -63,14 +64,18 @@ class AssignItemsAttributeUseCase {
   final DateTime Function() _now;
 
   /// Returns the number of updated items -- RQ-SEL-006 / DEC-SEL-005.
+  ///
+  /// [isPendingDeletion] is checked after each read: an item whose deferred
+  /// deletion is scheduled or running is not saved -- RQ-OBJ-022 / DEC-OBJ-012.
   Future<int> call(
     List<String> itemIds,
-    ItemAttributeAssignment assignment,
-  ) async {
+    ItemAttributeAssignment assignment, {
+    bool Function(String id) isPendingDeletion = _noPendingDeletion,
+  }) async {
     var updated = 0;
     for (final id in itemIds) {
       final item = await _items.getItemById(id);
-      if (item == null) continue;
+      if (item == null || isPendingDeletion(id)) continue;
       await _items.saveItem(
         assignment.applyTo(item).copyWith(updatedAt: _now().toUtc()),
       );
@@ -78,4 +83,7 @@ class AssignItemsAttributeUseCase {
     }
     return updated;
   }
+
+  /// Default of [call]: no item is pending deletion -- RQ-OBJ-022 / DEC-OBJ-012.
+  static bool _noPendingDeletion(String id) => false;
 }

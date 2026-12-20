@@ -50,6 +50,9 @@ class _FakeItemRepo implements ItemRepository {
   final List<Item> items;
   final List<List<String>> deleted = [];
 
+  /// When set, [deleteItems] throws it -- RQ-OBJ-022 / DEC-OBJ-012.
+  Object? deleteFailure;
+
   // RQ-SCR-002 / RQ-SCR-005 / RQ-SCR-006 / RQ-SCR-007 / RQ-SCR-008 / RQ-SCR-009
   // RQ-SEL-001 / RQ-SEL-003 / RQ-SEL-004 / RQ-NFR-003 / RQ-NFR-004 / RQ-BCK-004
   // RQ-OBJ-020
@@ -67,7 +70,12 @@ class _FakeItemRepo implements ItemRepository {
   // RQ-SEL-001 / RQ-SEL-003 / RQ-SEL-004 / RQ-NFR-003 / RQ-NFR-004 / RQ-BCK-004
   // RQ-OBJ-020
   @override
-  Future<void> deleteItems(List<String> ids) async => deleted.add(ids);
+  Future<void> deleteItems(List<String> ids) async {
+    // RQ-OBJ-022 / DEC-OBJ-012: simulated storage failure.
+    final error = deleteFailure;
+    if (error != null) throw error;
+    deleted.add(ids);
+  }
 
   // RQ-SCR-002 / RQ-SCR-005 / RQ-SCR-006 / RQ-SCR-007 / RQ-SCR-008 / RQ-SCR-009
   // RQ-SEL-001 / RQ-SEL-003 / RQ-SEL-004 / RQ-NFR-003 / RQ-NFR-004 / RQ-BCK-004
@@ -591,6 +599,22 @@ void main() {
         ['a'],
       ]);
       expect(find.text('Item deleted'), findsNothing);
+    });
+
+    // RQ-OBJ-022 / DEC-OBJ-012 (TASK-NFR-015): a failed deferred delete is
+    // reported instead of escaping the timer.
+    testWidgets('Given "Laptop" deleted after confirmation and a failing '
+        'storage, When the delay elapses, Then "Laptop" is shown again and a '
+        'failure message is displayed', (tester) async {
+      await deleteLaptop(tester);
+      repo.deleteFailure = StateError('disk full');
+
+      await tester.pump(deletionUndoDelay);
+      await tester.pumpAndSettle();
+
+      expect(repo.deleted, isEmpty);
+      expect(find.text('Laptop'), findsOneWidget);
+      expect(find.text('The item could not be deleted'), findsOneWidget);
     });
   });
 

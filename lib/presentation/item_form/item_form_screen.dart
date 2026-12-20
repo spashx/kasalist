@@ -308,13 +308,17 @@ class _ItemFormScreenState extends ConsumerState<ItemFormScreen> {
       // ignore: use_build_context_synchronously
       final picked = await showPhotoSourceSheet(context, picker);
       if (picked.isEmpty || !mounted) return;
-      notifier.replaceMainPhoto(
-        await notifier.importPickedMedia(
-          picked.first,
-          MediaType.photo,
-          isMainPhoto: true,
-        ),
-      );
+      // RQ-INV-002 / DEC-INV-003 (TASK-NFR-015): guarded, the import may be
+      // discarded by "Save and next" or rejected (RQ-MED-007).
+      await guardImport(context, () async {
+        notifier.replaceMainPhoto(
+          await notifier.importPickedMedia(
+            picked.first,
+            MediaType.photo,
+            isMainPhoto: true,
+          ),
+        );
+      });
     });
   }
 
@@ -423,6 +427,7 @@ class _ItemFormScreenState extends ConsumerState<ItemFormScreen> {
 
   /// Body of [_save] -- RQ-OBJ-005 / RQ-OBJ-015 / RQ-INV-002.
   Future<Item?> _saveDraft(BuildContext context) async {
+    final navigator = Navigator.of(context);
     final notifier = ref.read(_provider.notifier);
     final l10n = context.l10n;
     final messenger = ScaffoldMessenger.of(context);
@@ -448,6 +453,14 @@ class _ItemFormScreenState extends ConsumerState<ItemFormScreen> {
             ),
           ),
         );
+        return null;
+      // RQ-OBJ-022 / RQ-OBJ-009 / DEC-OBJ-012 (TASK-NFR-015): the edited item
+      // was deleted meanwhile; it is not re-created and the form closes.
+      case ItemSaveItemDeleted():
+        messenger.showSnackBar(
+          SnackBar(content: Text(l10n.itemFormItemDeleted)),
+        );
+        navigator.pop();
         return null;
     }
   }

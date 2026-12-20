@@ -1892,6 +1892,18 @@ abstract class AppLocalizations {
   /// **'Undo'**
   String get commonUndo;
 
+  /// RQ-OBJ-022 / DEC-OBJ-012 -- snack bar when a deferred deletion failed (TASK-NFR-015)
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{The item could not be deleted} other{{count} items could not be deleted}}'**
+  String itemsDeletionFailed(int count);
+
+  /// RQ-OBJ-022 / RQ-OBJ-009 / DEC-OBJ-012 -- edit form saved after its item was deleted (TASK-NFR-015)
+  ///
+  /// In en, this message translates to:
+  /// **'This item has been deleted. Your changes were not saved.'**
+  String get itemFormItemDeleted;
+
   /// RQ-SCR-013 / DEC-SCR-013 -- dossier status filter chip
   ///
   /// In en, this message translates to:

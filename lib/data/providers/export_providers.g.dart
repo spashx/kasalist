@@ -6,10 +6,11 @@ part of 'export_providers.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$pdfExportServiceHash() => r'f1d40abbd4f6a8ff5d74ad55f9075280faff8ef7';
+String _$pdfExportServiceHash() => r'9ab3fc8aa27497504ef6ece5d8261089acc393bf';
 
 /// Provides the singleton [PdfExportService] backed by [PdfExportServiceImpl]
-/// -- DEC-EXP-003 / RQ-EXP-001.
+/// -- DEC-EXP-003 / RQ-EXP-001; invoices are rasterised by pdfx
+/// (RQ-EXP-011 / DEC-EXP-020).
 ///
 /// Copied from [pdfExportService].
 @ProviderFor(pdfExportService)

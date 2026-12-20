@@ -55,6 +55,8 @@ Design system: the incomplete indicator and the Undo snack bar take their visual
 - DEC-OBJ-012: the deletion only reaches the database 5 s after the confirmation; an export started during the window still sees the items (they are still stored).
 - DEC-OBJ-013: `ItemListNotifier` now depends on `PendingDeletionNotifier`; sorting applies to the cached full list.
 - DEC-OBJ-014: deletion tests advance the fake clock by the undo delay before checking the repository.
+- DEC-OBJ-012 (TASK-NFR-015): a failed deferred delete no longer escapes the timer callback: `PendingDeletionNotifier` catches it, shows the items again and emits the batch size on its `failures` broadcast stream, which the home screen turns into a localised snack bar (`itemsDeletionFailed`, en and fr).
+- DEC-OBJ-012 (TASK-NFR-015): a write must not re-insert a deleted item: the edit form save returns `ItemSaveItemDeleted` (localised message `itemFormItemDeleted`, form closed) when its item is gone or pending deletion, checked after the read so that a deletion still running counts; creation is unchanged.
 
 | Decision | Risk | Mitigation |
 |---|---|---|

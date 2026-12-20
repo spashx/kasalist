@@ -1108,6 +1108,21 @@ class AppLocalizationsFr extends AppLocalizations {
   String get commonUndo => 'Annuler';
 
   @override
+  String itemsDeletionFailed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count objets n\'ont pas pu être supprimés',
+      one: 'L\'objet n\'a pas pu être supprimé',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get itemFormItemDeleted =>
+      'Cet objet a été supprimé. Vos modifications n\'ont pas été enregistrées.';
+
+  @override
   String get homeFilterDossier => 'Dossier';
 
   @override

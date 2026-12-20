@@ -96,6 +96,8 @@ visual values from ADR-DSN-001 (RQ-DSN-001).
   Save tap (assumption recorded in TASK-MED-014); a cancelled sheet releases the files.
 - DEC-MED-016: `ItemFormScreen` gains an `externalFiles` parameter; the capture-first camera prompt (RQ-MED-002) is
   skipped when external files are given; unsupported shared files are ignored with a localised message.
+- DEC-MED-016 (TASK-NFR-015): HEIC/HEIF files are classified as photos (`ExternalFileBatch.undecodableImageExtensions`) so that the photo pipeline rejects them with the RQ-MED-007 message, as the risk table states, instead of ignoring them; `ReceiveSharingFileSource` renames a plugin cache copy without a recognised extension with the extension of the MIME type reported by the plugin, or else of its first bytes (`ExternalFileSignature`: JPEG, PNG, GIF, WebP, BMP, TIFF, HEIC, PDF magic numbers); files outside the cache are never renamed. The Windows drop is unchanged (an extension-less file is attached as a document).
+- DEC-MED-014 (TASK-NFR-015, no change): analysis, not verified: with `singleTask`, returning through the launcher icon while an external camera or picker activity runs in the application task is expected to finish that activity (clear-top), so its result would arrive cancelled, and `image_picker` lost-data retrieval would not recover it. The only mitigation identified is another launch mode (for example `singleTop`, accepting a second instance for shares), which DEC-MED-014 rejects; a device check is needed.
 - DEC-MED-017: the Windows build compiles the `desktop_drop` plugin (generated registrant); the Android APK also
   embeds its unused Android stub. Not verifiable in this Linux container: the real Windows drop (manual test).
 
