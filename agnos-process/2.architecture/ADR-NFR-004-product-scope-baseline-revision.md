@@ -79,6 +79,8 @@ RQ-SET-004 (currency change without conversion), written from the code by PLAN-M
   (error-recovery protocol) and DEC-NFR-025 (traceability and plan location) are replaced by the AGNOS rules
   (artifact IDs, traceability comments, error recovery protocol, `agnos-process/3.plan/` PLAN/TASK files). They
   are kept here as historical decisions. The application version has since moved to `3.0.0+3` (`pubspec.yaml`).
+- Session YOL (PLAN-NFR-008): REQUIREMENT-STATUS.md removed as redundant with AGNOS traceability; requirement
+  coverage is computed on demand with the agnos-perf-center skill.
 
 ## Alternatives Considered
 - Floating-point amounts: rejected, rounding errors in totals (DEC-NFR-016).
