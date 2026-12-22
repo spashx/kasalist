@@ -27,6 +27,13 @@ Project-specific rules added to the AGNOS process. This file is the improvement 
   written into an `agnos-process/` artifact SHALL rest on a tool output of the current session, cited in the task's
   `Verification`; an unconfirmed fact is written "not verified" (session MIG, PLAN-MIG-010).
 
+## Visual verification
+
+- **Rendered output review**: a task that changes a printed report or a screen layout SHALL, before Done, render
+  it in English and French with worst-case data (longest names, dates and amounts of each locale), review the
+  images, and cite the rendered files in its `Verification` (session YOL: 13 verification-caught discrepancies,
+  mostly layout defects only visible on renders).
+
 ## File editing
 
 - **Line endings kept**: a scripted edit SHALL write files in binary mode (or with `newline=''`) so that a CRLF file
