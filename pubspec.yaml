@@ -16,10 +16,10 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
-version: 1.0.0+1
+version: 3.0.1+4
 
 environment:
-  sdk: ^3.11.3
+  sdk: ^3.12.0 # DEC-OCR-008: required by the ML Kit plugins (RQ-OCR-001)
 
 # Dependencies specify other packages that your package needs in order to work.
 # To automatically upgrade your package dependencies to the latest versions
@@ -31,62 +31,98 @@ dependencies:
   flutter:
     sdk: flutter
 
-  # D-07: Riverpod -- state management and dependency injection
+  # DEC-NFR-007: Riverpod -- state management and dependency injection
   flutter_riverpod: ^2.6.1
   riverpod_annotation: ^2.6.1
 
-  # D-08: go_router -- declarative navigation
+  # DEC-NFR-008: go_router -- declarative navigation
   go_router: ^15.1.2
 
   cupertino_icons: ^1.0.8
 
-  # D-12: Drift -- type-safe cross-platform SQLite ORM (RQ-DAT-001)
+  # DEC-DAT-001: Drift -- type-safe cross-platform SQLite ORM (RQ-DAT-001)
   drift: ^2.22.0
 
-  # D-13: SQLCipher engine -- AES-256 page-level encryption (RQ-DAT-002)
+  # DEC-DAT-002: SQLCipher engine -- AES-256 page-level encryption (RQ-DAT-002)
   # Replaces plain SQLite on Android and Windows; do NOT add sqlite3_flutter_libs.
   # v0.6.x bundles libsqlcipher.so for Android and Windows (ISS-003).
   # v0.7.0 is a tombstone package with no native libraries -- do NOT upgrade.
   sqlcipher_flutter_libs: ^0.6.0
 
-  # D-14: OS keystore abstraction -- Android Keystore + Windows DPAPI (RQ-SEC-001)
+  # ISS-003 / DEC-DAT-002: sqlite3 `open.overrideFor` is used directly by
+  # database_factory.dart; version resolved through drift (RQ-DAT-002).
+  sqlite3: any
+
+  # DEC-DAT-003: OS keystore abstraction -- Android Keystore + Windows DPAPI (RQ-SEC-001)
   flutter_secure_storage: ^9.2.2
 
-  # D-15: App-directory path resolution for the database file (RQ-DAT-001)
+  # DEC-DAT-004: App-directory path resolution for the database file (RQ-DAT-001)
   path_provider: ^2.1.5
   path: ^1.9.1
 
-  # D-16 / D-19: UUID generation for new entity identifiers (RQ-OBJ-001)
+  # DEC-DAT-005 / DEC-DAT-008: UUID generation for new entity identifiers (RQ-OBJ-001)
   uuid: ^4.5.1
 
-  # D-35: Image picker -- camera and gallery for photos (RQ-MED-001)
+  # DEC-MED-001: Image picker -- camera and gallery for photos (RQ-MED-001)
   image_picker: ^1.1.2
 
-  # D-35: File picker -- document selection from file system (RQ-MED-003)
+  # DEC-MED-001: File picker -- document selection from file system (RQ-MED-003)
   file_picker: ^8.1.6
 
-  # D-47: PDF generation -- pure Dart, no native dependencies (RQ-EXP-001)
+  # DEC-EXP-001: PDF generation -- pure Dart, no native dependencies (RQ-EXP-001)
   pdf: ^3.11.1
 
-  # D-47: ZIP archive creation -- pure Dart (RQ-EXP-002)
+  # DEC-EXP-001: ZIP archive creation -- pure Dart (RQ-EXP-002)
   archive: ^4.0.2
 
-  # D-47: Native OS share -- cross-platform share intent (RQ-EXP-003)
+  # DEC-EXP-001: Native OS share -- cross-platform share intent (RQ-EXP-003)
   share_plus: ^10.1.4
 
-  # D-63: Runtime package metadata -- version, package name (RQ-ABT-001)
+  # DEC-ABT-002: Runtime package metadata -- version, package name (RQ-ABT-001)
   package_info_plus: ^8.3.0
+
+  # DEC-LNG-001: Localization -- French / English UI (RQ-LNG-001 / RQ-LNG-002)
+  flutter_localizations:
+    sdk: flutter
+  intl: any # DEC-LNG-004: version pinned by flutter_localizations (RQ-LNG-002)
+
+  # DEC-MED-007 / DEC-MED-008: AES-256-GCM media encryption at rest (RQ-SEC-003) and
+  # PBKDF2 backup key derivation (RQ-BCK-001, DEC-BCK-002)
+  cryptography: ^2.9.0
+  cryptography_flutter: ^2.3.4 # DEC-MED-008: native AES-GCM on Android (RQ-SEC-003)
+
+  # DEC-MED-007: photo orientation, downscaling and JPEG re-encoding (RQ-MED-007)
+  image: ">=4.8.0 <4.11.0" # 4.11 needs archive >4.0.9, pinned by the SDK
+
+  # DEC-OCR-001: on-device text recognition, bundled Latin model, Android only (RQ-OCR-001 / RQ-OCR-002)
+  google_mlkit_text_recognition: ^1.0.3 # DEC-OCR-001 (RQ-OCR-001)
+  # DEC-OCR-002: on-device barcode decoding, bundled model, Android only (RQ-OCR-003)
+  google_mlkit_barcode_scanning: ^1.0.3 # DEC-OCR-002 (RQ-OCR-003)
+  # DEC-OCR-005: PDF page rasterisation for recognition (RQ-OCR-001)
+  pdfx: ^2.11.1 # DEC-OCR-005 (RQ-OCR-001)
+
+  # DEC-NFR-021: open a document with the OS default app on Android (RQ-DET-003);
+  # Windows uses explorer.exe through dart:io (no plugin).
+  open_filex: ^5.0.0
+
+  # DEC-SEC-001: device authentication for the optional app lock (RQ-SEC-005)
+  local_auth: ^3.0.2
+
+  # DEC-MED-013: reception of the files shared by other Android applications (RQ-MED-013)
+  receive_sharing_intent: ^1.9.0 # DEC-MED-013 (RQ-MED-013)
+  # DEC-MED-017: file drop onto the item form on Windows; 0.9.x needs Flutter >=3.47.7 (RQ-MED-014)
+  desktop_drop: ^0.8.4 # DEC-MED-017 (RQ-MED-014)
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0
 
-  # D-07: Riverpod code generation
+  # DEC-NFR-007: Riverpod code generation
   build_runner: ^2.4.15
   riverpod_generator: ^2.6.5
 
-  # D-12: Drift code generation
+  # DEC-DAT-001: Drift code generation
   drift_dev: ^2.22.0
 
   # Test mocking for unit tests
@@ -104,6 +140,31 @@ flutter:
   # included with your application, so that you can use the icons in
   # the material Icons class.
   uses-material-design: true
+
+  # DEC-LNG-001: generate AppLocalizations from lib/l10n/*.arb (RQ-LNG-001)
+  generate: true
+
+  # DEC-EXP-013: Roboto fonts embedded in the PDF report (Apache License 2.0)
+  assets:
+    - assets/fonts/Roboto-Regular.ttf
+    - assets/fonts/Roboto-Bold.ttf
+    - assets/fonts/LICENSE-Roboto.txt
+    - assets/fonts/LICENSE-Manrope-OFL.txt
+
+  # DEC-DOS-004: Manrope, the UI typeface of the "Sérénité" identity, bundled
+  # (SIL Open Font License 1.1) so that no font is downloaded (RQ-NFR-006).
+  fonts:
+    - family: Manrope
+      fonts:
+        - asset: assets/fonts/Manrope-400.ttf
+        - asset: assets/fonts/Manrope-500.ttf
+          weight: 500
+        - asset: assets/fonts/Manrope-600.ttf
+          weight: 600
+        - asset: assets/fonts/Manrope-700.ttf
+          weight: 700
+        - asset: assets/fonts/Manrope-800.ttf
+          weight: 800
 
   # To add assets to your application, add an assets section, like this:
   # assets:

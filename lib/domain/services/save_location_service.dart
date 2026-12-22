@@ -1,25 +1,17 @@
-// RQ-EXP-002 / D-53
-// Domain-level interface for user-driven save-path selection.
+// RQ-EXP-003 / RQ-EXP-004 / DEC-EXP-007 / DEC-SCR-008
+// Domain-level interface for saving an exported file where the user wants.
 // Pure Dart -- no dependency on Flutter, file_picker, or any infrastructure.
-// Model: Claude Opus 4.6
+// Generated with Claude Code (v2.0 changes)
 
-/// Contract for obtaining a user-chosen save-file path via the native OS
-/// file dialog, with a guaranteed fallback when the dialog is unavailable
-/// or cancelled -- RQ-EXP-002 / D-53.
+/// Contract for copying a generated export to a user-chosen location
+/// -- RQ-EXP-004 / DEC-SCR-008 / ISS-004.
 ///
 /// The concrete implementation lives in lib/data/services/.
 abstract interface class SaveLocationService {
-  /// Shows the native OS save-file dialog pre-populated with
-  /// [defaultFileName] and filtered to [extension] (e.g. 'zip').
+  /// Lets the user pick a destination for the file at [sourcePath] (named
+  /// [suggestedName] in the dialog) and copies the file there.
   ///
-  /// Returns the user-chosen absolute path, or `null` if the dialog is
-  /// unavailable or the user cancels.
-  Future<String?> requestSavePath({
-    required String defaultFileName,
-    required String extension,
-  });
-
-  /// Returns a guaranteed-writable fallback directory path when no dialog
-  /// path is available (documents folder, then downloads, then temp).
-  Future<String> getFallbackDirectory();
+  /// Returns the saved path, or `null` when the user cancels.
+  /// RQ-EXP-004 / RQ-EXP-003
+  Future<String?> saveCopy(String sourcePath, {required String suggestedName});
 }

@@ -1,4 +1,4 @@
-// RQ-OBJ-004
+// RQ-OBJ-004 / RQ-OBJ-006 / RQ-OBJ-014 / RQ-OBJ-019 / RQ-OBJ-021 / DEC-LNG-003 / DEC-OBJ-009
 // Domain validation for item mandatory fields.
 // Pure Dart -- no dependency on Flutter, Drift, or any infrastructure package.
 //
@@ -7,7 +7,6 @@
 // collection.
 
 import '../entities/item.dart';
-import '../entities/media_attachment.dart';
 
 // ---------------------------------------------------------------------------
 // Field identifier constants
@@ -16,7 +15,8 @@ import '../entities/media_attachment.dart';
 /// String keys that identify the mandatory item properties -- RQ-OBJ-004.
 ///
 /// These keys are used:
-///  - by [ItemValidator] to report which fields are invalid,
+///  - by [ItemValidator] to report which fields are invalid (only [name] can
+///    block saving since RQ-OBJ-021 / DEC-OBJ-009),
 ///  - by the presentation layer to know which properties must not be deleted.
 abstract final class ItemMandatoryFields {
   ItemMandatoryFields._();
@@ -30,22 +30,29 @@ abstract final class ItemMandatoryFields {
   static const List<String> all = [name, category, acquisitionDate, mainPhoto];
 
   /// Returns true when [fieldKey] identifies a mandatory property.
+  /// RQ-OBJ-004
   static bool isMandatory(String fieldKey) => all.contains(fieldKey);
 }
 
 // ---------------------------------------------------------------------------
-// Validation error messages
+// Validation error codes -- DEC-LNG-003
 // ---------------------------------------------------------------------------
 
-/// Human-readable error messages for each mandatory field.
+/// Language-neutral validation error codes -- DEC-LNG-003 / RQ-LNG-001.
 ///
-/// Single source of truth: changing the message here propagates everywhere.
-abstract final class _ItemValidationMessages {
-  _ItemValidationMessages._();
+/// The presentation layer maps each code to a localized message.
+enum ItemValidationError {
+  /// RQ-OBJ-006: name is blank.
+  nameRequired,
 
-  static const String nameBlank = 'Name is required.';
-  static const String categoryBlank = 'Category is required.';
-  static const String mainPhotoMissing = 'A main photo is required.';
+  /// RQ-OBJ-019: amount is not a non-negative number with <= 2 decimals.
+  invalidAmount,
+
+  /// RQ-OBJ-014: custom property key is empty.
+  propertyKeyRequired,
+
+  /// RQ-OBJ-014: custom property key duplicates another key of the item.
+  duplicatePropertyKey,
 }
 
 // ---------------------------------------------------------------------------
@@ -62,36 +69,42 @@ abstract final class _ItemValidationMessages {
 abstract final class ItemValidator {
   ItemValidator._();
 
-  /// Returns a map of field identifier to error message for every violated
+  /// Returns a map of field identifier to error code for every violated
   /// mandatory constraint.
   ///
   /// Returns an empty map when [item] satisfies all constraints.
   /// Field identifier keys match the constants defined in [ItemMandatoryFields].
-  static Map<String, String> validate(Item item) {
-    final errors = <String, String>{};
+  /// A blank category or a missing main photo does not block saving: it
+  /// makes the item incomplete (RQ-OBJ-021 / DEC-OBJ-009, see
+  /// `item_completeness.dart`).
+  /// RQ-OBJ-004 / RQ-OBJ-006
+  static Map<String, ItemValidationError> validate(Item item) {
+    final errors = <String, ItemValidationError>{};
 
     if (item.name.trim().isEmpty) {
-      errors[ItemMandatoryFields.name] = _ItemValidationMessages.nameBlank;
-    }
-
-    if (item.category.trim().isEmpty) {
-      errors[ItemMandatoryFields.category] =
-          _ItemValidationMessages.categoryBlank;
+      errors[ItemMandatoryFields.name] = ItemValidationError.nameRequired;
     }
 
     // acquisitionDate is a non-nullable DateTime -- always present by construction.
-
-    final hasMainPhoto = item.mediaAttachments.any(
-      (a) => a.isMainPhoto && a.type == MediaType.photo,
-    );
-    if (!hasMainPhoto) {
-      errors[ItemMandatoryFields.mainPhoto] =
-          _ItemValidationMessages.mainPhotoMissing;
-    }
 
     return errors;
   }
 
   /// Convenience helper; returns true when [item] has no validation errors.
+  /// RQ-OBJ-004
   static bool isValid(Item item) => validate(item).isEmpty;
+
+  /// Validates a custom property key -- RQ-OBJ-014.
+  ///
+  /// [otherKeys] are the keys of the *other* properties of the same item.
+  /// Returns `null` when [key] is acceptable.
+  static ItemValidationError? validatePropertyKey(
+    String key,
+    Iterable<String> otherKeys,
+  ) {
+    final normalized = key.trim().toLowerCase();
+    if (normalized.isEmpty) return ItemValidationError.propertyKeyRequired;
+    final clash = otherKeys.any((k) => k.trim().toLowerCase() == normalized);
+    return clash ? ItemValidationError.duplicatePropertyKey : null;
+  }
 }

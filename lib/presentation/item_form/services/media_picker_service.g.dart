@@ -9,7 +9,8 @@ part of 'media_picker_service.dart';
 String _$mediaPickerServiceHash() =>
     r'326ad7d830ada81adbceffca5d706dbbb624ba39';
 
-/// Provides the [MediaPickerService] singleton -- D-36.
+/// Provides the [MediaPickerService] singleton -- DEC-MED-002.
+/// RQ-MED-001 / RQ-MED-002 / RQ-MED-003 / RQ-MED-008
 ///
 /// Copied from [mediaPickerService].
 @ProviderFor(mediaPickerService)

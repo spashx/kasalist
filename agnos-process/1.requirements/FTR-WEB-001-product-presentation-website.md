@@ -1,0 +1,107 @@
+# FTR-WEB-001: Product presentation website
+
+## Overview
+Single-page website published with GitHub Pages from the `docs/` folder of the repository: it presents what
+Flutins is for, all its features, screenshots and a sample insurance report, and gives access to the downloads
+of the Android and Windows builds. It reuses the visual identity of the application through design tokens
+(ADR-DSN-001). Covers RQ-WEB-001 to RQ-WEB-006 (session YOL).
+
+## Stakeholders
+- **Owner**: Project stakeholder (product owner)
+- **Consumers**: Prospective users visiting the GitHub page of the project; GitHub Pages
+
+---
+
+## Functional Requirements
+
+### RQ-WEB-001: Single-page product presentation
+- **Category**: Functional
+- **EARS Type**: Ubiquitous
+- **Statement**: The website SHALL be a single self-contained HTML page under `docs/` presenting the purpose of the application, every feature of FTR-ABT-001 to FTR-TAG-001 and FTR-INV-001 grouped by user benefit, screenshots of the application and an image of the insurance report.
+- **Rationale**: Visitors of the GitHub page must understand what the application is for before downloading it.
+- **Priority**: Must
+- **Acceptance Criteria**:
+  - Given the page `docs/index.html` opened in a browser without network access
+  - When the page is displayed
+  - Then it shows the purpose of the application, a feature section for each user benefit, screenshots and a report image
+  - And every asset it uses is stored under `docs/`
+- **Dependencies**: RQ-NFR-001, RQ-NFR-006, RQ-DSN-001, ADR-DSN-001
+
+---
+
+### RQ-WEB-002: Download access
+- **Category**: Functional
+- **EARS Type**: Ubiquitous
+- **Statement**: The website SHALL offer, in its first screen and in a download section, links to the Android APK and to the Windows build published on the GitHub Releases page of the repository.
+- **Rationale**: Visitors must be able to get the application from its page.
+- **Priority**: Must
+- **Acceptance Criteria**:
+  - Given the website
+  - When the visitor activates the download action of the first screen
+  - Then the download section shows one link for Android and one for Windows, both pointing to the GitHub Releases page of the repository
+- **Dependencies**: RQ-WEB-001, RQ-NFR-001
+
+---
+
+### RQ-WEB-003: Release asset publication
+- **Category**: Functional
+- **EARS Type**: Event-driven
+- **Statement**: WHEN a tag starting with "v" is pushed, the continuous integration SHALL publish a GitHub release holding the release Android APK and the zipped release Windows application.
+- **Rationale**: The download links of the website need published binaries; workflow artifacts require a GitHub login and expire.
+- **Priority**: Must
+- **Acceptance Criteria**:
+  - Given the workflow `.github/workflows/flutter-build.yaml`
+  - When the tag "v3.1.0" is pushed
+  - Then a GitHub release "v3.1.0" is created with the Android APK and the Windows zip attached
+- **Dependencies**: RQ-WEB-002, RQ-NFR-001
+
+---
+
+### RQ-WEB-004: Bilingual page content
+- **Category**: Functional
+- **EARS Type**: Event-driven
+- **Statement**: WHEN the website is opened, the website SHALL display its content in French when the browser language is French and in English otherwise, and SHALL let the visitor switch between both languages.
+- **Rationale**: The application is bilingual (RQ-LNG-001) and its visitors are French- and English-speaking.
+- **Priority**: Must
+- **Acceptance Criteria**:
+  - Given a browser set to French
+  - When the page is opened
+  - Then the content is in French
+  - And when the visitor selects English, the content switches to English
+- **Dependencies**: RQ-LNG-001, RQ-WEB-001
+
+---
+
+## Non-Functional Requirements
+
+### RQ-WEB-005: Page layout width range
+- **Category**: Non-Functional
+- **NFR Type**: Usability
+- **EARS Type**: Ubiquitous
+- **Statement**: The website SHALL be readable without horizontal scrolling at every viewport width from 360 to 1920 CSS pixels.
+- **Metric**: 0 horizontal overflow at the widths 360, 768, 1280 and 1920 CSS pixels.
+- **Measurement Method**: Headless browser (Playwright) measuring document scroll width against viewport width at each width, with screenshots.
+- **Priority**: Must
+- **Acceptance Criteria**:
+  - Given the page displayed at 360, 768, 1280 and 1920 CSS pixels wide
+  - When the document width is measured
+  - Then it never exceeds the viewport width
+- **Dependencies**: RQ-WEB-001, RQ-DSN-001, ADR-DSN-001
+
+---
+
+### RQ-WEB-006: Page text contrast ratio
+- **Category**: Non-Functional
+- **NFR Type**: Accessibility
+- **EARS Type**: Ubiquitous
+- **Statement**: The website SHALL give every text colour a contrast ratio of at least 4.5:1 against its background and SHALL take every colour, font and spacing value from design tokens declared once as CSS custom properties aligned with the application tokens.
+- **Metric**: Every text/background token pair has a WCAG contrast ratio >= 4.5:1; 0 raw colour literal outside the token declarations.
+- **Measurement Method**: Script computing the WCAG ratio of each text/background token pair and scanning the stylesheet for colour literals outside the token block.
+- **Priority**: Must
+- **Acceptance Criteria**:
+  - Given the token declarations of the website
+  - When the contrast of each text colour on its background is computed
+  - Then every ratio is at least 4.5:1
+  - And no colour literal appears outside the token declarations
+- **Dependencies**: RQ-NFR-006, RQ-DSN-001, ADR-DSN-001
+

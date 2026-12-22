@@ -1,4 +1,4 @@
-// RQ-OBJ-001 / RQ-OBJ-002 / RQ-OBJ-003 / RQ-OBJ-010 / D-16 / D-18
+// RQ-OBJ-001 / RQ-OBJ-002 / RQ-OBJ-003 / RQ-OBJ-010 / DEC-DAT-005 / DEC-DAT-007
 // Concrete implementation of ItemRepository using Drift DAOs.
 
 import 'package:drift/drift.dart';
@@ -17,7 +17,7 @@ const _uuid = Uuid();
 ///
 /// All multi-table writes (item + custom properties + tag associations) are
 /// executed inside a single [AppDatabase.transaction] to guarantee atomicity
-/// (D-16).
+/// (DEC-DAT-005).
 class ItemRepositoryImpl implements ItemRepository {
   ItemRepositoryImpl(this._db);
 
@@ -34,11 +34,25 @@ class ItemRepositoryImpl implements ItemRepository {
   /// future iteration using Drift's multi-table watch API.
   @override
   Stream<List<Item>> watchItems() {
-    return _db.itemsDao
-        .watchItemRows()
-        .asyncMap((rows) => Future.wait(rows.map(_buildItem)));
+    return _db.itemsDao.watchItemRows().asyncMap(
+      (rows) => Future.wait(rows.map(_buildItem)),
+    );
   }
 
+  // RQ-OBJ-001
+  @override
+  Stream<Item?> watchItem(String id) {
+    // RQ-DET-001: re-read on any item change (tags / media rows are written
+    // in the same transaction as the item row).
+    return watchItems().map((items) {
+      for (final item in items) {
+        if (item.id == id) return item;
+      }
+      return null;
+    });
+  }
+
+  // RQ-OBJ-001
   @override
   Future<Item?> getItemById(String id) async {
     final row = await _db.itemsDao.getItemRowById(id);
@@ -50,7 +64,7 @@ class ItemRepositoryImpl implements ItemRepository {
   // Write
   // ---------------------------------------------------------------------------
 
-  /// Persists [item] and all its associations atomically -- RQ-OBJ-001 / D-16.
+  /// Persists [item] and all its associations atomically -- RQ-OBJ-001 / DEC-DAT-005.
   ///
   /// Custom property rows are replaced wholesale on each save (RQ-OBJ-003).
   /// Tag associations are replaced wholesale on each save (RQ-OBJ-002).
@@ -90,12 +104,15 @@ class ItemRepositoryImpl implements ItemRepository {
   // Assembly
   // ---------------------------------------------------------------------------
 
+  // RQ-OBJ-001
   Future<Item> _buildItem(ItemRow row) async {
     final tagIds = await _db.itemsDao.getTagIdsForItem(row.id);
     final propRows = await _db.itemsDao.getPropertiesForItem(row.id);
     final customProperties = {for (final p in propRows) p.key: p.value};
     final mediaRows = await _db.mediaDao.getAttachmentsForItem(row.id);
-    final mediaAttachments = mediaRows.map(MediaAttachmentMapper.fromRow).toList();
+    final mediaAttachments = mediaRows
+        .map(MediaAttachmentMapper.fromRow)
+        .toList();
 
     return ItemMapper.fromRow(
       row: row,

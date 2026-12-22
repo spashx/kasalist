@@ -10,8 +10,8 @@ At the start of every session, run these steps in order before any task:
 
 1. Read this file fully if it has not been loaded in context yet.
 2. Read any domain- or stack-specific instruction files present in the project.
-3. Scan `1_requirements/` for open or unimplemented requirement IDs.
-4. Scan `2_architecture/decisions/` for existing ADRs to avoid creating duplicates.
+3. Scan `agnos-process/1.requirements/` for open or unimplemented requirement IDs.
+4. Scan `agnos-process/2.architecture/` for existing ADRs to avoid creating duplicates.
 5. Determine the tier (S / M / L -- see Task Tiers section) of the incoming task.
 
 ---
@@ -89,7 +89,7 @@ Tag every task with a tier before starting. The tier determines which steps are 
   ```
 - Every ADR MUST include at least one Mermaid diagram.
 - **Traceability is mandatory in every ADR.** The ADR filename, title, and body MUST reference the requirement ID(s) (`RQ-<FTR>-<NNN>`) that motivated the decision. An ADR with no requirement reference is incomplete and must not be committed.
-- Store ADRs in `architecture/decisions/`.
+- Store ADRs in `agnos-process/2.architecture/`.
 - Name ADR files: `ADR-<NNN>-<short-title>.md` (e.g., `ADR-001-state-management.md`).
 - **LLM Model Identifier** - include the exact model name and version used in the geerated ADR in a comment at the top of the file.
 

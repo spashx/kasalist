@@ -1,7 +1,7 @@
-// RQ-EXP-002 / D-48 / D-55
+// RQ-EXP-002 / DEC-EXP-002 / DEC-EXP-009
 // Domain-level interface for ZIP archive export.
 // Pure Dart -- no dependency on Flutter, archive package, or any infrastructure.
-// Model: Claude Opus 4.6
+// Generated with Claude Code (v2.0 changes)
 
 import '../entities/item.dart';
 
@@ -10,12 +10,8 @@ import '../entities/item.dart';
 ///
 /// The concrete implementation lives in lib/data/services/.
 abstract interface class ZipExportService {
-  /// Creates a ZIP archive containing the PDF at [pdfPath] and all media
-  /// files referenced by [items]. Writes the archive to [targetPath].
-  /// Returns the absolute path of the written ZIP file -- D-55.
-  Future<String> exportToZip(
-    String pdfPath,
-    List<Item> items,
-    String targetPath,
-  );
+  /// Creates a ZIP archive in the temporary export directory with the PDF at
+  /// [pdfPath] at its root and the media of [items] under `media/<item>/`.
+  /// Returns the absolute path of the archive -- RQ-EXP-002 / RQ-SEC-004.
+  Future<String> exportToZip(String pdfPath, List<Item> items);
 }

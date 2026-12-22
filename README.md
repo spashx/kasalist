@@ -1,6 +1,12 @@
-# Flutins
+# KasaList
+
+<!-- RQ-NFR-008 / ADR-NFR-005 / DEC-NFR-026 / DEC-NFR-028: product renamed from Flutins to KasaList. -->
 
 **Asset inventory application for insurance justification.**
+
+> KasaList was formerly named Flutins (renamed in December 2026). The repository,
+> the Dart package and the Android application id keep the former technical name `flutins`, so that installed
+> versions upgrade in place and keep their data and backups.
 
 Built entirely by AI (Claude Opus 4.6) following a reproducible, human-defined engineering process -- demonstrating that deterministic results are achievable with Software Generative AI.
 
@@ -11,8 +17,85 @@ Built entirely by AI (Claude Opus 4.6) following a reproducible, human-defined e
 | **Architecture** | Domain-driven, 3-layer (Domain / Data / Presentation) |
 | **State Management** | Riverpod with code generation |
 | **Database** | Drift ORM + SQLCipher (AES-256 encryption) |
-| **Tests** | 138 unit and widget tests, all green |
-| **ADRs** | 14 Architecture Decision Records, 65 tracked decisions |
+| **Tests** | v1.0: 140 tests -- v3.0.1: 586 unit, widget and smoke tests, all green |
+| **ADRs** | v1.0: 15 ADRs / 65 decisions -- v3.0.1: 26 ADRs / 123 decisions (AGNOS IDs) |
+| **Process** | AGNOS: 17 features, 112 requirements, plans and tasks in `agnos-process/` |
+
+---
+
+## 0. Version 3.0.1 (December 2026)
+
+Corrective release produced by the migration of the project to the AGNOS process (session MIG, plans
+`PLAN-MIG-001` to `PLAN-MIG-009`, release plan `PLAN-NFR-003`):
+
+- **AGNOS artifacts** -- every feature, requirement, ADR, decision, plan and task has an AGNOS ID
+  (`FTR/RQ/ADR/DEC/PLAN/TASK-<TRI>-<NNN>`) in `agnos-process/`; legacy IDs (ADR-NNN, D-NN, WP-*) are mapped in
+  `agnos-process/MIGRATION-MAP.md` and no longer appear in the sources.
+- **Traceability** -- every file, class, function and method of `lib/` and `test/` cites its requirement IDs;
+  `agnos-process/REQUIREMENT-STATUS.md` lists the status of the 112 requirements.
+- **Design system** -- `FTR-DSN-001` / `ADR-DSN-001`: three token tiers in `lib/core/theme/design_tokens.dart`;
+  no raw colour or size outside it, enforced by `test/core/theme/design_system_check_test.dart`.
+- **Behaviour fixes** -- an image that cannot be decoded is rejected at import with a localised message
+  (RQ-MED-007), instead of being stored unconverted; requirements completed from the code (backup scope, warranty
+  alert tie-break, formats, owner fields, document types).
+- **Release** -- version `3.0.1+4`, smoke tests over the main flows (`test/smoke/`).
+
+## 0.1 Version 3.0 (December 2026)
+
+Design v3 (ADR-DOS-001 (legacy ADR-025), requirements section 5): the home screen becomes an **insurance dossier
+dashboard** -- greeting, total insured value, *N of M items justified* (an item is justified when
+it has an invoice or certificate **and** a value) with a progress ring, the next recommended
+action (most valuable unjustified item), a warranty alert and "By room" cards -- above a
+photo-first grid. New "Sérénité" identity: sand and sage palette (contrast >= 4.5:1, unit-tested)
+and the Manrope typeface bundled with the app (SIL OFL).
+
+## 0.2 Version 2.0 (December 2026)
+
+Version 2.0 was produced by AI from a functional audit of v1.0
+(`agnos-process/_legacy/1.requirements/functional-analysis-v1.fr.md`), following the same process with an explicit
+feature and plan layer: **features** (`agnos-process/_legacy/1.requirements/features-v2.md`) -> **requirements**
+(section 4 of `top-level-requirements-ai-reviewed.md`, 48 new EARS requirements) -> **ADRs**
+(ADR-NFR-004 to ADR-EXP-003, legacy ADR-016..023) -> **plan** (`agnos-process/_legacy/3.plan/PLAN-v2.md`, work packages) -> **tasks** (one git branch per
+work package, implemented by parallel agents, merged and reviewed) -> implementation status
+(Appendix B v2.0 rows).
+
+### What changed for the user
+
+| Area | v2.0 |
+|---|---|
+| Insurance data | Brand, model, purchase price, replacement value, place of purchase, room, condition, warranty end date, notes; inventory-wide currency |
+| Main screen | Sort menu (persisted), filters by category / room / tag, item count and total value, list or grid, empty state, backup reminder |
+| Item | Read-only detail view, full-screen photo viewer, open documents with the OS application, duplicate, delete |
+| Form | Sections, Save always visible, errors shown after interaction, unsaved-changes guard, multi-selection of photos and documents, "set as main photo", document types, category / room suggestions |
+| Export | Choose PDF or ZIP, then Share / Save as / Open; insurance-grade PDF (owner, summary table, totals, French/English, embedded font) |
+| Security | Photos and documents encrypted at rest (AES-256-GCM), files moved out of the Documents folder, optional app lock (biometrics / device PIN) |
+| Durability | Password-encrypted backup file and all-or-nothing restore |
+| Language | Full French and English UI |
+| Windows | Two-pane layout from 840 px, keyboard shortcuts, right-click selection |
+
+### Defects of v1.0 fixed
+
+ISS-004 (ZIP "Save as" failed on Android), ISS-005 (sort unreachable), ISS-006 (media files never
+deleted), ISS-007 (SQLite foreign keys never enabled: tag cascade ineffective). See Appendix C of
+the implementation status.
+
+### Build
+
+```bash
+flutter pub get
+flutter test
+flutter build apk          # Android
+flutter build windows      # on a Windows machine with Visual Studio
+```
+
+Continuous integration (GitHub Actions): `.github/workflows/flutter-build.yaml` runs `flutter analyze` and
+`flutter test`, then builds the release Android APK and the release Windows application on every push, pull
+request, `v*` tag or manual start; the binaries are attached to the run as the artifacts `kasalist-android-apk`
+and `kasalist-windows-x64` (Actions tab, run page). `.github/workflows/build.yaml` runs the tests with coverage and
+the SonarQube scan on `main` and on pull requests.
+
+The Android build needs an Android SDK (platform 36). Generated sources (`*.g.dart`, `lib/l10n/generated/`) are committed; regenerate with
+`dart run build_runner build --delete-conflicting-outputs` and `flutter gen-l10n`.
 
 ---
 
@@ -36,14 +119,14 @@ flowchart LR
 
 ### 1.2 Step by Step
 
-1. **Requirements draft** -- The human wrote a one-page specification in French (`top-level-requirements.draft.md`) describing the desired application.
+1. **Requirements draft** -- The human wrote a one-page specification in French (`agnos-process/_legacy/1.requirements/top-level-requirements.draft.md`) describing the desired application.
 
-2. **AI review** -- Following the engineering rules in `copilot-instructions.md`, the AI translated, restructured, and expanded the draft into 35 formal requirements in EARS format (`top-level-requirements-ai-reviewed.md`), assigning unique IDs (`RQ-<FTR>-<NNN>`). Gaps were identified and filled (search bar, multi-selection cancel, media edit mode, export/share).
+2. **AI review** -- Following the engineering rules in `copilot-instructions.md`, the AI translated, restructured, and expanded the draft into 35 formal requirements in EARS format (`agnos-process/_legacy/1.requirements/top-level-requirements-ai-reviewed.md`), assigning unique IDs (`RQ-<FTR>-<NNN>`). Gaps were identified and filled (search bar, multi-selection cancel, media edit mode, export/share).
 
-3. **ADR-001: Baseline** -- The AI produced the first Architecture Decision Record resolving five ambiguities (encryption strategy, custom property scope, export capability, camera detection, tag cascade). The human reviewed and accepted it.
+3. **ADR-NFR-001 (legacy ADR-001): Baseline** -- The AI produced the first Architecture Decision Record resolving five ambiguities (encryption strategy, custom property scope, export capability, camera detection, tag cascade). The human reviewed and accepted it.
 
-4. **Iterative implementation loop** -- This cycle was applied to all 35 requirements, following a logical implementation order: infrastructure first (scaffold, database, encryption), then domain entities and repositories, then UI screens (create, edit, list), then cross-cutting features (multi-selection, search, media, tags), and finally export/share and polish (theme, about dialog). The full implementation order with dates is tracked in `1_requirements/top-level-requirements-ai-reviewed-implementation-status.md`. For each feature:
-   - The AI generated an ADR with numbered decisions (`D-01` through `D-65`) and Mermaid diagrams.
+4. **Iterative implementation loop** -- This cycle was applied to all 35 requirements, following a logical implementation order: infrastructure first (scaffold, database, encryption), then domain entities and repositories, then UI screens (create, edit, list), then cross-cutting features (multi-selection, search, media, tags), and finally export/share and polish (theme, about dialog). The full implementation order with dates is tracked in `agnos-process/_legacy/1.requirements/top-level-requirements-ai-reviewed-implementation-status.md`. For each feature:
+   - The AI generated an ADR with numbered decisions (legacy `D-01` through `D-65`, now `DEC-<TRI>-<NNN>` IDs, see `agnos-process/MIGRATION-MAP.md`) and Mermaid diagrams.
    - The human reviewed the ADR.
    - The AI implemented: domain interfaces, data layer, providers, presentation widgets, and tests -- all referencing requirement IDs in file headers, doc comments, and test names.
    - `flutter analyze` (0 issues) and `flutter test` (all green) were run after every step.
@@ -73,41 +156,41 @@ The `copilot-instructions.md` file defined the rules the AI followed throughout:
 
 | Requirement | Description | ADR(s) |
 |---|---|---|
-| RQ-NFR-001 | Flutter app targeting Windows and Android | ADR-002 |
-| RQ-DAT-001 | Local SQLite3 database via Drift ORM | ADR-003 |
-| RQ-DAT-002 | Encrypted database (SQLCipher) | ADR-003 |
-| RQ-SEC-001 | OS-keystore encryption key | ADR-003 |
-| RQ-OBJ-001 | Item entity with properties | ADR-004 |
-| RQ-OBJ-002 | Item-tag association | ADR-004 |
-| RQ-OBJ-003 | Per-item custom key/value properties | ADR-004 |
-| RQ-OBJ-004 | Prevent deletion of mandatory properties | ADR-004 |
-| RQ-OBJ-005 | Create new item | ADR-005 |
-| RQ-OBJ-006 | Require mandatory properties before save | ADR-005 |
-| RQ-OBJ-007 | Insert item at sort-order position | ADR-005 |
-| RQ-OBJ-008 | Associate tag during create/edit | ADR-005 |
-| RQ-OBJ-009 | Edit screen on item tap | ADR-006 |
-| RQ-OBJ-010 | Delete selected items | ADR-004, ADR-007 |
-| RQ-OBJ-011 | Deletion confirmation dialog | ADR-007 |
-| RQ-SCR-001 | Main screen item list | ADR-005 |
-| RQ-SCR-002 | Sort by any property | ADR-005 |
-| RQ-SCR-003 | Default sort: name ascending | ADR-005 |
-| RQ-SCR-004 | Text search across all properties | ADR-008 |
-| RQ-SEL-001 | Long-press enters multi-selection | ADR-007 |
-| RQ-SEL-002 | Cancel exits multi-selection | ADR-007 |
-| RQ-SEL-003 | Filter-based bulk selection | ADR-007 |
-| RQ-MED-001 | Add photo via camera or file system | ADR-009 |
-| RQ-MED-002 | Hide camera when not detected | ADR-009 |
-| RQ-MED-003 | Add document via file system | ADR-009 |
-| RQ-MED-004 | Media gallery edit mode | ADR-009 |
-| RQ-TAG-001 | Tag management screen | ADR-010 |
-| RQ-TAG-002 | Full CRUD on tags | ADR-004, ADR-010 |
-| RQ-TAG-003 | Show affected item count | ADR-004, ADR-010 |
-| RQ-TAG-004 | Tag deletion cascades | ADR-003 |
-| RQ-EXP-001 | Export as PDF report | ADR-011 |
-| RQ-EXP-002 | Export as ZIP with file dialog | ADR-011, ADR-012 |
-| RQ-EXP-003 | Share via native OS mechanism | ADR-011 |
-| RQ-NFR-002 | Professional Material 3 UI | ADR-013 |
-| RQ-ABT-001 | About dialog with AI attribution | ADR-014 |
+| RQ-NFR-001 | Flutter app targeting Windows and Android | ADR-NFR-002 |
+| RQ-DAT-001 | Local SQLite3 database via Drift ORM | ADR-DAT-001 |
+| RQ-DAT-002 | Encrypted database (SQLCipher) | ADR-DAT-001 |
+| RQ-SEC-001 | OS-keystore encryption key | ADR-DAT-001 |
+| RQ-OBJ-001 | Item entity with properties | ADR-DAT-002 |
+| RQ-OBJ-002 | Item-tag association | ADR-DAT-002 |
+| RQ-OBJ-003 | Per-item custom key/value properties | ADR-DAT-002 |
+| RQ-OBJ-004 | Prevent deletion of mandatory properties | ADR-DAT-002 |
+| RQ-OBJ-005 | Create new item | ADR-OBJ-001 |
+| RQ-OBJ-006 | Require mandatory properties before save | ADR-OBJ-001 |
+| RQ-OBJ-007 | Insert item at sort-order position | ADR-OBJ-001 |
+| RQ-OBJ-008 | Associate tag during create/edit | ADR-OBJ-001 |
+| RQ-OBJ-009 | Edit screen on item tap | ADR-OBJ-002 |
+| RQ-OBJ-010 | Delete selected items | ADR-DAT-002, ADR-SEL-001 |
+| RQ-OBJ-011 | Deletion confirmation dialog | ADR-SEL-001 |
+| RQ-SCR-001 | Main screen item list | ADR-OBJ-001 |
+| RQ-SCR-002 | Sort by any property | ADR-OBJ-001 |
+| RQ-SCR-003 | Default sort: name ascending | ADR-OBJ-001 |
+| RQ-SCR-004 | Text search across all properties | ADR-SCR-001 |
+| RQ-SEL-001 | Long-press enters multi-selection | ADR-SEL-001 |
+| RQ-SEL-002 | Cancel exits multi-selection | ADR-SEL-001 |
+| RQ-SEL-003 | Filter-based bulk selection | ADR-SEL-001 |
+| RQ-MED-001 | Add photo via camera or file system | ADR-MED-001 |
+| RQ-MED-002 | Hide camera when not detected | ADR-MED-001 |
+| RQ-MED-003 | Add document via file system | ADR-MED-001 |
+| RQ-MED-004 | Media gallery edit mode | ADR-MED-001 |
+| RQ-TAG-001 | Tag management screen | ADR-TAG-001 |
+| RQ-TAG-002 | Full CRUD on tags | ADR-DAT-002, ADR-TAG-001 |
+| RQ-TAG-003 | Show affected item count | ADR-DAT-002, ADR-TAG-001 |
+| RQ-TAG-004 | Tag deletion cascades | ADR-DAT-001 |
+| RQ-EXP-001 | Export as PDF report | ADR-EXP-001 |
+| RQ-EXP-002 | Export as ZIP with file dialog | ADR-EXP-001, ADR-EXP-002 |
+| RQ-EXP-003 | Share via native OS mechanism | ADR-EXP-001 |
+| RQ-NFR-002 | Professional Material 3 UI | ADR-NFR-003 |
+| RQ-ABT-001 | About dialog with AI attribution | ADR-ABT-001 |
 
 ---
 
@@ -168,7 +251,7 @@ Working through 35 requirements across 14 ADRs with strict traceability was unli
 
 **The ADR-first workflow prevented drift.** By writing an ADR before touching code, each implementation had a clear scope, numbered decisions, and a diagram to follow. This eliminated the temptation to over-engineer or add unrequested features. The human review step between ADR and implementation caught misunderstandings early -- before any code was written.
 
-**The iterative loop was genuinely productive.** The cycle of "requirement -> ADR -> human review -> implement -> verify -> update status" created a rhythm. Each iteration built on the previous one's foundation. By ADR-005, the patterns (domain interface -> data implementation -> provider -> presentation -> test) were established and repeatable.
+**The iterative loop was genuinely productive.** The cycle of "requirement -> ADR -> human review -> implement -> verify -> update status" created a rhythm. Each iteration built on the previous one's foundation. By ADR-OBJ-001 (legacy ADR-005), the patterns (domain interface -> data implementation -> provider -> presentation -> test) were established and repeatable.
 
 **Named constants enforcement improved code quality.** The "no duplicated literals" rule forced every string and number into a `_Strings` or `AppConstants` class. This made refactoring straightforward and eliminated the class of bugs where a typo in one location doesn't match another.
 

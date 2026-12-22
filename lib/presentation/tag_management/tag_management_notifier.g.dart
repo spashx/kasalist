@@ -9,7 +9,7 @@ part of 'tag_management_notifier.dart';
 String _$tagManagementNotifierHash() =>
     r'2814ddb2689cd5b6ae17e23fe7296c1a9f8c1b84';
 
-/// Async mutation controller for tag CRUD operations -- RQ-TAG-002 / D-41.
+/// Async mutation controller for tag CRUD operations -- RQ-TAG-002 / DEC-TAG-001.
 ///
 /// State is `AsyncValue<void>`:
 /// - `AsyncData(null)` -- idle or last operation succeeded.

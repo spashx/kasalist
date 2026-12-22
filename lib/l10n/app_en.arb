@@ -1,0 +1,1666 @@
+{
+  "@@locale": "en",
+  "appTitle": "KasaList",
+  "@appTitle": {
+    "description": "Application name"
+  },
+  "commonCancel": "Cancel",
+  "@commonCancel": {
+    "description": "Generic cancel"
+  },
+  "commonDelete": "Delete",
+  "@commonDelete": {
+    "description": "Generic delete"
+  },
+  "commonSave": "Save",
+  "@commonSave": {
+    "description": "Generic save"
+  },
+  "commonCreate": "Create",
+  "@commonCreate": {
+    "description": "Generic create"
+  },
+  "commonEdit": "Edit",
+  "@commonEdit": {
+    "description": "Generic edit"
+  },
+  "commonDone": "Done",
+  "@commonDone": {
+    "description": "Generic done"
+  },
+  "commonClose": "Close",
+  "@commonClose": {
+    "description": "Generic close"
+  },
+  "commonRetry": "Retry",
+  "@commonRetry": {
+    "description": "Generic retry"
+  },
+  "commonDiscard": "Discard",
+  "@commonDiscard": {
+    "description": "Discard changes"
+  },
+  "commonKeepEditing": "Keep editing",
+  "@commonKeepEditing": {
+    "description": "Keep editing"
+  },
+  "commonClear": "Clear",
+  "@commonClear": {
+    "description": "Clear a value"
+  },
+  "commonNone": "None",
+  "@commonNone": {
+    "description": "No value"
+  },
+  "commonError": "Error: {details}",
+  "@commonError": {
+    "description": "Generic error",
+    "placeholders": {
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "validationNameRequired": "Name is required.",
+  "@validationNameRequired": {
+    "description": "RQ-OBJ-006"
+  },
+  "validationInvalidAmount": "Enter a positive amount with at most 2 decimals.",
+  "@validationInvalidAmount": {
+    "description": "RQ-OBJ-019"
+  },
+  "validationPropertyKeyRequired": "Property name is required.",
+  "@validationPropertyKeyRequired": {
+    "description": "RQ-OBJ-014"
+  },
+  "validationDuplicatePropertyKey": "This property name already exists.",
+  "@validationDuplicatePropertyKey": {
+    "description": "RQ-OBJ-014"
+  },
+  "fieldName": "Name",
+  "@fieldName": {
+    "description": "RQ-OBJ-001 property label"
+  },
+  "fieldCategory": "Category",
+  "@fieldCategory": {
+    "description": "RQ-OBJ-001 property label"
+  },
+  "fieldAcquisitionDate": "Acquisition date",
+  "@fieldAcquisitionDate": {
+    "description": "RQ-OBJ-001 property label"
+  },
+  "fieldSerialNumber": "Serial number",
+  "@fieldSerialNumber": {
+    "description": "RQ-OBJ-001 property label"
+  },
+  "fieldBrand": "Brand",
+  "@fieldBrand": {
+    "description": "RQ-OBJ-001 property label"
+  },
+  "fieldModel": "Model",
+  "@fieldModel": {
+    "description": "RQ-OBJ-001 property label"
+  },
+  "fieldPurchasePrice": "Purchase price",
+  "@fieldPurchasePrice": {
+    "description": "RQ-OBJ-001 property label"
+  },
+  "fieldReplacementValue": "Replacement value",
+  "@fieldReplacementValue": {
+    "description": "RQ-OBJ-001 property label"
+  },
+  "fieldPurchasePlace": "Place of purchase",
+  "@fieldPurchasePlace": {
+    "description": "RQ-OBJ-001 property label"
+  },
+  "fieldRoom": "Room / location",
+  "@fieldRoom": {
+    "description": "RQ-OBJ-001 property label"
+  },
+  "fieldCondition": "Condition",
+  "@fieldCondition": {
+    "description": "RQ-OBJ-001 property label"
+  },
+  "fieldWarrantyEnd": "Warranty end date",
+  "@fieldWarrantyEnd": {
+    "description": "RQ-OBJ-001 property label"
+  },
+  "fieldNotes": "Notes",
+  "@fieldNotes": {
+    "description": "RQ-OBJ-001 property label"
+  },
+  "fieldTags": "Tags",
+  "@fieldTags": {
+    "description": "RQ-OBJ-001 property label"
+  },
+  "fieldMainPhoto": "Main photo",
+  "@fieldMainPhoto": {
+    "description": "RQ-OBJ-001 property label"
+  },
+  "fieldCreatedAt": "Date added",
+  "@fieldCreatedAt": {
+    "description": "RQ-OBJ-001 property label"
+  },
+  "conditionNew": "New",
+  "@conditionNew": {
+    "description": "RQ-OBJ-001 ItemCondition"
+  },
+  "conditionVeryGood": "Very good",
+  "@conditionVeryGood": {
+    "description": "RQ-OBJ-001 ItemCondition"
+  },
+  "conditionGood": "Good",
+  "@conditionGood": {
+    "description": "RQ-OBJ-001 ItemCondition"
+  },
+  "conditionFair": "Fair",
+  "@conditionFair": {
+    "description": "RQ-OBJ-001 ItemCondition"
+  },
+  "conditionPoor": "Poor",
+  "@conditionPoor": {
+    "description": "RQ-OBJ-001 ItemCondition"
+  },
+  "documentTypeInvoice": "Invoice",
+  "@documentTypeInvoice": {
+    "description": "RQ-MED-010 DocumentType"
+  },
+  "documentTypeWarranty": "Warranty",
+  "@documentTypeWarranty": {
+    "description": "RQ-MED-010 DocumentType"
+  },
+  "documentTypeManual": "User manual",
+  "@documentTypeManual": {
+    "description": "RQ-MED-010 DocumentType"
+  },
+  "documentTypeCertificate": "Certificate / appraisal",
+  "@documentTypeCertificate": {
+    "description": "RQ-MED-010 DocumentType"
+  },
+  "documentTypeOther": "Other",
+  "@documentTypeOther": {
+    "description": "RQ-MED-010 DocumentType"
+  },
+  "categoryElectronics": "Electronics",
+  "@categoryElectronics": {
+    "description": "RQ-OBJ-018 predefined category suggestion"
+  },
+  "categoryAppliances": "Household appliances",
+  "@categoryAppliances": {
+    "description": "RQ-OBJ-018 predefined category suggestion"
+  },
+  "categoryFurniture": "Furniture",
+  "@categoryFurniture": {
+    "description": "RQ-OBJ-018 predefined category suggestion"
+  },
+  "categoryJewellery": "Jewellery and watches",
+  "@categoryJewellery": {
+    "description": "RQ-OBJ-018 predefined category suggestion"
+  },
+  "categoryArt": "Art and collectibles",
+  "@categoryArt": {
+    "description": "RQ-OBJ-018 predefined category suggestion"
+  },
+  "categoryClothing": "Clothing and accessories",
+  "@categoryClothing": {
+    "description": "RQ-OBJ-018 predefined category suggestion"
+  },
+  "categorySports": "Sports and leisure",
+  "@categorySports": {
+    "description": "RQ-OBJ-018 predefined category suggestion"
+  },
+  "categoryTools": "Tools and DIY",
+  "@categoryTools": {
+    "description": "RQ-OBJ-018 predefined category suggestion"
+  },
+  "categoryVehicles": "Vehicles and bikes",
+  "@categoryVehicles": {
+    "description": "RQ-OBJ-018 predefined category suggestion"
+  },
+  "categoryMusic": "Musical instruments",
+  "@categoryMusic": {
+    "description": "RQ-OBJ-018 predefined category suggestion"
+  },
+  "categoryKitchen": "Kitchenware and tableware",
+  "@categoryKitchen": {
+    "description": "RQ-OBJ-018 predefined category suggestion"
+  },
+  "categoryOther": "Other",
+  "@categoryOther": {
+    "description": "RQ-OBJ-018 predefined category suggestion"
+  },
+  "homeSearchHint": "Search items…",
+  "@homeSearchHint": {
+    "description": "RQ-SCR-004"
+  },
+  "homeEmptyTitle": "Your inventory is empty",
+  "@homeEmptyTitle": {
+    "description": "RQ-SCR-009"
+  },
+  "homeEmptyBody": "Photograph your valuables and keep their invoices: if they are stolen or damaged, you can prove to your insurer what you owned.",
+  "@homeEmptyBody": {
+    "description": "RQ-SCR-009"
+  },
+  "homeEmptyAction": "Add my first item",
+  "@homeEmptyAction": {
+    "description": "RQ-SCR-009"
+  },
+  "homeNoResults": "No items match your search or filters.",
+  "@homeNoResults": {
+    "description": "RQ-SCR-004 / RQ-SCR-007"
+  },
+  "homeAddItem": "Add item",
+  "@homeAddItem": {
+    "description": "RQ-OBJ-005"
+  },
+  "homeCancelSelection": "Cancel selection",
+  "@homeCancelSelection": {
+    "description": "RQ-SEL-002"
+  },
+  "homeDeleteSelected": "Delete selected",
+  "@homeDeleteSelected": {
+    "description": "RQ-OBJ-010"
+  },
+  "homeSelectBy": "Select by…",
+  "@homeSelectBy": {
+    "description": "RQ-SEL-003"
+  },
+  "homeManageTags": "Manage tags",
+  "@homeManageTags": {
+    "description": "RQ-TAG-001"
+  },
+  "homeExportSelected": "Export selected",
+  "@homeExportSelected": {
+    "description": "RQ-EXP-004"
+  },
+  "homeSelectedCount": "{count, plural, =1{1 selected} other{{count} selected}}",
+  "@homeSelectedCount": {
+    "description": "RQ-SEL-001",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeAbout": "About",
+  "@homeAbout": {
+    "description": "RQ-ABT-001"
+  },
+  "homeSettings": "Settings",
+  "@homeSettings": {
+    "description": "RQ-SET-001"
+  },
+  "homeSort": "Sort",
+  "@homeSort": {
+    "description": "RQ-SCR-002"
+  },
+  "homeSortAscending": "Ascending",
+  "@homeSortAscending": {
+    "description": "RQ-SCR-002"
+  },
+  "homeSortDescending": "Descending",
+  "@homeSortDescending": {
+    "description": "RQ-SCR-002"
+  },
+  "homeLayoutList": "List view",
+  "@homeLayoutList": {
+    "description": "RQ-SCR-008"
+  },
+  "homeLayoutGrid": "Grid view",
+  "@homeLayoutGrid": {
+    "description": "RQ-SCR-008"
+  },
+  "homeSummary": "{count, plural, =0{No items} =1{1 item} other{{count} items}} · total {total}",
+  "@homeSummary": {
+    "description": "RQ-SCR-006",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "homeFilterClear": "Clear filters",
+  "@homeFilterClear": {
+    "description": "RQ-SCR-007"
+  },
+  "homeExportFailed": "Export failed: {details}",
+  "@homeExportFailed": {
+    "description": "RQ-EXP-001",
+    "placeholders": {
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "warrantyExpired": "Warranty expired",
+  "@warrantyExpired": {
+    "description": "RQ-OBJ-020"
+  },
+  "warrantyExpiring": "Warranty ends soon",
+  "@warrantyExpiring": {
+    "description": "RQ-OBJ-020"
+  },
+  "aboutAttribution": "Entirely generated by AI following a reproducible, human-defined engineering process -- demonstrating that deterministic results are achievable with Software Generative AI.",
+  "@aboutAttribution": {
+    "description": "RQ-ABT-001"
+  },
+  "backupReminderTitle": "No recent backup",
+  "@backupReminderTitle": {
+    "description": "RQ-BCK-004"
+  },
+  "backupReminderBody": "If this device is lost, your inventory is lost with it. Create an encrypted backup.",
+  "@backupReminderBody": {
+    "description": "RQ-BCK-004"
+  },
+  "backupReminderAction": "Back up now",
+  "@backupReminderAction": {
+    "description": "RQ-BCK-004"
+  },
+  "backupReminderLater": "Later",
+  "@backupReminderLater": {
+    "description": "RQ-BCK-004"
+  },
+  "deleteItemsTitle": "{count, plural, =1{Delete item?} other{Delete {count} items?}}",
+  "@deleteItemsTitle": {
+    "description": "RQ-OBJ-011",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "deleteItemsBody": "{count, plural, =1{This item and its photos and documents will be permanently deleted.} other{These {count} items and their photos and documents will be permanently deleted.}}",
+  "@deleteItemsBody": {
+    "description": "RQ-OBJ-011",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "deleteMediaTitle": "{count, plural, =1{Delete this file?} other{Delete {count} files?}}",
+  "@deleteMediaTitle": {
+    "description": "RQ-MED-004",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "deleteMediaBody": "The files will be removed from the item when you save it.",
+  "@deleteMediaBody": {
+    "description": "RQ-MED-004 / RQ-MED-006"
+  },
+  "selectSheetAll": "Select all displayed",
+  "@selectSheetAll": {
+    "description": "RQ-SEL-004"
+  },
+  "selectSheetByTag": "By tag",
+  "@selectSheetByTag": {
+    "description": "RQ-SEL-003"
+  },
+  "selectSheetByCategory": "By category",
+  "@selectSheetByCategory": {
+    "description": "RQ-SEL-003"
+  },
+  "selectSheetByRoom": "By room",
+  "@selectSheetByRoom": {
+    "description": "RQ-SEL-003"
+  },
+  "selectSheetNoTags": "No tags available",
+  "@selectSheetNoTags": {
+    "description": "RQ-SEL-003"
+  },
+  "selectSheetNoCategories": "No categories available",
+  "@selectSheetNoCategories": {
+    "description": "RQ-SEL-003"
+  },
+  "selectSheetNoRooms": "No rooms available",
+  "@selectSheetNoRooms": {
+    "description": "RQ-SEL-003"
+  },
+  "itemFormTitleCreate": "New item",
+  "@itemFormTitleCreate": {
+    "description": "RQ-OBJ-005"
+  },
+  "itemFormTitleEdit": "Edit item",
+  "@itemFormTitleEdit": {
+    "description": "RQ-OBJ-009"
+  },
+  "itemFormSectionPhotos": "Photos",
+  "@itemFormSectionPhotos": {
+    "description": "DEC-SCR-010"
+  },
+  "itemFormSectionIdentification": "Identification",
+  "@itemFormSectionIdentification": {
+    "description": "DEC-SCR-010"
+  },
+  "itemFormSectionPurchase": "Purchase and value",
+  "@itemFormSectionPurchase": {
+    "description": "DEC-SCR-010"
+  },
+  "itemFormSectionLocation": "Location and tags",
+  "@itemFormSectionLocation": {
+    "description": "DEC-SCR-010"
+  },
+  "itemFormSectionDocuments": "Documents",
+  "@itemFormSectionDocuments": {
+    "description": "DEC-SCR-010"
+  },
+  "itemFormSectionCustom": "Custom properties",
+  "@itemFormSectionCustom": {
+    "description": "RQ-OBJ-003"
+  },
+  "itemFormSectionNotes": "Notes",
+  "@itemFormSectionNotes": {
+    "description": "DEC-SCR-010"
+  },
+  "itemFormGallery": "Media gallery",
+  "@itemFormGallery": {
+    "description": "RQ-MED-004"
+  },
+  "itemFormHintCustomKey": "Property name",
+  "@itemFormHintCustomKey": {
+    "description": "RQ-OBJ-003"
+  },
+  "itemFormHintCustomValue": "Value",
+  "@itemFormHintCustomValue": {
+    "description": "RQ-OBJ-003"
+  },
+  "itemFormAddProperty": "Add property",
+  "@itemFormAddProperty": {
+    "description": "RQ-OBJ-003"
+  },
+  "itemFormRemoveProperty": "Remove property",
+  "@itemFormRemoveProperty": {
+    "description": "RQ-OBJ-003"
+  },
+  "itemFormMainPhotoHint": "Tap to add the main photo",
+  "@itemFormMainPhotoHint": {
+    "description": "RQ-OBJ-001"
+  },
+  "itemFormSaveError": "Could not save: {details}",
+  "@itemFormSaveError": {
+    "description": "RQ-OBJ-006",
+    "placeholders": {
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "itemFormSaveFailed": "The item could not be saved.",
+  "@itemFormSaveFailed": {
+    "description": "RQ-OBJ-005"
+  },
+  "itemFormLoadError": "Could not load the item: {details}",
+  "@itemFormLoadError": {
+    "description": "RQ-OBJ-009",
+    "placeholders": {
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "itemFormFixErrors": "Please complete the required fields.",
+  "@itemFormFixErrors": {
+    "description": "RQ-OBJ-012"
+  },
+  "itemFormDiscardTitle": "Discard changes?",
+  "@itemFormDiscardTitle": {
+    "description": "RQ-OBJ-013"
+  },
+  "itemFormDiscardBody": "Your changes to this item will be lost.",
+  "@itemFormDiscardBody": {
+    "description": "RQ-OBJ-013"
+  },
+  "itemFormClearDate": "Clear date",
+  "@itemFormClearDate": {
+    "description": "RQ-OBJ-020"
+  },
+  "itemFormSetAsMain": "Set as main photo",
+  "@itemFormSetAsMain": {
+    "description": "RQ-MED-009"
+  },
+  "itemFormDocumentType": "Document type",
+  "@itemFormDocumentType": {
+    "description": "RQ-MED-010"
+  },
+  "itemFormCopyName": "{name} (copy)",
+  "@itemFormCopyName": {
+    "description": "RQ-OBJ-017",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "itemFormRequiredHint": "* required",
+  "@itemFormRequiredHint": {
+    "description": "RQ-OBJ-006"
+  },
+  "galleryPhotos": "Photos",
+  "@galleryPhotos": {
+    "description": "RQ-MED-001"
+  },
+  "galleryDocuments": "Documents",
+  "@galleryDocuments": {
+    "description": "RQ-MED-003"
+  },
+  "galleryAddPhoto": "Add photo",
+  "@galleryAddPhoto": {
+    "description": "RQ-MED-001"
+  },
+  "galleryAddDocument": "Add document",
+  "@galleryAddDocument": {
+    "description": "RQ-MED-003"
+  },
+  "galleryDeleteSelected": "Delete selected",
+  "@galleryDeleteSelected": {
+    "description": "RQ-MED-004"
+  },
+  "galleryNoPhotos": "No additional photos",
+  "@galleryNoPhotos": {
+    "description": "RQ-MED-001"
+  },
+  "galleryNoDocuments": "No documents",
+  "@galleryNoDocuments": {
+    "description": "RQ-MED-003"
+  },
+  "photoSourceTitle": "Add photo",
+  "@photoSourceTitle": {
+    "description": "RQ-MED-001"
+  },
+  "photoSourceCamera": "Take a photo",
+  "@photoSourceCamera": {
+    "description": "RQ-MED-001"
+  },
+  "photoSourceGallery": "Choose from files",
+  "@photoSourceGallery": {
+    "description": "RQ-MED-001"
+  },
+  "tagPickerNew": "New tag…",
+  "@tagPickerNew": {
+    "description": "RQ-OBJ-008"
+  },
+  "tagNameLabel": "Tag name",
+  "@tagNameLabel": {
+    "description": "RQ-TAG-002"
+  },
+  "tagNameEmpty": "Tag name cannot be empty.",
+  "@tagNameEmpty": {
+    "description": "RQ-TAG-002"
+  },
+  "tagNameDuplicate": "A tag with this name already exists.",
+  "@tagNameDuplicate": {
+    "description": "RQ-TAG-005"
+  },
+  "tagsTitle": "Tags",
+  "@tagsTitle": {
+    "description": "RQ-TAG-001"
+  },
+  "tagsEmpty": "No tags yet. Tap + to create one.",
+  "@tagsEmpty": {
+    "description": "RQ-TAG-001"
+  },
+  "tagsCreate": "Create tag",
+  "@tagsCreate": {
+    "description": "RQ-TAG-002"
+  },
+  "tagsRename": "Rename tag",
+  "@tagsRename": {
+    "description": "RQ-TAG-002"
+  },
+  "tagsDelete": "Delete tag",
+  "@tagsDelete": {
+    "description": "RQ-TAG-002"
+  },
+  "tagsOperationFailed": "Operation failed: {details}",
+  "@tagsOperationFailed": {
+    "description": "RQ-TAG-002",
+    "placeholders": {
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "tagsUsage": "{count, plural, =0{Not used} =1{Used by 1 item} other{Used by {count} items}}",
+  "@tagsUsage": {
+    "description": "RQ-TAG-006",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tagEditNewTitle": "New tag",
+  "@tagEditNewTitle": {
+    "description": "RQ-TAG-002"
+  },
+  "tagEditRenameTitle": "Rename tag",
+  "@tagEditRenameTitle": {
+    "description": "RQ-TAG-002"
+  },
+  "tagEditAffected": "{count, plural, =1{This tag is used by 1 item.} other{This tag is used by {count} items.}}",
+  "@tagEditAffected": {
+    "description": "RQ-TAG-003",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tagDeleteTitle": "Delete tag?",
+  "@tagDeleteTitle": {
+    "description": "RQ-TAG-003"
+  },
+  "tagDeleteUnused": "Delete the tag “{name}”? This cannot be undone.",
+  "@tagDeleteUnused": {
+    "description": "RQ-TAG-003",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tagDeleteUsed": "{count, plural, =1{Deleting “{name}” will remove it from 1 item. This cannot be undone.} other{Deleting “{name}” will remove it from {count} items. This cannot be undone.}}",
+  "@tagDeleteUsed": {
+    "description": "RQ-TAG-003",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "exportFormatTitle": "{count, plural, =1{Export 1 item} other{Export {count} items}}",
+  "@exportFormatTitle": {
+    "description": "RQ-EXP-004",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "exportFormatPdf": "PDF report",
+  "@exportFormatPdf": {
+    "description": "RQ-EXP-001"
+  },
+  "exportFormatPdfDescription": "Photos and all properties, with totals",
+  "@exportFormatPdfDescription": {
+    "description": "RQ-EXP-007"
+  },
+  "exportFormatZip": "ZIP archive",
+  "@exportFormatZip": {
+    "description": "RQ-EXP-002"
+  },
+  "exportFormatZipDescription": "PDF report plus all photos and documents",
+  "@exportFormatZipDescription": {
+    "description": "RQ-EXP-002"
+  },
+  "exportGenerating": "Generating…",
+  "@exportGenerating": {
+    "description": "RQ-EXP-004"
+  },
+  "exportReadyTitle": "Export ready",
+  "@exportReadyTitle": {
+    "description": "RQ-EXP-006"
+  },
+  "exportShare": "Share",
+  "@exportShare": {
+    "description": "RQ-EXP-003"
+  },
+  "exportSaveAs": "Save as…",
+  "@exportSaveAs": {
+    "description": "RQ-EXP-006"
+  },
+  "exportOpen": "Open",
+  "@exportOpen": {
+    "description": "RQ-EXP-006"
+  },
+  "exportSaved": "Saved to {path}",
+  "@exportSaved": {
+    "description": "RQ-EXP-006",
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "exportFailed": "Export failed: {details}",
+  "@exportFailed": {
+    "description": "RQ-EXP-006",
+    "placeholders": {
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "exportSaveDialogTitle": "Save export",
+  "@exportSaveDialogTitle": {
+    "description": "RQ-EXP-006"
+  },
+  "exportShareSubject": "KasaList -- asset inventory",
+  "@exportShareSubject": {
+    "description": "RQ-EXP-003"
+  },
+  "exportOpenFailed": "Could not open the file: {details}",
+  "@exportOpenFailed": {
+    "description": "RQ-DET-003 / RQ-EXP-006",
+    "placeholders": {
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "detailDuplicate": "Duplicate",
+  "@detailDuplicate": {
+    "description": "RQ-OBJ-017"
+  },
+  "detailExport": "Export",
+  "@detailExport": {
+    "description": "RQ-DET-001"
+  },
+  "detailNotFound": "This item no longer exists.",
+  "@detailNotFound": {
+    "description": "RQ-DET-001"
+  },
+  "detailSelectPrompt": "Select an item to see its details.",
+  "@detailSelectPrompt": {
+    "description": "RQ-NFR-003"
+  },
+  "detailNoDocuments": "No documents",
+  "@detailNoDocuments": {
+    "description": "RQ-DET-001"
+  },
+  "viewerCounter": "{index} / {total}",
+  "@viewerCounter": {
+    "description": "RQ-DET-002",
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "viewerPrevious": "Previous photo",
+  "@viewerPrevious": {
+    "description": "RQ-DET-002"
+  },
+  "viewerNext": "Next photo",
+  "@viewerNext": {
+    "description": "RQ-DET-002"
+  },
+  "settingsTitle": "Settings",
+  "@settingsTitle": {
+    "description": "RQ-SET-001"
+  },
+  "settingsSectionGeneral": "General",
+  "@settingsSectionGeneral": {
+    "description": "RQ-SET-002"
+  },
+  "settingsLanguage": "Language",
+  "@settingsLanguage": {
+    "description": "RQ-SET-002"
+  },
+  "settingsLanguageSystem": "System default",
+  "@settingsLanguageSystem": {
+    "description": "RQ-LNG-001"
+  },
+  "settingsLanguageEnglish": "English",
+  "@settingsLanguageEnglish": {
+    "description": "RQ-LNG-001 (endonym, not translated)"
+  },
+  "settingsLanguageFrench": "Français",
+  "@settingsLanguageFrench": {
+    "description": "RQ-LNG-001 (endonym, not translated)"
+  },
+  "settingsCurrency": "Currency",
+  "@settingsCurrency": {
+    "description": "RQ-SET-002"
+  },
+  "settingsSectionOwner": "Owner information (printed in reports)",
+  "@settingsSectionOwner": {
+    "description": "RQ-SET-002"
+  },
+  "settingsOwnerName": "Full name",
+  "@settingsOwnerName": {
+    "description": "RQ-SET-002"
+  },
+  "settingsOwnerAddress": "Postal address",
+  "@settingsOwnerAddress": {
+    "description": "RQ-SET-002"
+  },
+  "settingsInsurerName": "Insurer",
+  "@settingsInsurerName": {
+    "description": "RQ-SET-002"
+  },
+  "settingsPolicyNumber": "Insurance policy number",
+  "@settingsPolicyNumber": {
+    "description": "RQ-SET-002"
+  },
+  "settingsSectionSecurity": "Security",
+  "@settingsSectionSecurity": {
+    "description": "RQ-SEC-005"
+  },
+  "settingsAppLock": "Lock the app",
+  "@settingsAppLock": {
+    "description": "RQ-SEC-005"
+  },
+  "settingsAppLockDescription": "Require fingerprint, face or device PIN to open the app",
+  "@settingsAppLockDescription": {
+    "description": "RQ-SEC-005"
+  },
+  "settingsAppLockUnsupported": "No device authentication is available on this device",
+  "@settingsAppLockUnsupported": {
+    "description": "RQ-SEC-005"
+  },
+  "settingsSectionBackup": "Backup",
+  "@settingsSectionBackup": {
+    "description": "RQ-BCK-001"
+  },
+  "settingsBackup": "Backup and restore",
+  "@settingsBackup": {
+    "description": "RQ-BCK-001"
+  },
+  "settingsLastBackup": "Last backup: {date}",
+  "@settingsLastBackup": {
+    "description": "RQ-BCK-004",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsNeverBackedUp": "No backup yet",
+  "@settingsNeverBackedUp": {
+    "description": "RQ-BCK-004"
+  },
+  "lockTitle": "KasaList is locked",
+  "@lockTitle": {
+    "description": "RQ-SEC-005"
+  },
+  "lockUnlock": "Unlock",
+  "@lockUnlock": {
+    "description": "RQ-SEC-005"
+  },
+  "lockReason": "Unlock your inventory",
+  "@lockReason": {
+    "description": "RQ-SEC-005"
+  },
+  "lockFailed": "Authentication failed. Try again.",
+  "@lockFailed": {
+    "description": "RQ-SEC-005"
+  },
+  "backupTitle": "Backup and restore",
+  "@backupTitle": {
+    "description": "RQ-BCK-001"
+  },
+  "backupCreateTitle": "Create a backup",
+  "@backupCreateTitle": {
+    "description": "RQ-BCK-001"
+  },
+  "backupCreateBody": "The backup contains all your items, photos, documents and settings, encrypted with a password. Keep it somewhere safe outside this device (USB key, cloud drive, e-mail).",
+  "@backupCreateBody": {
+    "description": "RQ-BCK-001"
+  },
+  "backupPassword": "Password",
+  "@backupPassword": {
+    "description": "RQ-BCK-001"
+  },
+  "backupPasswordConfirm": "Confirm password",
+  "@backupPasswordConfirm": {
+    "description": "RQ-BCK-001"
+  },
+  "backupPasswordTooShort": "At least {min} characters.",
+  "@backupPasswordTooShort": {
+    "description": "RQ-BCK-001",
+    "placeholders": {
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "backupPasswordMismatch": "Passwords do not match.",
+  "@backupPasswordMismatch": {
+    "description": "RQ-BCK-001"
+  },
+  "backupPasswordWarning": "Without this password the backup cannot be restored.",
+  "@backupPasswordWarning": {
+    "description": "RQ-BCK-001"
+  },
+  "backupCreate": "Create backup",
+  "@backupCreate": {
+    "description": "RQ-BCK-001"
+  },
+  "backupCreating": "Creating backup…",
+  "@backupCreating": {
+    "description": "RQ-BCK-001"
+  },
+  "backupCreated": "Backup created",
+  "@backupCreated": {
+    "description": "RQ-BCK-001"
+  },
+  "backupRestoreTitle": "Restore a backup",
+  "@backupRestoreTitle": {
+    "description": "RQ-BCK-002"
+  },
+  "backupRestoreBody": "Replace all current data with the content of a backup file.",
+  "@backupRestoreBody": {
+    "description": "RQ-BCK-002"
+  },
+  "backupChooseFile": "Choose a backup file",
+  "@backupChooseFile": {
+    "description": "RQ-BCK-002"
+  },
+  "backupRestore": "Restore",
+  "@backupRestore": {
+    "description": "RQ-BCK-002"
+  },
+  "backupRestoring": "Restoring…",
+  "@backupRestoring": {
+    "description": "RQ-BCK-002"
+  },
+  "backupRestoreConfirmTitle": "Replace all data?",
+  "@backupRestoreConfirmTitle": {
+    "description": "RQ-BCK-002"
+  },
+  "backupRestoreConfirmBody": "All current items, tags, photos and documents will be replaced by the content of the backup. This cannot be undone.",
+  "@backupRestoreConfirmBody": {
+    "description": "RQ-BCK-002"
+  },
+  "backupRestored": "Backup restored",
+  "@backupRestored": {
+    "description": "RQ-BCK-002"
+  },
+  "backupWrongPassword": "Wrong password.",
+  "@backupWrongPassword": {
+    "description": "RQ-BCK-003"
+  },
+  "backupInvalidFile": "This file is not a valid KasaList backup or it is damaged.",
+  "@backupInvalidFile": {
+    "description": "RQ-BCK-003"
+  },
+  "backupFailed": "Operation failed: {details}",
+  "@backupFailed": {
+    "description": "RQ-BCK-003",
+    "placeholders": {
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "pdfTitle": "Asset inventory",
+  "@pdfTitle": {
+    "description": "RQ-EXP-007"
+  },
+  "pdfGeneratedOn": "Generated on {date}",
+  "@pdfGeneratedOn": {
+    "description": "RQ-EXP-007",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "pdfOwner": "Owner",
+  "@pdfOwner": {
+    "description": "RQ-EXP-007"
+  },
+  "pdfAddress": "Address",
+  "@pdfAddress": {
+    "description": "RQ-EXP-007"
+  },
+  "pdfInsurer": "Insurer",
+  "@pdfInsurer": {
+    "description": "RQ-EXP-007"
+  },
+  "pdfPolicyNumber": "Policy number",
+  "@pdfPolicyNumber": {
+    "description": "RQ-EXP-007"
+  },
+  "pdfItemCount": "Number of items",
+  "@pdfItemCount": {
+    "description": "RQ-EXP-007"
+  },
+  "pdfTotalValue": "Total value",
+  "@pdfTotalValue": {
+    "description": "RQ-EXP-007 / DEC-NFR-018"
+  },
+  "pdfSummary": "Summary",
+  "@pdfSummary": {
+    "description": "RQ-EXP-007"
+  },
+  "pdfColumnRoom": "Room",
+  "@pdfColumnRoom": {
+    "description": "RQ-EXP-007 / RQ-EXP-010 (TASK-EXP-012): short summary column label"
+  },
+  "pdfColumnAcquired": "Acquired",
+  "@pdfColumnAcquired": {
+    "description": "RQ-EXP-007 / RQ-EXP-010 (TASK-EXP-012): short summary column label"
+  },
+  "pdfColumnReplacement": "Replacement",
+  "@pdfColumnReplacement": {
+    "description": "RQ-EXP-007 / RQ-EXP-010 (TASK-EXP-012): short summary column label"
+  },
+  "pdfTotal": "Total",
+  "@pdfTotal": {
+    "description": "RQ-EXP-007"
+  },
+  "pdfPage": "Page {page} / {total}",
+  "@pdfPage": {
+    "description": "RQ-EXP-007",
+    "placeholders": {
+      "page": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "pdfPhotos": "Photos",
+  "@pdfPhotos": {
+    "description": "RQ-EXP-007"
+  },
+  "pdfDocuments": "Documents",
+  "@pdfDocuments": {
+    "description": "RQ-EXP-007"
+  },
+  "pdfCoverSubtitle": "Report for the insurer",
+  "@pdfCoverSubtitle": {
+    "description": "RQ-EXP-010"
+  },
+  "pdfPolicyholder": "Policyholder",
+  "@pdfPolicyholder": {
+    "description": "RQ-EXP-010"
+  },
+  "pdfContract": "Insurance contract",
+  "@pdfContract": {
+    "description": "RQ-EXP-010"
+  },
+  "pdfAnnexCount": "Annexed invoices",
+  "@pdfAnnexCount": {
+    "description": "RQ-EXP-011"
+  },
+  "pdfDeclaredValueNote": "Declared value: replacement value, otherwise purchase price.",
+  "@pdfDeclaredValueNote": {
+    "description": "RQ-EXP-013"
+  },
+  "pdfTableOfContents": "Contents",
+  "@pdfTableOfContents": {
+    "description": "RQ-EXP-010"
+  },
+  "pdfItemSheets": "Item sheets",
+  "@pdfItemSheets": {
+    "description": "RQ-EXP-010"
+  },
+  "pdfItemPosition": "Item {index} of {count}",
+  "@pdfItemPosition": {
+    "description": "RQ-EXP-010",
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pdfProperties": "Properties",
+  "@pdfProperties": {
+    "description": "RQ-EXP-010"
+  },
+  "pdfDeclaredValue": "Declared value",
+  "@pdfDeclaredValue": {
+    "description": "RQ-EXP-013"
+  },
+  "pdfRoomSummary": "Valuation by room",
+  "@pdfRoomSummary": {
+    "description": "RQ-EXP-013"
+  },
+  "pdfNoRoom": "No room",
+  "@pdfNoRoom": {
+    "description": "RQ-EXP-013"
+  },
+  "pdfSubtotal": "Subtotal",
+  "@pdfSubtotal": {
+    "description": "RQ-EXP-013"
+  },
+  "pdfGrandTotal": "Grand total",
+  "@pdfGrandTotal": {
+    "description": "RQ-EXP-013"
+  },
+  "pdfAnnexes": "Annexes",
+  "@pdfAnnexes": {
+    "description": "RQ-EXP-011"
+  },
+  "pdfAnnexCode": "A{number}",
+  "@pdfAnnexCode": {
+    "description": "RQ-EXP-011",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "pdfAnnexTitle": "Annex {code}",
+  "@pdfAnnexTitle": {
+    "description": "RQ-EXP-011",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "pdfAnnexEntry": "Annex {code}: {document} ({item})",
+  "@pdfAnnexEntry": {
+    "description": "RQ-EXP-012",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      },
+      "document": {
+        "type": "String"
+      },
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "pdfDocumentAnnexReference": "{file} - Annex {code}, page {page}",
+  "@pdfDocumentAnnexReference": {
+    "description": "RQ-EXP-012",
+    "placeholders": {
+      "file": {
+        "type": "String"
+      },
+      "code": {
+        "type": "String"
+      },
+      "page": {
+        "type": "int"
+      }
+    }
+  },
+  "pdfAnnexItem": "Item",
+  "@pdfAnnexItem": {
+    "description": "RQ-EXP-011"
+  },
+  "pdfAnnexDocument": "Document",
+  "@pdfAnnexDocument": {
+    "description": "RQ-EXP-011"
+  },
+  "pdfAnnexDocumentPage": "Document page {page} of {total}",
+  "@pdfAnnexDocumentPage": {
+    "description": "RQ-EXP-011",
+    "placeholders": {
+      "page": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "pdfAnnexUnreadable": "This document could not be included in the report.",
+  "@pdfAnnexUnreadable": {
+    "description": "RQ-EXP-014"
+  },
+  "exportNoItemsFound": "No items found for the export.",
+  "@exportNoItemsFound": {
+    "description": "RQ-EXP-006"
+  },
+  "exportNoFile": "No file has been generated yet.",
+  "@exportNoFile": {
+    "description": "RQ-EXP-006"
+  },
+  "itemFormImportFailed": "Could not add the file: {details}",
+  "@itemFormImportFailed": {
+    "description": "RQ-MED-006",
+    "placeholders": {
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "itemFormPhotoUnsupported": "This file is not a readable image.",
+  "@itemFormPhotoUnsupported": {
+    "description": "RQ-MED-007"
+  },
+  "itemFormReplaceMainPhoto": "Replace main photo",
+  "@itemFormReplaceMainPhoto": {
+    "description": "RQ-DET-002 / RQ-MED-001"
+  },
+  "commonMore": "More actions",
+  "@commonMore": {
+    "description": "RQ-DET-004 -- tooltip of the overflow menu button"
+  },
+  "dossierGreeting": "Hello {name}",
+  "@dossierGreeting": {
+    "description": "RQ-DOS-002 -- greeting with the owner's first name",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dossierGreetingAnonymous": "Your inventory",
+  "@dossierGreetingAnonymous": {
+    "description": "RQ-DOS-002 -- greeting when no owner name is set"
+  },
+  "dossierTitleComplete": "Your dossier is complete",
+  "@dossierTitleComplete": {
+    "description": "RQ-DOS-002 -- every item justified"
+  },
+  "dossierTitleInProgress": "Your dossier is taking shape",
+  "@dossierTitleInProgress": {
+    "description": "RQ-DOS-002 -- some items not justified"
+  },
+  "dossierJustified": "{justified} of {total} items justified",
+  "@dossierJustified": {
+    "description": "RQ-DOS-002 -- justified items count",
+    "placeholders": {
+      "justified": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "dossierRingSemantics": "{percent} percent of the items are justified",
+  "@dossierRingSemantics": {
+    "description": "RQ-DOS-002 -- screen reader label of the ring",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "dossierRingPercent": "{percent} %",
+  "@dossierRingPercent": {
+    "description": "RQ-DOS-002 -- percentage inside the ring",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "dossierNextDocument": "Add a proof for “{name}”",
+  "@dossierNextDocument": {
+    "description": "RQ-DOS-003 -- missing invoice or certificate",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dossierNextValue": "Enter the value of “{name}”",
+  "@dossierNextValue": {
+    "description": "RQ-DOS-003 -- missing value",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dossierNextBoth": "Add a proof and the value of “{name}”",
+  "@dossierNextBoth": {
+    "description": "RQ-DOS-003 -- both missing",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dossierNextHint": "Invoice or certificate, and a price",
+  "@dossierNextHint": {
+    "description": "RQ-DOS-001 -- what counts as justified"
+  },
+  "dossierAllJustified": "Every item has its proof and value.",
+  "@dossierAllJustified": {
+    "description": "RQ-DOS-003 -- nothing left to do"
+  },
+  "dossierWarrantyEndsIn": "{name}: warranty ends in {days, plural, =0{less than a day} =1{1 day} other{{days} days}}",
+  "@dossierWarrantyEndsIn": {
+    "description": "RQ-DOS-004 -- upcoming end",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "dossierWarrantyEndedAgo": "{name}: warranty ended {days, plural, =0{today} =1{1 day ago} other{{days} days ago}}",
+  "@dossierWarrantyEndedAgo": {
+    "description": "RQ-DOS-004 -- recent end",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "dossierByRoom": "By room",
+  "@dossierByRoom": {
+    "description": "RQ-SCR-011 -- section title"
+  },
+  "dossierRoomCard": "{count, plural, =1{1 item} other{{count} items}} · {total}",
+  "@dossierRoomCard": {
+    "description": "RQ-SCR-011 -- room card figures",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "dossierAllItems": "All items",
+  "@dossierAllItems": {
+    "description": "RQ-DOS-002 -- title above the collection"
+  },
+  "recognitionReviewTitle": "Recognised values",
+  "@recognitionReviewTitle": {
+    "description": "RQ-OCR-005 -- title of the candidate review sheet"
+  },
+  "recognitionReviewLanguage": "Document language",
+  "@recognitionReviewLanguage": {
+    "description": "RQ-OCR-011 -- label of the language selector of the review sheet"
+  },
+  "recognitionReviewCurrentValue": "Current: {value}",
+  "@recognitionReviewCurrentValue": {
+    "description": "RQ-OCR-005 -- current form value under a candidate",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "recognitionReviewApply": "Apply",
+  "@recognitionReviewApply": {
+    "description": "RQ-OCR-005 -- button copying the selected values into the form"
+  },
+  "recognitionNoValueFound": "No value found",
+  "@recognitionNoValueFound": {
+    "description": "RQ-OCR-006 -- message when a recognition finds no value"
+  },
+  "recognitionInProgress": "Recognition in progress…",
+  "@recognitionInProgress": {
+    "description": "RQ-OCR-009 -- progress message during a recognition"
+  },
+  "recognitionLanguageEnglish": "English",
+  "@recognitionLanguageEnglish": {
+    "description": "RQ-OCR-010 / RQ-OCR-012 -- name of the English recognition language"
+  },
+  "recognitionLanguageFrench": "French",
+  "@recognitionLanguageFrench": {
+    "description": "RQ-OCR-010 / RQ-OCR-012 -- name of the French recognition language"
+  },
+  "recognitionLanguageApplication": "Application language",
+  "@recognitionLanguageApplication": {
+    "description": "RQ-OCR-010 -- recognition language setting following the application language"
+  },
+  "recognitionRecogniseDocument": "Recognise text",
+  "@recognitionRecogniseDocument": {
+    "description": "RQ-OCR-001 -- action on an image or PDF document"
+  },
+  "recognitionRecognisePhoto": "Recognise text on a photo",
+  "@recognitionRecognisePhoto": {
+    "description": "RQ-OCR-002 -- item form action"
+  },
+  "recognitionReadBarcode": "Read a barcode",
+  "@recognitionReadBarcode": {
+    "description": "RQ-OCR-003 -- item form action"
+  },
+  "settingsRecognitionLanguage": "Recognition language",
+  "@settingsRecognitionLanguage": {
+    "description": "RQ-OCR-010 -- settings entry of the recognition language"
+  },
+  "incompleteLabel": "Incomplete",
+  "@incompleteLabel": {
+    "description": "RQ-OBJ-021 / DEC-OBJ-011 -- label of the incomplete item indicator"
+  },
+  "incompleteMissingCategory": "Add a category to complete this item",
+  "@incompleteMissingCategory": {
+    "description": "RQ-OBJ-021 / DEC-OBJ-011 -- tooltip when the category is missing"
+  },
+  "incompleteMissingMainPhoto": "Add a main photo to complete this item",
+  "@incompleteMissingMainPhoto": {
+    "description": "RQ-OBJ-021 / DEC-OBJ-011 -- tooltip when the main photo is missing"
+  },
+  "incompleteMissingBoth": "Add a category and a main photo to complete this item",
+  "@incompleteMissingBoth": {
+    "description": "RQ-OBJ-021 / DEC-OBJ-011 -- tooltip when category and main photo are missing"
+  },
+  "itemsDeletedMessage": "{count, plural, =1{Item deleted} other{{count} items deleted}}",
+  "@itemsDeletedMessage": {
+    "description": "RQ-OBJ-022 / DEC-OBJ-014 -- snack bar after a confirmed deletion",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "commonUndo": "Undo",
+  "@commonUndo": {
+    "description": "RQ-OBJ-022 / DEC-OBJ-014 -- undo action of the deletion snack bar"
+  },
+  "itemsDeletionFailed": "{count, plural, =1{The item could not be deleted} other{{count} items could not be deleted}}",
+  "@itemsDeletionFailed": {
+    "description": "RQ-OBJ-022 / DEC-OBJ-012 -- snack bar when a deferred deletion failed (TASK-NFR-015)",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "itemFormItemDeleted": "This item has been deleted. Your changes were not saved.",
+  "@itemFormItemDeleted": {
+    "description": "RQ-OBJ-022 / RQ-OBJ-009 / DEC-OBJ-012 -- edit form saved after its item was deleted (TASK-NFR-015)"
+  },
+  "homeFilterDossier": "Dossier",
+  "@homeFilterDossier": {
+    "description": "RQ-SCR-013 / DEC-SCR-013 -- dossier status filter chip"
+  },
+  "dossierFilterNotJustified": "Not justified",
+  "@dossierFilterNotJustified": {
+    "description": "RQ-SCR-013 / DEC-SCR-013 -- filter option: items not justified"
+  },
+  "dossierFilterWarranty": "Warranty alert",
+  "@dossierFilterWarranty": {
+    "description": "RQ-SCR-013 / DEC-SCR-013 -- filter option: items showing the warranty indicator"
+  },
+  "dossierFilterWithoutValue": "Without value",
+  "@dossierFilterWithoutValue": {
+    "description": "RQ-SCR-013 / DEC-SCR-013 -- filter option: items without declared value"
+  },
+  "dossierFilterIncomplete": "Incomplete",
+  "@dossierFilterIncomplete": {
+    "description": "RQ-SCR-013 / DEC-SCR-013 -- filter option: incomplete items"
+  },
+  "savedSearchesTitle": "Saved searches",
+  "@savedSearchesTitle": {
+    "description": "RQ-SCR-014 / DEC-SCR-017 -- saved searches chip and sheet title"
+  },
+  "savedSearchesSaveCurrent": "Save current view",
+  "@savedSearchesSaveCurrent": {
+    "description": "RQ-SCR-014 / DEC-SCR-017 -- saves the current search text and filters"
+  },
+  "savedSearchesEmpty": "No saved search yet.",
+  "@savedSearchesEmpty": {
+    "description": "RQ-SCR-014 / DEC-SCR-017 -- empty saved searches list"
+  },
+  "savedSearchesDelete": "Delete saved search",
+  "@savedSearchesDelete": {
+    "description": "RQ-SCR-014 / DEC-SCR-017 -- delete button tooltip"
+  },
+  "savedSearchesSaveTitle": "Save search",
+  "@savedSearchesSaveTitle": {
+    "description": "RQ-SCR-014 / DEC-SCR-017 -- save dialog title"
+  },
+  "savedSearchesNameLabel": "Name",
+  "@savedSearchesNameLabel": {
+    "description": "RQ-SCR-014 / DEC-SCR-015 -- saved search name field; an existing name is replaced"
+  },
+  "homeExportDisplayed": "Export displayed items",
+  "@homeExportDisplayed": {
+    "description": "RQ-EXP-009 / DEC-SCR-018 -- overflow menu entry exporting the displayed items"
+  },
+  "selectionEditMenu": "Edit selection",
+  "@selectionEditMenu": {
+    "description": "RQ-SEL-006 / DEC-SEL-006 -- selection app bar menu of batch attribute edits"
+  },
+  "selectionAssignRoom": "Assign a room",
+  "@selectionAssignRoom": {
+    "description": "RQ-SEL-006 / DEC-SEL-006 -- menu entry and dialog title"
+  },
+  "selectionAssignCategory": "Assign a category",
+  "@selectionAssignCategory": {
+    "description": "RQ-SEL-006 / DEC-SEL-006 -- menu entry and dialog title"
+  },
+  "selectionAddTag": "Add a tag",
+  "@selectionAddTag": {
+    "description": "RQ-SEL-006 / DEC-SEL-006 -- menu entry and dialog title"
+  },
+  "selectionApply": "Apply",
+  "@selectionApply": {
+    "description": "RQ-SEL-006 / DEC-SEL-006 -- confirm button of the batch assignment dialogs"
+  },
+  "selectionItemsUpdated": "{count, plural, =1{1 item updated} other{{count} items updated}}",
+  "@selectionItemsUpdated": {
+    "description": "RQ-SEL-006 / DEC-SEL-006 -- confirmation snackbar after a batch assignment",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "detailPreviousItem": "Previous item",
+  "@detailPreviousItem": {
+    "description": "RQ-DET-007 / DEC-DET-006 -- tooltip of the previous item control"
+  },
+  "detailNextItem": "Next item",
+  "@detailNextItem": {
+    "description": "RQ-DET-007 / DEC-DET-006 -- tooltip of the next item control"
+  },
+  "roomInventoryMenu": "Inventory a room",
+  "@roomInventoryMenu": {
+    "description": "RQ-INV-001 / DEC-INV-005 -- overflow menu entry and start dialog title"
+  },
+  "roomInventoryStart": "Start",
+  "@roomInventoryStart": {
+    "description": "RQ-INV-001 / DEC-INV-005 -- confirm button of the start dialog"
+  },
+  "roomInventoryCardAction": "Inventory this room",
+  "@roomInventoryCardAction": {
+    "description": "RQ-INV-001 / DEC-INV-005 -- tooltip of the room card button"
+  },
+  "roomInventoryTitle": "Inventory: {room}",
+  "@roomInventoryTitle": {
+    "description": "RQ-INV-001 / DEC-INV-002 -- item form title in inventory mode",
+    "placeholders": {
+      "room": {
+        "type": "String"
+      }
+    }
+  },
+  "roomInventorySaveAndNext": "Save and next",
+  "@roomInventorySaveAndNext": {
+    "description": "RQ-INV-002 / DEC-INV-003 -- button saving the item and opening the next form"
+  },
+  "roomInventoryFinish": "Finish",
+  "@roomInventoryFinish": {
+    "description": "RQ-INV-003 / DEC-INV-004 -- button ending the room inventory"
+  },
+  "roomInventoryItemSaved": "{name} saved",
+  "@roomInventoryItemSaved": {
+    "description": "RQ-INV-002 / DEC-INV-003 -- confirmation after Save and next",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "roomInventorySummaryTitle": "Inventory of {room} finished",
+  "@roomInventorySummaryTitle": {
+    "description": "RQ-INV-003 / DEC-INV-004 -- summary dialog title",
+    "placeholders": {
+      "room": {
+        "type": "String"
+      }
+    }
+  },
+  "roomInventorySummaryItems": "{count, plural, =0{No item saved} =1{1 item saved} other{{count} items saved}}",
+  "@roomInventorySummaryItems": {
+    "description": "RQ-INV-003 / DEC-INV-004 -- number of saved items",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "roomInventorySummaryIncomplete": "{count, plural, =0{None incomplete} =1{1 incomplete} other{{count} incomplete}}",
+  "@roomInventorySummaryIncomplete": {
+    "description": "RQ-INV-003 / DEC-INV-004 -- number of incomplete items (RQ-OBJ-021)",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "roomInventorySummaryTotal": "Total value: {total}",
+  "@roomInventorySummaryTotal": {
+    "description": "RQ-INV-003 / DEC-INV-004 -- total declared value",
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "sharedFilesTargetTitle": "Add the shared files to",
+  "@sharedFilesTargetTitle": {
+    "description": "RQ-MED-013 / DEC-MED-015"
+  },
+  "sharedFilesNewItem": "New item",
+  "@sharedFilesNewItem": {
+    "description": "RQ-MED-013 / DEC-MED-015"
+  },
+  "sharedFilesExistingItem": "Existing item",
+  "@sharedFilesExistingItem": {
+    "description": "RQ-MED-013 / DEC-MED-015"
+  },
+  "sharedFilesPickItemTitle": "Choose an item",
+  "@sharedFilesPickItemTitle": {
+    "description": "RQ-MED-013 / DEC-MED-015"
+  },
+  "sharedFilesSearchHint": "Search items",
+  "@sharedFilesSearchHint": {
+    "description": "RQ-MED-013 / DEC-MED-015"
+  },
+  "sharedFilesNoItem": "No matching item",
+  "@sharedFilesNoItem": {
+    "description": "RQ-MED-013 / DEC-MED-015"
+  },
+  "externalFilesIgnored": "{count, plural, =1{1 unsupported file ignored} other{{count} unsupported files ignored}}",
+  "@externalFilesIgnored": {
+    "description": "RQ-MED-013 / DEC-MED-016",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
+}

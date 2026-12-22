@@ -1,4 +1,4 @@
-// RQ-OBJ-007 / RQ-SCR-002 / RQ-SCR-003 / D-21
+// RQ-OBJ-007 / RQ-SCR-002 / RQ-SCR-003 / DEC-OBJ-002 / RQ-OBJ-022 / DEC-OBJ-013
 // Unit tests for ItemListNotifier: verifies sorted item-list emission,
 // default sort order, and runtime sort changes.
 //
@@ -16,6 +16,7 @@ import 'package:flutins/data/providers/repository_providers.dart';
 import 'package:flutins/domain/entities/item.dart';
 import 'package:flutins/domain/value_objects/sort_option.dart';
 import 'package:flutins/presentation/home/item_list_provider.dart';
+import 'package:flutins/presentation/home/pending_deletion_notifier.dart';
 
 import '../../helpers/test_database.dart';
 
@@ -25,6 +26,7 @@ import '../../helpers/test_database.dart';
 
 final _date = DateTime.utc(2024);
 
+// RQ-OBJ-007 / RQ-SCR-002 / RQ-SCR-003
 Item _makeItem({
   required String id,
   required String name,
@@ -49,6 +51,7 @@ Item _makeItem({
 // Helpers
 // ---------------------------------------------------------------------------
 
+// RQ-OBJ-007 / RQ-SCR-002 / RQ-SCR-003
 ProviderContainer _makeContainer(AppDatabase db) {
   return ProviderContainer(
     overrides: [appDatabaseProvider.overrideWithValue(db)],
@@ -58,6 +61,7 @@ ProviderContainer _makeContainer(AppDatabase db) {
 /// Starts [itemListNotifierProvider] and returns the first [ItemListState].
 ///
 /// Call this AFTER all pre-seeding inserts so the first snapshot is complete.
+/// RQ-OBJ-007 / RQ-SCR-002 / RQ-SCR-003
 Future<ItemListState> _startAndAwaitFirst(ProviderContainer container) {
   // Adding a listener triggers the provider build and keeps it alive.
   container.listen(itemListNotifierProvider, (prev, next) {});
@@ -68,6 +72,7 @@ Future<ItemListState> _startAndAwaitFirst(ProviderContainer container) {
 // Tests
 // ---------------------------------------------------------------------------
 
+// RQ-OBJ-007 / RQ-SCR-002 / RQ-SCR-003
 void main() {
   group('ItemListNotifier --', () {
     late AppDatabase db;
@@ -91,41 +96,36 @@ void main() {
     // -----------------------------------------------------------------------
 
     group('RQ-SCR-003 -- default sort', () {
-      test(
-        'Given empty database, '
-        'When the notifier builds, '
-        'Then it emits an empty list with SortOption.defaultSort',
-        () async {
-          // When: no inserts, just start and read first emission
-          final state = await _startAndAwaitFirst(container);
+      test('Given empty database, '
+          'When the notifier builds, '
+          'Then it emits an empty list with SortOption.defaultSort', () async {
+        // When: no inserts, just start and read first emission
+        final state = await _startAndAwaitFirst(container);
 
-          // Then
-          expect(state.items, isEmpty);
-          expect(state.sort, equals(SortOption.defaultSort));
-        },
-      );
+        // Then
+        expect(state.items, isEmpty);
+        expect(state.sort, equals(SortOption.defaultSort));
+      });
 
-      test(
-        'Given three items with names Zebra, Apple, Mango in the DB, '
-        'When the notifier builds with default sort, '
-        'Then items are emitted in name-ascending order',
-        () async {
-          // Given: insert BEFORE starting the notifier
-          final repo = container.read(itemRepositoryProvider);
-          await repo.saveItem(_makeItem(id: 'z', name: 'Zebra'));
-          await repo.saveItem(_makeItem(id: 'a', name: 'Apple'));
-          await repo.saveItem(_makeItem(id: 'm', name: 'Mango'));
+      test('Given three items with names Zebra, Apple, Mango in the DB, '
+          'When the notifier builds with default sort, '
+          'Then items are emitted in name-ascending order', () async {
+        // Given: insert BEFORE starting the notifier
+        final repo = container.read(itemRepositoryProvider);
+        await repo.saveItem(_makeItem(id: 'z', name: 'Zebra'));
+        await repo.saveItem(_makeItem(id: 'a', name: 'Apple'));
+        await repo.saveItem(_makeItem(id: 'm', name: 'Mango'));
 
-          // When
-          final state = await _startAndAwaitFirst(container);
+        // When
+        final state = await _startAndAwaitFirst(container);
 
-          // Then
-          expect(
-            state.items.map((i) => i.name).toList(),
-            ['Apple', 'Mango', 'Zebra'],
-          );
-        },
-      );
+        // Then
+        expect(state.items.map((i) => i.name).toList(), [
+          'Apple',
+          'Mango',
+          'Zebra',
+        ]);
+      });
     });
 
     // -----------------------------------------------------------------------
@@ -133,60 +133,58 @@ void main() {
     // -----------------------------------------------------------------------
 
     group('RQ-SCR-002 -- setSort', () {
-      test(
-        'Given items sorted ascending, '
-        'When setSort is called with descending direction, '
-        'Then items are immediately reversed in the current state',
-        () async {
-          // Given: insert before starting
-          final repo = container.read(itemRepositoryProvider);
-          await repo.saveItem(_makeItem(id: 'a', name: 'Apple'));
-          await repo.saveItem(_makeItem(id: 'z', name: 'Zebra'));
-          await _startAndAwaitFirst(container);
+      test('Given items sorted ascending, '
+          'When setSort is called with descending direction, '
+          'Then items are immediately reversed in the current state', () async {
+        // Given: insert before starting
+        final repo = container.read(itemRepositoryProvider);
+        await repo.saveItem(_makeItem(id: 'a', name: 'Apple'));
+        await repo.saveItem(_makeItem(id: 'z', name: 'Zebra'));
+        await _startAndAwaitFirst(container);
 
-          // When
-          container.read(itemListNotifierProvider.notifier).setSort(
-                SortOption.defaultSort.toggleDirection(),
-              );
+        // When
+        unawaited(
+          container
+              .read(itemListNotifierProvider.notifier)
+              .setSort(SortOption.defaultSort.toggleDirection()),
+        );
 
-          // Then: setSort is synchronous -- state updates immediately
-          final state = container.read(itemListNotifierProvider).requireValue;
-          expect(
-            state.items.map((i) => i.name).toList(),
-            ['Zebra', 'Apple'],
-          );
-          expect(state.sort.direction, SortDirection.descending);
-        },
-      );
+        // Then: setSort is synchronous -- state updates immediately
+        final state = container.read(itemListNotifierProvider).requireValue;
+        expect(state.items.map((i) => i.name).toList(), ['Zebra', 'Apple']);
+        expect(state.sort.direction, SortDirection.descending);
+      });
 
-      test(
-        'Given items sorted by name, '
-        'When setSort is called with category field, '
-        'Then items are emitted sorted by category ascending',
-        () async {
-          // Given: insert before starting
-          final repo = container.read(itemRepositoryProvider);
-          await repo.saveItem(
-              _makeItem(id: 'a', name: 'Apple', category: 'Furniture'));
-          await repo.saveItem(_makeItem(id: 'b', name: 'Banana'));
-          await _startAndAwaitFirst(container);
+      test('Given items sorted by name, '
+          'When setSort is called with category field, '
+          'Then items are emitted sorted by category ascending', () async {
+        // Given: insert before starting
+        final repo = container.read(itemRepositoryProvider);
+        await repo.saveItem(
+          _makeItem(id: 'a', name: 'Apple', category: 'Furniture'),
+        );
+        await repo.saveItem(_makeItem(id: 'b', name: 'Banana'));
+        await _startAndAwaitFirst(container);
 
-          // When
-          container.read(itemListNotifierProvider.notifier).setSort(
+        // When
+        unawaited(
+          container
+              .read(itemListNotifierProvider.notifier)
+              .setSort(
                 const SortOption(
                   field: ItemSortField.category,
                   direction: SortDirection.ascending,
                 ),
-              );
+              ),
+        );
 
-          // Then
-          final state = container.read(itemListNotifierProvider).requireValue;
-          expect(
-            state.items.map((i) => i.category).toList(),
-            ['Electronics', 'Furniture'],
-          );
-        },
-      );
+        // Then
+        final state = container.read(itemListNotifierProvider).requireValue;
+        expect(state.items.map((i) => i.category).toList(), [
+          'Electronics',
+          'Furniture',
+        ]);
+      });
     });
 
     // -----------------------------------------------------------------------
@@ -229,12 +227,58 @@ void main() {
           );
 
           // Then
-          expect(
-            state.items.map((i) => i.name).toList(),
-            ['Apple', 'Mango', 'Zebra'],
-          );
+          expect(state.items.map((i) => i.name).toList(), [
+            'Apple',
+            'Mango',
+            'Zebra',
+          ]);
         },
       );
+    });
+  });
+
+  // -------------------------------------------------------------------------
+  // RQ-OBJ-022 / DEC-OBJ-013: pending deletions are excluded
+  // -------------------------------------------------------------------------
+
+  group('ItemListNotifier pending deletion -- RQ-OBJ-022 / DEC-OBJ-013', () {
+    late AppDatabase db;
+    late ProviderContainer container;
+
+    setUp(() {
+      db = createTestDatabase();
+      container = _makeContainer(db);
+    });
+
+    tearDown(() async {
+      container.dispose();
+      await db.close();
+    });
+
+    test('Given "Apple" and "Mango" listed, When "Apple" is scheduled for '
+        'deletion then undone, Then it disappears from the list then comes '
+        'back in sorted order', () async {
+      // Given
+      final repo = container.read(itemRepositoryProvider);
+      await repo.saveItem(_makeItem(id: 'a', name: 'Apple'));
+      await repo.saveItem(_makeItem(id: 'm', name: 'Mango'));
+      await _startAndAwaitFirst(container);
+      final pending = container.read(pendingDeletionNotifierProvider.notifier);
+
+      // When
+      final deletion = pending.schedule(const ['a']);
+
+      // Then
+      List<String> names() => container
+          .read(itemListNotifierProvider)
+          .requireValue
+          .items
+          .map((i) => i.name)
+          .toList();
+      expect(names(), ['Mango']);
+
+      pending.undo(deletion);
+      expect(names(), ['Apple', 'Mango']);
     });
   });
 }

@@ -4,7 +4,9 @@ project(flutins LANGUAGES CXX)
 
 # The name of the executable created for the application. Change this to change
 # the on-disk name of your application.
-set(BINARY_NAME "flutins")
+# RQ-NFR-008 / DEC-NFR-027: executable named after the product; the data
+# directory comes from CompanyName / ProductName of runner/Runner.rc, not from it.
+set(BINARY_NAME "kasalist")
 
 # Explicitly opt in to modern CMake behaviors to avoid warnings with recent
 # versions of CMake.
@@ -43,6 +45,9 @@ function(APPLY_STANDARD_SETTINGS TARGET)
   target_compile_options(${TARGET} PRIVATE /EHsc)
   target_compile_definitions(${TARGET} PRIVATE "_HAS_EXCEPTIONS=0")
   target_compile_definitions(${TARGET} PRIVATE "$<$<CONFIG:Debug>:_DEBUG>")
+  # RQ-NFR-001 / TASK-NFR-011: Visual Studio 18 (MSVC 14.52) turns the deprecated
+  # <experimental/coroutine> used by local_auth_windows into error STL1011.
+  target_compile_definitions(${TARGET} PRIVATE "_SILENCE_EXPERIMENTAL_COROUTINE_DEPRECATION_WARNINGS")
 endfunction()
 
 # Flutter library and tool build rules.

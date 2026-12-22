@@ -1,0 +1,229 @@
+/*
+ * RQ-WEB-006 / RQ-WEB-005 / DEC-WEB-002 / ADR-DSN-001 / DEC-DSN-001
+ * Design tokens of the product website: the ONLY place of the site where a raw colour, font or
+ * size value is written. Every other stylesheet reads these custom properties with var().
+ *
+ * Tier structure mirrors lib/core/theme/design_tokens.dart (ADR-DSN-001, DEC-DSN-001):
+ *   1. Global tier   - same names and values as GlobalTokens (palette "Serenite", Manrope, radii,
+ *                      spacing base unit 4, strokes, motion).
+ *   2. Web extension - values the application does not need (large spacing, type scale, page
+ *                      widths, shadows); each one is a multiple of the base unit 4 or derived from
+ *                      a global colour, recorded here with its rationale (MANDATORY DESIGN SYSTEM:
+ *                      deviations live in the source of truth, never inline).
+ *   3. Semantic tier - same role names as SemanticColors.light; the .theme-night scope rebinds
+ *                      them to SemanticColors.dark values (DEC-DSN-002 parity, RQ-DSN-003).
+ *   4. Component tier- usages inside one component's anatomy.
+ * Note: the favicon (assets/img/favicon.svg) is a standalone image that cannot read custom
+ * properties; it repeats colour-sage-600 and colour-white only (exemption recorded here).
+ */
+
+/* RQ-WEB-006 / DEC-WEB-002: bundled Manrope (SIL OFL, assets/fonts/LICENSE-Manrope-OFL.txt). */
+@font-face { font-family: "Manrope"; src: url("../fonts/Manrope-400.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Manrope"; src: url("../fonts/Manrope-500.ttf") format("truetype"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Manrope"; src: url("../fonts/Manrope-600.ttf") format("truetype"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Manrope"; src: url("../fonts/Manrope-700.ttf") format("truetype"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Manrope"; src: url("../fonts/Manrope-800.ttf") format("truetype"); font-weight: 800; font-style: normal; font-display: swap; }
+
+:root {
+  /* ---------- 1. Global tier (mirror of GlobalTokens, FTR-DSN-001 section 2) ---------- */
+  /* Colours (DEC-DOS-004). */
+  --colour-sand-100: #F3EFE8;
+  --colour-sand-300: #E3DDD2;
+  --colour-white: #FFFFFF;
+  --colour-black: #000000;
+  --colour-sage-600: #3E6B57;
+  --colour-sage-300: #8FC2A8;
+  --colour-ink-900: #26302B;
+  --colour-ink-600: #5F6B64;
+  --colour-ink-300: #AEB8B2;
+  --colour-ink-100: #E7ECE9;
+  --colour-night-950: #151A17;
+  --colour-night-900: #1E2520;
+  --colour-night-800: #2F3833;
+  --colour-peach-100: #FBEBDD;
+  --colour-peach-200: #F6D3B6;
+  --colour-peach-800: #3A2A1E;
+  --colour-peach-900: #6B3A16;
+
+  /* Typography. */
+  --font-manrope: "Manrope";
+  --font-size-22: 1.375rem;
+  --font-weight-400: 400;
+  --font-weight-500: 500;
+  --font-weight-600: 600;
+  --font-weight-700: 700;
+  --font-weight-800: 800;
+
+  /* Corner radii. */
+  --radius-8: 8px;
+  --radius-12: 12px;
+  --radius-16: 16px;
+  --radius-20: 20px;
+
+  /* Spacing scale, base unit 4. */
+  --space-0: 0;
+  --space-2: 2px;
+  --space-4: 4px;
+  --space-6: 6px;
+  --space-8: 8px;
+  --space-10: 10px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-24: 24px;
+
+  /* Strokes. */
+  --stroke-1: 1px;
+  --stroke-2: 2px;
+  --stroke-8: 8px;
+
+  /* Icon sizes. */
+  --icon-16: 16px;
+  --icon-18: 18px;
+  --icon-32: 32px;
+  --icon-36: 36px;
+  --icon-48: 48px;
+
+  /* Box sizes. */
+  --size-20: 20px;
+  --size-36: 36px;
+  --size-40: 40px;
+  --size-56: 56px;
+  --size-420: 420px;
+  --size-720: 720px;
+
+  /* Motion. */
+  --duration-250: 250ms;
+
+  /* ---------- 2. Web extension (rationale: a marketing page needs a wider rhythm) ---------- */
+  /* Spacing beyond 24: multiples of the base unit 4. */
+  --space-20: 20px;
+  --space-32: 32px;
+  --space-40: 40px;
+  --space-48: 48px;
+  --space-64: 64px;
+  --space-80: 80px;
+  --space-96: 96px;
+  --space-128: 128px;
+
+  /* Radius 24 for large showcase panels (brief: radii 8-24); pill for chips and buttons. */
+  --radius-24: 24px;
+  --radius-pill: 999px;
+
+  /* Type scale around the app's 22 px title (major-third steps, rem based for user zoom). */
+  --font-size-12: 0.75rem;
+  --font-size-14: 0.875rem;
+  --font-size-15: 0.9375rem;
+  --font-size-16: 1rem;
+  --font-size-18: 1.125rem;
+  --font-size-20: 1.25rem;
+  --font-size-28: 1.75rem;
+  --font-size-36: 2.25rem;
+  --font-size-44: 2.75rem;
+  --font-size-60: 3.75rem;
+  --line-height-tight: 1.1;
+  --line-height-snug: 1.3;
+  --line-height-body: 1.6;
+  --letter-spacing-tight: -0.025em;
+  --letter-spacing-wide: 0.08em;
+
+  /* Fluid sizes: clamp between two scale steps. */
+  --font-size-display: clamp(var(--font-size-36), 1.6rem + 3.2vw, var(--font-size-60));
+  --font-size-heading: clamp(var(--font-size-28), 1.4rem + 1.6vw, var(--font-size-44));
+  --space-section: clamp(var(--space-64), 5vw + 2rem, var(--space-128));
+  --space-gutter: clamp(var(--space-16), 4vw, var(--space-32));
+
+  /* Page widths. */
+  --size-480: 480px;
+  --size-640: 640px;
+  --size-1200: 1200px;
+  --size-phone-frame: 248px;
+  --size-header: 68px;
+  --size-kbd-column: 12rem;
+  --size-24: 24px;
+  --size-48: 48px;
+  --size-64: 64px;
+
+  /* Icon stroke (unitless SVG stroke width, close to the Material outline weight). */
+  --stroke-icon: 1.75;
+
+  /* Derived colours: mixes of global colours only (no new hue). */
+  --colour-sage-tint: color-mix(in srgb, var(--colour-sage-600) 10%, var(--colour-white));
+  --colour-sage-tint-strong: color-mix(in srgb, var(--colour-sage-600) 18%, var(--colour-white));
+  --colour-sand-translucent: color-mix(in srgb, var(--colour-sand-100) 86%, transparent);
+  --colour-night-tint: color-mix(in srgb, var(--colour-sage-300) 14%, var(--colour-night-900));
+  --colour-transparent: transparent;
+
+  /* Shadows: ink-900 at low alpha (app shadowAlpha 18/255 ~ 7%). */
+  --shadow-colour-soft: color-mix(in srgb, var(--colour-ink-900) 7%, transparent);
+  --shadow-colour-medium: color-mix(in srgb, var(--colour-ink-900) 12%, transparent);
+  --shadow-colour-strong: color-mix(in srgb, var(--colour-black) 35%, transparent);
+  --shadow-1: 0 1px 2px var(--shadow-colour-soft), 0 1px 1px var(--shadow-colour-soft);
+  --shadow-2: 0 2px 4px var(--shadow-colour-soft), 0 8px 24px var(--shadow-colour-soft);
+  --shadow-3: 0 8px 16px var(--shadow-colour-soft), 0 24px 64px var(--shadow-colour-medium);
+  --shadow-night: 0 24px 64px var(--shadow-colour-strong);
+
+  /* ---------- 3. Semantic tier (mirror of SemanticColors.light / SemanticTokens) ---------- */
+  --surface-base: var(--colour-sand-100);
+  --surface-elevated: var(--colour-white);
+  --surface-sunken: var(--colour-sand-300);
+  --surface-header: var(--colour-sand-translucent);
+  --border-default: var(--colour-sand-300);
+  --text-primary: var(--colour-ink-900);
+  --text-secondary: var(--colour-ink-600);
+  --text-on-accent: var(--colour-white);
+  --accent-default: var(--colour-sage-600);
+  --accent-container: var(--colour-sage-tint);
+  --accent-container-strong: var(--colour-sage-tint-strong);
+  --attention-container: var(--colour-peach-100);
+  --attention-on-container: var(--colour-peach-900);
+  --focus-ring: var(--colour-sage-600);
+  --accent-hover: color-mix(in srgb, var(--colour-sage-600) 82%, var(--colour-ink-900));
+
+  --font-family: var(--font-manrope), system-ui, sans-serif;
+  --radius-small: var(--radius-8);
+  --radius-medium: var(--radius-12);
+  --radius-control: var(--radius-16);
+  --radius-card: var(--radius-20);
+  --radius-panel: var(--radius-24);
+  --stroke-hairline: var(--stroke-1);
+  --stroke-emphasis: var(--stroke-2);
+  --stroke-ring: var(--stroke-8);
+  --motion-page: var(--duration-250);
+
+  --layout-content-max: var(--size-1200);
+  --layout-text-max: var(--size-640);
+  --layout-narrow-max: var(--size-720);
+
+  /* ---------- 4. Component tier ---------- */
+  --card-corner: var(--radius-card);
+  --control-corner: var(--radius-control);
+  --button-height: var(--size-56);
+  --button-height-compact: var(--size-40);
+  --icon-chip-size: var(--size-40);
+  --phone-frame-width: var(--size-phone-frame);
+  --header-height: var(--size-header);
+  --phone-bezel: var(--colour-ink-900);
+  --phone-bezel-width: var(--stroke-8);
+  --phone-corner: calc(var(--radius-24) + var(--stroke-8));
+  --window-bar-height: var(--size-36);
+  --window-dot-size: var(--space-10);
+  --report-page-surface: var(--colour-white);
+}
+
+/* DEC-WEB-002 / RQ-DSN-003: dark section rebinds the semantic roles to SemanticColors.dark. */
+.theme-night {
+  --surface-base: var(--colour-night-950);
+  --surface-elevated: var(--colour-night-900);
+  --surface-sunken: var(--colour-night-800);
+  --border-default: var(--colour-night-800);
+  --text-primary: var(--colour-ink-100);
+  --text-secondary: var(--colour-ink-300);
+  --text-on-accent: var(--colour-night-950);
+  --accent-default: var(--colour-sage-300);
+  --accent-container: var(--colour-night-tint);
+  --accent-container-strong: var(--colour-night-tint);
+  --attention-container: var(--colour-peach-800);
+  --attention-on-container: var(--colour-peach-200);
+  --focus-ring: var(--colour-sage-300);
+  --accent-hover: color-mix(in srgb, var(--colour-sage-300) 85%, var(--colour-white));
+}

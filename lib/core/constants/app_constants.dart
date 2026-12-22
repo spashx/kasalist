@@ -1,12 +1,18 @@
-// RQ-NFR-001 / D-09 / D-11
+// RQ-NFR-001 / DEC-NFR-009 / DEC-NFR-011 / RQ-DSN-001
 // Single source of truth for all application-wide constants.
 // No string or numeric literal may be duplicated inline across the codebase.
 
-/// Application-level identity constants (D-11).
+import '../theme/design_tokens.dart';
+
+/// Application-level identity constants (DEC-NFR-011) -- RQ-NFR-001.
 abstract final class AppConstants {
   AppConstants._();
 
-  static const String appName = 'Flutins';
+  /// User-visible product name (RQ-NFR-008 / DEC-NFR-026).
+  static const String appName = 'KasaList';
+
+  /// Android application id, kept from the former product name so that
+  /// installed versions upgrade in place (RQ-NFR-008 / DEC-NFR-028).
   static const String packageId = 'com.spashx.flutins';
 
   // -------------------------------------------------------------------------
@@ -14,20 +20,22 @@ abstract final class AppConstants {
   // -------------------------------------------------------------------------
 
   /// Outer horizontal / vertical padding for scrollable form screens.
-  static const double formPadding = 16.0;
+  static const double formPadding = SemanticTokens.spaceDefault;
 
   /// Vertical gap between consecutive form fields.
-  static const double formFieldSpacing = 12.0;
+  static const double formFieldSpacing = SemanticTokens.spaceMedium;
 
   /// Vertical gap before a new form section heading.
-  static const double formSectionSpacing = 24.0;
+  static const double formSectionSpacing = SemanticTokens.spaceLoose;
 
-  /// Border radius for card and placeholder containers.
-  static const double cardBorderRadius = 8.0;
+  /// Border radius of the form photo tiles and main-photo placeholder, which
+  /// are not cards under RQ-NFR-006 (card radius 20-24 is ComponentTokens.cardCorner).
+  static const double photoTileRadius = ComponentTokens.photoTileCorner;
 
   /// Height of the main-photo placeholder card in the item form.
-  static const double photoPlaceholderHeight = 160.0;
+  static const double photoPlaceholderHeight =
+      SemanticTokens.mediaPlaceholderHeight;
 
   /// Vertical gap between list tile items on the home screen.
-  static const double listItemSpacing = 0.0;
+  static const double listItemSpacing = SemanticTokens.spaceNone;
 }

@@ -1,326 +1,189 @@
-// RQ-EXP-001 / D-48
-// Concrete PDF export implementation using the `pdf` package.
-// Assembles a multi-page PDF report with item data, photos, and metadata.
-// Model: Claude Opus 4.6
+// RQ-EXP-001 / RQ-EXP-007 / RQ-EXP-008 / RQ-EXP-010 / RQ-EXP-011 / RQ-EXP-012 / RQ-EXP-013 / RQ-EXP-014 / RQ-SEC-004 / DEC-NFR-018 / DEC-MED-011 / DEC-EXP-014 / DEC-EXP-015 / DEC-EXP-016 / DEC-EXP-017 / DEC-EXP-020
+// Concrete PDF report implementation using the `pdf` package: loads photos
+// and invoice annexes, lays the report out in passes until the page numbers
+// of the table of contents and annex references are stable, writes the file.
+// Generated with Claude Code (v2.0 changes)
 
 import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:path/path.dart' as p;
-import 'package:path_provider/path_provider.dart';
-import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 
+import '../../core/formatting/app_formatters.dart';
 import '../../domain/entities/item.dart';
 import '../../domain/entities/media_attachment.dart';
-import '../../domain/entities/tag.dart';
+import '../../domain/services/media_store.dart';
 import '../../domain/services/pdf_export_service.dart';
+import '../../domain/services/pdf_report_request.dart';
+import '../media/photo_processor.dart';
+import '../recognition/pdf_page_rasteriser.dart';
+import 'report/report_annexes.dart';
+import 'report/report_pages.dart';
+import 'report/report_style.dart';
+
+export 'report/report_style.dart' show PdfFontData;
 
 // ---------------------------------------------------------------------------
 // Constants
 // ---------------------------------------------------------------------------
 
-abstract final class _PdfStrings {
-  _PdfStrings._();
+// RQ-EXP-001 / RQ-EXP-007 / RQ-EXP-008 / RQ-SEC-004
+abstract final class _PdfNames {
+  _PdfNames._();
 
-  static const String coverTitle = 'Flutins - Asset Inventory Report';
-  static const String coverDatePrefix = 'Generated on: ';
-  static const String coverItemCountPrefix = 'Items: ';
-  static const String labelCategory = 'Category';
-  static const String labelAcquisitionDate = 'Acquisition Date';
-  static const String labelSerialNumber = 'Serial Number';
-  static const String labelTags = 'Tags';
-  static const String labelCustomProperties = 'Custom Properties';
-  static const String labelDocuments = 'Documents';
-  static const String filePrefix = 'flutins_export_';
+  // RQ-NFR-008 / DEC-NFR-029: file name starts with the product name.
+  static const String filePrefix = 'kasalist_report_';
   static const String fileExtension = '.pdf';
 }
 
+// RQ-EXP-010 / RQ-EXP-012 / DEC-EXP-016
 abstract final class _PdfLayout {
   _PdfLayout._();
 
-  static const double coverTitleFontSize = 24.0;
-  static const double coverSubtitleFontSize = 14.0;
-  static const double sectionHeaderFontSize = 18.0;
-  static const double labelFontSize = 10.0;
-  static const double valueFontSize = 12.0;
-  static const double mainPhotoMaxHeight = 200.0;
-  static const double thumbnailSize = 80.0;
-  static const double sectionSpacing = 12.0;
-  static const double fieldSpacing = 4.0;
-  static const int thumbnailsPerRow = 4;
+  /// Layout passes before the page numbers are taken as stable.
+  static const int maxPasses = 3;
 }
 
 // ---------------------------------------------------------------------------
 // Implementation
 // ---------------------------------------------------------------------------
 
-/// Generates a styled PDF report from a list of items -- RQ-EXP-001 / D-48.
+/// Generates the insurance report -- RQ-EXP-001 / RQ-EXP-007 / RQ-EXP-010 /
+/// DEC-EXP-015.
 class PdfExportServiceImpl implements PdfExportService {
+  /// [_rasteriser] renders the pages of PDF invoices (DEC-EXP-020);
+  /// [_fontLoader] supplies the embedded fonts (DEC-EXP-017), without it the
+  /// PDF standard fonts are used (tests). [compress] and [clock] are
+  /// injectable for tests.
+  PdfExportServiceImpl(
+    this._media, {
+    required this._rasteriser,
+    this._fontLoader,
+    this.compress = true,
+    DateTime Function()? clock,
+  }) : _clock = clock ?? DateTime.now;
+
+  final MediaStore _media;
+  final PdfPageRasteriser _rasteriser;
+  final Future<PdfFontData> Function()? _fontLoader;
+  final bool compress;
+  final DateTime Function() _clock;
+
+  // RQ-EXP-001 / RQ-EXP-007 / RQ-EXP-010 / RQ-EXP-011
   @override
-  Future<String> exportToPdf(List<Item> items, List<Tag> tags) async {
-    final tagMap = {for (final t in tags) t.id: t.name};
+  Future<String> exportToPdf(PdfReportRequest request) async {
+    final now = _clock();
+    final fmt = AppFormatters(
+      request.texts.localeName,
+      request.settings.currencyCode,
+    );
+    final photos = await _loadPhotos(request.items);
+    final annexes = await ReportAnnexLoader(
+      _media,
+      _rasteriser,
+    ).load(request.items);
+    final loader = _fontLoader;
+    final style = ReportStyle(loader == null ? null : await loader());
 
-    final pdf = pw.Document();
+    var pages = const <String, int>{};
+    late pw.Document doc;
+    for (var pass = 0; pass < _PdfLayout.maxPasses; pass++) {
+      doc = pw.Document(compress: compress, theme: style.theme);
+      final found = _layout(
+        doc,
+        ReportPages(
+          ReportContext(
+            request: request,
+            fmt: fmt,
+            now: now,
+            photos: photos,
+            annexes: annexes,
+            style: style,
+            pages: pages,
+          ),
+        ),
+        request.items.length,
+        annexes,
+      );
+      final stable = _samePages(found, pages);
+      pages = found;
+      if (stable) break;
+    }
+    return _writeFile(await doc.save(), now);
+  }
 
-    // -- Cover page
-    pdf.addPage(_buildCoverPage(items));
+  /// Adds every section to [doc], each starting on a new page, and returns
+  /// the first page of each by anchor -- RQ-EXP-010 / DEC-EXP-015 /
+  /// DEC-EXP-016.
+  Map<String, int> _layout(
+    pw.Document doc,
+    ReportPages build,
+    int itemCount,
+    List<ReportAnnex> annexes,
+  ) {
+    final starts = <String, int>{};
+    void add(String? anchor, pw.Page page) {
+      final first = doc.document.pdfPageList.pages.length + 1;
+      doc.addPage(page);
+      if (anchor != null) starts[anchor] = first;
+    }
 
-    // -- One section per item
+    add(null, build.cover());
+    add(ReportAnchors.contents, build.contents());
+    add(ReportAnchors.summary, build.summary());
+    for (var i = 0; i < itemCount; i++) {
+      add(ReportAnchors.item(i), build.item(i));
+    }
+    add(ReportAnchors.rooms, build.rooms());
+    for (final annex in annexes) {
+      final pages = build.annex(annex);
+      add(ReportAnchors.annex(annex.number), pages.first);
+      pages.skip(1).forEach((page) => add(null, page));
+    }
+    return starts;
+  }
+
+  /// True when both passes found the same first pages -- DEC-EXP-016.
+  bool _samePages(Map<String, int> a, Map<String, int> b) =>
+      a.length == b.length && a.entries.every((e) => b[e.key] == e.value);
+
+  /// Reads and downscales every photo (RQ-EXP-008); unreadable photos are
+  /// skipped in the report.
+  Future<Map<String, pw.MemoryImage>> _loadPhotos(List<Item> items) async {
+    const processor = PhotoProcessor();
+    final images = <String, pw.MemoryImage>{};
     for (final item in items) {
-      pdf.addPage(_buildItemPage(item, tagMap));
-    }
-
-    // -- Write file
-    final bytes = await pdf.save();
-    final outputPath = await _writeFile(bytes);
-    return outputPath;
-  }
-
-  // -----------------------------------------------------------------------
-  // Cover page
-  // -----------------------------------------------------------------------
-
-  pw.Page _buildCoverPage(List<Item> items) {
-    final now = DateTime.now();
-    final dateStr =
-        '${now.year}-${_pad(now.month)}-${_pad(now.day)}';
-
-    return pw.Page(
-      pageFormat: PdfPageFormat.a4,
-      build: (pw.Context context) {
-        return pw.Center(
-          child: pw.Column(
-            mainAxisAlignment: pw.MainAxisAlignment.center,
-            children: [
-              pw.Text(
-                _PdfStrings.coverTitle,
-                style: pw.TextStyle(
-                  fontSize: _PdfLayout.coverTitleFontSize,
-                  fontWeight: pw.FontWeight.bold,
-                ),
-              ),
-              pw.SizedBox(height: _PdfLayout.sectionSpacing),
-              pw.Text(
-                '${_PdfStrings.coverDatePrefix}$dateStr',
-                style: const pw.TextStyle(
-                  fontSize: _PdfLayout.coverSubtitleFontSize,
-                ),
-              ),
-              pw.SizedBox(height: _PdfLayout.fieldSpacing),
-              pw.Text(
-                '${_PdfStrings.coverItemCountPrefix}${items.length}',
-                style: const pw.TextStyle(
-                  fontSize: _PdfLayout.coverSubtitleFontSize,
-                ),
-              ),
-            ],
-          ),
-        );
-      },
-    );
-  }
-
-  // -----------------------------------------------------------------------
-  // Item page
-  // -----------------------------------------------------------------------
-
-  pw.Page _buildItemPage(Item item, Map<String, String> tagMap) {
-    return pw.MultiPage(
-      pageFormat: PdfPageFormat.a4,
-      build: (pw.Context context) {
-        final widgets = <pw.Widget>[];
-
-        // -- Header: item name
-        widgets.add(
-          pw.Text(
-            item.name,
-            style: pw.TextStyle(
-              fontSize: _PdfLayout.sectionHeaderFontSize,
-              fontWeight: pw.FontWeight.bold,
-            ),
-          ),
-        );
-        widgets.add(pw.SizedBox(height: _PdfLayout.sectionSpacing));
-
-        // -- Core properties table
-        widgets.add(_buildPropertyRow(
-          _PdfStrings.labelCategory,
-          item.category,
-        ));
-        widgets.add(_buildPropertyRow(
-          _PdfStrings.labelAcquisitionDate,
-          _formatDate(item.acquisitionDate),
-        ));
-        if (item.serialNumber != null && item.serialNumber!.isNotEmpty) {
-          widgets.add(_buildPropertyRow(
-            _PdfStrings.labelSerialNumber,
-            item.serialNumber!,
-          ));
+      for (final a in item.mediaAttachments) {
+        if (a.type != MediaType.photo || images.containsKey(a.storageKey)) {
+          continue;
         }
-
-        // -- Tags
-        if (item.tagIds.isNotEmpty) {
-          final tagNames = item.tagIds
-              .map((id) => tagMap[id] ?? id)
-              .join(', ');
-          widgets.add(_buildPropertyRow(_PdfStrings.labelTags, tagNames));
-        }
-
-        // -- Custom properties
-        if (item.customProperties.isNotEmpty) {
-          widgets.add(pw.SizedBox(height: _PdfLayout.sectionSpacing));
-          widgets.add(
-            pw.Text(
-              _PdfStrings.labelCustomProperties,
-              style: pw.TextStyle(
-                fontSize: _PdfLayout.valueFontSize,
-                fontWeight: pw.FontWeight.bold,
-              ),
-            ),
+        try {
+          final bytes = await processor.forReport(
+            await _media.read(a.storageKey),
           );
-          for (final entry in item.customProperties.entries) {
-            widgets.add(_buildPropertyRow(entry.key, entry.value));
-          }
+          images[a.storageKey] = pw.MemoryImage(bytes);
+        } on Object {
+          // Missing or undecodable photo: skipped in the report.
         }
-
-        // -- Main photo
-        final mainPhoto = item.mediaAttachments
-            .where((a) => a.isMainPhoto && a.type == MediaType.photo)
-            .firstOrNull;
-        if (mainPhoto != null) {
-          final imageWidget = _tryBuildImage(mainPhoto.filePath,
-              height: _PdfLayout.mainPhotoMaxHeight);
-          if (imageWidget != null) {
-            widgets.add(pw.SizedBox(height: _PdfLayout.sectionSpacing));
-            widgets.add(imageWidget);
-          }
-        }
-
-        // -- Additional photos as thumbnail grid
-        final additionalPhotos = item.mediaAttachments
-            .where((a) => !a.isMainPhoto && a.type == MediaType.photo)
-            .toList();
-        if (additionalPhotos.isNotEmpty) {
-          widgets.add(pw.SizedBox(height: _PdfLayout.sectionSpacing));
-          widgets.add(_buildPhotoGrid(additionalPhotos));
-        }
-
-        // -- Document filenames
-        final documents = item.mediaAttachments
-            .where((a) => a.type == MediaType.document)
-            .toList();
-        if (documents.isNotEmpty) {
-          widgets.add(pw.SizedBox(height: _PdfLayout.sectionSpacing));
-          widgets.add(
-            pw.Text(
-              _PdfStrings.labelDocuments,
-              style: pw.TextStyle(
-                fontSize: _PdfLayout.valueFontSize,
-                fontWeight: pw.FontWeight.bold,
-              ),
-            ),
-          );
-          for (final doc in documents) {
-            widgets.add(pw.Bullet(text: doc.fileName));
-          }
-        }
-
-        return widgets;
-      },
-    );
-  }
-
-  // -----------------------------------------------------------------------
-  // Helpers
-  // -----------------------------------------------------------------------
-
-  pw.Widget _buildPropertyRow(String label, String value) {
-    return pw.Padding(
-      padding: const pw.EdgeInsets.only(bottom: _PdfLayout.fieldSpacing),
-      child: pw.Row(
-        crossAxisAlignment: pw.CrossAxisAlignment.start,
-        children: [
-          pw.SizedBox(
-            width: 120,
-            child: pw.Text(
-              '$label:',
-              style: pw.TextStyle(
-                fontSize: _PdfLayout.labelFontSize,
-                fontWeight: pw.FontWeight.bold,
-              ),
-            ),
-          ),
-          pw.Expanded(
-            child: pw.Text(
-              value,
-              style: const pw.TextStyle(
-                fontSize: _PdfLayout.valueFontSize,
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  pw.Widget _buildPhotoGrid(List<MediaAttachment> photos) {
-    final rows = <pw.Widget>[];
-    for (var i = 0; i < photos.length; i += _PdfLayout.thumbnailsPerRow) {
-      final chunk = photos.skip(i).take(_PdfLayout.thumbnailsPerRow);
-      final cells = <pw.Widget>[];
-      for (final photo in chunk) {
-        final img = _tryBuildImage(
-          photo.filePath,
-          width: _PdfLayout.thumbnailSize,
-          height: _PdfLayout.thumbnailSize,
-        );
-        cells.add(img ?? pw.SizedBox(
-          width: _PdfLayout.thumbnailSize,
-          height: _PdfLayout.thumbnailSize,
-        ));
       }
-      rows.add(pw.Row(
-        children: cells,
-      ));
     }
-    return pw.Column(children: rows);
+    return images;
   }
 
-  pw.Widget? _tryBuildImage(
-    String filePath, {
-    double? width,
-    double? height,
-  }) {
-    try {
-      final file = File(filePath);
-      if (!file.existsSync()) return null;
-      final bytes = file.readAsBytesSync();
-      if (bytes.isEmpty) return null;
-      final image = pw.MemoryImage(Uint8List.fromList(bytes));
-      return pw.Image(image, width: width, height: height);
-    } catch (_) {
-      return null;
-    }
-  }
-
-  String _formatDate(DateTime date) {
-    return '${date.year}-${_pad(date.month)}-${_pad(date.day)}';
-  }
-
-  String _pad(int n) => n.toString().padLeft(2, '0');
-
-  Future<String> _writeFile(Uint8List bytes) async {
-    final dir = await getApplicationDocumentsDirectory();
-    final now = DateTime.now();
-    final timestamp =
-        '${now.year}-${_pad(now.month)}-${_pad(now.day)}'
-        '_${_pad(now.hour)}${_pad(now.minute)}${_pad(now.second)}';
-    final fileName =
-        '${_PdfStrings.filePrefix}$timestamp${_PdfStrings.fileExtension}';
-    final filePath = p.join(dir.path, fileName);
-    final file = File(filePath);
-    await file.writeAsBytes(bytes);
-    return filePath;
+  // RQ-EXP-001 / RQ-EXP-007
+  Future<String> _writeFile(Uint8List bytes, DateTime now) async {
+    final dir = Directory(await _media.tempDirectoryPath());
+    await dir.create(recursive: true);
+    String two(int n) => n.toString().padLeft(2, '0');
+    final stamp =
+        '${now.year}-${two(now.month)}-${two(now.day)}'
+        '_${two(now.hour)}${two(now.minute)}${two(now.second)}';
+    final path = p.join(
+      dir.path,
+      '${_PdfNames.filePrefix}$stamp${_PdfNames.fileExtension}',
+    );
+    await File(path).writeAsBytes(bytes);
+    return path;
   }
 }

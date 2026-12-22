@@ -1,66 +1,55 @@
-// RQ-EXP-002 / D-54
-// Concrete save-location implementation using file_picker + path_provider
-// fallback chain.
-// Model: Claude Opus 4.6
+// RQ-EXP-003 / RQ-EXP-004 / DEC-SCR-008 / ISS-004
+// Concrete save-as implementation using file_picker (desktop and mobile).
+// Generated with Claude Code (v2.0 changes)
+
+import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:file_picker/file_picker.dart';
-import 'package:path_provider/path_provider.dart';
 
 import '../../domain/services/save_location_service.dart';
 
-// ---------------------------------------------------------------------------
-// Constants
-// ---------------------------------------------------------------------------
-
-abstract final class _SaveLocationStrings {
-  _SaveLocationStrings._();
-
-  static const String dialogTitle = 'Save archive';
-}
-
-// ---------------------------------------------------------------------------
-// Implementation
-// ---------------------------------------------------------------------------
-
-/// Uses `FilePicker.platform.saveFile` as the primary path selector and falls
-/// back through `path_provider` directories when the dialog is cancelled or
-/// unavailable -- D-54 / RQ-EXP-002.
+/// Saves a copy of an export through the platform save dialog
+/// -- RQ-EXP-004 / DEC-SCR-008.
+///
+/// ISS-004: on Android and iOS `FilePicker.saveFile` writes the bytes itself
+/// and requires them; on desktop it only returns the chosen path and the
+/// file is copied here.
 class SaveLocationServiceImpl implements SaveLocationService {
+  /// [isMobile] and [saveFile] are injectable for tests.
+  SaveLocationServiceImpl({
+    bool? isMobile,
+    Future<String?> Function({required String fileName, Uint8List? bytes})?
+    saveFile,
+  }) : _isMobile = isMobile ?? (Platform.isAndroid || Platform.isIOS),
+       _saveFile = saveFile ?? _filePickerSave;
+
+  final bool _isMobile;
+  final Future<String?> Function({required String fileName, Uint8List? bytes})
+  _saveFile;
+
+  // RQ-EXP-004
+  static Future<String?> _filePickerSave({
+    required String fileName,
+    Uint8List? bytes,
+  }) => FilePicker.platform.saveFile(fileName: fileName, bytes: bytes);
+
+  // RQ-EXP-004
   @override
-  Future<String?> requestSavePath({
-    required String defaultFileName,
-    required String extension,
+  Future<String?> saveCopy(
+    String sourcePath, {
+    required String suggestedName,
   }) async {
-    final result = await FilePicker.platform.saveFile(
-      dialogTitle: _SaveLocationStrings.dialogTitle,
-      fileName: defaultFileName,
-      type: FileType.custom,
-      allowedExtensions: [extension],
-    );
-    return result;
-  }
-
-  @override
-  Future<String> getFallbackDirectory() async {
-    // 1. Documents folder (Windows + Android)
-    try {
-      final dir = await getApplicationDocumentsDirectory();
-      return dir.path;
-    } on Object {
-      // Intentionally broad catch -- path_provider can throw
-      // MissingPluginException on unsupported platforms.
+    final source = File(sourcePath);
+    if (_isMobile) {
+      return _saveFile(
+        fileName: suggestedName,
+        bytes: await source.readAsBytes(),
+      );
     }
-
-    // 2. Downloads folder (Windows only)
-    try {
-      final dir = await getDownloadsDirectory();
-      if (dir != null) return dir.path;
-    } on Object {
-      // Same rationale as above.
-    }
-
-    // 3. Temp directory -- guaranteed writable on all platforms
-    final dir = await getTemporaryDirectory();
-    return dir.path;
+    final target = await _saveFile(fileName: suggestedName);
+    if (target == null) return null;
+    await source.copy(target);
+    return target;
   }
 }

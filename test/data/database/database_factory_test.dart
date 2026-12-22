@@ -12,6 +12,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:flutins/data/database/database_factory.dart';
 
+// RQ-DAT-002 / RQ-NFR-001
 void main() {
   group('openSqlcipherLibrary -- RQ-DAT-002 / ISS-003', () {
     test(

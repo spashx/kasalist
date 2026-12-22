@@ -27,7 +27,8 @@ int APIENTRY wWinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE prev,
   FlutterWindow window(project);
   Win32Window::Point origin(10, 10);
   Win32Window::Size size(1280, 720);
-  if (!window.Create(L"flutins", origin, size)) {
+  // RQ-NFR-008 / DEC-NFR-026: window title shows the product name.
+  if (!window.Create(L"KasaList", origin, size)) {
     return EXIT_FAILURE;
   }
   window.SetQuitOnClose(true);

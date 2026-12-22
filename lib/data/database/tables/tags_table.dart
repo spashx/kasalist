@@ -8,9 +8,12 @@ import 'package:drift/drift.dart';
 /// @DataClassName('TagRow') prevents collision with the domain entity Tag.
 @DataClassName('TagRow')
 class Tags extends Table {
+  // RQ-OBJ-002 / RQ-TAG-001
   TextColumn get id => text()();
+  // RQ-OBJ-002 / RQ-TAG-001
   TextColumn get name => text()();
 
+  // RQ-OBJ-002 / RQ-TAG-001
   @override
   Set<Column> get primaryKey => {id};
 }

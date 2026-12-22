@@ -1,4 +1,4 @@
-// RQ-MED-001 / RQ-MED-003 / RQ-MED-004 / D-16 / D-18
+// RQ-MED-001 / RQ-MED-003 / RQ-MED-004 / DEC-DAT-005 / DEC-DAT-007
 // Concrete implementation of MediaRepository using Drift MediaDao.
 
 import '../../domain/entities/media_attachment.dart';
@@ -12,17 +12,17 @@ class MediaRepositoryImpl implements MediaRepository {
 
   final AppDatabase _db;
 
+  // RQ-MED-001
   @override
   Future<List<MediaAttachment>> getAttachmentsForItem(String itemId) async {
     final rows = await _db.mediaDao.getAttachmentsForItem(itemId);
     return rows.map(MediaAttachmentMapper.fromRow).toList();
   }
 
+  // RQ-MED-001
   @override
-  Future<void> saveAttachment(MediaAttachment attachment) =>
-      _db.mediaDao.upsertAttachment(
-        MediaAttachmentMapper.toCompanion(attachment),
-      );
+  Future<void> saveAttachment(MediaAttachment attachment) => _db.mediaDao
+      .upsertAttachment(MediaAttachmentMapper.toCompanion(attachment));
 
   /// Permanently deletes the attachments in [ids] -- RQ-MED-004.
   @override

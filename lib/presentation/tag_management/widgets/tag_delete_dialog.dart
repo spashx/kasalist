@@ -1,4 +1,4 @@
-// RQ-TAG-003 / RQ-TAG-004 / D-46
+// RQ-TAG-003 / RQ-TAG-004 / DEC-TAG-006
 // Confirmation dialog for deleting a tag.
 // Fetches and displays the number of items affected (RQ-TAG-003) before
 // the user confirms. Deletion cascade is handled by the DB (RQ-TAG-004).
@@ -10,29 +10,17 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../data/providers/repository_providers.dart';
 import '../../../domain/entities/tag.dart';
 import '../tag_management_notifier.dart';
+import '../../common/l10n_extension.dart';
 
 // ---------------------------------------------------------------------------
 // Constants
 // ---------------------------------------------------------------------------
 
-abstract final class _Strings {
-  _Strings._();
-
-  static const String title = 'Delete tag?';
-  static const String cancel = 'Cancel';
-  static const String delete = 'Delete';
-  static const String contentNoRefs = 'Delete tag "';
-  static const String contentNoRefsSuffix = '"? This cannot be undone.';
-  static const String contentWithRefsPrefix = 'Deleting "';
-  static const String contentWithRefsMid = '" will remove it from ';
-  static const String contentWithRefsSuffix = ' item(s). This cannot be undone.';
-}
-
 // ---------------------------------------------------------------------------
 // Public API
 // ---------------------------------------------------------------------------
 
-/// Shows a confirmation dialog before deleting [tag] -- RQ-TAG-003 / D-46.
+/// Shows a confirmation dialog before deleting [tag] -- RQ-TAG-003 / DEC-TAG-006.
 ///
 /// Fetches the item count referencing the tag, displays the impact warning,
 /// and on confirmation calls [TagManagementNotifier.deleteTag].
@@ -43,34 +31,33 @@ Future<bool?> showTagDeleteDialog(
   WidgetRef ref,
   Tag tag,
 ) async {
-  final itemCount =
-      await ref.read(tagRepositoryProvider).getItemCountForTag(tag.id);
+  final itemCount = await ref
+      .read(tagRepositoryProvider)
+      .getItemCountForTag(tag.id);
 
   if (!context.mounted) return null;
 
   final content = itemCount > 0
-      ? '${_Strings.contentWithRefsPrefix}${tag.name}'
-          '${_Strings.contentWithRefsMid}$itemCount'
-          '${_Strings.contentWithRefsSuffix}'
-      : '${_Strings.contentNoRefs}${tag.name}${_Strings.contentNoRefsSuffix}';
+      ? context.l10n.tagDeleteUsed(itemCount, tag.name)
+      : context.l10n.tagDeleteUnused(tag.name);
 
   final confirmed = await showDialog<bool>(
     context: context,
     builder: (BuildContext dialogContext) {
       return AlertDialog(
-        title: const Text(_Strings.title),
+        title: Text(context.l10n.tagDeleteTitle),
         content: Text(content),
         actions: <Widget>[
           TextButton(
             onPressed: () => Navigator.of(dialogContext).pop(false),
-            child: const Text(_Strings.cancel),
+            child: Text(context.l10n.commonCancel),
           ),
           TextButton(
             style: TextButton.styleFrom(
               foregroundColor: Theme.of(dialogContext).colorScheme.error,
             ),
             onPressed: () => Navigator.of(dialogContext).pop(true),
-            child: const Text(_Strings.delete),
+            child: Text(context.l10n.commonDelete),
           ),
         ],
       );
@@ -78,9 +65,7 @@ Future<bool?> showTagDeleteDialog(
   );
 
   if (confirmed == true) {
-    await ref
-        .read(tagManagementNotifierProvider.notifier)
-        .deleteTag(tag.id);
+    await ref.read(tagManagementNotifierProvider.notifier).deleteTag(tag.id);
     return true;
   }
 

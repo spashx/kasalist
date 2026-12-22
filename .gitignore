@@ -43,3 +43,7 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Claude Code agent worktrees (local only)
+.claude/
+agnos-process/_sessionstate/session.yaml

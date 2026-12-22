@@ -8,7 +8,7 @@ part of 'search_notifier.dart';
 
 String _$searchNotifierHash() => r'668188ebcf843de29f71ee82c1553441f193b2e6';
 
-/// Manages the search query state for the home screen -- D-32 / RQ-SCR-004.
+/// Manages the search query state for the home screen -- DEC-SCR-001 / RQ-SCR-004.
 ///
 /// - [setQuery]: replaces the current query; widgets rebuild and re-filter.
 /// - [clear]: resets query to empty string; full unfiltered list is shown.

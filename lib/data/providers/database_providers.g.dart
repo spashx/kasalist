@@ -17,7 +17,8 @@ String _$appDatabaseHash() => r'b18e63a8b2cf0d362532a2143520f71fd21ac24e';
 ///   )
 ///
 /// Throws [UnimplementedError] if accessed without the override, which
-/// catches missing-setup bugs at runtime during development (D-15).
+/// catches missing-setup bugs at runtime during development (DEC-DAT-004).
+/// RQ-DAT-001
 ///
 /// Copied from [appDatabase].
 @ProviderFor(appDatabase)

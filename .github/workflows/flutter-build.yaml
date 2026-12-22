@@ -1,0 +1,128 @@
+# RQ-NFR-001 / ADR-NFR-002 / PLAN-NFR-004 / TASK-NFR-009
+# RQ-WEB-003 / ADR-WEB-001 / DEC-WEB-005 / TASK-WEB-002: release job publishing the binaries on v* tags.
+# RQ-NFR-008 / ADR-NFR-005 / DEC-NFR-029 / TASK-NFR-016: artifacts and release assets named kasalist-*.
+# Continuous build: analyse and test, then build the release Android APK and
+# the release Windows application (RQ-NFR-001 platforms) and publish them as
+# workflow artifacts. The SonarQube scan stays in build.yaml.
+name: Flutter build
+
+on:
+  push:
+    branches: ["**"]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: flutter-build-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Flutter version used to develop and test the project (Dart 3.12, pubspec.lock).
+  # DEC-OCR-008: 3.44 or later required by the ML Kit plugins (RQ-OCR-001).
+  FLUTTER_VERSION: "3.44.9"
+
+jobs:
+  analyze-test:
+    name: Analyze and test
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+      - name: Get packages
+        run: flutter pub get
+      - name: Static analysis
+        run: flutter analyze
+      - name: Tests
+        run: flutter test
+
+  android:
+    name: Android APK
+    needs: analyze-test
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+      - name: Get packages
+        run: flutter pub get
+      - name: Build release APK
+        run: flutter build apk --release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kasalist-android-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error
+
+  windows:
+    name: Windows application
+    needs: analyze-test
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+      - name: Get packages
+        run: flutter pub get
+      - name: Build release Windows application
+        run: flutter build windows --release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kasalist-windows-x64
+          path: build/windows/x64/runner/Release/
+          if-no-files-found: error
+
+  # RQ-WEB-003 / DEC-WEB-005: on a pushed v* tag, publish a GitHub release holding the
+  # release APK and the zipped Windows application (the download links of docs/index.html,
+  # RQ-WEB-002, point to the latest release). Write permission is granted to this job only.
+  release:
+    name: GitHub release
+    needs: [android, windows]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: kasalist-android-apk
+          path: dist/android
+      - uses: actions/download-artifact@v4
+        with:
+          name: kasalist-windows-x64
+          path: dist/windows/kasalist
+      - name: Package release assets
+        run: |
+          mkdir -p release
+          cp dist/android/app-release.apk "release/kasalist-${GITHUB_REF_NAME}-android.apk"
+          (cd dist/windows && zip -r -q "../../release/kasalist-${GITHUB_REF_NAME}-windows-x64.zip" kasalist)
+          ls -l release
+      - uses: softprops/action-gh-release@v2
+        with:
+          name: KasaList ${{ github.ref_name }}
+          generate_release_notes: true
+          fail_on_unmatched_files: true
+          files: |
+            release/kasalist-${{ github.ref_name }}-android.apk
+            release/kasalist-${{ github.ref_name }}-windows-x64.zip

@@ -1,4 +1,4 @@
-// RQ-DAT-001 / RQ-DAT-002 / RQ-SEC-001 / D-13 / D-15 / ISS-003
+// RQ-DAT-001 / RQ-DAT-002 / RQ-SEC-001 / RQ-SEC-002 / DEC-DAT-002 / DEC-DAT-004 / DEC-DAT-012 / ISS-003
 // Factory that opens the encrypted AppDatabase.
 // Called once in main() before runApp(); the result is injected via ProviderScope.
 
@@ -11,6 +11,7 @@ import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 import 'package:sqlite3/open.dart';
 
+import '../migration/legacy_storage_migrator.dart';
 import 'app_database.dart';
 
 // ---------------------------------------------------------------------------
@@ -31,6 +32,7 @@ import 'app_database.dart';
 ///
 /// Non-private so that `database_factory_test.dart` can call it directly.
 // ignore: library_private_types_in_public_api
+// RQ-DAT-001 / RQ-DAT-002 / RQ-SEC-001 / RQ-SEC-002
 DynamicLibrary openSqlcipherLibrary() {
   try {
     return DynamicLibrary.open('libsqlcipher.so');
@@ -54,6 +56,7 @@ DynamicLibrary openSqlcipherLibrary() {
 ///
 /// Must be a top-level function (not a closure) so that Dart can serialise it
 /// for transfer to the isolate spawned by [NativeDatabase.createInBackground].
+/// RQ-DAT-001 / RQ-DAT-002 / RQ-SEC-001 / RQ-SEC-002
 void _overrideSqliteLibraryForAndroid() {
   open.overrideFor(OperatingSystem.android, openSqlcipherLibrary);
 }
@@ -66,14 +69,20 @@ void _overrideSqliteLibraryForAndroid() {
 ///
 /// [encryptionKey] must be the 256-bit hex key obtained from KeystoreService
 /// (RQ-SEC-001). It is applied via `PRAGMA key` as the very first statement,
-/// before any schema read or write, as required by SQLCipher (D-13).
+/// before any schema read or write, as required by SQLCipher (DEC-DAT-002).
 ///
-/// The database file is stored in the app documents directory so that it is
-/// included in OS-managed backups and is isolated from other applications.
+/// v2.0 (RQ-SEC-002 / DEC-DAT-012): the database lives in the private application
+/// support directory; a v1.0 file found in the Documents directory is moved
+/// there before opening.
 Future<AppDatabase> createEncryptedDatabase(String encryptionKey) async {
+  final supportDir = await getApplicationSupportDirectory();
   final docsDir = await getApplicationDocumentsDirectory();
+  await const LegacyStorageMigrator().relocateDatabaseFile(
+    legacyDir: docsDir.path,
+    targetDir: supportDir.path,
+  );
   final dbFile = File(
-    p.join(docsDir.path, AppDatabaseConstants.databaseFileName),
+    p.join(supportDir.path, AppDatabaseConstants.databaseFileName),
   );
 
   return AppDatabase(
@@ -83,9 +92,11 @@ Future<AppDatabase> createEncryptedDatabase(String encryptionKey) async {
       // database is opened.  Each isolate has its own copy of global state, so
       // open.overrideFor must be applied here -- a call in the main isolate is
       // invisible to the background isolate and has no effect.
-      isolateSetup: Platform.isAndroid ? _overrideSqliteLibraryForAndroid : null,
+      isolateSetup: Platform.isAndroid
+          ? _overrideSqliteLibraryForAndroid
+          : null,
       setup: (rawDatabase) {
-        // Apply the cipher key before any other SQL statement -- D-13.
+        // Apply the cipher key before any other SQL statement -- DEC-DAT-002.
         // Single quotes around the key value are required by SQLCipher.
         rawDatabase.execute("PRAGMA key = '$encryptionKey'");
       },
