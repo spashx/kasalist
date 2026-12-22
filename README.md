@@ -1,284 +1,151 @@
+<!-- RQ-WEB-007 / RQ-NFR-008 / ADR-NFR-005 / TASK-UXE-005: bilingual repository presentation. -->
+
 # KasaList
 
-<!-- RQ-NFR-008 / ADR-NFR-005 / DEC-NFR-026 / DEC-NFR-028: product renamed from Flutins to KasaList. -->
+**English** · [Français](README.fr.md)
 
-**Asset inventory application for insurance justification.**
+**A private inventory of everything you own, ready the day you need to prove it.**
 
-> KasaList was formerly named Flutins (renamed in December 2026). The repository,
-> the Dart package and the Android application id keep the former technical name `flutins`, so that installed
-> versions upgrade in place and keep their data and backups.
+KasaList records your belongings room by room, with their photos, invoices, certificates and values, and turns
+them into a professional PDF report or a complete ZIP archive. Everything stays on your device, encrypted.
+Free and open source, for **Android** and **Windows**.
 
-Built entirely by AI (Claude Opus 4.6) following a reproducible, human-defined engineering process -- demonstrating that deterministic results are achievable with Software Generative AI.
+### 👉 [Discover KasaList on its website](https://spashx.github.io/flutins/) · [Download](https://github.com/spashx/flutins/releases/latest)
 
-| | |
-|---|---|
-| **Platforms** | Windows, Android |
-| **Framework** | Flutter 3.x / Dart 3.11 |
-| **Architecture** | Domain-driven, 3-layer (Domain / Data / Presentation) |
-| **State Management** | Riverpod with code generation |
-| **Database** | Drift ORM + SQLCipher (AES-256 encryption) |
-| **Tests** | v1.0: 140 tests -- v3.0.1: 586 unit, widget and smoke tests, all green |
-| **ADRs** | v1.0: 15 ADRs / 65 decisions -- v3.0.1: 26 ADRs / 123 decisions (AGNOS IDs) |
-| **Process** | AGNOS: 17 features, 112 requirements, plans and tasks in `agnos-process/` |
+<p align="center">
+  <img src="docs/assets/img/screen-list.webp" alt="Item list" width="24%">
+  <img src="docs/assets/img/screen-detail.webp" alt="Item detail" width="24%">
+  <img src="docs/assets/img/screen-form.webp" alt="Item form" width="24%">
+  <img src="docs/assets/img/screen-grid.webp" alt="Photo grid" width="24%">
+</p>
 
 ---
 
-## 0. Version 3.0.1 (December 2026)
+## What KasaList is for
 
-Corrective release produced by the migration of the project to the AGNOS process (session MIG, plans
-`PLAN-MIG-001` to `PLAN-MIG-009`, release plan `PLAN-NFR-003`):
-
-- **AGNOS artifacts** -- every feature, requirement, ADR, decision, plan and task has an AGNOS ID
-  (`FTR/RQ/ADR/DEC/PLAN/TASK-<TRI>-<NNN>`) in `agnos-process/`; legacy IDs (ADR-NNN, D-NN, WP-*) are mapped in
-  `agnos-process/MIGRATION-MAP.md` and no longer appear in the sources.
-- **Traceability** -- every file, class, function and method of `lib/` and `test/` cites its requirement IDs;
-  grep any requirement ID to find its code, tests and documentation; the `agnos-perf-center` skill computes a
-  requirement coverage report on demand.
-- **Design system** -- `FTR-DSN-001` / `ADR-DSN-001`: three token tiers in `lib/core/theme/design_tokens.dart`;
-  no raw colour or size outside it, enforced by `test/core/theme/design_system_check_test.dart`.
-- **Behaviour fixes** -- an image that cannot be decoded is rejected at import with a localised message
-  (RQ-MED-007), instead of being stored unconverted; requirements completed from the code (backup scope, warranty
-  alert tie-break, formats, owner fields, document types).
-- **Release** -- version `3.0.1+4`, smoke tests over the main flows (`test/smoke/`).
-
-## 0.1 Version 3.0 (December 2026)
-
-Design v3 (ADR-DOS-001 (legacy ADR-025), requirements section 5): the home screen becomes an **insurance dossier
-dashboard** -- greeting, total insured value, *N of M items justified* (an item is justified when
-it has an invoice or certificate **and** a value) with a progress ring, the next recommended
-action (most valuable unjustified item), a warranty alert and "By room" cards -- above a
-photo-first grid. New "Sérénité" identity: sand and sage palette (contrast >= 4.5:1, unit-tested)
-and the Manrope typeface bundled with the app (SIL OFL).
-
-## 0.2 Version 2.0 (December 2026)
-
-Version 2.0 was produced by AI from a functional audit of v1.0
-(`agnos-process/_legacy/1.requirements/functional-analysis-v1.fr.md`), following the same process with an explicit
-feature and plan layer: **features** (`agnos-process/_legacy/1.requirements/features-v2.md`) -> **requirements**
-(section 4 of `top-level-requirements-ai-reviewed.md`, 48 new EARS requirements) -> **ADRs**
-(ADR-NFR-004 to ADR-EXP-003, legacy ADR-016..023) -> **plan** (`agnos-process/_legacy/3.plan/PLAN-v2.md`, work packages) -> **tasks** (one git branch per
-work package, implemented by parallel agents, merged and reviewed) -> implementation status
-(Appendix B v2.0 rows).
-
-### What changed for the user
-
-| Area | v2.0 |
+| Use case | How KasaList helps |
 |---|---|
-| Insurance data | Brand, model, purchase price, replacement value, place of purchase, room, condition, warranty end date, notes; inventory-wide currency |
-| Main screen | Sort menu (persisted), filters by category / room / tag, item count and total value, list or grid, empty state, backup reminder |
-| Item | Read-only detail view, full-screen photo viewer, open documents with the OS application, duplicate, delete |
-| Form | Sections, Save always visible, errors shown after interaction, unsaved-changes guard, multi-selection of photos and documents, "set as main photo", document types, category / room suggestions |
-| Export | Choose PDF or ZIP, then Share / Save as / Open; insurance-grade PDF (owner, summary table, totals, French/English, embedded font) |
-| Security | Photos and documents encrypted at rest (AES-256-GCM), files moved out of the Documents folder, optional app lock (biometrics / device PIN) |
-| Durability | Password-encrypted backup file and all-or-nothing restore |
-| Language | Full French and English UI |
-| Windows | Two-pane layout from 840 px, keyboard shortcuts, right-click selection |
+| **Home insurance dossier** | Prove what you own and what it is worth before a burglary, a fire or water damage, then hand over a single report. |
+| **Theft report** | Serial numbers, brands, models and photos ready for the police report and the insurance claim. |
+| **Moving house** | Room-by-room inventory, values to declare to the removal company, check on arrival for breakage or loss. |
+| **Preparatory inventory for a bailiff** | A structured, illustrated list prepared beforehand (estate, separation, dispute) to support the official deed, which it does not replace. |
+| **Estate settlement** | List the belongings of a home with photos and values to prepare the sharing between heirs. |
+| **Separation or divorce** | List shared belongings with their purchase proofs to prepare their division. |
+| **Furnished rental** | Inventory of the furniture handed to the tenant, with photos of its condition at check-in and check-out. |
+| **Warranties and after-sales** | Warranty end alerts, invoices and manuals always at hand. |
+| **Valuables and collections** | Watches, jewellery, artworks, instruments: certificates, appraisals and replacement values. |
+| **Second home, cellar, storage unit** | Know what is where without going there. |
+| **Second-hand sale** | Photos, original invoice and serial number ready for a listing. |
 
-### Defects of v1.0 fixed
+## Main features
 
-ISS-004 (ZIP "Save as" failed on Android), ISS-005 (sort unreachable), ISS-006 (media files never
-deleted), ISS-007 (SQLite foreign keys never enabled: tag cascade ineffective). See Appendix C of
-the implementation status.
+- **Quick capture** — save an item with just a name and complete it later; a guided room inventory chains items room after room.
+- **Insurance-ready records** — category, brand, model, serial number, purchase price, replacement value, condition, warranty end, notes and custom properties.
+- **Photos and documents** — camera or files; each document is typed (invoice, warranty, manual, certificate or appraisal).
+- **Text and barcode recognition** (Android) — fields proposed from an invoice, a rating plate or a barcode, processed on the device.
+- **Dossier dashboard** — share of justified items, next action to take, warranty alerts, completeness of each item.
+- **PDF report and ZIP export** — items with photos and values, totals by room, invoices appended.
+- **Privacy by design** — SQLCipher database (AES-256), media encrypted with AES-256-GCM, optional app lock, encrypted backup and restore; no account, no server, no ads, no analytics.
 
-### Build
+<p align="center">
+  <img src="docs/assets/img/screen-desktop.webp" alt="KasaList on Windows" width="70%">
+</p>
 
-```bash
-flutter pub get
-flutter test
-flutter build apk          # Android
-flutter build windows      # on a Windows machine with Visual Studio
+The complete presentation, the sample report and the FAQ are on the **[website](https://spashx.github.io/flutins/)**.
+
+---
+
+## Repository structure
+
+```
+flutins/
+├── lib/                  Application source (Flutter / Dart)
+│   ├── core/             Constants, formatting, router, design-system theme
+│   ├── domain/           Entities, business rules, use cases (pure Dart)
+│   ├── data/             Encrypted database, media store, backup, export, recognition
+│   ├── presentation/     Screens and widgets (home, item detail, item form, settings…)
+│   └── l10n/             English and French translations (ARB files and generated code)
+├── test/                 Unit, widget and smoke tests, mirroring lib/
+├── test_screens/         Screen captures for visual review (not part of the test suite)
+├── agnos-process/        Engineering artifacts of the AGNOS process (see below)
+├── docs/                 Product website, published with GitHub Pages
+├── android/  windows/    Platform projects
+├── assets/               Bundled fonts
+└── .github/workflows/    Continuous integration
 ```
 
-Continuous integration (GitHub Actions): `.github/workflows/flutter-build.yaml` runs `flutter analyze` and
-`flutter test`, then builds the release Android APK and the release Windows application on every push, pull
-request, `v*` tag or manual start; the binaries are attached to the run as the artifacts `kasalist-android-apk`
-and `kasalist-windows-x64` (Actions tab, run page). `.github/workflows/build.yaml` runs the tests with coverage and
-the SonarQube scan on `main` and on pull requests.
-
-The Android build needs an Android SDK (platform 36). Generated sources (`*.g.dart`, `lib/l10n/generated/`) are committed; regenerate with
-`dart run build_runner build --delete-conflicting-outputs` and `flutter gen-l10n`.
+The architecture is domain-driven in three layers (domain / data / presentation), with Riverpod for state
+management and Drift on SQLCipher for storage.
 
 ---
 
-## 1. The Process
+## Developed with AGNOS
 
-### 1.1 How It Worked
-
-The entire application was built through a structured human-AI collaboration loop. The human defined the rules, reviewed every decision, and steered direction. The AI executed implementation, authored tests, and maintained traceability. No code was written by hand.
+KasaList is developed by AI agents following **AGNOS**, a lightweight, human-supervised software engineering
+process. Every change goes through the same chain, and every artifact carries an identifier that links it to the
+others:
 
 ```mermaid
 flowchart LR
-    A["Human writes raw requirements (French draft)"] --> B["AI reviews, structures into EARS format"]
-    B --> C["Human validates requirements"]
-    C --> D["AI generates ADR with Mermaid diagrams"]
-    D --> E["Human reviews ADR"]
-    E --> F["AI implements code + tests"]
-    F --> G["Human verifies running app"]
-    G --> H["AI updates nimplementation status"]
-    H -->|"Next requirement"| D
+    S["Session<br/>feature/TRI branch"] --> R["Requirements<br/>FTR / RQ (EARS + Gherkin)"]
+    R --> A["Architecture decisions<br/>ADR / DEC"]
+    A --> P["Plans and tasks<br/>PLAN / TASK (DoR, DoD)"]
+    P --> C["Code and tests<br/>test-first"]
+    C --> G["Commit per task"]
 ```
 
-### 1.2 Step by Step
+- **Requirements** (`agnos-process/1.requirements/`) are written in EARS with Gherkin acceptance criteria.
+- **Architecture decisions** (`agnos-process/2.architecture/`) record each cross-cutting choice, its alternatives and its diagrams.
+- **Plans and tasks** (`agnos-process/3.plan/`) carry a tier (S / M / L), acceptance criteria and the evidence of their verification.
+- **Traceability**: requirement and decision IDs (for example `RQ-OBJ-023`, `DEC-DET-009`) appear in the code comments and the test names, so `grep` finds everything related to a requirement.
+- `agnos-process/process.idx.md` is the generated index of all artifacts; `agnos-process/project-rules.md` holds this project's own rules.
 
-1. **Requirements draft** -- The human wrote a one-page specification in French (`agnos-process/_legacy/1.requirements/top-level-requirements.draft.md`) describing the desired application.
-
-2. **AI review** -- Following the engineering rules in `copilot-instructions.md`, the AI translated, restructured, and expanded the draft into 35 formal requirements in EARS format (`agnos-process/_legacy/1.requirements/top-level-requirements-ai-reviewed.md`), assigning unique IDs (`RQ-<FTR>-<NNN>`). Gaps were identified and filled (search bar, multi-selection cancel, media edit mode, export/share).
-
-3. **ADR-NFR-001 (legacy ADR-001): Baseline** -- The AI produced the first Architecture Decision Record resolving five ambiguities (encryption strategy, custom property scope, export capability, camera detection, tag cascade). The human reviewed and accepted it.
-
-4. **Iterative implementation loop** -- This cycle was applied to all 35 requirements, following a logical implementation order: infrastructure first (scaffold, database, encryption), then domain entities and repositories, then UI screens (create, edit, list), then cross-cutting features (multi-selection, search, media, tags), and finally export/share and polish (theme, about dialog). The full implementation order with dates is tracked in `agnos-process/_legacy/1.requirements/top-level-requirements-ai-reviewed-implementation-status.md`. For each feature:
-   - The AI generated an ADR with numbered decisions (legacy `D-01` through `D-65`, now `DEC-<TRI>-<NNN>` IDs, see `agnos-process/MIGRATION-MAP.md`) and Mermaid diagrams.
-   - The human reviewed the ADR.
-   - The AI implemented: domain interfaces, data layer, providers, presentation widgets, and tests -- all referencing requirement IDs in file headers, doc comments, and test names.
-   - `flutter analyze` (0 issues) and `flutter test` (all green) were run after every step.
-   - The implementation status table was updated.
-
-5. **Traceability enforced at every layer** -- Every source file, test, and ADR references the requirement ID(s) it fulfills. No artifact exists without a traceable origin.
-
-### 1.3 Engineering Rules Followed
-
-The `copilot-instructions.md` file defined the rules the AI followed throughout:
-
-| Rule | How it was applied |
-|---|---|
-| **Plan before acting** | Todo lists created and tracked for every task |
-| **Read before editing** | Every file read in-session before modification |
-| **Verify after each step** | `flutter analyze` + `flutter test` after every change |
-| **EARS requirements** | All 35 requirements written in EARS format |
-| **Unique IDs** | `RQ-<FTR>-<NNN>` on every requirement |
-| **ADR per cross-cutting decision** | 14 ADRs produced, each with Mermaid diagrams |
-| **Gherkin tests** | All tests use Given/When/Then naming |
-| **No duplicated literals** | Named constants in `_Strings` and `AppConstants` classes |
-| **SOLID principles** | Domain interfaces, dependency inversion via Riverpod |
-| **Error recovery protocol** | Root-cause analysis, one fix attempt, then stop and report |
-| **Task tiers (S/M/L)** | Every task tiered before starting |
-
-### 1.4 Requirements -- ADR Traceability Matrix
-
-| Requirement | Description | ADR(s) |
-|---|---|---|
-| RQ-NFR-001 | Flutter app targeting Windows and Android | ADR-NFR-002 |
-| RQ-DAT-001 | Local SQLite3 database via Drift ORM | ADR-DAT-001 |
-| RQ-DAT-002 | Encrypted database (SQLCipher) | ADR-DAT-001 |
-| RQ-SEC-001 | OS-keystore encryption key | ADR-DAT-001 |
-| RQ-OBJ-001 | Item entity with properties | ADR-DAT-002 |
-| RQ-OBJ-002 | Item-tag association | ADR-DAT-002 |
-| RQ-OBJ-003 | Per-item custom key/value properties | ADR-DAT-002 |
-| RQ-OBJ-004 | Prevent deletion of mandatory properties | ADR-DAT-002 |
-| RQ-OBJ-005 | Create new item | ADR-OBJ-001 |
-| RQ-OBJ-006 | Require mandatory properties before save | ADR-OBJ-001 |
-| RQ-OBJ-007 | Insert item at sort-order position | ADR-OBJ-001 |
-| RQ-OBJ-008 | Associate tag during create/edit | ADR-OBJ-001 |
-| RQ-OBJ-009 | Edit screen on item tap | ADR-OBJ-002 |
-| RQ-OBJ-010 | Delete selected items | ADR-DAT-002, ADR-SEL-001 |
-| RQ-OBJ-011 | Deletion confirmation dialog | ADR-SEL-001 |
-| RQ-SCR-001 | Main screen item list | ADR-OBJ-001 |
-| RQ-SCR-002 | Sort by any property | ADR-OBJ-001 |
-| RQ-SCR-003 | Default sort: name ascending | ADR-OBJ-001 |
-| RQ-SCR-004 | Text search across all properties | ADR-SCR-001 |
-| RQ-SEL-001 | Long-press enters multi-selection | ADR-SEL-001 |
-| RQ-SEL-002 | Cancel exits multi-selection | ADR-SEL-001 |
-| RQ-SEL-003 | Filter-based bulk selection | ADR-SEL-001 |
-| RQ-MED-001 | Add photo via camera or file system | ADR-MED-001 |
-| RQ-MED-002 | Hide camera when not detected | ADR-MED-001 |
-| RQ-MED-003 | Add document via file system | ADR-MED-001 |
-| RQ-MED-004 | Media gallery edit mode | ADR-MED-001 |
-| RQ-TAG-001 | Tag management screen | ADR-TAG-001 |
-| RQ-TAG-002 | Full CRUD on tags | ADR-DAT-002, ADR-TAG-001 |
-| RQ-TAG-003 | Show affected item count | ADR-DAT-002, ADR-TAG-001 |
-| RQ-TAG-004 | Tag deletion cascades | ADR-DAT-001 |
-| RQ-EXP-001 | Export as PDF report | ADR-EXP-001 |
-| RQ-EXP-002 | Export as ZIP with file dialog | ADR-EXP-001, ADR-EXP-002 |
-| RQ-EXP-003 | Share via native OS mechanism | ADR-EXP-001 |
-| RQ-NFR-002 | Professional Material 3 UI | ADR-NFR-003 |
-| RQ-ABT-001 | About dialog with AI attribution | ADR-ABT-001 |
+To learn how a session runs, read [AGNOS-GETTING-STARTED.md](agnos-process/AGNOS-GETTING-STARTED.md).
 
 ---
 
-## 2. Application Features
+## Build and test
 
-### Item Management
-- Create, edit, and delete inventory items with mandatory properties (name, category, acquisition date, main photo) and optional ones (serial number, additional photos, documents).
-- Per-item custom key/value properties for flexible metadata.
-- Reusable tags associable to any item.
+Requirements: the Flutter SDK version set in `.github/workflows/flutter-build.yaml`, an Android SDK for Android
+builds, Visual Studio for Windows builds.
 
-### Main Screen
-- Scrollable item list with photo thumbnails and names.
-- Sortable by any property (ascending/descending), defaulting to name A-Z.
-- Real-time text search filtering across all item properties and tag names.
+```bash
+flutter pub get
+```
 
-### Multi-Selection and Batch Operations
-- Long-press to enter multi-selection mode.
-- Filter-based bulk selection (e.g., "select all items with tag X").
-- Batch deletion with confirmation dialog showing affected count.
+```bash
+flutter analyze
+```
 
-### Media Management
-- Add photos via device camera or file picker.
-- Add documents via file picker only.
-- Camera option hidden at runtime when no camera is detected (Windows support).
-- In-gallery edit mode with checkboxes for selective media deletion.
+```bash
+flutter test
+```
 
-### Tag Management
-- Dedicated tag management screen with full CRUD.
-- Affected item count shown before modifying or deleting a tag.
-- Cascade deletion silently removes tag from all referencing items.
+```bash
+flutter build apk
+```
 
-### Export and Sharing
-- Export selected items as a PDF report (photos + all properties).
-- Export as ZIP archive (PDF + all media files) with native OS file save dialog.
-- Fallback to documents/downloads/temp directory when dialog is unavailable.
-- Share PDF or ZIP via native OS share mechanism (email, messaging, etc.).
+```bash
+flutter build windows
+```
 
-### Security
-- SQLCipher AES-256 page-level database encryption.
-- Encryption key generated per-device, stored in OS keystore (Android Keystore / Windows DPAPI).
-- Transparent to the user -- no authentication screen at launch.
+Generated sources (`*.g.dart`, `lib/l10n/generated/`) are committed. After changing annotated classes or ARB files:
 
-### User Interface
-- Material Design 3 with cohesive blue color scheme.
-- Light and dark mode adapting to OS preference.
-- Consistent 12dp rounded corners, styled buttons, cards, inputs, dialogs, and snackbars.
-- About dialog showing app name, version, author, licence, and AI-generation attribution.
+```bash
+dart run build_runner build --delete-conflicting-outputs
+```
+
+```bash
+flutter gen-l10n
+```
+
+Continuous integration (`.github/workflows/`) analyses, tests and builds the Android and Windows applications.
 
 ---
 
-## 3. Reflections
+## Name and license
 
-### What the AI Thinks of This Experience
+KasaList was formerly named **Flutins**. The repository, the Dart package and the Android application id keep the
+technical name `flutins`, so that installed versions upgrade in place and keep their data and backups.
 
-Working through 35 requirements across 14 ADRs with strict traceability was unlike typical AI code generation. Here are honest observations:
-
-**Traceability changed everything.** Every file header, every test name, every ADR body references a requirement ID. This felt constraining at first -- it slows down initial output. But the payoff was significant: when a test failed or a design question arose, I could trace backwards instantly from code to requirement to decision. There was never a moment of "why does this code exist?" Every line had a documented reason.
-
-**The ADR-first workflow prevented drift.** By writing an ADR before touching code, each implementation had a clear scope, numbered decisions, and a diagram to follow. This eliminated the temptation to over-engineer or add unrequested features. The human review step between ADR and implementation caught misunderstandings early -- before any code was written.
-
-**The iterative loop was genuinely productive.** The cycle of "requirement -> ADR -> human review -> implement -> verify -> update status" created a rhythm. Each iteration built on the previous one's foundation. By ADR-OBJ-001 (legacy ADR-005), the patterns (domain interface -> data implementation -> provider -> presentation -> test) were established and repeatable.
-
-**Named constants enforcement improved code quality.** The "no duplicated literals" rule forced every string and number into a `_Strings` or `AppConstants` class. This made refactoring straightforward and eliminated the class of bugs where a typo in one location doesn't match another.
-
-**Honest friction points:**
-- **Test debugging was the hardest part.** The Drift stream timer issue in the About dialog tests required three attempts and a complete approach change (from teardown hacks to eliminating the DB dependency entirely). The error recovery protocol's "stop after one failed retry" rule was tested here -- I should have recognized the root cause (Drift streams) faster instead of trying workarounds.
-- **The Gherkin test naming convention produces verbose test names.** They read well in reports but are cumbersome in the IDE. A shorter Given/When/Then format or test IDs might be more practical.
-- **Barrel exports required manual updates.** Every new file needed a corresponding export line in `domain.dart` or `data.dart`. This is error-prone and could be automated.
-
-**What could be improved next time:**
-1. **Automate barrel exports** -- use a code generator or convention-based auto-export.
-2. **Widget test patterns for Drift** -- establish an upfront pattern for widget tests that avoids live DB streams (the fake-override approach used in the About dialog tests should be the default).
-3. **ADR templates as code** -- the ADR structure could be a Dart/Mustache template generating the markdown, reducing formatting inconsistencies.
-4. **Requirement dependency graph** -- a formal dependency map between requirements would have made implementation ordering more explicit (e.g., RQ-EXP-002 depends on RQ-EXP-001 which depends on RQ-OBJ-001).
-5. **Performance testing** -- all current tests verify correctness. None verify performance under load (e.g., 1000 items with photos). This would be a natural next step.
-
-**Final thought:** This project demonstrates that an AI can follow a disciplined engineering process and produce production-grade code -- but only when the process itself is explicitly defined and enforced by the human. The `copilot-instructions.md` file was the real product. The code was the output.
-
----
-
-## 4. The Prompt That Generated This README
-
-```
-OK. The application seems complete. Congratulation. We demonstrate that following our process gives deterministic results. Now update the readme.md. 
-1) First describe our process loop (I wrote the #file:top-level-requirements.draft.md , then we reviewed it following #file:copilot-instructions.md , you updated the requirements to #file:top-level-requirements-ai-reviewed.md and generated the first ADR. I revied the ADR-001. The we started with the first requirements, you generated the next ADR, I reviewed it, you implemented it, updated the #file:top-level-requirements-ai-reviewed-implementation-status.md , and so on.). describe how you followed the process into #file:copilot-instructions.md . add some diagram and keep a concise formulation. Add a table matrix with requirements and ADR. 
-2) Then provide a summary of the features of the application we made together. 
-3) finally give your thoughts of our whole experience, how you feel by using tracability everywhere during the implementation and what could be improved next time. Be honest in your feedback. 
-4) Put the exact verbatim of this prompt at the end of the readme as code extract.
-```
-
+KasaList is free software, released under the [GNU GPL v3](LICENSE).

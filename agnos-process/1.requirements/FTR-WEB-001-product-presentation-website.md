@@ -4,7 +4,7 @@
 Single-page website published with GitHub Pages from the `docs/` folder of the repository: it presents what
 Flutins is for, all its features, screenshots and a sample insurance report, and gives access to the downloads
 of the Android and Windows builds. It reuses the visual identity of the application through design tokens
-(ADR-DSN-001). Covers RQ-WEB-001 to RQ-WEB-006 (session YOL).
+(ADR-DSN-001). Covers RQ-WEB-001 to RQ-WEB-006 (session YOL) and the repository README of RQ-WEB-007 (session UXE).
 
 ## Stakeholders
 - **Owner**: Project stakeholder (product owner)
@@ -105,3 +105,17 @@ of the Android and Windows builds. It reuses the visual identity of the applicat
   - And no colour literal appears outside the token declarations
 - **Dependencies**: RQ-NFR-006, RQ-DSN-001, ADR-DSN-001
 
+---
+
+### RQ-WEB-007: Repository README presentation
+- **Category**: Functional
+- **EARS Type**: Ubiquitous
+- **Statement**: The repository SHALL provide a README in English and in French, each linking to the other, that presents what KasaList is and its use cases with screenshots taken from `docs/assets/img/`, links to the product website, describes the repository structure, explains how the project is developed with the AGNOS process, gives the build and test commands, states the former name Flutins (RQ-NFR-008) and the license, and contains no version history.
+- **Rationale**: The README must introduce the product and the repository to a visitor, not tell how the application was generated (session UXE).
+- **Priority**: Should
+- **Acceptance Criteria**:
+  - Given the repository root
+  - When a visitor opens README.md or README.fr.md
+  - Then each file presents KasaList, its use cases, screenshots, the website link, the repository structure, the AGNOS process, the build commands, the former name and the license, and links to the other language
+  - And no version history section is present
+- **Dependencies**: RQ-WEB-001, RQ-WEB-004, RQ-NFR-008, ADR-NFR-005
