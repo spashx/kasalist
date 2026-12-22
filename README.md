@@ -32,7 +32,8 @@ Corrective release produced by the migration of the project to the AGNOS process
   (`FTR/RQ/ADR/DEC/PLAN/TASK-<TRI>-<NNN>`) in `agnos-process/`; legacy IDs (ADR-NNN, D-NN, WP-*) are mapped in
   `agnos-process/MIGRATION-MAP.md` and no longer appear in the sources.
 - **Traceability** -- every file, class, function and method of `lib/` and `test/` cites its requirement IDs;
-  `agnos-process/REQUIREMENT-STATUS.md` lists the status of the 112 requirements.
+  grep any requirement ID to find its code, tests and documentation; the `agnos-perf-center` skill computes a
+  requirement coverage report on demand.
 - **Design system** -- `FTR-DSN-001` / `ADR-DSN-001`: three token tiers in `lib/core/theme/design_tokens.dart`;
   no raw colour or size outside it, enforced by `test/core/theme/design_system_check_test.dart`.
 - **Behaviour fixes** -- an image that cannot be decoded is rejected at import with a localised message
