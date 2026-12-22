@@ -15,6 +15,7 @@ import 'package:flutins/data/providers/media_providers.dart';
 import 'package:flutins/data/providers/repository_providers.dart';
 import 'package:flutins/domain/entities/app_settings.dart';
 import 'package:flutins/domain/entities/item.dart';
+import 'package:flutins/domain/entities/media_attachment.dart';
 import 'package:flutins/domain/entities/tag.dart';
 import 'package:flutins/domain/repositories/item_repository.dart';
 import 'package:flutins/domain/repositories/settings_repository.dart';
@@ -620,11 +621,19 @@ void main() {
   });
 
   group('RQ-OBJ-021 incomplete indicator', () {
+    // RQ-OBJ-023: complete = category, main photo, proof document, value.
     final Item complete = makeItem(
       id: 'd',
       name: 'Camera',
+      purchasePrice: const Money(1000),
       mediaAttachments: [
         makeAttachment(id: 'm', itemId: 'd', isMainPhoto: true),
+        makeAttachment(
+          id: 'i',
+          itemId: 'd',
+          type: MediaType.document,
+          documentType: DocumentType.invoice,
+        ),
       ],
     );
     final Item drill = makeItem(id: 'e', name: 'Drill', category: '');

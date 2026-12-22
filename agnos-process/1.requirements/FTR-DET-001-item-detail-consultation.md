@@ -4,7 +4,7 @@
 Read-only consultation of one item: detail view with its properties, tags, photos and documents and the
 actions Edit, Duplicate, Export and Delete, full-screen photo viewer, opening of documents with the operating
 system application, and the responsive corrections of the detail app bar and main photo. Covers RQ-DET-001
-to RQ-DET-007, including the navigation to the adjacent items. The Delete and Duplicate behaviors are in FTR-OBJ-001 (RQ-OBJ-016, RQ-OBJ-017).
+to RQ-DET-008, including the navigation to the adjacent items and the double-tap edit opening. The Delete and Duplicate behaviors are in FTR-OBJ-001 (RQ-OBJ-016, RQ-OBJ-017).
 
 Legacy: top-level-requirements-ai-reviewed.md v3.0 section 4.5 ([v2.1] for RQ-DET-004, RQ-DET-005); features-v2.md FEAT-14, FEAT-20; functional-analysis-v1.fr.md section 3 item 7, section 4 (Galerie); implementation status UI-1..3
 
@@ -109,6 +109,24 @@ Legacy: top-level-requirements-ai-reviewed.md v3.0 section 4.5 ([v2.1] for RQ-DE
   - And when the user swipes towards the previous item twice
   - Then the detail view of "Camera" is displayed and the previous control is disabled
 - **Dependencies**: RQ-DET-001, RQ-SCR-002, RQ-SCR-004, RQ-SCR-007, RQ-NFR-003, RQ-NFR-002, RQ-NFR-006, RQ-DSN-001, ADR-DSN-001
+
+---
+
+### RQ-DET-008: Double-tap edit opening
+- **Category**: Functional
+- **EARS Type**: Event-driven
+- **Statement**: WHEN the user double-taps a section of the detail view (photos, identification, purchase and value, location, documents, custom properties or notes), the system SHALL open the edit screen of the item with that section visible.
+- **Rationale**: The edit pen in the top corner is not discovered by every user; acting on the displayed information itself is more direct (UX proposal 1, session UXE).
+- **Priority**: Should
+- **Acceptance Criteria**:
+  - Given the detail view of the item "Drill" with a purchase price
+  - When the user double-taps the purchase and value section
+  - Then the edit screen of "Drill" is displayed with the purchase section visible
+  - Given the detail view of the item "Drill" with a main photo
+  - When the user double-taps the main photo
+  - Then the edit screen of "Drill" is displayed with the photos section visible
+  - And when the user taps the main photo once, it is displayed full screen (RQ-DET-002)
+- **Dependencies**: RQ-DET-001, RQ-DET-002, RQ-DET-003, RQ-OBJ-009, RQ-NFR-002, RQ-NFR-006, RQ-DSN-001, ADR-DSN-001, ADR-DET-003
 
 ---
 

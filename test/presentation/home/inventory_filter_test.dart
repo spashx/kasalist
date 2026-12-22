@@ -174,6 +174,8 @@ void main() {
       );
     });
 
+    // RQ-OBJ-023 / DEC-OBJ-015: B and C miss a proof criterion, so they are
+    // incomplete too.
     test('Given "incomplete" or "warranty" chosen together, When applied, '
         'Then the values are OR-ed inside the criterion (DEC-SCR-006)', () {
       expect(
@@ -185,7 +187,7 @@ void main() {
             },
           ),
         ),
-        ['A', 'D'],
+        ['A', 'B', 'C', 'D'],
       );
     });
 

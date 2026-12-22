@@ -1,8 +1,9 @@
-// RQ-INV-002 / RQ-INV-003 / DEC-INV-001 / DEC-INV-004
+// RQ-INV-002 / RQ-INV-003 / DEC-INV-001 / DEC-INV-004 / RQ-OBJ-023 / DEC-OBJ-015
 // Unit tests of the room inventory session and its summary.
 // Generated with Claude Code
 
 import 'package:flutins/domain/entities/item.dart';
+import 'package:flutins/domain/entities/media_attachment.dart';
 import 'package:flutins/domain/inventory/room_inventory.dart';
 import 'package:flutins/domain/value_objects/money.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -11,7 +12,8 @@ import '../../helpers/item_factory.dart';
 
 const String _kitchen = 'Kitchen';
 
-// RQ-INV-003 / DEC-INV-004: complete = category and main photo present.
+// RQ-INV-003 / RQ-OBJ-023: complete = category, main photo and proof document
+// present; complete once a declared value is given.
 Item _complete(String id, {Money? purchase, Money? replacement}) => makeItem(
   id: id,
   name: id,
@@ -20,6 +22,12 @@ Item _complete(String id, {Money? purchase, Money? replacement}) => makeItem(
   replacementValue: replacement,
   mediaAttachments: [
     makeAttachment(id: 'p-$id', itemId: id, isMainPhoto: true),
+    makeAttachment(
+      id: 'd-$id',
+      itemId: id,
+      type: MediaType.document,
+      documentType: DocumentType.invoice,
+    ),
   ],
 );
 

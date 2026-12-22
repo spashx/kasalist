@@ -2,6 +2,7 @@
 // Declarative navigation graph for the application.
 // All routes reference AppRoutes constants -- no inline path strings.
 // RQ-INV-001 / DEC-INV-002: room inventory route.
+// RQ-DET-008 / DEC-DET-010: edit route section query parameter.
 // RQ-MED-013 / DEC-MED-015: shared file intake host above home; shared files
 // passed to the item form as route extra.
 // Generated with Claude Code (v2.0 changes)
@@ -16,6 +17,7 @@ import '../../presentation/home/home_screen.dart';
 import '../../presentation/item_detail/item_detail_screen.dart';
 import '../../presentation/item_detail/photo_viewer_screen.dart';
 import '../../presentation/item_form/item_form_screen.dart';
+import '../../presentation/item_form/item_form_section.dart';
 import '../../presentation/settings/settings_screen.dart';
 import '../../presentation/tag_management/tag_management_screen.dart';
 import 'app_routes.dart';
@@ -81,9 +83,13 @@ final GoRouter appRouter = GoRouter(
       name: 'itemEdit',
       builder: (BuildContext context, GoRouterState state) {
         final itemId = state.pathParameters[AppRoutes.idParam]!;
+        // RQ-DET-008 / DEC-DET-010: optional section to bring into view.
         return ItemFormScreen(
           itemId: itemId,
           externalFiles: _externalFilesOf(state),
+          initialSection: ItemFormSection.fromName(
+            state.uri.queryParameters[AppRoutes.sectionParam],
+          ),
         );
       },
     ),

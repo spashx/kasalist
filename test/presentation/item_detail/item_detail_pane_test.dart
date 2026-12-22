@@ -1,5 +1,5 @@
 // RQ-DET-001 / RQ-DET-003 / RQ-OBJ-016 / RQ-OBJ-020 / DEC-SCR-004 / DEC-SCR-005 / DEC-SCR-009
-// RQ-OBJ-021 / RQ-OBJ-022 / DEC-OBJ-011 / DEC-OBJ-012 / DEC-OBJ-014
+// RQ-OBJ-021 / RQ-OBJ-022 / DEC-OBJ-011 / DEC-OBJ-012 / DEC-OBJ-014 / DEC-DET-009
 // Widget tests for the item detail pane.
 // Generated with Claude Code
 
@@ -20,6 +20,7 @@ import 'package:flutins/domain/value_objects/money.dart';
 import 'package:flutins/presentation/common/incomplete_badge.dart';
 import 'package:flutins/presentation/home/tag_list_provider.dart';
 import 'package:flutins/presentation/item_detail/item_detail_pane.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -205,6 +206,9 @@ void main() {
         'is opened', (tester) async {
       await pump(tester, _fullItem());
       await tester.tap(find.text(_docName));
+      // RQ-DET-008 / DEC-DET-009: the single tap waits for the double-tap
+      // timeout of the section detector.
+      await tester.pump(kDoubleTapTimeout);
       await tester.pumpAndSettle();
       expect(opener.opened, ['/tmp/fake/$_docName']);
     });
@@ -214,6 +218,9 @@ void main() {
       opener.error = const DocumentOpenException('boom');
       await pump(tester, _fullItem());
       await tester.tap(find.text(_docName));
+      // RQ-DET-008 / DEC-DET-009: the single tap waits for the double-tap
+      // timeout of the section detector.
+      await tester.pump(kDoubleTapTimeout);
       await tester.pumpAndSettle();
       expect(find.text('Could not open the file: boom'), findsOneWidget);
     });

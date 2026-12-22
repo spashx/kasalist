@@ -1,5 +1,6 @@
 // RQ-OBJ-009 / RQ-DET-001 / RQ-DET-002 / RQ-DET-003 / RQ-DET-005 / RQ-OBJ-020 / DEC-SCR-004 / DEC-SCR-009 / DEC-DET-002 / RQ-DSN-001
 // RQ-OBJ-021 / DEC-OBJ-011 / RQ-OBJ-022 / DEC-OBJ-012 / RQ-DET-007 / DEC-DET-006 / DEC-DET-007
+// RQ-DET-008 / DEC-DET-009 / DEC-DET-010
 // Reusable read-only body of the item detail view (screen and master-detail).
 // Generated with Claude Code
 
@@ -22,6 +23,7 @@ import '../common/incomplete_badge.dart';
 import '../common/l10n_extension.dart';
 import '../common/warranty_badge.dart';
 import '../home/tag_list_provider.dart';
+import '../item_form/item_form_section.dart';
 import 'adjacent_item_navigation.dart';
 import 'item_detail_actions.dart';
 import 'item_detail_provider.dart';
@@ -186,51 +188,86 @@ class _ItemBody extends ConsumerWidget {
               alignment: Alignment.centerLeft,
               child: IncompleteBadge(item: item),
             ),
+            // RQ-DET-008 / DEC-DET-009: each section opens the edit screen
+            // at that section on double tap.
             if (photos.isNotEmpty)
-              _PhotoHeader(itemId: item.id, photos: photos),
-            _FieldsCard(
-              title: l10n.itemFormSectionIdentification,
-              fields: identification,
+              _EditOnDoubleTap(
+                itemId: item.id,
+                section: ItemFormSection.photos,
+                child: _PhotoHeader(itemId: item.id, photos: photos),
+              ),
+            _EditOnDoubleTap(
+              itemId: item.id,
+              section: ItemFormSection.identification,
+              child: _FieldsCard(
+                title: l10n.itemFormSectionIdentification,
+                fields: identification,
+              ),
             ),
-            _FieldsCard(title: l10n.itemFormSectionPurchase, fields: purchase),
-            _FieldsCard(
-              title: l10n.itemFormSectionLocation,
-              fields: location,
-              extra: tagNames.isEmpty
-                  ? null
-                  : Wrap(
-                      spacing: _Layout.smallGap,
-                      runSpacing: _Layout.smallGap,
-                      children: [
-                        for (final name in tagNames) Chip(label: Text(name)),
-                      ],
-                    ),
+            _EditOnDoubleTap(
+              itemId: item.id,
+              section: ItemFormSection.purchase,
+              child: _FieldsCard(
+                title: l10n.itemFormSectionPurchase,
+                fields: purchase,
+              ),
+            ),
+            _EditOnDoubleTap(
+              itemId: item.id,
+              section: ItemFormSection.location,
+              child: _FieldsCard(
+                title: l10n.itemFormSectionLocation,
+                fields: location,
+                extra: tagNames.isEmpty
+                    ? null
+                    : Wrap(
+                        spacing: _Layout.smallGap,
+                        runSpacing: _Layout.smallGap,
+                        children: [
+                          for (final name in tagNames) Chip(label: Text(name)),
+                        ],
+                      ),
+              ),
             ),
             if (documents.isNotEmpty)
-              _SectionCard(
-                title: l10n.itemFormSectionDocuments,
-                child: Column(
-                  children: [
-                    for (final doc in documents)
-                      ListTile(
-                        contentPadding: EdgeInsets.zero,
-                        leading: const Icon(Icons.description_outlined),
-                        title: Text(doc.fileName),
-                        subtitle: Text(
-                          (doc.documentType ?? DocumentType.defaultType).label(
-                            l10n,
+              _EditOnDoubleTap(
+                itemId: item.id,
+                section: ItemFormSection.documents,
+                child: _SectionCard(
+                  title: l10n.itemFormSectionDocuments,
+                  child: Column(
+                    children: [
+                      for (final doc in documents)
+                        ListTile(
+                          contentPadding: EdgeInsets.zero,
+                          leading: const Icon(Icons.description_outlined),
+                          title: Text(doc.fileName),
+                          subtitle: Text(
+                            (doc.documentType ?? DocumentType.defaultType)
+                                .label(l10n),
                           ),
+                          onTap: () => openDocument(context, ref, doc),
                         ),
-                        onTap: () => openDocument(context, ref, doc),
-                      ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
-            _FieldsCard(title: l10n.itemFormSectionCustom, fields: custom),
+            _EditOnDoubleTap(
+              itemId: item.id,
+              section: ItemFormSection.custom,
+              child: _FieldsCard(
+                title: l10n.itemFormSectionCustom,
+                fields: custom,
+              ),
+            ),
             if (item.notes != null && item.notes!.trim().isNotEmpty)
-              _SectionCard(
-                title: l10n.itemFormSectionNotes,
-                child: Text(item.notes!),
+              _EditOnDoubleTap(
+                itemId: item.id,
+                section: ItemFormSection.notes,
+                child: _SectionCard(
+                  title: l10n.itemFormSectionNotes,
+                  child: Text(item.notes!),
+                ),
               ),
           ],
         ),
@@ -246,6 +283,33 @@ class _ItemBody extends ConsumerWidget {
       for (final id in item.tagIds)
         if (byId[id] != null) byId[id]!,
     ];
+  }
+}
+
+/// Opens the edit screen of [itemId] at [section] when [child] is
+/// double-tapped -- RQ-DET-008 / DEC-DET-009 / DEC-DET-010.
+///
+/// The gesture arena holds the single taps of [child] (photo viewer,
+/// document opening) until the double tap is rejected (DEC-DET-009).
+class _EditOnDoubleTap extends StatelessWidget {
+  const _EditOnDoubleTap({
+    required this.itemId,
+    required this.section,
+    required this.child,
+  });
+
+  final String itemId;
+  final ItemFormSection section;
+  final Widget child;
+
+  // RQ-DET-008 / DEC-DET-009 / DEC-DET-010
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onDoubleTap: () =>
+          context.push(AppRoutes.itemEditOf(itemId, section: section.name)),
+      child: child,
+    );
   }
 }
 
