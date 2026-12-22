@@ -81,7 +81,7 @@ gestion d'état et Drift sur SQLCipher pour le stockage.
 
 ## Développé avec AGNOS
 
-KasaList est développé par des agents d'IA qui suivent **AGNOS**, un process d'ingénierie logicielle léger,
+KasaList est développé par des agents d'IA qui suivent **[AGNOS](https://github.com/spashx/agnos-marketplace)**, un process d'ingénierie logicielle léger,
 supervisé par un humain. Chaque évolution suit la même chaîne, et chaque artefact porte un identifiant qui le
 relie aux autres :
 
@@ -100,6 +100,7 @@ flowchart LR
 - **Traçabilité** : les identifiants d'exigences et de décisions (par exemple `RQ-OBJ-023`, `DEC-DET-009`) figurent dans les commentaires du code et les noms des tests ; un `grep` retrouve tout ce qui concerne une exigence.
 - `agnos-process/process.idx.md` est l'index généré de tous les artefacts ; `agnos-process/project-rules.md` contient les règles propres au projet.
 
+AGNOS s'installe comme plugin depuis la [marketplace AGNOS](https://github.com/spashx/agnos-marketplace).
 Pour voir comment se déroule une session, lisez [AGNOS-GETTING-STARTED.md](agnos-process/AGNOS-GETTING-STARTED.md) (en anglais).
 
 ---
