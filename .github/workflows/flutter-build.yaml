@@ -1,6 +1,8 @@
 # RQ-NFR-001 / ADR-NFR-002 / PLAN-NFR-004 / TASK-NFR-009
 # RQ-WEB-003 / ADR-WEB-001 / DEC-WEB-005 / TASK-WEB-002: release job publishing the binaries on v* tags.
 # RQ-NFR-008 / ADR-NFR-005 / DEC-NFR-029 / TASK-NFR-016: artifacts and release assets named kasalist-*.
+# RQ-NFR-009 / TASK-NFR-017: artifacts named with version and commit, APK label and version verified,
+# commit passed to the build (--dart-define=APP_COMMIT) and shown in the About dialog.
 # Continuous build: analyse and test, then build the release Android APK and
 # the release Windows application (RQ-NFR-001 platforms) and publish them as
 # workflow artifacts. The SonarQube scan stays in build.yaml.
@@ -24,6 +26,8 @@ env:
   # Flutter version used to develop and test the project (Dart 3.12, pubspec.lock).
   # DEC-OCR-008: 3.44 or later required by the ML Kit plugins (RQ-OCR-001).
   FLUTTER_VERSION: "3.44.9"
+  # RQ-NFR-008 / RQ-NFR-009: label the APK must carry.
+  APP_LABEL: "KasaList"
 
 jobs:
   analyze-test:
@@ -62,12 +66,40 @@ jobs:
           cache: true
       - name: Get packages
         run: flutter pub get
+      # RQ-NFR-009: version and short commit of this build, read from pubspec.yaml.
+      - name: Read build identity
+        id: identity
+        shell: bash
+        run: |
+          version=$(grep -E '^version:' pubspec.yaml | awk '{print $2}')
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "name=${version%%+*}" >> "$GITHUB_OUTPUT"
+          echo "code=${version##*+}" >> "$GITHUB_OUTPUT"
+          echo "sha=${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
       - name: Build release APK
-        run: flutter build apk --release
+        run: flutter build apk --release --dart-define=APP_COMMIT=${{ github.sha }}
+      # RQ-NFR-009: fail when the APK does not match the source (label, version name, version code).
+      - name: Verify APK identity
+        shell: bash
+        run: |
+          apk=build/app/outputs/flutter-apk/app-release.apk
+          aapt2=$(ls "$ANDROID_HOME"/build-tools/*/aapt2 | sort -V | tail -1)
+          badging=$("$aapt2" dump badging "$apk")
+          echo "$badging" | grep -E "^package:|^application-label:"
+          echo "$badging" | grep -q "^application-label:'${APP_LABEL}'$" || { echo "::error::APK label is not ${APP_LABEL}"; exit 1; }
+          echo "$badging" | grep -q "versionName='${{ steps.identity.outputs.name }}'" || { echo "::error::APK versionName differs from pubspec.yaml"; exit 1; }
+          echo "$badging" | grep -q "versionCode='${{ steps.identity.outputs.code }}'" || { echo "::error::APK versionCode differs from pubspec.yaml"; exit 1; }
+          cp "$apk" "kasalist-${{ steps.identity.outputs.version }}-${{ steps.identity.outputs.sha }}.apk"
+          {
+            echo "### Android APK"
+            echo "| Label | Version | Code | Commit |"
+            echo "|---|---|---|---|"
+            echo "| ${APP_LABEL} | ${{ steps.identity.outputs.name }} | ${{ steps.identity.outputs.code }} | ${{ steps.identity.outputs.sha }} |"
+          } >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         with:
-          name: kasalist-android-apk
-          path: build/app/outputs/flutter-apk/app-release.apk
+          name: kasalist-android-${{ steps.identity.outputs.version }}-${{ steps.identity.outputs.sha }}
+          path: kasalist-${{ steps.identity.outputs.version }}-${{ steps.identity.outputs.sha }}.apk
           if-no-files-found: error
 
   windows:
@@ -84,11 +116,19 @@ jobs:
           cache: true
       - name: Get packages
         run: flutter pub get
+      # RQ-NFR-009: version and short commit of this build, read from pubspec.yaml.
+      - name: Read build identity
+        id: identity
+        shell: bash
+        run: |
+          version=$(grep -E '^version:' pubspec.yaml | awk '{print $2}')
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "sha=${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
       - name: Build release Windows application
-        run: flutter build windows --release
+        run: flutter build windows --release --dart-define=APP_COMMIT=${{ github.sha }}
       - uses: actions/upload-artifact@v4
         with:
-          name: kasalist-windows-x64
+          name: kasalist-windows-x64-${{ steps.identity.outputs.version }}-${{ steps.identity.outputs.sha }}
           path: build/windows/x64/runner/Release/
           if-no-files-found: error
 
@@ -104,18 +144,21 @@ jobs:
     permissions:
       contents: write
     steps:
+      # RQ-NFR-009: artifacts are named with version and commit, so they are matched by prefix.
       - uses: actions/download-artifact@v4
         with:
-          name: kasalist-android-apk
+          pattern: kasalist-android-*
           path: dist/android
+          merge-multiple: true
       - uses: actions/download-artifact@v4
         with:
-          name: kasalist-windows-x64
+          pattern: kasalist-windows-x64-*
           path: dist/windows/kasalist
+          merge-multiple: true
       - name: Package release assets
         run: |
           mkdir -p release
-          cp dist/android/app-release.apk "release/kasalist-${GITHUB_REF_NAME}-android.apk"
+          cp dist/android/kasalist-*.apk "release/kasalist-${GITHUB_REF_NAME}-android.apk"
           (cd dist/windows && zip -r -q "../../release/kasalist-${GITHUB_REF_NAME}-windows-x64.zip" kasalist)
           ls -l release
       - uses: softprops/action-gh-release@v2

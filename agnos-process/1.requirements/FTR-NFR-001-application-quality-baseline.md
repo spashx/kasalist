@@ -168,3 +168,24 @@ None
   - When the application named "KasaList" is installed over it
   - Then the inventory and the backup are still readable
 - **Dependencies**: RQ-NFR-001, RQ-NFR-005, RQ-NFR-006, RQ-ABT-001, RQ-EXP-001, RQ-BCK-002, RQ-WEB-001, RQ-DSN-001, ADR-DSN-001
+
+### RQ-NFR-009: Build artifact identification
+- **Category**: Non-Functional
+- **NFR Type**: Maintainability
+- **EARS Type**: Ubiquitous
+- **Statement**: The continuous integration SHALL name every Android and Windows build artifact with the application version and the short commit identifier it was built from, SHALL fail the Android build when the built APK label, version name or version code differ from the source, and the application SHALL show that commit identifier next to its version in the About dialog (RQ-ABT-001).
+- **Metric**: 100 % of build artifacts named kasalist-<platform>-<version>-<commit>; 0 APK published whose label or version differs from pubspec.yaml and AndroidManifest.xml.
+- **Measurement Method**: Workflow run page (artifact names, job summary) and the APK verification step reading the APK with aapt2; unit test of the About version label.
+- **Priority**: Must
+- **Acceptance Criteria**:
+  - Given a push of commit a65ab3e with the version 3.1.0+5
+  - When the "Flutter build" workflow completes
+  - Then its artifacts are named kasalist-android-3.1.0+5-a65ab3e and kasalist-windows-x64-3.1.0+5-a65ab3e
+  - And the job summary shows the APK label "KasaList", version 3.1.0 and version code 5
+  - Given an APK whose label or version differs from the source
+  - When the verification step runs
+  - Then the workflow fails
+  - Given the application built from commit a65ab3e
+  - When the user opens the About dialog
+  - Then the version reads "3.1.0+5 (a65ab3e)"
+- **Dependencies**: RQ-NFR-001, RQ-NFR-008, RQ-ABT-001, RQ-WEB-003

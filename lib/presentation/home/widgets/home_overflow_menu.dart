@@ -1,5 +1,5 @@
 // RQ-ABT-001 / RQ-SET-001 / RQ-TAG-001 / DEC-ABT-001 / DEC-ABT-003 / RQ-EXP-009 / DEC-SCR-018
-// RQ-INV-001 / DEC-INV-005
+// RQ-INV-001 / DEC-INV-005 / RQ-NFR-009 (TASK-NFR-017)
 // Overflow menu of the home app bar: Export displayed items, Inventory a room,
 // Tags, Settings, About.
 // Generated with Claude Code
@@ -9,6 +9,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/constants/app_constants.dart';
+import '../../../core/constants/build_info.dart';
 import '../../../core/router/app_routes.dart';
 import '../../../data/providers/package_info_provider.dart';
 import '../../common/l10n_extension.dart';
@@ -53,8 +54,12 @@ class HomeOverflowMenu extends ConsumerWidget {
           case _Entry.settings:
             context.push(AppRoutes.settings);
           case _Entry.about:
+            // RQ-NFR-009: version followed by the build commit.
             final version = packageInfo != null
-                ? '${packageInfo.version}+${packageInfo.buildNumber}'
+                ? BuildInfo.versionLabel(
+                    packageInfo.version,
+                    packageInfo.buildNumber,
+                  )
                 : '';
             showAboutDialog(
               context: context,
