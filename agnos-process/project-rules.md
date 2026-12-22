@@ -45,3 +45,10 @@ Project-specific rules added to the AGNOS process. This file is the improvement 
 - **Inspect before fixing**: when a compile, lint or test check fails, the agent SHALL read the actual state (full
   error, widget tree dump, printed values) before each fix and SHALL NOT apply a guessed fix; a second failure of
   the same check stops the work as the Error Recovery Protocol orders (session MIG: 3 guessed fixes, PLAN-MIG-010).
+
+## Delegated autonomy
+
+- **Delegated delivery**: WHEN the stakeholder explicitly delegates a whole delivery to the agent, that request
+  SHALL stand as the DoR approval of every task in its scope, the session MAY exceed 10 tasks provided a checkpoint
+  is written for each further 10, one commit MAY group the tasks delivered by one agent (message citing every task
+  ID), and the session report SHALL list each rule relaxed this way (session YOL).
