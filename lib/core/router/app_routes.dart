@@ -3,6 +3,7 @@
 // No route string may appear outside this file.
 // v2.0: route map of ADR-SCR-002 DEC-SCR-004 and location builders.
 // RQ-INV-001 / DEC-INV-002: room inventory route with its room query parameter.
+// RQ-DET-008 / RQ-OBJ-024 / DEC-DET-010: edit route with its section query parameter.
 // Generated with Claude Code (v2.0 changes)
 
 abstract final class AppRoutes {
@@ -13,6 +14,10 @@ abstract final class AppRoutes {
 
   /// Query parameter carrying the inventoried room -- RQ-INV-001 / DEC-INV-002.
   static const String roomParam = 'room';
+
+  /// Query parameter naming the edit form section to show -- RQ-DET-008 /
+  /// DEC-DET-010.
+  static const String sectionParam = 'section';
 
   static const String home = '/';
   static const String itemCreate = '/item/new';
@@ -41,8 +46,13 @@ abstract final class AppRoutes {
 
   // RQ-NFR-001 / RQ-OBJ-009 / RQ-DET-001 / RQ-DET-002 / RQ-SET-001 / RQ-BCK-001
   static String itemDetailOf(String id) => '/item/$id';
-  // RQ-NFR-001 / RQ-OBJ-009 / RQ-DET-001 / RQ-DET-002 / RQ-SET-001 / RQ-BCK-001
-  static String itemEditOf(String id) => '/item/$id/edit';
+
+  /// Edit location of item [id], showing [section] when given -- RQ-OBJ-009 /
+  /// RQ-DET-008 / DEC-DET-010.
+  static String itemEditOf(String id, {String? section}) => Uri(
+    path: '/item/$id/edit',
+    queryParameters: section == null ? null : {sectionParam: section},
+  ).toString();
   // RQ-NFR-001 / RQ-OBJ-009 / RQ-DET-001 / RQ-DET-002 / RQ-SET-001 / RQ-BCK-001
   static String itemPhotosOf(String id, int index) => '/item/$id/photos/$index';
 

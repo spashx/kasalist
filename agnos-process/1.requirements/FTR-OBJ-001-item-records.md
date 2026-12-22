@@ -3,7 +3,7 @@
 ## Overview
 Item records of the asset inventory used to justify the condition of the user's possessions to insurance
 providers: the item property model (mandatory, optional, insurance-oriented and per-item custom properties),
-tag association, item creation, editing, validation, duplication and deletion. Covers RQ-OBJ-001 to RQ-OBJ-022.
+tag association, item creation, editing, validation, duplication and deletion. Covers RQ-OBJ-001 to RQ-OBJ-024.
 Selection of several items is in FTR-SEL-001, the read-only detail view in FTR-DET-001, media handling in
 FTR-MED-001.
 
@@ -276,19 +276,19 @@ Legacy: top-level-requirements-ai-reviewed.md v3.0 sections 2.1, 2.3, 2.4, 2.5, 
 ### RQ-OBJ-021: Incomplete item saving
 - **Category**: Functional
 - **EARS Type**: Event-driven
-- **Statement**: WHEN the user saves an item whose name is filled in but whose category or main photo is missing, the system SHALL persist the item and SHALL display an incomplete indicator on that item in the list and in the detail view until its category and main photo are filled in.
+- **Statement**: WHEN the user saves an item whose name is filled in but which does not meet every completeness criterion (RQ-OBJ-023), the system SHALL persist the item and SHALL display an incomplete indicator on that item in the list and in the detail view until every completeness criterion is met.
 - **Rationale**: Requiring a category and a photo at once blocks the quick capture of an item away from its documents (UX proposal 1, session YOL).
 - **Priority**: Should
 - **Acceptance Criteria**:
   - Given the item form with the name "Drill", no category and no main photo
   - When the user saves the item
   - Then the item "Drill" is persisted and shown with the incomplete indicator in the list and in its detail view
-  - And when the user later fills in a category and a main photo and saves
+  - And when the user later fills in a category, a main photo, a proof document and a declared value and saves
   - Then the incomplete indicator is no longer shown
   - Given the item form with an empty name
   - When the user attempts to save
   - Then the item is not persisted (RQ-OBJ-006)
-- **Dependencies**: RQ-OBJ-005, RQ-OBJ-006, RQ-OBJ-012, RQ-SCR-001, RQ-DET-001, RQ-NFR-002, RQ-NFR-006, RQ-DSN-001, ADR-DSN-001, ADR-OBJ-003
+- **Dependencies**: RQ-OBJ-005, RQ-OBJ-006, RQ-OBJ-012, RQ-OBJ-023, RQ-SCR-001, RQ-DET-001, RQ-NFR-002, RQ-NFR-006, RQ-DSN-001, ADR-DSN-001, ADR-OBJ-003, ADR-OBJ-004
 
 ---
 
@@ -306,6 +306,39 @@ Legacy: top-level-requirements-ai-reviewed.md v3.0 sections 2.1, 2.3, 2.4, 2.5, 
   - When 5 seconds elapse without Undo
   - Then "Lamp" and its media files are permanently deleted (RQ-MED-005)
 - **Dependencies**: RQ-OBJ-010, RQ-OBJ-011, RQ-OBJ-016, RQ-MED-005, RQ-NFR-002, RQ-NFR-006, RQ-DSN-001, ADR-DSN-001, ADR-OBJ-003
+
+---
+
+### RQ-OBJ-023: Item completeness criteria
+- **Category**: Functional
+- **EARS Type**: Ubiquitous
+- **Statement**: The system SHALL consider an item complete when it meets the four completeness criteria, being a category, a main photo, a proof document and a declared value as defined by RQ-DOS-001, and SHALL show on the incomplete indicator (RQ-OBJ-021) the number of criteria met out of four.
+- **Rationale**: The indicator gave no hint of why an item is incomplete nor how far it is from complete (UX proposal 2, session UXE).
+- **Priority**: Should
+- **Acceptance Criteria**:
+  - Given item A with a category, a main photo, an invoice document and a purchase price
+  - When its completeness is assessed
+  - Then item A is complete and shows no incomplete indicator
+  - Given item B with a category and a main photo, a warranty document only and no amount
+  - When its completeness is assessed
+  - Then item B is incomplete and its indicator shows "2/4"
+- **Dependencies**: RQ-OBJ-021, RQ-DOS-001, RQ-MED-010, RQ-OBJ-019, RQ-SCR-013, RQ-INV-003, RQ-NFR-002, RQ-NFR-006, RQ-DSN-001, ADR-DSN-001, ADR-OBJ-004
+
+---
+
+### RQ-OBJ-024: Missing information explanation
+- **Category**: Functional
+- **EARS Type**: Complex
+- **Statement**: WHEN the user taps the incomplete indicator of an item in the list, the grid or the detail view, the system SHALL display each completeness criterion (RQ-OBJ-023) as met or missing with the number met out of four, and WHEN the user then selects the Complete action, the system SHALL open the edit screen of that item at the section of the first missing criterion.
+- **Rationale**: The user must understand what is missing and be led straight to the place to fill it in (UX proposal 2, session UXE).
+- **Priority**: Should
+- **Acceptance Criteria**:
+  - Given the item "Drill" with a category and a purchase price, no main photo and no proof document
+  - When the user taps its incomplete indicator
+  - Then the panel lists category and declared value as met, main photo and proof document as missing, and shows "2/4"
+  - And when the user selects Complete
+  - Then the edit screen of "Drill" is displayed with the photos section visible
+- **Dependencies**: RQ-OBJ-009, RQ-OBJ-021, RQ-OBJ-023, RQ-DET-008, RQ-SCR-001, RQ-NFR-002, RQ-NFR-006, RQ-DSN-001, ADR-DSN-001, ADR-OBJ-004, ADR-DET-003
 
 ---
 

@@ -1433,17 +1433,70 @@
   "@incompleteLabel": {
     "description": "RQ-OBJ-021 / DEC-OBJ-011 -- label of the incomplete item indicator"
   },
-  "incompleteMissingCategory": "Add a category to complete this item",
-  "@incompleteMissingCategory": {
-    "description": "RQ-OBJ-021 / DEC-OBJ-011 -- tooltip when the category is missing"
+  "incompleteCount": "{met}/{total}",
+  "@incompleteCount": {
+    "description": "RQ-OBJ-023 / DEC-OBJ-016 -- criteria met out of the total, on the incomplete indicator",
+    "placeholders": {
+      "met": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
   },
-  "incompleteMissingMainPhoto": "Add a main photo to complete this item",
-  "@incompleteMissingMainPhoto": {
-    "description": "RQ-OBJ-021 / DEC-OBJ-011 -- tooltip when the main photo is missing"
+  "incompleteTooltip": "Missing: {fields}",
+  "@incompleteTooltip": {
+    "description": "RQ-OBJ-024 / DEC-OBJ-016 -- hover text of the incomplete indicator listing the missing criteria",
+    "placeholders": {
+      "fields": {
+        "type": "String"
+      }
+    }
   },
-  "incompleteMissingBoth": "Add a category and a main photo to complete this item",
-  "@incompleteMissingBoth": {
-    "description": "RQ-OBJ-021 / DEC-OBJ-011 -- tooltip when category and main photo are missing"
+  "missingInfoTitle": "What this item is missing",
+  "@missingInfoTitle": {
+    "description": "RQ-OBJ-024 / DEC-OBJ-016 -- title of the missing-information panel"
+  },
+  "missingInfoSummary": "{met} of {total} pieces of information provided",
+  "@missingInfoSummary": {
+    "description": "RQ-OBJ-024 / DEC-OBJ-016 -- progress line of the missing-information panel",
+    "placeholders": {
+      "met": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "missingInfoProofDocument": "Proof document",
+  "@missingInfoProofDocument": {
+    "description": "RQ-OBJ-023 / DEC-OBJ-016 -- proof document criterion"
+  },
+  "missingInfoProofDocumentHint": "Invoice or certificate / appraisal",
+  "@missingInfoProofDocumentHint": {
+    "description": "RQ-OBJ-023 / DEC-OBJ-016 -- what counts as a proof document (RQ-DOS-001)"
+  },
+  "missingInfoDeclaredValue": "Declared value",
+  "@missingInfoDeclaredValue": {
+    "description": "RQ-OBJ-023 / DEC-OBJ-016 -- declared value criterion"
+  },
+  "missingInfoDeclaredValueHint": "Purchase price or replacement value",
+  "@missingInfoDeclaredValueHint": {
+    "description": "RQ-OBJ-023 / DEC-OBJ-016 -- what counts as a declared value (RQ-DOS-001)"
+  },
+  "missingInfoMet": "Provided",
+  "@missingInfoMet": {
+    "description": "RQ-OBJ-024 / DEC-OBJ-016 -- semantic label of a met criterion"
+  },
+  "missingInfoMissing": "Missing",
+  "@missingInfoMissing": {
+    "description": "RQ-OBJ-024 / DEC-OBJ-016 -- semantic label of a missing criterion"
+  },
+  "missingInfoComplete": "Complete",
+  "@missingInfoComplete": {
+    "description": "RQ-OBJ-024 / DEC-OBJ-016 -- action opening the edit screen at the first missing criterion"
   },
   "itemsDeletedMessage": "{count, plural, =1{Item deleted} other{{count} items deleted}}",
   "@itemsDeletedMessage": {

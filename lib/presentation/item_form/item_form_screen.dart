@@ -4,6 +4,7 @@
 // RQ-NFR-007 / DEC-DET-008
 // RQ-INV-001 / RQ-INV-002 / RQ-INV-003 / DEC-INV-001 / DEC-INV-002 / DEC-INV-003 / DEC-INV-004 / RQ-DSN-001
 // RQ-MED-013 / RQ-MED-014 / DEC-MED-016 / DEC-MED-017
+// RQ-DET-008 / RQ-OBJ-024 / DEC-DET-010
 // Item create / edit form screen (v2): sectioned Material 3 cards, always
 // enabled Save, error display after touch or submit, discard confirmation,
 // and capture-first photo prompt in create mode.
@@ -35,6 +36,7 @@ import 'widgets/identification_section.dart';
 import 'widgets/import_guard.dart';
 import 'widgets/location_section.dart';
 import 'widgets/notes_section.dart';
+import 'item_form_section.dart';
 import 'widgets/photo_source_sheet.dart';
 import 'widgets/photos_section.dart';
 import 'widgets/purchase_section.dart';
@@ -53,6 +55,7 @@ class ItemFormScreen extends ConsumerStatefulWidget {
     this.itemId,
     this.inventoryRoom,
     this.externalFiles,
+    this.initialSection,
   });
 
   /// The id of the item to edit, or null for create mode.
@@ -65,6 +68,10 @@ class ItemFormScreen extends ConsumerStatefulWidget {
   /// Files shared from another application, attached when the form opens,
   /// or null -- RQ-MED-013 / DEC-MED-016.
   final ExternalFileBatch? externalFiles;
+
+  /// Section brought into view once the form is shown, or null for the top
+  /// -- RQ-DET-008 / RQ-OBJ-024 / DEC-DET-010.
+  final ItemFormSection? initialSection;
 
   // RQ-OBJ-009 / RQ-OBJ-005
   @override
@@ -81,6 +88,16 @@ class _ItemFormScreenState extends ConsumerState<ItemFormScreen> {
   /// Items saved during the room inventory; null outside an inventory
   /// (RQ-INV-002 / DEC-INV-001).
   RoomInventorySession? _inventory;
+
+  /// One key per form section, to bring [ItemFormScreen.initialSection]
+  /// into view -- RQ-DET-008 / DEC-DET-010.
+  final Map<ItemFormSection, GlobalKey> _sectionKeys = {
+    for (final section in ItemFormSection.values) section: GlobalKey(),
+  };
+
+  /// The [ItemFormScreen.initialSection] is scrolled to at most once --
+  /// DEC-DET-010.
+  bool _sectionScrolled = false;
 
   /// Capture-first prompt is shown at most once -- RQ-MED-002.
   bool _capturePrompted = false;
@@ -203,6 +220,7 @@ class _ItemFormScreenState extends ConsumerState<ItemFormScreen> {
   ) {
     _scheduleExternalImport(notifier);
     _scheduleCapturePrompt(notifier);
+    _scheduleSectionScroll();
     final errors = notifier.visibleErrors;
     final currency =
         ref.watch(appSettingsProvider).value?.currencyCode ??
@@ -235,50 +253,93 @@ class _ItemFormScreenState extends ConsumerState<ItemFormScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            PhotosSection(
-              attachments: formState.mediaAttachments,
-              notifier: notifier,
-              pickerService: picker,
+            _section(
+              ItemFormSection.photos,
+              PhotosSection(
+                attachments: formState.mediaAttachments,
+                notifier: notifier,
+                pickerService: picker,
+              ),
             ),
-            IdentificationSection(
-              key: ValueKey('$_identificationKey$_recognitionRevision'),
-              state: formState,
-              notifier: notifier,
-              errors: errors,
-              autofocusName: !_isEdit && _recognitionRevision == 0,
-              onRecognisePhoto: recognitionAvailable
-                  ? () => flow.recognisePhotoText(context)
-                  : null,
-              onReadBarcode: barcodeAvailable
-                  ? () => flow.readBarcode(context)
-                  : null,
+            _section(
+              ItemFormSection.identification,
+              IdentificationSection(
+                key: ValueKey('$_identificationKey$_recognitionRevision'),
+                state: formState,
+                notifier: notifier,
+                errors: errors,
+                autofocusName: !_isEdit && _recognitionRevision == 0,
+                onRecognisePhoto: recognitionAvailable
+                    ? () => flow.recognisePhotoText(context)
+                    : null,
+                onReadBarcode: barcodeAvailable
+                    ? () => flow.readBarcode(context)
+                    : null,
+              ),
             ),
-            PurchaseSection(
-              key: ValueKey('$_purchaseKey$_recognitionRevision'),
-              state: formState,
-              notifier: notifier,
-              errors: errors,
-              formatters: formatters,
+            _section(
+              ItemFormSection.purchase,
+              PurchaseSection(
+                key: ValueKey('$_purchaseKey$_recognitionRevision'),
+                state: formState,
+                notifier: notifier,
+                errors: errors,
+                formatters: formatters,
+              ),
             ),
-            LocationSection(state: formState, notifier: notifier),
-            DocumentsSection(
-              attachments: formState.mediaAttachments,
-              notifier: notifier,
-              pickerService: picker,
-              onRecognise: recognitionAvailable
-                  ? (doc) => flow.recogniseDocument(context, doc)
-                  : null,
+            _section(
+              ItemFormSection.location,
+              LocationSection(state: formState, notifier: notifier),
             ),
-            CustomPropertiesSection(
-              key: _propertiesKey,
-              properties: formState.customProperties,
-              notifier: notifier,
+            _section(
+              ItemFormSection.documents,
+              DocumentsSection(
+                attachments: formState.mediaAttachments,
+                notifier: notifier,
+                pickerService: picker,
+                onRecognise: recognitionAvailable
+                    ? (doc) => flow.recogniseDocument(context, doc)
+                    : null,
+              ),
             ),
-            NotesSection(state: formState, notifier: notifier),
+            _section(
+              ItemFormSection.custom,
+              CustomPropertiesSection(
+                key: _propertiesKey,
+                properties: formState.customProperties,
+                notifier: notifier,
+              ),
+            ),
+            _section(
+              ItemFormSection.notes,
+              NotesSection(state: formState, notifier: notifier),
+            ),
           ],
         ),
       ),
     );
+  }
+
+  /// [child] keyed for [section] when a section is targeted -- RQ-DET-008 /
+  /// DEC-DET-010. Without target no global key is set, so that the next room
+  /// inventory draft rebuilds every section instead of reparenting it
+  /// (DEC-INV-003).
+  Widget _section(ItemFormSection section, Widget child) =>
+      widget.initialSection == null
+      ? child
+      : KeyedSubtree(key: _sectionKeys[section], child: child);
+
+  /// Scrolls [ItemFormScreen.initialSection] into view once the form is
+  /// shown -- RQ-DET-008 / RQ-OBJ-024 / DEC-DET-010.
+  void _scheduleSectionScroll() {
+    final section = widget.initialSection;
+    if (section == null || _sectionScrolled) return;
+    _sectionScrolled = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final target = _sectionKeys[section]?.currentContext;
+      if (!mounted || target == null || !target.mounted) return;
+      Scrollable.ensureVisible(target);
+    });
   }
 
   /// Attaches the shared files once the form is shown, then releases their

@@ -1082,16 +1082,45 @@ class AppLocalizationsFr extends AppLocalizations {
   String get incompleteLabel => 'Incomplet';
 
   @override
-  String get incompleteMissingCategory =>
-      'Ajoutez une catégorie pour compléter cet objet';
+  String incompleteCount(int met, int total) {
+    return '$met/$total';
+  }
 
   @override
-  String get incompleteMissingMainPhoto =>
-      'Ajoutez une photo principale pour compléter cet objet';
+  String incompleteTooltip(String fields) {
+    return 'Manquant : $fields';
+  }
 
   @override
-  String get incompleteMissingBoth =>
-      'Ajoutez une catégorie et une photo principale pour compléter cet objet';
+  String get missingInfoTitle => 'Ce qu\'il manque à cet objet';
+
+  @override
+  String missingInfoSummary(int met, int total) {
+    return '$met informations sur $total renseignées';
+  }
+
+  @override
+  String get missingInfoProofDocument => 'Justificatif';
+
+  @override
+  String get missingInfoProofDocumentHint =>
+      'Facture ou certificat / expertise';
+
+  @override
+  String get missingInfoDeclaredValue => 'Valeur déclarée';
+
+  @override
+  String get missingInfoDeclaredValueHint =>
+      'Prix d\'achat ou valeur de remplacement';
+
+  @override
+  String get missingInfoMet => 'Renseigné';
+
+  @override
+  String get missingInfoMissing => 'Manquant';
+
+  @override
+  String get missingInfoComplete => 'Compléter';
 
   @override
   String itemsDeletedMessage(int count) {

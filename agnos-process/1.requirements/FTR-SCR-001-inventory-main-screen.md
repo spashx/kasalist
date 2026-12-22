@@ -186,7 +186,7 @@ Legacy: top-level-requirements-ai-reviewed.md v3.0 sections 2.2 (incl. [v2.0] am
   - Then items B, C and D are displayed and item A is not
   - And when the user applies the "without value" filter with the room filter "Office" and C is in "Office"
   - Then only item C is displayed
-- **Dependencies**: RQ-SCR-004, RQ-SCR-007, RQ-DOS-001, RQ-OBJ-019, RQ-OBJ-020, RQ-OBJ-021, RQ-NFR-002, RQ-NFR-006, RQ-DSN-001, ADR-DSN-001
+- **Dependencies**: RQ-SCR-004, RQ-SCR-007, RQ-DOS-001, RQ-OBJ-019, RQ-OBJ-020, RQ-OBJ-021, RQ-OBJ-023, RQ-NFR-002, RQ-NFR-006, RQ-DSN-001, ADR-DSN-001
 
 ---
 

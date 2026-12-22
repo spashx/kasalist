@@ -54,7 +54,7 @@ item. Covers RQ-INV-001 to RQ-INV-003 (UX proposal 9, session YOL).
   - When the user ends the room inventory
   - Then a summary shows 3 items, 1 incomplete and a total of 50 EUR
   - And the main screen is displayed after the summary is closed
-- **Dependencies**: RQ-INV-002, RQ-OBJ-019, RQ-OBJ-021, RQ-LNG-002, RQ-NFR-002, RQ-NFR-006, RQ-DSN-001, ADR-DSN-001
+- **Dependencies**: RQ-INV-002, RQ-OBJ-019, RQ-OBJ-021, RQ-OBJ-023, RQ-LNG-002, RQ-NFR-002, RQ-NFR-006, RQ-DSN-001, ADR-DSN-001
 
 ---
 

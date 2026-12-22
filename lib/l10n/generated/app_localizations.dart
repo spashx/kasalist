@@ -1862,23 +1862,71 @@ abstract class AppLocalizations {
   /// **'Incomplete'**
   String get incompleteLabel;
 
-  /// RQ-OBJ-021 / DEC-OBJ-011 -- tooltip when the category is missing
+  /// RQ-OBJ-023 / DEC-OBJ-016 -- criteria met out of the total, on the incomplete indicator
   ///
   /// In en, this message translates to:
-  /// **'Add a category to complete this item'**
-  String get incompleteMissingCategory;
+  /// **'{met}/{total}'**
+  String incompleteCount(int met, int total);
 
-  /// RQ-OBJ-021 / DEC-OBJ-011 -- tooltip when the main photo is missing
+  /// RQ-OBJ-024 / DEC-OBJ-016 -- hover text of the incomplete indicator listing the missing criteria
   ///
   /// In en, this message translates to:
-  /// **'Add a main photo to complete this item'**
-  String get incompleteMissingMainPhoto;
+  /// **'Missing: {fields}'**
+  String incompleteTooltip(String fields);
 
-  /// RQ-OBJ-021 / DEC-OBJ-011 -- tooltip when category and main photo are missing
+  /// RQ-OBJ-024 / DEC-OBJ-016 -- title of the missing-information panel
   ///
   /// In en, this message translates to:
-  /// **'Add a category and a main photo to complete this item'**
-  String get incompleteMissingBoth;
+  /// **'What this item is missing'**
+  String get missingInfoTitle;
+
+  /// RQ-OBJ-024 / DEC-OBJ-016 -- progress line of the missing-information panel
+  ///
+  /// In en, this message translates to:
+  /// **'{met} of {total} pieces of information provided'**
+  String missingInfoSummary(int met, int total);
+
+  /// RQ-OBJ-023 / DEC-OBJ-016 -- proof document criterion
+  ///
+  /// In en, this message translates to:
+  /// **'Proof document'**
+  String get missingInfoProofDocument;
+
+  /// RQ-OBJ-023 / DEC-OBJ-016 -- what counts as a proof document (RQ-DOS-001)
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice or certificate / appraisal'**
+  String get missingInfoProofDocumentHint;
+
+  /// RQ-OBJ-023 / DEC-OBJ-016 -- declared value criterion
+  ///
+  /// In en, this message translates to:
+  /// **'Declared value'**
+  String get missingInfoDeclaredValue;
+
+  /// RQ-OBJ-023 / DEC-OBJ-016 -- what counts as a declared value (RQ-DOS-001)
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase price or replacement value'**
+  String get missingInfoDeclaredValueHint;
+
+  /// RQ-OBJ-024 / DEC-OBJ-016 -- semantic label of a met criterion
+  ///
+  /// In en, this message translates to:
+  /// **'Provided'**
+  String get missingInfoMet;
+
+  /// RQ-OBJ-024 / DEC-OBJ-016 -- semantic label of a missing criterion
+  ///
+  /// In en, this message translates to:
+  /// **'Missing'**
+  String get missingInfoMissing;
+
+  /// RQ-OBJ-024 / DEC-OBJ-016 -- action opening the edit screen at the first missing criterion
+  ///
+  /// In en, this message translates to:
+  /// **'Complete'**
+  String get missingInfoComplete;
 
   /// RQ-OBJ-022 / DEC-OBJ-014 -- snack bar after a confirmed deletion
   ///
