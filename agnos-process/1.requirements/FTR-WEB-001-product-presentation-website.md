@@ -2,7 +2,7 @@
 
 ## Overview
 Single-page website published with GitHub Pages from the `docs/` folder of the repository: it presents what
-Flutins is for, all its features, screenshots and a sample insurance report, and gives access to the downloads
+KasaList is for, its main features, screenshots and a sample insurance report, and gives access to the downloads
 of the Android and Windows builds. It reuses the visual identity of the application through design tokens
 (ADR-DSN-001). Covers RQ-WEB-001 to RQ-WEB-006 (session YOL) the repository README of RQ-WEB-007 and the use cases of RQ-WEB-008 (session UXE).
 
@@ -17,13 +17,13 @@ of the Android and Windows builds. It reuses the visual identity of the applicat
 ### RQ-WEB-001: Single-page product presentation
 - **Category**: Functional
 - **EARS Type**: Ubiquitous
-- **Statement**: The website SHALL be a single self-contained HTML page under `docs/` presenting the purpose of the application, every feature of FTR-ABT-001 to FTR-TAG-001 and FTR-INV-001 grouped by user benefit, screenshots of the application and an image of the insurance report.
+- **Statement**: The website SHALL be a single self-contained HTML page under `docs/` presenting the purpose of the application, the main features in one list, screenshots of the application and an image of the insurance report.
 - **Rationale**: Visitors of the GitHub page must understand what the application is for before downloading it.
 - **Priority**: Must
 - **Acceptance Criteria**:
   - Given the page `docs/index.html` opened in a browser without network access
   - When the page is displayed
-  - Then it shows the purpose of the application, a feature section for each user benefit, screenshots and a report image
+  - Then it shows the purpose of the application, one list of the main features, screenshots and a report image
   - And every asset it uses is stored under `docs/`
 - **Dependencies**: RQ-NFR-001, RQ-NFR-006, RQ-DSN-001, ADR-DSN-001
 
@@ -125,12 +125,12 @@ of the Android and Windows builds. It reuses the visual identity of the applicat
 ### RQ-WEB-008: Use case presentation
 - **Category**: Functional
 - **EARS Type**: Ubiquitous
-- **Statement**: The website SHALL list, in French and in English, every use case of the repository READMEs with the same title and description, in a section placed before the features, and SHALL present each feature as one title followed by one short phrase.
-- **Rationale**: A visitor recognises a situation before reading features; the former feature list was too long to scan (stakeholder request, session UXE).
+- **Statement**: The website SHALL list, in French and in English, a selection of at most eight use cases of the repository READMEs under the same titles, in a section placed before the features, and SHALL present each use case and each feature as one title followed by one short phrase.
+- **Rationale**: A visitor recognises a situation before reading features; the former lists were too long to scan (stakeholder requests, session UXE).
 - **Priority**: Should
 - **Acceptance Criteria**:
   - Given the use case tables of README.md and README.fr.md
   - When docs/index.html is displayed in either language
-  - Then each use case is shown with the title and the description of the README in that language
-  - And each feature takes one title and one phrase, without horizontal scroll (RQ-WEB-005)
+  - Then each use case shown has the title of a use case of the README in that language
+  - And each use case and each feature takes one title and one phrase, without horizontal scroll (RQ-WEB-005)
 - **Dependencies**: RQ-WEB-001, RQ-WEB-004, RQ-WEB-005, RQ-WEB-006, RQ-WEB-007, RQ-DSN-001, ADR-DSN-001, ADR-WEB-001

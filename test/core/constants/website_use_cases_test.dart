@@ -1,5 +1,5 @@
 // RQ-WEB-008
-// The website lists the same use cases as the READMEs, in both languages.
+// Every use case of the website comes from the READMEs, in both languages.
 // Generated with Claude Code
 
 import 'dart:io';
@@ -12,26 +12,35 @@ const Map<String, String> _readmeByLanguage = {
   'fr': 'README.fr.md',
 };
 
-/// Row "| **title** | description |" of the use case table of a README.
+/// Title of a row "| **title** | description |" of a README table.
 /// RQ-WEB-008
-final RegExp _useCaseRow = RegExp(r'^\| \*\*(.+?)\*\* \| (.+?) \|$');
+final RegExp _readmeTitle = RegExp(r'^\| \*\*(.+?)\*\* \|', multiLine: true);
+
+/// Use case list of the website.
+/// RQ-WEB-008
+final RegExp _useCaseList = RegExp(
+  r'<ul class="use-cases">.*?</ul>',
+  dotAll: true,
+);
 
 // RQ-WEB-008
 void main() {
   for (final MapEntry(key: language, value: readme)
       in _readmeByLanguage.entries) {
-    test('Given the use cases of "$readme", When the website is read, Then '
-        'it holds each title and description in "$language"', () {
-      final page = File(_websitePage).readAsStringSync();
-      final rows = File(
-        readme,
-      ).readAsLinesSync().map(_useCaseRow.firstMatch).nonNulls.toList();
-      expect(rows, isNotEmpty);
-      for (final row in rows) {
-        expect(page, contains('data-lang="$language"'));
-        expect(page, contains('>${row.group(1)}</span>'));
-        expect(page, contains('>${row.group(2)}</p>'));
-      }
+    test('Given the use cases of the website in "$language", When "$readme" '
+        'is read, Then it presents each of them under the same title', () {
+      final list = _useCaseList
+          .firstMatch(File(_websitePage).readAsStringSync())!
+          .group(0)!;
+      final titles = RegExp(
+        '<strong data-lang="$language"[^>]*>([^<]+)</strong>',
+      ).allMatches(list).map((m) => m.group(1)).toList();
+      final readmeTitles = _readmeTitle
+          .allMatches(File(readme).readAsStringSync())
+          .map((m) => m.group(1))
+          .toSet();
+      expect(titles, isNotEmpty);
+      expect(readmeTitles, containsAll(titles));
     });
   }
 }
