@@ -236,6 +236,7 @@ final List<_D> _catalog = [
     'Entrée',
     45,
     tags: ['collection'],
+    condition: ItemCondition.good,
   ),
   _D(
     20,
