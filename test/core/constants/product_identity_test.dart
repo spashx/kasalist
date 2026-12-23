@@ -1,4 +1,4 @@
-// RQ-NFR-008 / DEC-NFR-026 / DEC-NFR-027 / DEC-NFR-028
+// RQ-NFR-008 / DEC-NFR-026 / DEC-NFR-027 / DEC-NFR-028 / DEC-NFR-030
 // Product name "KasaList" shown to the user, and the technical identifiers
 // that carry the data of a version named "Flutins" kept unchanged.
 // Generated with Claude Code
@@ -30,6 +30,19 @@ const String _windowsMain = 'windows/runner/main.cpp';
 const String _windowsCmake = 'windows/CMakeLists.txt';
 const String _executableName = 'kasalist';
 const List<String> _locales = ['en', 'fr'];
+const String _repositoryUrl = 'https://github.com/spashx/kasalist';
+const String _websiteUrl = 'https://spashx.github.io/kasalist/';
+const String _sonarKey = 'spashx_kasalist';
+const String _sonarProperties = 'sonar-project.properties';
+const String _editorSettings = '.vscode/settings.json';
+const String _websitePage = 'docs/index.html';
+const List<String> _publicPages = ['README.md', 'README.fr.md', _websitePage];
+
+/// Former repository, website or SonarCloud address.
+/// RQ-NFR-008 / DEC-NFR-030
+final RegExp _formerAddress = RegExp(
+  r'spashx(\.github\.io)?/flutins|spashx_flutins',
+);
 
 /// Value of the VERSIONINFO string [key] in the Windows resource file.
 /// RQ-NFR-008 / DEC-NFR-027
@@ -87,6 +100,27 @@ void main() {
         contains('set(BINARY_NAME "$_executableName")'),
       );
       expect(_versionValue(rc, 'OriginalFilename'), '$_executableName.exe');
+    });
+  });
+
+  group('Public addresses -- RQ-NFR-008 / DEC-NFR-030', () {
+    for (final page in _publicPages) {
+      test('Given "$page", When its links are read, Then they use the '
+          'kasalist repository and website, never the former address', () {
+        final text = File(page).readAsStringSync();
+        expect(text, contains(_repositoryUrl));
+        expect(text, contains(_websiteUrl));
+        expect(text, isNot(contains(_formerAddress)));
+      });
+    }
+
+    test('Given the SonarCloud settings, When the project key is read, Then '
+        'it is "spashx_kasalist"', () {
+      for (final path in [_sonarProperties, _editorSettings]) {
+        final text = File(path).readAsStringSync();
+        expect(text, contains(_sonarKey));
+        expect(text, isNot(contains(_formerAddress)));
+      }
     });
   });
 

@@ -50,8 +50,8 @@ is unaffected: no visual value changes.
 - **Rationale**: `path_provider_windows` 2.3.0 and `flutter_secure_storage_windows` 3.1.2 derive `%APPDATA%\com.spashx\flutins` from these two values only (source read in `~/.pub-cache`); the executable name is used only when `ProductName` is absent, so renaming it is data-safe whereas renaming `ProductName` would orphan the database, the media and the encryption keys.
 
 ### DEC-NFR-028: Frozen technical identifiers for upgrade compatibility
-- **Statement**: The application SHALL keep the identifiers that locate or decode stored data under the former name: Dart package `flutins`, Android application id and namespace `com.spashx.flutins`, database file `flutins.db`, secure-storage keys, temporary folder `flutins_tmp`, backup format name, verifier and `.flutinsbackup` extension, website language storage key, SonarCloud project key, and the repository and site URLs.
-- **Rationale**: Each of them is read back by name by an installed version, a saved backup, a returning visitor or an external service; none is shown to the user as the product name. A restore of a backup named `flutins-backup-<n>.flutinsbackup` is covered by `backup_service_impl_test.dart`.
+- **Statement**: The application SHALL keep the identifiers that locate or decode stored data under the former name: Dart package `flutins`, Android application id and namespace `com.spashx.flutins`, database file `flutins.db`, secure-storage keys, temporary folder `flutins_tmp`, backup format name, verifier and `.flutinsbackup` extension, and website language storage key.
+- **Rationale**: Each of them is read back by name by an installed version, a saved backup, or a returning visitor; none is shown to the user as the product name. The repository address, the site address and the SonarCloud key, first kept too, are renamed by DEC-NFR-030 (ADR-NFR-006, session UXE). A restore of a backup named `flutins-backup-<n>.flutinsbackup` is covered by `backup_service_impl_test.dart`.
 
 ### DEC-NFR-029: KasaList prefix for produced file names
 - **Statement**: The export services SHALL name new files with the `kasalist` prefix (`kasalist_report_<timestamp>.pdf`, `kasalist_export_<timestamp>.zip`, `kasalist-backup-<n>.flutinsbackup`), and the CI SHALL publish the artifacts and release assets as `kasalist-android-apk`, `kasalist-windows-x64`, `kasalist-<tag>-android.apk` and `kasalist-<tag>-windows-x64.zip`.
@@ -60,7 +60,7 @@ is unaffected: no visual value changes.
 ## Consequences
 - Every in-app surface, the report and the exported files show "KasaList"; old backups and installed data stay
   readable without any migration code.
-- Two names coexist in technical places: the repository, the Dart package, the Android id, the Windows data
+- Two names coexist in technical places: the Dart package, the Android id, the Windows data
   directory `%APPDATA%\com.spashx\flutins` and the backup extension keep "flutins". The README states this.
 - The Windows Explorer "Product name" property of `kasalist.exe` still reads "flutins"; Task Manager and the
   window title show `FileDescription` / the title, "KasaList".
@@ -75,7 +75,7 @@ is unaffected: no visual value changes.
 | Windows data directory | `Runner.rc` `ProductName` "flutins"; CMake `project(flutins)` (internal build project, not the executable) | Data directory and DPAPI key file (DEC-NFR-027) |
 | Stored data names | `flutins.db`, `flutins_db_encryption_key`, `flutins_media_encryption_key`, `flutins_tmp` | Read back by name (DEC-NFR-028) |
 | Backup format | `flutins-backup`, `flutins-backup-v1`, `.flutinsbackup` | Restore of existing backups (DEC-NFR-028, DEC-BCK-001) |
-| External services | SonarCloud key `spashx_flutins` (`sonar-project.properties`, `.vscode/settings.json`), repository and site URLs `spashx/flutins`, website language key `flutins.site.language` | Bound to the GitHub repository, the SonarCloud project and visitors' stored choice (DEC-NFR-028) |
+| Website | Language key `flutins.site.language` | Visitors' stored choice (DEC-NFR-028); repository, site and SonarCloud addresses renamed by DEC-NFR-030 |
 | Tests | Legacy-name assertions of `product_identity_test.dart` and `backup_service_impl_test.dart`, temporary test folder names (`flutins_test_`, ...) | Guard the kept identifiers; never shown to a user |
 | History | README note "formerly named Flutins" | Describes the renaming |
 - The Windows build cannot be run in the Linux session: `Runner.rc` and `CMakeLists.txt` are checked by
