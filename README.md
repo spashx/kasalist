@@ -143,6 +143,7 @@ flutter gen-l10n
 ```
 
 Continuous integration (`.github/workflows/`) analyses, tests and builds the Android and Windows applications.
+Releases are published from the build of `main`: see [RELEASING.md](RELEASING.md).
 
 ---
 

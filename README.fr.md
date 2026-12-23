@@ -144,6 +144,7 @@ flutter gen-l10n
 ```
 
 L'intégration continue (`.github/workflows/`) analyse, teste et compile les applications Android et Windows.
+Les versions sont publiées à partir de la compilation de `main` : voir [RELEASING.md](RELEASING.md) (en anglais).
 
 ---
 
