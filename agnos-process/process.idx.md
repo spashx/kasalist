@@ -368,7 +368,7 @@ DEC-NFR-027|48-51||Frozen Windows data-directory identity
 DEC-NFR-028|52-55||Frozen technical identifiers for upgrade compatibility
 DEC-NFR-029|56-59||KasaList prefix for produced file names
 @agnos-process/2.architecture/ADR-NFR-006-public-address-alignment.md
-ADR-NFR-006|1-92|Accepted|Public address alignment
+ADR-NFR-006|1-93|Accepted|Public address alignment
 DEC-NFR-030|22-25||KasaList public addresses
 @agnos-process/2.architecture/ADR-OBJ-001-item-creation-interface.md
 ADR-OBJ-001|1-137|Accepted|Item creation interface
@@ -773,7 +773,7 @@ PLAN-UXE-004|1-74||Public repository readiness
 TASK-UXE-008|16-30|Done|Add ML Kit licence permission
 TASK-UXE-009|31-45|Done|Replace demo product photos
 TASK-UXE-010|46-60|Done|Correct inaccurate public mentions
-TASK-UXE-011|61-74|Done|Restore SonarCloud project key
+TASK-UXE-011|61-74|Done|Align SonarCloud project key
 @agnos-process/3.plan/PLAN-WEB-001-product-presentation-website.md
 PLAN-WEB-001|1-44||Product presentation website
 TASK-WEB-001|16-30|Done|Build product presentation page

@@ -58,17 +58,17 @@ This plan implements the tasks in the format specified below.
 - **Verification**: N/A (Tier S)
 - **Assumptions**: None
 
-### TASK-UXE-011: Restore SonarCloud project key
-- **Tier**: L
+### TASK-UXE-011: Align SonarCloud project key
+- **Tier**: S
 - **Status**: Done
-- **Description**: Put back the key `spashx_flutins`, which SonarCloud does not let the owner change, and amend DEC-NFR-030. Replaces the SonarCloud part of TASK-UXE-006.
+- **Description**: Keep the key `spashx_kasalist` of DEC-NFR-030. It was put back to `spashx_flutins` for a short time, when SonarCloud seemed to refuse the change; the stakeholder then changed it on SonarCloud.
 - **Requirement refs**: RQ-NFR-008
-- **ADR refs**: ADR-NFR-005, ADR-NFR-006
+- **ADR refs**: ADR-NFR-006
 - **Acceptance Criteria**:
   - Given sonar-project.properties and .vscode/settings.json
   - When the project key is read
-  - Then it is spashx_flutins
+  - Then it is spashx_kasalist
 - **Dependencies**: TASK-UXE-006
 - **Assignee**: AI
-- **Verification**: product_identity_test.dart: the SonarCloud test failed before the change, then 13 passed, 0 skipped. The scan itself still needs a valid SONAR_TOKEN: not verified.
-- **Assumptions**: Key kept rather than a new SonarCloud project, to keep the analysis history.
+- **Verification**: N/A (Tier S)
+- **Assumptions**: Key change on SonarCloud reported by the stakeholder; the scan still needs a valid SONAR_TOKEN.

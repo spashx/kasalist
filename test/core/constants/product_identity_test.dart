@@ -32,15 +32,17 @@ const String _executableName = 'kasalist';
 const List<String> _locales = ['en', 'fr'];
 const String _repositoryUrl = 'https://github.com/spashx/kasalist';
 const String _websiteUrl = 'https://spashx.github.io/kasalist/';
-const String _sonarKey = 'spashx_flutins';
+const String _sonarKey = 'spashx_kasalist';
 const String _sonarProperties = 'sonar-project.properties';
 const String _editorSettings = '.vscode/settings.json';
 const String _websitePage = 'docs/index.html';
 const List<String> _publicPages = ['README.md', 'README.fr.md', _websitePage];
 
-/// Former repository or website address.
+/// Former repository, website or SonarCloud address.
 /// RQ-NFR-008 / DEC-NFR-030
-final RegExp _formerAddress = RegExp(r'spashx(\.github\.io)?/flutins');
+final RegExp _formerAddress = RegExp(
+  r'spashx(\.github\.io)?/flutins|spashx_flutins',
+);
 
 /// Value of the VERSIONINFO string [key] in the Windows resource file.
 /// RQ-NFR-008 / DEC-NFR-027
@@ -113,9 +115,11 @@ void main() {
     }
 
     test('Given the SonarCloud settings, When the project key is read, Then '
-        'it stays "spashx_flutins", which SonarCloud cannot rename', () {
+        'it is "spashx_kasalist"', () {
       for (final path in [_sonarProperties, _editorSettings]) {
-        expect(File(path).readAsStringSync(), contains(_sonarKey));
+        final text = File(path).readAsStringSync();
+        expect(text, contains(_sonarKey));
+        expect(text, isNot(contains(_formerAddress)));
       }
     });
   });
