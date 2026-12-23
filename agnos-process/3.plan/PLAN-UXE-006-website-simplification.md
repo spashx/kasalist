@@ -42,3 +42,18 @@ This plan implements the tasks in the format specified below.
 - **Assignee**: AI
 - **Verification**: test_screens/demo_report_test.dart: 1 passed, 13-page PDF; pages 1, 10 and 4 rendered with pdftoppm at 110 dpi (910 x 1287 px) and reviewed.
 - **Assumptions**: Fictitious owner and invoices; report kept in French as before.
+
+### TASK-UXE-015: Exclude generated translations from SonarCloud
+- **Tier**: S
+- **Status**: Done
+- **Description**: Add `lib/l10n/generated/**` to `sonar.exclusions` (stakeholder request): these files are generated from the .arb files and hold duplicated code.
+- **Requirement refs**: RQ-LNG-001
+- **ADR refs**: ADR-NFR-006
+- **Acceptance Criteria**:
+  - Given sonar-project.properties
+  - When SonarCloud analyses the main branch
+  - Then no file of lib/l10n/generated is analysed
+- **Dependencies**: None
+- **Assignee**: AI
+- **Verification**: N/A (Tier S)
+- **Assumptions**: Excluded from the whole analysis, like the other generated files.
