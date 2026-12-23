@@ -33,7 +33,7 @@ Libre et gratuit, pour **Android** et **Windows**.
 | **Séparation ou divorce** | Lister les biens communs et leurs justificatifs d'achat pour préparer leur répartition. |
 | **Location meublée** | Inventaire du mobilier remis au locataire, avec photos de son état à l'entrée et à la sortie. |
 | **Garanties et SAV** | Alertes de fin de garantie, factures et notices toujours sous la main. |
-| **Objets de valeur et collections** | Montres, bijoux, œuvres, instruments : certificats, expertises et valeurs de remplacement. |
+| **Objets de valeur et collections** | Montres, bijoux, œuvres, instruments : certificats, expertises et valeurs de remplacement. |
 | **Résidence secondaire, cave, garde-meubles** | Savoir ce qui se trouve où sans se déplacer. |
 | **Revente d'occasion** | Photos, facture d'origine et numéro de série prêts pour une annonce. |
 

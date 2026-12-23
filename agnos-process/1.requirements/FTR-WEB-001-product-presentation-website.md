@@ -4,7 +4,7 @@
 Single-page website published with GitHub Pages from the `docs/` folder of the repository: it presents what
 Flutins is for, all its features, screenshots and a sample insurance report, and gives access to the downloads
 of the Android and Windows builds. It reuses the visual identity of the application through design tokens
-(ADR-DSN-001). Covers RQ-WEB-001 to RQ-WEB-006 (session YOL) and the repository README of RQ-WEB-007 (session UXE).
+(ADR-DSN-001). Covers RQ-WEB-001 to RQ-WEB-006 (session YOL) the repository README of RQ-WEB-007 and the use cases of RQ-WEB-008 (session UXE).
 
 ## Stakeholders
 - **Owner**: Project stakeholder (product owner)
@@ -119,3 +119,18 @@ of the Android and Windows builds. It reuses the visual identity of the applicat
   - Then each file presents KasaList, its use cases, screenshots, the website link, the repository structure, the AGNOS process, the build commands, the former name and the license, and links to the other language
   - And no version history section is present
 - **Dependencies**: RQ-WEB-001, RQ-WEB-004, RQ-NFR-008, ADR-NFR-005
+
+---
+
+### RQ-WEB-008: Use case presentation
+- **Category**: Functional
+- **EARS Type**: Ubiquitous
+- **Statement**: The website SHALL list, in French and in English, every use case of the repository READMEs with the same title and description, in a section placed before the features, and SHALL present each feature as one title followed by one short phrase.
+- **Rationale**: A visitor recognises a situation before reading features; the former feature list was too long to scan (stakeholder request, session UXE).
+- **Priority**: Should
+- **Acceptance Criteria**:
+  - Given the use case tables of README.md and README.fr.md
+  - When docs/index.html is displayed in either language
+  - Then each use case is shown with the title and the description of the README in that language
+  - And each feature takes one title and one phrase, without horizontal scroll (RQ-WEB-005)
+- **Dependencies**: RQ-WEB-001, RQ-WEB-004, RQ-WEB-005, RQ-WEB-006, RQ-WEB-007, RQ-DSN-001, ADR-DSN-001, ADR-WEB-001
