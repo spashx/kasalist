@@ -2,6 +2,8 @@
 
 # KasaList
 
+[![Contrôle qualité SonarQube Cloud](https://sonarcloud.io/api/project_badges/measure?project=spashx_kasalist&metric=alert_status)](https://sonarcloud.io/summary/overall?id=spashx_kasalist)
+
 [English](README.md) · **Français**
 
 **L'inventaire privé de tout ce que vous possédez, prêt le jour où il faut le prouver.**
