@@ -44,6 +44,7 @@ defining a second identity.
 - **Rationale**: The latest-release URL always resolves to the newest published release, so the page needs no edit per version; the asset file names hold the version tag, which forbids a fixed direct-file URL.
 
 ### DEC-WEB-005: Tag-triggered release job
+- **Status**: Superseded by ADR-WEB-002 (DEC-WEB-006 to DEC-WEB-010): the build workflow no longer publishes releases.
 - **Statement**: The build workflow `.github/workflows/flutter-build.yaml` SHALL apply a `release` job, run only for `refs/tags/v*` after the Android and Windows jobs, that downloads their artifacts, zips the Windows application and publishes both files with `softprops/action-gh-release@v2`, with `contents: write` granted to that job only, for release asset publication (RQ-WEB-003).
 - **Rationale**: Reuses the binaries already built and tested by the existing jobs, which stay unchanged; the workflow keeps `contents: read` everywhere else (least privilege); the action is pinned to its major version.
 
@@ -51,8 +52,8 @@ defining a second identity.
 - DEC-WEB-001: editing the page means editing HTML by hand; there is no templating, so each text exists twice (EN and FR) side by side, which keeps translations reviewable in one place.
 - DEC-WEB-002: a change of `lib/core/theme/design_tokens.dart` global or semantic values SHALL be repeated in `docs/assets/css/tokens.css` (no generator); the favicon SVG, a standalone image, repeats two global colours and is the only recorded exception.
 - DEC-WEB-003: the HTML is about twice as long; search engines index both languages from one URL; without JavaScript the page shows English.
-- DEC-WEB-004: the links work only after a first `v*` tag has produced a release; before that, the latest-release URL shows an empty releases page.
-- DEC-WEB-005: publishing a version means pushing a tag such as `v3.1.0`; the release notes are generated from the commits.
+- DEC-WEB-004: the links work only after a first release has been published (ADR-WEB-002); before that, the latest-release URL shows an empty releases page.
+- DEC-WEB-005 (superseded by ADR-WEB-002): publishing a version meant pushing a tag such as `v3.1.0`.
 - The report images `docs/assets/img/report-1.png` to `report-3.png` are copies of a generated sample report; they must be refreshed when the report layout changes (FTR-EXP-001).
 
 | Decision | Risk | Mitigation |
@@ -142,7 +143,7 @@ sequenceDiagram
     Visitor->>Releases: Android APK or Windows ZIP link
 ```
 
-Dynamic view: release publication on a version tag (RQ-WEB-003, DEC-WEB-005).
+Dynamic view: release publication on a version tag (RQ-WEB-003, DEC-WEB-005, superseded: see ADR-WEB-002).
 
 ```mermaid
 stateDiagram-v2

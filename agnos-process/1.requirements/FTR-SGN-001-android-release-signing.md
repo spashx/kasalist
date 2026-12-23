@@ -4,8 +4,13 @@
 Permanent signing identity of the released Android application, so that a new version installs over the former one
 and the user keeps the inventory. Covers RQ-SGN-001 to RQ-SGN-003.
 
-**Implementation state**: not started, postponed by the stakeholder (session UXE) after the renaming to kasalist.
-To be done before the first release (RQ-WEB-003).
+**Implementation state**: pipeline delivered (session UXE, ADR-WEB-002, PLAN-UXE-008), no key created yet. The release
+workflow replaces the signature of the main build by the permanent one and refuses to publish without it.
+
+Left to the stakeholder before the first release (RQ-WEB-003), as described in `RELEASING.md`:
+1. Create the signing key once and keep offline copies.
+2. Add the four `ANDROID_*` secrets and the variable `ANDROID_CERT_SHA256` in GitHub.
+3. Run the "Release" workflow. RQ-SGN-001 can only be checked on a device with the second release.
 
 State observed on 2026-12-23:
 - `android/app/build.gradle.kts` signs the release build with the `debug` signing configuration.
@@ -14,20 +19,22 @@ State observed on 2026-12-23:
 - Deduced, not tested on two published APKs: each GitHub build carries a different certificate, and Android refuses
   to install one over the other. Uninstalling deletes the inventory unless a backup was made (RQ-BCK-001).
 
-Places expected to change, to be confirmed by the ADR:
+Places changed (ADR-WEB-002):
 
-| Place | Change | Who |
-|---|---|---|
-| Signing key | Created once, offline copy kept | Stakeholder |
-| GitHub secrets | Key file and passwords | Stakeholder |
-| `android/app/build.gradle.kts` | Release signing configuration read from outside the repository | AI |
-| `.github/workflows/flutter-build.yaml` | Key restored for the release, certificate check | AI |
-| `.gitignore` | Key files excluded | AI |
-| `README.md`, `README.fr.md`, release notes | Backup and one last reinstallation for APKs signed before | AI |
+| Place | Change | Who | State |
+|---|---|---|---|
+| Signing key | Created once, offline copy kept | Stakeholder | To do |
+| GitHub secrets and variable | Key file, alias, passwords, certificate fingerprint | Stakeholder | To do |
+| `android/app/build.gradle.kts` | None: the release job signs the APK again (DEC-WEB-007) | - | Unchanged |
+| `.github/workflows/release.yaml`, `.github/scripts/` | Signature, certificate check, publication | AI | Done |
+| `.github/workflows/flutter-build.yaml` | Release job and `v*` trigger removed | AI | Done |
+| `.gitignore` | Key files excluded | AI | Done |
+| `RELEASING.md` | Key creation and release procedure | AI | Done |
+| Release notes | Backup and one last reinstallation for APKs signed before | AI | Done |
 
 ## Stakeholders
 - **Owner**: Project stakeholder (product owner), holder of the signing key
-- **Consumers**: Users of the Android application; "Flutter build" workflow
+- **Consumers**: Users of the Android application; "Release" workflow
 
 ---
 
@@ -52,10 +59,10 @@ Places expected to change, to be confirmed by the ADR:
 - **Rationale**: An APK published with another certificate could never be updated by the following ones.
 - **Priority**: Must
 - **Acceptance Criteria**:
-  - Given a "v*" tag and no signing key in the GitHub secrets
-  - When the "Flutter build" workflow runs
+  - Given no signing key in the GitHub secrets, or a key whose certificate differs from `ANDROID_CERT_SHA256`
+  - When the "Release" workflow runs on main
   - Then it fails and no release is published
-- **Dependencies**: RQ-SGN-001, RQ-WEB-003
+- **Dependencies**: RQ-SGN-001, RQ-WEB-003, ADR-WEB-002
 
 ---
 

@@ -46,14 +46,15 @@ of the Android and Windows builds. It reuses the visual identity of the applicat
 ### RQ-WEB-003: Release asset publication
 - **Category**: Functional
 - **EARS Type**: Event-driven
-- **Statement**: WHEN a tag starting with "v" is pushed, the continuous integration SHALL publish a GitHub release holding the release Android APK and the zipped release Windows application.
-- **Rationale**: The download links of the website need published binaries; workflow artifacts require a GitHub login and expire.
+- **Statement**: WHEN the owner runs the "Release" workflow on the main branch, the continuous integration SHALL publish a GitHub release, tagged with the version of pubspec.yaml, holding the Android APK and the zipped Windows application of a successful main build and their SHA-256 checksums.
+- **Rationale**: The download links of the website need published binaries; workflow artifacts require a GitHub login and expire. Publishing the binaries of the main build avoids a second build (stakeholder request of 2026-12-23, session UXE).
 - **Priority**: Must
 - **Acceptance Criteria**:
-  - Given the workflow `.github/workflows/flutter-build.yaml`
-  - When the tag "v3.1.0" is pushed
-  - Then a GitHub release "v3.1.0" is created with the Android APK and the Windows zip attached
-- **Dependencies**: RQ-WEB-002, RQ-NFR-001
+  - Given a successful "Flutter build" push run on main for version 3.1.0+5
+  - When the owner runs the workflow `.github/workflows/release.yaml` on main
+  - Then a GitHub release "v3.1.0" is created on the commit of that run with `kasalist-v3.1.0-android.apk`, `kasalist-v3.1.0-windows-x64.zip` and `SHA256SUMS.txt` attached
+  - And when the tag or the release "v3.1.0" already exists, the workflow fails and publishes nothing
+- **Dependencies**: RQ-WEB-002, RQ-NFR-001, RQ-NFR-009, RQ-SGN-002, ADR-WEB-002
 
 ---
 

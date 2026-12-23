@@ -1,5 +1,5 @@
 # RQ-NFR-001 / ADR-NFR-002 / PLAN-NFR-004 / TASK-NFR-009
-# RQ-WEB-003 / ADR-WEB-001 / DEC-WEB-005 / TASK-WEB-002: release job publishing the binaries on v* tags.
+# RQ-WEB-003 / ADR-WEB-002 / DEC-WEB-006: the binaries of main are published by release.yaml.
 # RQ-NFR-008 / ADR-NFR-005 / DEC-NFR-029 / TASK-NFR-016: artifacts and release assets named kasalist-*.
 # RQ-NFR-009 / TASK-NFR-017: artifacts named with version and commit, APK label and version verified,
 # commit passed to the build (--dart-define=APP_COMMIT) and shown in the About dialog.
@@ -11,7 +11,6 @@ name: Flutter build
 on:
   push:
     branches: ["**"]
-    tags: ["v*"]
   pull_request:
   workflow_dispatch:
 
@@ -131,41 +130,3 @@ jobs:
           name: kasalist-windows-x64-${{ steps.identity.outputs.version }}-${{ steps.identity.outputs.sha }}
           path: build/windows/x64/runner/Release/
           if-no-files-found: error
-
-  # RQ-WEB-003 / DEC-WEB-005: on a pushed v* tag, publish a GitHub release holding the
-  # release APK and the zipped Windows application (the download links of docs/index.html,
-  # RQ-WEB-002, point to the latest release). Write permission is granted to this job only.
-  release:
-    name: GitHub release
-    needs: [android, windows]
-    if: startsWith(github.ref, 'refs/tags/v')
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    permissions:
-      contents: write
-    steps:
-      # RQ-NFR-009: artifacts are named with version and commit, so they are matched by prefix.
-      - uses: actions/download-artifact@v4
-        with:
-          pattern: kasalist-android-*
-          path: dist/android
-          merge-multiple: true
-      - uses: actions/download-artifact@v4
-        with:
-          pattern: kasalist-windows-x64-*
-          path: dist/windows/kasalist
-          merge-multiple: true
-      - name: Package release assets
-        run: |
-          mkdir -p release
-          cp dist/android/kasalist-*.apk "release/kasalist-${GITHUB_REF_NAME}-android.apk"
-          (cd dist/windows && zip -r -q "../../release/kasalist-${GITHUB_REF_NAME}-windows-x64.zip" kasalist)
-          ls -l release
-      - uses: softprops/action-gh-release@v2
-        with:
-          name: KasaList ${{ github.ref_name }}
-          generate_release_notes: true
-          fail_on_unmatched_files: true
-          files: |
-            release/kasalist-${{ github.ref_name }}-android.apk
-            release/kasalist-${{ github.ref_name }}-windows-x64.zip
