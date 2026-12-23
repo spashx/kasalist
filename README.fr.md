@@ -10,7 +10,7 @@ KasaList recense vos biens pièce par pièce, avec leurs photos, factures, certi
 rapport PDF professionnel ou une archive ZIP complète. Tout reste sur votre appareil, chiffré.
 Libre et gratuit, pour **Android** et **Windows**.
 
-### 👉 [Découvrir KasaList sur son site](https://spashx.github.io/flutins/) · [Télécharger](https://github.com/spashx/flutins/releases/latest)
+### 👉 [Découvrir KasaList sur son site](https://spashx.github.io/kasalist/) · [Télécharger](https://github.com/spashx/kasalist/releases/latest)
 
 <p align="center">
   <img src="docs/assets/img/screen-list.webp" alt="Liste des biens" width="24%">
@@ -51,14 +51,14 @@ Libre et gratuit, pour **Android** et **Windows**.
   <img src="docs/assets/img/screen-desktop.webp" alt="KasaList sous Windows" width="70%">
 </p>
 
-La présentation complète, l'exemple de rapport et la FAQ sont sur le **[site](https://spashx.github.io/flutins/)**.
+La présentation complète, l'exemple de rapport et la FAQ sont sur le **[site](https://spashx.github.io/kasalist/)**.
 
 ---
 
 ## Structure du dépôt
 
 ```
-flutins/
+kasalist/
 ├── lib/                  Code de l'application (Flutter / Dart)
 │   ├── core/             Constantes, formatage, routeur, thème du design system
 │   ├── domain/           Entités, règles métier, cas d'utilisation (Dart pur)
@@ -147,7 +147,7 @@ L'intégration continue (`.github/workflows/`) analyse, teste et compile les app
 
 ## Nom et licence
 
-KasaList s'appelait auparavant **Flutins**. Le dépôt, le package Dart et l'identifiant de l'application Android
+KasaList s'appelait auparavant **Flutins**. Le package Dart et l'identifiant de l'application Android
 gardent le nom technique `flutins`, afin que les versions installées se mettent à jour sur place et conservent
 leurs données et sauvegardes.
 

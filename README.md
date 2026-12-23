@@ -10,7 +10,7 @@ KasaList records your belongings room by room, with their photos, invoices, cert
 them into a professional PDF report or a complete ZIP archive. Everything stays on your device, encrypted.
 Free and open source, for **Android** and **Windows**.
 
-### 👉 [Discover KasaList on its website](https://spashx.github.io/flutins/) · [Download](https://github.com/spashx/flutins/releases/latest)
+### 👉 [Discover KasaList on its website](https://spashx.github.io/kasalist/) · [Download](https://github.com/spashx/kasalist/releases/latest)
 
 <p align="center">
   <img src="docs/assets/img/screen-list.webp" alt="Item list" width="24%">
@@ -51,14 +51,14 @@ Free and open source, for **Android** and **Windows**.
   <img src="docs/assets/img/screen-desktop.webp" alt="KasaList on Windows" width="70%">
 </p>
 
-The complete presentation, the sample report and the FAQ are on the **[website](https://spashx.github.io/flutins/)**.
+The complete presentation, the sample report and the FAQ are on the **[website](https://spashx.github.io/kasalist/)**.
 
 ---
 
 ## Repository structure
 
 ```
-flutins/
+kasalist/
 ├── lib/                  Application source (Flutter / Dart)
 │   ├── core/             Constants, formatting, router, design-system theme
 │   ├── domain/           Entities, business rules, use cases (pure Dart)
@@ -146,7 +146,7 @@ Continuous integration (`.github/workflows/`) analyses, tests and builds the And
 
 ## Name and license
 
-KasaList was formerly named **Flutins**. The repository, the Dart package and the Android application id keep the
+KasaList was formerly named **Flutins**. The Dart package and the Android application id keep the
 technical name `flutins`, so that installed versions upgrade in place and keep their data and backups.
 
 KasaList is free software, released under the [GNU GPL v3](LICENSE).

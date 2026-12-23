@@ -40,7 +40,7 @@ defining a second identity.
 - **Rationale**: One page keeps one URL and one layout to verify; hidden text uses `display: none`, so assistive technologies read only the active language; setting `lang` before the first paint avoids a flash of the other language; the choice is kept in `localStorage` and the page still works when storage is unavailable.
 
 ### DEC-WEB-004: Latest-release download links
-- **Statement**: The website SHALL point every download action to `https://github.com/spashx/flutins/releases/latest`, the first-screen action leading to the download section that holds one Android and one Windows link with their minimum system versions, for downloads that never go stale (RQ-WEB-002).
+- **Statement**: The website SHALL point every download action to `https://github.com/spashx/kasalist/releases/latest`, the first-screen action leading to the download section that holds one Android and one Windows link with their minimum system versions, for downloads that never go stale (RQ-WEB-002).
 - **Rationale**: The latest-release URL always resolves to the newest published release, so the page needs no edit per version; the asset file names hold the version tag, which forbids a fixed direct-file URL.
 
 ### DEC-WEB-005: Tag-triggered release job

@@ -153,7 +153,7 @@ None
 - **Category**: Non-Functional
 - **NFR Type**: Usability
 - **EARS Type**: Ubiquitous
-- **Statement**: The application SHALL present itself under the product name "KasaList" in every user-visible place (launcher label, window title, in-app title, about dialog, PDF report, exported file names, website, README), while keeping its technical identifiers (Dart package name, Android application id, Windows data directory, database, key and backup format names) unchanged so that existing installations keep their data and backups.
+- **Statement**: The application SHALL present itself under the product name "KasaList" in every user-visible place (launcher label, window title, in-app title, about dialog, PDF report, exported file names, website, README, repository and website addresses), while keeping its technical identifiers (Dart package name, Android application id, Windows data directory, database, key and backup format names) unchanged so that existing installations keep their data and backups.
 - **Metric**: 0 occurrence of the former name "Flutins" in user-visible strings; 100 % of data written by a previous version still readable after upgrade.
 - **Measurement Method**: Search of the localisation files, Android manifest, Windows runner resources and window title, report texts, export file names, docs/ and README for the former name; existing persistence, backup and restore tests still passing unchanged.
 - **Priority**: Must
@@ -167,7 +167,7 @@ None
   - Given data and a backup created by the version named "Flutins"
   - When the application named "KasaList" is installed over it
   - Then the inventory and the backup are still readable
-- **Dependencies**: RQ-NFR-001, RQ-NFR-005, RQ-NFR-006, RQ-ABT-001, RQ-EXP-001, RQ-BCK-002, RQ-WEB-001, RQ-DSN-001, ADR-DSN-001
+- **Dependencies**: RQ-NFR-001, RQ-NFR-005, RQ-NFR-006, RQ-ABT-001, RQ-EXP-001, RQ-BCK-002, RQ-WEB-001, RQ-WEB-007, RQ-DSN-001, ADR-DSN-001, ADR-NFR-005, ADR-NFR-006
 
 ### RQ-NFR-009: Build artifact identification
 - **Category**: Non-Functional
