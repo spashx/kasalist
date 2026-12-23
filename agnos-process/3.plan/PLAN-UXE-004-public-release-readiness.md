@@ -5,8 +5,8 @@ Corrections required before the repository becomes public (session UXE): licence
 photos, and inaccurate mentions found by the audit of 2026-12-23.
 
 ## References
-- **Requirements**: RQ-NFR-010, RQ-NFR-001, RQ-WEB-001, RQ-WEB-007
-- **ADRs**: ADR-WEB-001, ADR-DSN-001
+- **Requirements**: RQ-NFR-008, RQ-NFR-010, RQ-NFR-001, RQ-WEB-001, RQ-WEB-007
+- **ADRs**: ADR-NFR-005, ADR-NFR-006, ADR-WEB-001, ADR-DSN-001
 
 This plan implements the tasks in the format specified below.
 ---
@@ -41,7 +41,7 @@ This plan implements the tasks in the format specified below.
 - **Dependencies**: None
 - **Assignee**: AI
 - **Verification**: usage.access "CC0" checked on the media record of each of the 20 images; 5 captures and 6 website images regenerated and reviewed (og-image, screen-list, grid, detail, form, desktop). The 5 capture tests write their image then report the known debugDisableShadows harness assertion.
-- **Assumptions**: Former photos stay in the git history until the stakeholder decides on rewriting it.
+- **Assumptions**: Former photos stay in the git history (stakeholder decision of 2026-12-23).
 
 ### TASK-UXE-010: Correct inaccurate public mentions
 - **Tier**: S
@@ -57,3 +57,18 @@ This plan implements the tasks in the format specified below.
 - **Assignee**: AI
 - **Verification**: N/A (Tier S)
 - **Assumptions**: None
+
+### TASK-UXE-011: Restore SonarCloud project key
+- **Tier**: L
+- **Status**: Done
+- **Description**: Put back the key `spashx_flutins`, which SonarCloud does not let the owner change, and amend DEC-NFR-030. Replaces the SonarCloud part of TASK-UXE-006.
+- **Requirement refs**: RQ-NFR-008
+- **ADR refs**: ADR-NFR-005, ADR-NFR-006
+- **Acceptance Criteria**:
+  - Given sonar-project.properties and .vscode/settings.json
+  - When the project key is read
+  - Then it is spashx_flutins
+- **Dependencies**: TASK-UXE-006
+- **Assignee**: AI
+- **Verification**: product_identity_test.dart: the SonarCloud test failed before the change, then 13 passed, 0 skipped. The scan itself still needs a valid SONAR_TOKEN: not verified.
+- **Assumptions**: Key kept rather than a new SonarCloud project, to keep the analysis history.

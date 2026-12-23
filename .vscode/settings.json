@@ -13,6 +13,6 @@
   "task.allowAutomaticTasks": "on",
   "sonarlint.connectedMode.project": {
     "connectionId": "spashx",
-    "projectKey": "spashx_kasalist"
+    "projectKey": "spashx_flutins"
   }
 }

@@ -1,4 +1,4 @@
-# Flutins project rules
+# KasaList project rules
 
 Project-specific rules added to the AGNOS process. This file is the improvement target of the project.
 

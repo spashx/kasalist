@@ -51,7 +51,7 @@ is unaffected: no visual value changes.
 
 ### DEC-NFR-028: Frozen technical identifiers for upgrade compatibility
 - **Statement**: The application SHALL keep the identifiers that locate or decode stored data under the former name: Dart package `flutins`, Android application id and namespace `com.spashx.flutins`, database file `flutins.db`, secure-storage keys, temporary folder `flutins_tmp`, backup format name, verifier and `.flutinsbackup` extension, and website language storage key.
-- **Rationale**: Each of them is read back by name by an installed version, a saved backup, or a returning visitor; none is shown to the user as the product name. The repository address, the site address and the SonarCloud key, first kept too, are renamed by DEC-NFR-030 (ADR-NFR-006, session UXE). A restore of a backup named `flutins-backup-<n>.flutinsbackup` is covered by `backup_service_impl_test.dart`.
+- **Rationale**: Each of them is read back by name by an installed version, a saved backup, or a returning visitor; none is shown to the user as the product name. The repository address and the site address, first kept too, are renamed by DEC-NFR-030 (ADR-NFR-006, session UXE); the SonarCloud key is kept. A restore of a backup named `flutins-backup-<n>.flutinsbackup` is covered by `backup_service_impl_test.dart`.
 
 ### DEC-NFR-029: KasaList prefix for produced file names
 - **Statement**: The export services SHALL name new files with the `kasalist` prefix (`kasalist_report_<timestamp>.pdf`, `kasalist_export_<timestamp>.zip`, `kasalist-backup-<n>.flutinsbackup`), and the CI SHALL publish the artifacts and release assets as `kasalist-android-apk`, `kasalist-windows-x64`, `kasalist-<tag>-android.apk` and `kasalist-<tag>-windows-x64.zip`.
@@ -75,7 +75,7 @@ is unaffected: no visual value changes.
 | Windows data directory | `Runner.rc` `ProductName` "flutins"; CMake `project(flutins)` (internal build project, not the executable) | Data directory and DPAPI key file (DEC-NFR-027) |
 | Stored data names | `flutins.db`, `flutins_db_encryption_key`, `flutins_media_encryption_key`, `flutins_tmp` | Read back by name (DEC-NFR-028) |
 | Backup format | `flutins-backup`, `flutins-backup-v1`, `.flutinsbackup` | Restore of existing backups (DEC-NFR-028, DEC-BCK-001) |
-| Website | Language key `flutins.site.language` | Visitors' stored choice (DEC-NFR-028); repository, site and SonarCloud addresses renamed by DEC-NFR-030 |
+| Website | Language key `flutins.site.language` | Visitors' stored choice (DEC-NFR-028); repository and site addresses renamed by DEC-NFR-030, SonarCloud key `spashx_flutins` kept |
 | Tests | Legacy-name assertions of `product_identity_test.dart` and `backup_service_impl_test.dart`, temporary test folder names (`flutins_test_`, ...) | Guard the kept identifiers; never shown to a user |
 | History | README note "formerly named Flutins" | Describes the renaming |
 - The Windows build cannot be run in the Linux session: `Runner.rc` and `CMakeLists.txt` are checked by

@@ -20,15 +20,17 @@ Design system: no visual value changes (ADR-DSN-001 unaffected).
 ## Decision
 
 ### DEC-NFR-030: KasaList public addresses
-- **Statement**: The repository files SHALL use `https://github.com/spashx/kasalist`, `https://spashx.github.io/kasalist/` and the SonarCloud key `spashx_kasalist` for every public address of the project.
+- **Statement**: The repository files SHALL use `https://github.com/spashx/kasalist`, `https://spashx.github.io/kasalist/` for every public address of the project.
 - **Rationale**: These addresses are read by visitors, unlike the stored-data identifiers of DEC-NFR-027 and DEC-NFR-028, which stay unchanged; nothing published depends on the former ones yet, so the change costs least before the first release.
 
 ## Consequences
-- The repository and the SonarCloud project have to be renamed by their owner; until then the new links and the
-  SonarCloud scan fail. The pull request is therefore merged after both renamings.
+- The repository has to be renamed by its owner; until then the new links fail.
+- The SonarCloud key stays `spashx_flutins`: the stakeholder reported that it cannot be changed (amendment of
+  2026-12-23, session UXE). It is not shown to the users of the application.
 - GitHub redirects the former repository address (web and git) as long as no new repository takes the name
   `flutins`; it does not redirect the former GitHub Pages address.
-- `product_identity_test.dart` fails if a former address comes back in the public pages or the SonarCloud settings.
+- `product_identity_test.dart` fails if a former address comes back in the public pages, or if the
+  SonarCloud key changes.
 - Completed plans keep the former address as a record of what was done.
 
 | Risk | Mitigation |
@@ -50,7 +52,6 @@ classDiagram
     class PublicAddresses {
         repository = "github.com/spashx/kasalist"
         website = "spashx.github.io/kasalist"
-        sonarKey = "spashx_kasalist"
     }
     class PublicPages {
         README.md
@@ -69,9 +70,9 @@ classDiagram
     }
     class ProductIdentityTest
     PublicPages --> PublicAddresses
-    SonarSettings --> PublicAddresses
+    SonarSettings --> StoredDataIdentifiers : key spashx_flutins kept
     ProductIdentityTest ..> PublicPages : no former address
-    ProductIdentityTest ..> SonarSettings : no former address
+    ProductIdentityTest ..> SonarSettings : key kept
     ProductIdentityTest ..> StoredDataIdentifiers : kept
 ```
 
@@ -81,13 +82,11 @@ Dynamic view: order of the renaming.
 sequenceDiagram
     actor Owner
     participant GH as GitHub
-    participant SC as SonarCloud
     participant PR as Pull request
     Owner->>GH: rename repository to kasalist
     GH-->>Owner: former address redirected
-    Owner->>SC: change project key to spashx_kasalist
     Owner->>PR: merge
-    PR->>GH: links and Sonar key on main
+    PR->>GH: links on main
     Owner->>GH: make public, enable Pages on main /docs
     GH-->>Owner: spashx.github.io/kasalist online
 ```
