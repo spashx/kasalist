@@ -2,6 +2,8 @@
 
 # KasaList
 
+[![SonarQube Cloud quality gate](https://sonarcloud.io/api/project_badges/measure?project=spashx_kasalist&metric=alert_status)](https://sonarcloud.io/summary/overall?id=spashx_kasalist)
+
 **English** · [Français](README.fr.md)
 
 **A private inventory of everything you own, ready the day you need to prove it.**
@@ -141,6 +143,7 @@ flutter gen-l10n
 ```
 
 Continuous integration (`.github/workflows/`) analyses, tests and builds the Android and Windows applications.
+Releases are published from the build of `main`: see [RELEASING.md](RELEASING.md).
 
 ---
 

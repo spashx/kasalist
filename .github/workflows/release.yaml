@@ -1,0 +1,193 @@
+# RQ-WEB-003 / RQ-SGN-001 / RQ-SGN-002 / RQ-SGN-003 / RQ-NFR-009
+# ADR-WEB-002 / DEC-WEB-006 to DEC-WEB-010 / TASK-UXE-017
+# Publishes a GitHub release from the binaries of the main build ("Flutter build"): nothing is rebuilt, only the
+# signature of the Android APK is replaced by the permanent one. How to use it: RELEASING.md.
+# On a pull request that changes this pipeline, the same steps are rehearsed with a throwaway key, without
+# secrets and without publication.
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Flutter build run to publish (empty: latest successful one on main)"
+        required: false
+        type: string
+  pull_request:
+    paths:
+      - ".github/workflows/release.yaml"
+      - ".github/scripts/**"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  REPOSITORY: ${{ github.repository }}
+  REHEARSAL: ${{ github.event_name != 'workflow_dispatch' }}
+  # RQ-NFR-008 / RQ-NFR-009: identity the APK must carry.
+  APPLICATION_ID: com.spashx.flutins
+  APP_LABEL: KasaList
+
+jobs:
+  # DEC-WEB-006: selects the main build, downloads and checks its binaries.
+  prepare:
+    name: Prepare the main build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      sha: ${{ steps.build.outputs.sha }}
+      tag: ${{ steps.build.outputs.tag }}
+      version_name: ${{ steps.build.outputs.version_name }}
+      version_code: ${{ steps.build.outputs.version_code }}
+    steps:
+      - name: Refuse another branch than main
+        if: github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/main'
+        run: |
+          echo "::error::a release can only be published from the main branch"
+          exit 1
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Select the main build
+        id: build
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ inputs.run_id }}
+        run: .github/scripts/resolve-build.sh
+      - name: Download the binaries
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BUILD_RUN_ID: ${{ steps.build.outputs.run_id }}
+        run: |
+          gh run download "$BUILD_RUN_ID" --repo "$REPOSITORY" --pattern 'kasalist-*' --dir artifacts || {
+            echo "::error::artifacts of run $BUILD_RUN_ID not available (they expire): a new push build of main is needed"
+            exit 1
+          }
+      - name: Package the binaries
+        env:
+          VERSION: ${{ steps.build.outputs.version }}
+          SHORT_SHA: ${{ steps.build.outputs.short_sha }}
+          TAG: ${{ steps.build.outputs.tag }}
+        run: .github/scripts/package-assets.sh artifacts prepared
+      - name: Verify the APK of the main build
+        env:
+          VERSION_NAME: ${{ steps.build.outputs.version_name }}
+          VERSION_CODE: ${{ steps.build.outputs.version_code }}
+        run: .github/scripts/verify-apk.sh prepared/main-build.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: prepared
+          path: prepared/
+          if-no-files-found: error
+          retention-days: 7
+
+  # DEC-WEB-010: same steps as the publish job, with a throwaway key and without publication.
+  rehearse:
+    name: Rehearse the release
+    needs: prepare
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SHA: ${{ needs.prepare.outputs.sha }}
+      TAG: ${{ needs.prepare.outputs.tag }}
+      VERSION_NAME: ${{ needs.prepare.outputs.version_name }}
+      VERSION_CODE: ${{ needs.prepare.outputs.version_code }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: actions/download-artifact@v4
+        with:
+          name: prepared
+          path: prepared
+      # RQ-SGN-002: no signing settings yet, so the signature must be refused.
+      - name: Check the refusal without key
+        run: |
+          if .github/scripts/sign-apk.sh prepared/main-build.apk refused.apk || [ -e refused.apk ]; then
+            echo "::error::an APK was signed without the permanent key"
+            exit 1
+          fi
+      - name: Create a throwaway key
+        run: .github/scripts/rehearsal-key.sh
+      # RQ-SGN-002: another certificate than the expected one must be refused.
+      - name: Check the refusal of another certificate
+        run: |
+          other=$(printf 'another certificate' | sha256sum | cut -d' ' -f1)
+          if ANDROID_CERT_SHA256="$other" .github/scripts/sign-apk.sh prepared/main-build.apk refused.apk ||
+            [ -e refused.apk ]; then
+            echo "::error::an APK with an unexpected certificate was accepted"
+            exit 1
+          fi
+      - name: Sign the APK
+        run: .github/scripts/sign-apk.sh prepared/main-build.apk "prepared/release/kasalist-$TAG-android.apk"
+      - name: Verify the signed APK
+        run: .github/scripts/verify-apk.sh "prepared/release/kasalist-$TAG-android.apk"
+      - name: Write checksums and notes
+        run: |
+          .github/scripts/finalize-assets.sh prepared/release notes.md
+          { echo "### Rehearsal of $TAG: nothing published"; cat notes.md; } >> "$GITHUB_STEP_SUMMARY"
+
+  # DEC-WEB-007 / DEC-WEB-008 / DEC-WEB-009: only job holding the signing key and the write permission.
+  publish:
+    name: Publish the release
+    needs: prepare
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    env:
+      SHA: ${{ needs.prepare.outputs.sha }}
+      TAG: ${{ needs.prepare.outputs.tag }}
+      VERSION_NAME: ${{ needs.prepare.outputs.version_name }}
+      VERSION_CODE: ${{ needs.prepare.outputs.version_code }}
+      ANDROID_CERT_SHA256: ${{ vars.ANDROID_CERT_SHA256 }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: actions/download-artifact@v4
+        with:
+          name: prepared
+          path: prepared
+      - name: Sign the APK
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: .github/scripts/sign-apk.sh prepared/main-build.apk "prepared/release/kasalist-$TAG-android.apk"
+      # RQ-SGN-003: sign-apk.sh already removes it; this covers a killed step.
+      - name: Remove the key file
+        if: always()
+        run: rm -f "$RUNNER_TEMP/release-keystore"
+      - name: Verify the signed APK
+        run: .github/scripts/verify-apk.sh "prepared/release/kasalist-$TAG-android.apk"
+      - name: Write checksums and notes
+        run: .github/scripts/finalize-assets.sh prepared/release notes.md
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          .github/scripts/publish-release.sh prepared/release notes.md
+          echo "### KasaList $TAG published" >> "$GITHUB_STEP_SUMMARY"

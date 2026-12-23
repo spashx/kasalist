@@ -47,3 +47,9 @@ app.*.map.json
 # Claude Code agent worktrees (local only)
 .claude/
 agnos-process/_sessionstate/session.yaml
+
+# RQ-SGN-003: signing key files, never committed
+*.jks
+*.keystore
+*.p12
+key.properties
