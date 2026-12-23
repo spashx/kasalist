@@ -151,4 +151,6 @@ KasaList s'appelait auparavant **Flutins**. Le package Dart et l'identifiant de 
 gardent le nom technique `flutins`, afin que les versions installées se mettent à jour sur place et conservent
 leurs données et sauvegardes.
 
-KasaList est un logiciel libre, distribué sous licence [GNU GPL v3](LICENSE).
+KasaList est un logiciel libre, distribué sous licence [GNU GPL v3](LICENSE) avec une
+[permission supplémentaire pour Google ML Kit](LICENSE-EXCEPTION.md) (en anglais) : l'application Android lit les
+textes et les codes-barres avec cette bibliothèque, qui n'est pas un logiciel libre.

@@ -4,7 +4,7 @@
 Quality attributes that apply to the whole application: target platforms and implementation framework
 (RQ-NFR-001), visual theme (RQ-NFR-002) and "Sérénité" visual identity (RQ-NFR-006), desktop adaptation by
 an adaptive master-detail layout (RQ-NFR-003) and keyboard shortcuts (RQ-NFR-004, RQ-NFR-007), and preservation of the
-user data across schema upgrades (RQ-NFR-005).
+user data across schema upgrades (RQ-NFR-005), and licence compatibility of the bundled libraries (RQ-NFR-010).
 Legacy: top-level-requirements-ai-reviewed.md v3.0 sections 3.1, 3.4, 4.1, 4.10, 5.3; top-level-requirements.draft.md section 3 item 1; features-v2.md FEAT-01, FEAT-17, FEAT-21; top-level-requirements-ai-reviewed-implementation-status.md "Appendix B" and "v2.0 status".
 
 ## Stakeholders
@@ -189,3 +189,20 @@ None
   - When the user opens the About dialog
   - Then the version reads "3.1.0+5 (a65ab3e)"
 - **Dependencies**: RQ-NFR-001, RQ-NFR-008, RQ-ABT-001, RQ-WEB-003
+
+---
+
+### RQ-NFR-010: Licence compatibility of bundled libraries
+- **Category**: Non-Functional
+- **NFR Type**: Compliance
+- **EARS Type**: Ubiquitous
+- **Statement**: The repository SHALL grant an additional permission under GNU GPL v3 section 7 for each library that is linked into the application and is not GPL-compatible, and the READMEs and the website SHALL name that library.
+- **Metric**: 0 linked GPL-incompatible library without a permission; Google ML Kit named in README.md, README.fr.md and docs/index.html.
+- **Measurement Method**: Unit test reading LICENSE-EXCEPTION.md, the READMEs and the website; review of the licences when a dependency is added.
+- **Priority**: Must
+- **Acceptance Criteria**:
+  - Given the application linked with Google ML Kit on Android (RQ-OCR-001, RQ-OCR-003)
+  - When LICENSE-EXCEPTION.md is read
+  - Then it grants the permission to convey the application combined with Google ML Kit
+  - And README.md, README.fr.md and docs/index.html name Google ML Kit
+- **Dependencies**: RQ-OCR-001, RQ-OCR-003, RQ-WEB-001, RQ-WEB-007
