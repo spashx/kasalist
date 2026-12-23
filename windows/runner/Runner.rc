@@ -95,7 +95,7 @@ BEGIN
             VALUE "FileDescription", "KasaList" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
             VALUE "InternalName", "kasalist" "\0"
-            VALUE "LegalCopyright", "Copyright (C) 2026 com.spashx. All rights reserved." "\0"
+            VALUE "LegalCopyright", "Copyright (C) 2026 com.spashx. Licensed under the GNU GPL v3." "\0"
             VALUE "OriginalFilename", "kasalist.exe" "\0"
             VALUE "ProductName", "flutins" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"

@@ -149,4 +149,6 @@ Continuous integration (`.github/workflows/`) analyses, tests and builds the And
 KasaList was formerly named **Flutins**. The Dart package and the Android application id keep the
 technical name `flutins`, so that installed versions upgrade in place and keep their data and backups.
 
-KasaList is free software, released under the [GNU GPL v3](LICENSE).
+KasaList is free software, released under the [GNU GPL v3](LICENSE) with an
+[additional permission for Google ML Kit](LICENSE-EXCEPTION.md): the Android application reads texts and barcodes
+with this library, which is not free software.

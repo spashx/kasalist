@@ -1,4 +1,4 @@
-# Flutins project rules
+# KasaList project rules
 
 Project-specific rules added to the AGNOS process. This file is the improvement target of the project.
 
@@ -52,3 +52,11 @@ Project-specific rules added to the AGNOS process. This file is the improvement 
   SHALL stand as the DoR approval of every task in its scope, the session MAY exceed 10 tasks provided a checkpoint
   is written for each further 10, one commit MAY group the tasks delivered by one agent (message citing every task
   ID), and the session report SHALL list each rule relaxed this way (session YOL).
+
+## Publication language
+
+- **English on GitHub by default**: everything published on GitHub (commit messages, branch names, pull request
+  titles and descriptions, issues, comments, release notes, repository description, documentation) SHALL be
+  written in English, unless the stakeholder asks for another language. The intentional French versions stay:
+  `README.fr.md`, the French content of the website and the French localisation of the application (stakeholder
+  decision of 2026-12-23, session UXE).
